@@ -105,10 +105,10 @@ function pill(sl, label, x, y, color, w=1.4) {
   txt(sl, label, x, y, w, 0.34, { color:color, fontSize:11, bold:true, align:'center', valign:'middle' });
 }
 
-// footer text (slide N / 27)
+// footer text (slide N / 28)
 function footer(sl, leftLabel, slideNum) {
   txt(sl, leftLabel, 2.0, 5.28, 5, 0.2, { color:C.dim, fontSize:9 });
-  txt(sl, `${slideNum} / 27`, 8.6, 5.28, 1.0, 0.2, { color:C.dim, fontSize:9, align:'right' });
+  txt(sl, `${slideNum} / 28`, 8.6, 5.28, 1.0, 0.2, { color:C.dim, fontSize:9, align:'right' });
 }
 
 // section divider slide builder
@@ -402,17 +402,17 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 
   // Right: 3 warning cards
   const warnings = [
-    { icon:'✗', label:'X (Twitter) bloqueado', body:'FT e Innovid não rastreiam X. Se você roda X Ads, perde deduplicação.' },
-    { icon:'✗', label:'Pinterest bloqueado', body:'Pinterest não abre o pixel de FT. Conversões ficam isoladas.' },
-    { icon:'✗', label:'Sem Floodlight nativo', body:'Sem a tag CM360, DV360 e SA360 perdem os sinais de bidding mais ricos.' },
+    { icon:'✗', label:'X (Twitter): CM360 exclusivo', body:'X confirmou à Omnicom: "a única tag de impressão de terceiros aceita é a do Google Campaign Manager 360." FT e Innovid são rejeitados.' },
+    { icon:'✗', label:'Pinterest: carrossel sem contador', body:'Formato Carrossel não suporta tags de terceiros no nível de anúncio. Workaround: ad group separado — mas tracking fica agregado, não por criativo.' },
+    { icon:'✗', label:'Sem Floodlight nativo', body:'Sem a tag CM360, DV360 e SA360 perdem os sinais de bidding mais ricos. Listas de remarketing e otimização de lances ficam cegas.' },
   ];
-  const rw=4.6, rch=1.0, rgy=0.2, rx=5.0;
+  const rw=4.6, rch=1.15, rgy=0.12, rx=5.0;
   warnings.forEach((w, i) => {
     const ry=1.25+i*(rch+rgy);
     card(sl, rx, ry, rw, rch, C.surface);
     rect(sl, rx, ry, rw, 0.06, C.red);
     txt(sl, w.icon+' '+w.label, rx+0.15, ry+0.12, rw-0.3, 0.28, { color:C.red, fontSize:10, bold:true });
-    txt(sl, w.body, rx+0.15, ry+0.45, rw-0.3, 0.45, { color:C.muted, fontSize:9, lineSpacingMultiple:1.3 });
+    txt(sl, w.body, rx+0.15, ry+0.44, rw-0.3, 0.62, { color:C.muted, fontSize:8.5, lineSpacingMultiple:1.3 });
   });
 
   footer(sl, 'Flashtalking e Innovid: Contexto', 9);
@@ -476,7 +476,54 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SLIDE 10 — COMPARATIVO TABLE
+// SLIDE 11 — CASO REAL: X (TWITTER) — CM360 EXCLUSIVO
+// ─────────────────────────────────────────────────────────────────────────────
+{
+  const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
+  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'X (Twitter): único ad server aceito é CM360', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
+
+  // ── Banner de contexto ──────────────────────────────────────────────────────
+  card(sl, 0.5, 1.2, 9.0, 0.65, C.surface);
+  rect(sl, 0.5, 1.2, 9.0, 0.06, C.violet);
+  txt(sl, 'Campanha Dove / Diná 2026 — Unilever Brasil via Omnicom / Initiative. Equipe solicita implementação de tag de impressão de terceiros na plataforma X Ads.', 0.65, 1.3, 8.7, 0.45, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.4 });
+
+  // ── Citação oficial X → Omnicom ─────────────────────────────────────────────
+  card(sl, 0.5, 2.0, 9.0, 1.1, C.surface);
+  rect(sl, 0.5, 2.0, 0.06, 1.1, C.yellow);
+  txt(sl, '"', 0.75, 2.0, 0.5, 0.6, { color:C.yellow, fontSize:36, bold:true });
+  txt(sl, 'a única tag de impressão de terceiros aceita e integrada com a nossa plataforma é a do Google Campaign Manager 360. Tags de outro ad server não são aceitas.', 1.3, 2.08, 7.8, 0.75, { color:C.white, fontSize:11, italic:true, lineSpacingMultiple:1.5 });
+  txt(sl, '— Rafaella Giovannini, Omnicom  ·  Campanha Dove / Diná 2026', 1.3, 2.84, 7.8, 0.22, { color:C.dim, fontSize:8.5 });
+
+  // ── Dois cards de impacto ───────────────────────────────────────────────────
+  const impacts = [
+    {
+      icon:'✗',
+      title:'FT e Innovid: rejeitados pela plataforma',
+      body:'X recusa qualquer tag de ad server que não seja CM360. Se a operação usa FT/Innovid, as impressões em X ficam sem contador de terceiros — relatório cego.',
+      color:C.red,
+    },
+    {
+      icon:'✓',
+      title:'CM360 como pré-requisito para X Ads',
+      body:'Para qualquer campanha em X que precise de mensuração independente — deduplicação, Brand Safety ou relatório unificado — CM360 não é opcional. É o único caminho.',
+      color:C.teal,
+    },
+  ];
+  const iw=4.4, ih=1.1, igx=0.2, iStartX=0.5, iStartY=3.25;
+  impacts.forEach((d, i) => {
+    const ix=iStartX+i*(iw+igx);
+    card(sl, ix, iStartY, iw, ih, C.surface);
+    rect(sl, ix, iStartY, iw, 0.06, d.color);
+    txt(sl, d.icon+' '+d.title, ix+0.15, iStartY+0.12, iw-0.3, 0.28, { color:d.color, fontSize:10, bold:true });
+    txt(sl, d.body, ix+0.15, iStartY+0.44, iw-0.3, 0.6, { color:C.muted, fontSize:8.5, lineSpacingMultiple:1.3 });
+  });
+
+  footer(sl, 'Caso Real: X (Twitter) — CM360 Exclusivo', 11);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SLIDE 12 — COMPARATIVO TABLE
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
@@ -520,7 +567,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     });
   });
 
-  footer(sl, 'Comparativo CM360 vs FT / Innovid', 11);
+  footer(sl, 'Comparativo CM360 vs FT / Innovid', 12);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -546,14 +593,14 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     txt(sl, c.body, x+0.2, startY+0.65, cw-0.4, 1.6, { color:C.muted, fontSize:11, lineSpacingMultiple:1.4 });
   });
 
-  footer(sl, 'Regra Prática', 12);
+  footer(sl, 'Regra Prática', 13);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 12 — SEÇÃO 03 DIVIDER
 // ─────────────────────────────────────────────────────────────────────────────
 sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
-  'Como CM360, DV360, SA360 e GA4 se conectam', 13);
+  'Como CM360, DV360, SA360 e GA4 se conectam', 14);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 12 — DV360
@@ -588,7 +635,7 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
     txt(sl, c.body, rx+0.15, ry+0.42, rw-0.3, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'DV360', 14);
+  footer(sl, 'DV360', 15);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -624,7 +671,7 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
     txt(sl, c.body, rx+0.15, ry+0.42, rw-0.3, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'SA360', 15);
+  footer(sl, 'SA360', 16);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -657,14 +704,14 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
   txt(sl, '» Insight-chave', 0.7, 3.2, 3, 0.3, { color:C.yellow, fontSize:11, bold:true });
   txt(sl, 'Sem Floodlight (CM360), DV360 e SA360 otimizam com base em conversões de plataforma — que podem ser duplicadas. Com Floodlight, o algoritmo recebe o sinal limpo e a performance real sobe.', 0.7, 3.5, 8.5, 0.6, { color:C.muted, fontSize:10, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Floodlight — Elo Central', 16);
+  footer(sl, 'Floodlight — Elo Central', 17);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 16 — SEÇÃO 04 DIVIDER
 // ─────────────────────────────────────────────────────────────────────────────
 sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
-  'Qual combinação faz sentido para cada anunciante', 17);
+  'Qual combinação faz sentido para cada anunciante', 18);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 16 — TRÊS NÍVEIS DE STACK
@@ -696,7 +743,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     }
   });
 
-  footer(sl, 'Três Níveis de Stack', 18);
+  footer(sl, 'Três Níveis de Stack', 19);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -734,7 +781,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     });
   });
 
-  footer(sl, 'Modelo de Conta', 19);
+  footer(sl, 'Modelo de Conta', 20);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -759,7 +806,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     txt(sl, p.body, x+0.15, startY+0.85, cw-0.3, 1.7, { color:C.muted, fontSize:10, lineSpacingMultiple:1.4 });
   });
 
-  footer(sl, 'Perfis de Operação', 20);
+  footer(sl, 'Perfis de Operação', 21);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -794,14 +841,14 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     txt(sl, c.body, 5.15, startY+i*(ch+gy)+0.42, cw-0.3, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'Posicionamento StormX', 21);
+  footer(sl, 'Posicionamento StormX', 22);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 21 — SEÇÃO 05 DIVIDER
 // ─────────────────────────────────────────────────────────────────────────────
 sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
-  'As dúvidas mais comuns — com resposta', 22);
+  'As dúvidas mais comuns — com resposta', 23);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 22 — OBJEÇÕES: CUSTO & CONTRATO GLOBAL
@@ -823,7 +870,7 @@ sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
   txt(sl, 'Q: "Temos contrato global com FT/Innovid — a decisão não é local."', 0.65, 3.12, 8.5, 0.32, { color:C.violet, fontSize:11, bold:true });
   txt(sl, 'Esta é a objeção mais estrutural, e honestidade é o melhor caminho: a decisão final não está na mesa do time local. O que podemos fazer agora é plantar a semente — documentar o caso técnico e financeiro, mapear os ganhos reais (caso Kwai é um exemplo concreto) e posicionar a discussão para o próximo ciclo de revisão de contratos. Uma vitória local bem documentada vira argumento global.', 0.65, 3.49, 8.5, 0.95, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Objeções: Custo & Contrato Global', 23);
+  footer(sl, 'Objeções: Custo & Contrato Global', 24);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -863,14 +910,14 @@ sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
     txt(sl, d.body, dx+0.15, dStartY+0.5, dw-0.3, 1.25, { color:C.muted, fontSize:9, lineSpacingMultiple:1.35 });
   });
 
-  footer(sl, 'Objeção: Decisor Não-Técnico', 24);
+  footer(sl, 'Objeção: Decisor Não-Técnico', 25);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 24 — SEÇÃO 06 DIVIDER
 // ─────────────────────────────────────────────────────────────────────────────
 sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
-  'Do diagnóstico ao go-live em 30 dias', 25);
+  'Do diagnóstico ao go-live em 30 dias', 26);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SLIDE 25 — TIMELINE
@@ -905,7 +952,7 @@ sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
   txt(sl, '■  Pré-requisitos', 0.7, 3.72, 2, 0.28, { color:C.teal, fontSize:10, bold:true });
   txt(sl, 'Acesso ao Google Marketing Platform · Contrato de licença CM360 · Equipe técnica do anunciante ou agência parceira StormX', 0.7, 4.0, 8.5, 0.35, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
 
-  footer(sl, 'Timeline de Implementação', 26);
+  footer(sl, 'Timeline de Implementação', 27);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -942,7 +989,7 @@ sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
   txt(sl, '◎  Auditoria gratuita', 5.9, 3.55, 3.5, 0.3, { color:C.teal, fontSize:11, bold:true });
   txt(sl, 'Solicite sua auditoria de ad tech sem custo.\nDiagnóstico em até 48h.', 5.9, 3.9, 3.5, 0.75, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Fechamento', 27);
+  footer(sl, 'Fechamento', 28);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
