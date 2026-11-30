@@ -213,7 +213,7 @@ pres.addSection({ title: 'Capa' });
   // ── 4 stat cards ─────────────────────────────────────────────────────────
   const stats = [
     { val:'15+',  label:'anos de AdOps',          sub:'experiência acumulada da equipe', color:C.teal },
-    { val:'GMP',  label:'Parceiro certificado',    sub:'CM360 · DV360 · GA4 · Google Ads', color:C.blue },
+    { val:'GMP',  label:'Stack completo',            sub:'CM360 · DV360 · SA360 · GA4 integrados', color:C.blue },
     { val:'BR',   label:'Foco local',              sub:'mercado brasileiro, compliance LGPD', color:C.violet },
     { val:'30d',  label:'Go-live garantido',       sub:'do diagnóstico ao primeiro relatório', color:C.yellow },
   ];
