@@ -1,395 +1,557 @@
-# Roteiro de Apresentação — RM_Stormx e ADP
-**Treinamento Unilever / Operação Stormx | Novembro 2026**
+# Roteiro de Apresentação — RM StormX e ADP
+**Treinamento Unilever BR | Novembro/2026**  
+Versão: v4 · 37 slides (24 principais + 13 sub-slides de taxonomia)
 
 ---
 
 ## Como usar este roteiro
 
-- Tempo estimado: **35–45 minutos** (incluindo perguntas)
-- Slides numerados entre colchetes: `[S1]`, `[S2]`…
-- Texto em *itálico* = sugestão de fala, adapte ao seu estilo
-- **Negrito** = ponto crítico, não pule
+- Cada seção corresponde a um slide ou grupo de slides da apresentação.
+- Os **sub-slides de taxonomia (22–35)** são acessados clicando no índice do Slide 21. Navegue por eles com as setas e clique em "← Voltar ao índice" para retornar.
+- Tempo estimado total: **45–60 minutos** (incluindo perguntas).
 
 ---
 
-## Abertura [S1 — Capa]
+## Slide 1 — Capa
 
-> *"Bom dia/tarde a todos. Hoje vamos fazer o treinamento de RM_Stormx e ADP — como preencher corretamente cada campo, onde buscar as informações e como evitar os erros mais comuns que a gente vê no dia a dia."*
+> *(Aguardar a turma se acomodar. Iniciar quando todos estiverem atentos.)*
 
-> *"Esse treinamento é importante porque o que a gente faz aqui no preenchimento do RM impacta diretamente a qualidade do banco de dados da Unilever. Dados errados = relatório errado = decisão errada. Então a gente vai cobrir tudo com calma."*
+Bom dia/tarde a todos. Bem-vindos ao treinamento de **Operação Unilever — Novembro de 2026**.
 
----
-
-## [S2 — Título interno]
-
-> *"Antes de começar, se tiver alguma dúvida ao longo do treinamento, pode perguntar na hora. A gente prefere resolver no momento do que gerar dúvida depois."*
+Hoje vamos falar especificamente sobre o fluxo de **RM_Stormx e ADP** — como preencher cada campo corretamente, quais erros evitar e como garantir a qualidade do banco de dados.
 
 ---
 
-## [S3 — Agenda]
+## Slide 2 — Identificação do Treinamento
 
-> *"Vamos ver sete tópicos hoje:"*
+Este treinamento cobre o processo completo do **RM_Stormx** e do **ADP**, dentro do ecossistema:
 
-1. **Fluxo completo** — de onde vêm os dados e quem faz o quê
-2. **RM × ADP** — a diferença entre as duas ferramentas
-3. **Importação do plano** — como trazer o plano do Camphouse corretamente
-4. **Abas e plataformas** — qual aba usar para cada canal
-5. **Código de cores** — o que cada cor significa no RM
-6. **Validação e erros** — como validar e os erros mais comuns
-7. **SLAs e prazos** — quanto tempo temos para cada entrega
+**Unilever BR → Camphouse → RM_Stormx → Stormx**
+
+O objetivo é simples: quem sabe preencher corretamente gera banco limpo, relatório confiável e menos retrabalho.
 
 ---
 
-## 01 — Fluxo Completo [S4]
+## Slide 3 — Agenda
 
-> *"O fluxo começa no Camphouse. É lá que ficam as informações do plano de mídia que a Unilever aprova. A gente não inventa nada — tudo parte do que está no Camphouse."*
+Vamos ver **7 tópicos** hoje:
 
-> *"Do Camphouse, a mídia importa o plano para o RM_Stormx e preenche os campos. Depois, a Stormx pega esse RM e gerencia a taxonomia no ADP — cria os IDs, define as strings de nomenclatura. Aí a campanha vai para a plataforma, e a Stormx faz o QA."*
+1. **Fluxo Completo** — como as etapas se conectam
+2. **RM × ADP** — o que cada um faz e quem preenche o quê
+3. **Importação do Plano** — passo a passo do Camphouse para o RM
+4. **Abas e Plataformas** — qual aba usar para cada canal
+5. **Código de Cores** — o que cada cor significa no RM
+6. **Validação e Erros** — como checar e o que mais erra
+7. **SLAs e Prazos** — quanto tempo a Stormx tem para cada demanda
 
-> *"Um ponto importante: **nenhuma campanha sobe para a plataforma sem taxonomia criada pela Stormx**. Se for urgente, o caminho é e-mail para a Stormx com autorização do cliente. Prazo máximo de 24 horas para regularizar."*
-
-**Pausa para perguntas rápidas se necessário.**
-
----
-
-## 02 — RM × ADP [S5]
-
-> *"RM_Stormx e ADP são ferramentas diferentes com responsáveis diferentes."*
-
-> *"O **RM_Stormx** é preenchido pela mídia. É o plano de mídia em formato de planilha — campanha, ad group, ad name, datas, orçamento, plataforma."*
-
-> *"O **ADP** é gerenciado pela Stormx. É onde ficam a taxonomia, os Campaign Names aprovados pela Unilever e os IDs únicos. O ADP é **atualizado toda segunda-feira** e é a referência que vocês devem usar para preencher o RM."*
-
-> *"Ou seja: sempre que tiverem dúvida sobre o Campaign Name ou o ID correto, o primeiro lugar a olhar é o ADP."*
+Ao final, teremos um **checklist** e veremos as **regras específicas de taxonomia por plataforma**.
 
 ---
 
-## 03 — Importando o Plano de Mídia [S6]
+## Slide 4 — Fluxo Completo
 
-> *"Agora um passo a passo prático de como importar o plano do Camphouse para o RM."*
+O fluxo tem **5 etapas**, cada uma com um responsável claro:
 
-**Passo 01 — Exportar do Camphouse:**
-> *"Baixem o plano atualizado em Excel. Confiram que todos os campos obrigatórios estão preenchidos antes de continuar."*
+| Etapa | Ferramenta | Responsável |
+|---|---|---|
+| 1 | **Camphouse** | Fonte das informações do plano de mídia |
+| 2 | **RM_Stormx** | Mídia preenche e envia para Stormx |
+| 3 | **ADP** | Stormx gerencia a taxonomia e IDs |
+| 4 | **Stormx** | Implementação e QA das campanhas |
+| 5 | **QA Final** | Validação da string e banco de dados |
 
-**Passo 02 — Copiar para o RM:**
-> *"Copiem as linhas do plano exportado. Vão até a aba correta no RM_Stormx e selecionem as células correspondentes."*
-
-**Passo 03 — Colar como Valores:**
-> *"Aqui está o ponto mais crítico: **Ctrl+Shift+V ou Alt+E+S+V** — Colar Especial como Valores. NUNCA colem com formatação."*
-
-> *"Se colarem com formatação, vocês vão quebrar as fórmulas e os campos calculados do RM. Isso gera retrabalho para todo mundo. Então: sempre colar especial como valores."*
+> ⚡ **Ponto importante:** qualquer campanha urgente sem taxonomia criada deve ser comunicada à Stormx por e-mail **com autorização do cliente**. O prazo máximo para regularização é de **24 horas**.
 
 ---
 
-## 04 — Abas e Plataformas [S7]
+## Slide 5 — RM_Stormx × ADP
 
-> *"O RM tem uma aba para cada plataforma ou grupo de plataformas. Usar a aba errada é um dos erros mais comuns que a gente vê."*
+Duas ferramentas, papéis diferentes:
+
+**RM_Stormx** (a mídia preenche):
+- Plano de mídia importado do Camphouse
+- Campos de campanha, ad group e ad name
+- Datas de início e término
+- Orçamento e investimento por linha
+- Plataforma e formato de compra
+
+**ADP** (a Stormx gerencia):
+- Taxonomia criada pela Stormx
+- Campaign Names aprovados pela Unilever
+- IDs únicos por ad group e ad name
+- Atualizado toda segunda-feira
+- Referência para preenchimento do RM
+
+---
+
+## Slide 6 — Importando o Plano de Mídia
+
+Três passos, sem pular nenhum:
+
+**Passo 1 — Exportar do Camphouse**  
+Baixe o plano de mídia atualizado em formato Excel. Certifique-se de que todos os campos obrigatórios estão preenchidos.
+
+**Passo 2 — Copiar para o RM**  
+Copie as linhas do plano exportado. Selecione as células correspondentes na aba correta do RM_Stormx.
+
+**Passo 3 — Colar como Valores**  
+Use **Colar Especial > Valores** (`Ctrl+Shift+V` ou `Alt+E+S+V`). **Nunca cole com formatação.**
+
+> ⚠️ **Atenção:** colar com formatação quebra fórmulas e campos calculados do RM_Stormx. É um dos erros mais comuns e gera retrabalho imediato.
+
+---
+
+## Slide 7 — Selecionando a Aba Correta
+
+Cada plataforma tem sua própria aba no RM_Stormx:
 
 | Aba | Plataformas |
-|-----|-------------|
-| 01 — Google Ads | Search, Display, PMax, Demand Gen |
-| 02 — Programmatic / DV360 | Display & Video programático |
-| 03 — YouTube | YouTube + Masthead CPH |
-| 04 — Meta + TikTok | Meta e TikTok |
-| 05 — Pinterest + Snap + X | Pinterest, Snapchat, Twitter/X |
-| 06 — Flashtalking | Compra Direta via API |
+|---|---|
+| **Google Ads** | Search, Display, PMax e Demand Gen |
+| **Programmatic / DV360** | Display & Video programáticas |
+| **YouTube** | YouTube, incluindo Masthead CPH |
+| **Meta + TikTok** | Campanhas de redes sociais |
+| **Pinterest + Snap + X** | Pinterest, Snapchat e Twitter/X |
+| **Flashtalking** | Compra Direta via API Flashtalking |
 
-> *"Antes de qualquer coisa, confiram em qual aba vocês estão. É básico mas acontece muito de preencher na aba errada."*
-
----
-
-## 05 — Código de Cores [S8]
-
-> *"O RM usa um código de cores para indicar como cada campo deve ser preenchido. É importante que todos conheçam esse código."*
-
-- 🟣 **Roxo** — Dropdown, obrigatório. Clique e selecione uma das opções disponíveis.
-- 🟡 **Amarelo** — Texto livre. Digite o valor conforme o plano de mídia.
-- 🔵 **Azul** — Automático. Nunca editar manualmente — é calculado pelo sistema.
-- ⬜ **Cinza** — Campo da Stormx. Mídia não toca nesse campo.
-
-> *"Se virem um campo roxo em branco, parem e preencham. Campo roxo em branco = RM incompleto = SLA reinicia."*
+> Usar a aba errada é um dos erros mais comuns — confirme sempre antes de começar.
 
 ---
 
-## Coluna Linha G [S9]
+## Slide 8 — Código de Cores do RM
 
-> *"A Coluna Linha G é um campo crítico que merece atenção especial."*
+O RM usa **4 cores** para sinalizar como cada campo deve ser tratado:
 
-> *"O Linha G identifica o tipo de linha no plano de mídia. Cada linha do plano tem um ID único, e esse ID garante a rastreabilidade de cada anúncio no banco de dados."*
+| Cor | Tipo | O que fazer |
+|---|---|---|
+| **Roxo** | Dropdown, obrigatório | Selecionar uma das opções disponíveis. Não deixar vazio. |
+| **Amarelo** | Texto livre | Digitar o valor correto conforme o plano de mídia. |
+| **Azul** | Automático | Nunca editar manualmente — é calculado pelo sistema. |
+| **Cinza** | Stormx | Campo gerenciado exclusivamente pela Stormx. Mídia não altera. |
 
-> *"O erro mais comum: usar o mesmo Linha G para ad groups diferentes. Isso gera duplicidade no banco e impede a leitura correta dos dados."*
+---
+
+## Slide 9 — Coluna Linha G
+
+A **Linha G** é o campo mais crítico do RM.
+
+**O que é:** identifica o tipo de linha no plano de mídia. Cada linha representa uma configuração única de campanha, ad group e ad name na plataforma.
 
 **Como preencher:**
 1. Verificar no ADP o ID correto para cada linha
 2. Cada linha do plano = um ID único
 3. Nunca repetir o mesmo ID em ad groups diferentes
-4. Se não encontrar, solicitar novo ID à Stormx
+4. Solicitar novo ID à Stormx se não encontrar
 5. Validar antes de enviar o RM completo
 
----
+> ❌ **Erro mais comum:** usar o mesmo Linha G para ad groups diferentes. Isso gera duplicidade no banco e impede a correta leitura dos dados.
 
-## De Onde Vêm os Dropdowns [S10]
-
-> *"Os campos roxos (dropdowns) têm opções que vêm de fontes específicas. É bom entender de onde vêm para saber onde buscar quando tiverem dúvida."*
-
-- **Mandated Dimensions** — Dimensões obrigatórias definidas pela Unilever Global
-- **Galileo** — Ferramenta de nomenclatura global. É a **parte global** da taxonomia, separada por `_`
-- **Brand Pos Level** — Posicionamento de marca, definido pelo Global
-- **Freetext** — Parte **local** da taxonomia, separada por `|`. Pode ser alterado com aprovação UL Brasil
-- **Campaign by Brand Pos** — Atualizado toda sexta-feira pelo Global
-- **Documentação UL** — Fonte de verdade para regras e exceções
-
-> *"Resumindo: o Galileo é a parte global (separador `_`) e o Freetext é a parte local (separador `|`). O local pode ser ajustado com aprovação da UL Brasil."*
+> **Por que é crítico:** garante a rastreabilidade de cada anúncio no banco de dados.
 
 ---
 
-## 06 — Validando a String [S11]
+## Slide 10 — De Onde Vêm os Dropdowns
 
-> *"Antes de implementar qualquer campanha, a string de taxonomia precisa ser validada. Três passos:"*
+Os dropdowns do RM têm origens específicas:
 
-**01 — Verificar campos obrigatórios:**
-> *"Todos os campos roxos preenchidos. Nenhum vazio ou com valor inválido."*
+| Origem | O que é |
+|---|---|
+| **Mandated Dimensions** | Dimensões obrigatórias definidas pela Unilever Global para toda a taxonomia. |
+| **Galileo** | Ferramenta global de nomenclatura. Define a parte global da taxonomia, separada por `_`. |
+| **Brand Pos Level** | Nível de posicionamento da marca. Definido pelo Global, reflete a estratégia de marca. |
+| **Freetext** | Parte local da taxonomia, separada por `\|`. Pode ser alterado sem aprovação do Global. |
+| **Campaign by Brand Pos** | Campanhas agrupadas por posicionamento de marca. Atualizado toda sexta pelo Global. |
+| **Documentação UL** | Documentação oficial da Unilever Brasil. Fonte de verdade para regras e exceções. |
 
-**02 — Verificar caracteres especiais:**
-> *"Sem acentos, apóstrofos, travessões. Só letras sem acento, números e hífen."*
-
-**03 — Confirmar na NC Tool:**
-> *"Colem a string gerada na NC Tool. Aguardem a confirmação de que não há erros **antes** de implementar na plataforma."*
-
-> *"**Nunca implementem sem validar na NC Tool.** Erros de taxonomia sujam o banco e geram retrabalho para toda a cadeia."*
-
----
-
-## Erros Recorrentes [S12]
-
-> *"Esses são os erros que a gente vê com mais frequência. Vou falar um por um."*
-
-1. **Ad Name Duplicado** — Mesmo Ad Name em mais de um Ad Group. Sempre solicitar novo ID à Stormx para cada linha.
-
-2. **Cópia Sem Nova Taxonomia** — Duplicar Ad Groups sem pedir novo ID. Mesmo que a configuração seja idêntica, nova taxonomia é obrigatória.
-
-3. **Caractere Especial** — Acento, apóstrofo, símbolo. Só letras sem acento, números e hífen.
-
-4. **"Verificar Plano de Mídia"** — Deixar esse placeholder nos campos. Substituir por informações reais antes de implementar.
-
-5. **Taxonomia de Plataforma Errada** — Colocar taxonomia de uma plataforma em outra. Cada plataforma tem sua estrutura.
-
-> *"Se vocês ficarem atentos a esses cinco pontos, a grande maioria dos problemas já é resolvida."*
+> 💡 **Dica:** o **Galileo** é a parte Global (separada por `_`) e o **Freetext** é a parte Local (separada por `|`). O Local pode ser alterado com aprovação da UL Brasil.
 
 ---
 
-## Regras Importantes [S13]
+## Slide 11 — Validando a String de Taxonomia
 
-> *"Algumas regras que precisam ficar gravadas:"*
+Antes de implementar qualquer campanha, fazer **3 verificações**:
 
-1. **Proibido subir sem taxonomia** — Sem exceção. Se for urgente, e-mail para a Stormx.
-2. **Nunca reduzir por conta própria** — Qualquer ajuste no plano = comunicar à Stormx antes.
-3. **Campaign Name genérico é temporário** — "Always On Non Search" só enquanto o Global não aprovou o nome oficial.
-4. **Campaign Local = Campaign Name global** — Idênticos. Sem adaptação.
-5. **Genérica em feriado: corrigir em 24h** — Taxonomia genérica usada em feriado/fim de semana precisa ser corrigida em até 24 horas úteis.
+**1 — Verificar Campos Obrigatórios**  
+Confirme que todos os campos roxos (dropdown obrigatório) estão preenchidos. Nenhum campo pode estar vazio ou com valor inválido.
 
----
+**2 — Verificar Caracteres Especiais**  
+Revise todos os campos de texto livre. Remova acentos, apóstrofos, travessões e caracteres especiais. Use apenas letras sem acento, números e hífen.
 
-## Responsabilidades [S14]
+**3 — Confirmar na NC Tool**  
+Cole a string gerada na NC Tool para validação final. Aguarde a confirmação de que não há erros antes de implementar na plataforma.
 
-> *"Quem faz o quê:"*
-
-- **Mídia** → preenche o RM, importa o plano, solicita taxonomia via Jira, implementa na plataforma
-- **Stormx AdOps** → cria a taxonomia, gera os IDs, atualiza o ADP, revisa a string
-- **Unilever Global** → aprova os Campaign Names, define as Mandated Dimensions, envia atualizações toda sexta
+> ⚠️ **Atenção:** nunca implemente uma campanha sem validar a string na NC Tool. Erros de taxonomia sujam o banco e geram retrabalho.
 
 ---
 
-## BRD / INF / UGC [S15]
+## Slide 12 — Erros Recorrentes
 
-> *"Classificação de conteúdo — importante para quem trabalha com campanhas de influenciadores."*
+Os **5 erros mais comuns** que encontramos no dia a dia:
 
-- **BRD (Brand Say)** — Conteúdo patrocinado pela marca, sem influenciador. **Sem link de influenciador.**
-- **INF** — Com influenciador. **Link obrigatório.**
-- **UGC** — Conteúdo do influenciador com @handle. **Link obrigatório.** O Influencer Handle substitui o Influencer Name.
+**1 — Ad Name Duplicado**  
+Usar o mesmo Ad Name em mais de um Ad Group. Sempre solicitar um novo ID à Stormx para cada linha.
 
-> *"INF e UGC sem link = taxonomia incompleta. O banco não consegue identificar o influenciador corretamente."*
+**2 — Cópia Sem Nova Taxonomia**  
+Duplicar Ad Groups na plataforma sem solicitar novo ID. Sempre solicitar nova taxonomia à Stormx.
+
+**3 — Caractere Especial**  
+Incluir acentos, apóstrofos ou símbolos. Usar apenas letras sem acento, números e hífen.
+
+**4 — "Verificar Plano de Mídia"**  
+Deixar campos com esse placeholder. Substituir por informações reais antes de implementar.
+
+**5 — Taxonomia de Plataforma Errada**  
+Aplicar a taxonomia de uma plataforma em outra. Cada plataforma tem sua estrutura específica.
 
 ---
 
-## Datas e Alterações [S16]
+## Slide 13 — Regras Importantes
 
-> *"Três situações de prazo que costumam gerar dúvida:"*
+**5 regras que não têm exceção:**
 
-1. **Taxonomia genérica → 24h** — Implementou com genérica (feriado, urgência)? Corrigir em 24 horas úteis.
-2. **Campaign Name oficial** — Assim que chegar do Global, todas as taxonomias relacionadas atualizar.
-3. **Twitter Amplify retroativo** — Campanhas sem Publisher correto precisam ser corrigidas retroativamente. Contatar a Stormx.
+1. **Proibido subir sem taxonomia** — nenhuma campanha pode ser implementada na plataforma sem taxonomia criada pela Stormx.
+
+2. **Nunca reduzir por conta própria** — qualquer ajuste no plano de mídia deve ser comunicado à Stormx antes de ser implementado.
+
+3. **Campaign Name genérico é temporário** — "Always On Non Search" só é aceito quando o Campaign Name oficial ainda não foi aprovado pelo Global.
+
+4. **Campaign Local = Campaign Name global** — o Campaign Local deve sempre ser idêntico ao Campaign Name global enviado pela Unilever.
+
+5. **Genérica em feriado: corrigir em 24h** — taxonomia genérica usada em feriados ou finais de semana deve ser corrigida em até 24 horas úteis.
 
 ---
 
-## 07 — SLAs: RM Completa [S17]
+## Slide 14 — Responsabilidades
 
-> *"Os prazos da Stormx para retorno do RM dependem do volume de linhas:"*
+Quem faz o quê:
 
-| Volume | Prazo |
-|--------|-------|
+**Mídia:**
+- Preenche o RM_Stormx
+- Importa o plano do Camphouse
+- Solicita taxonomia via Jira
+- Implementa na plataforma
+
+**Stormx AdOps:**
+- Cria a taxonomia
+- Gera os IDs únicos
+- Atualiza o ADP
+- Revisa a string de taxonomia
+
+**Unilever Global:**
+- Aprova os Campaign Names
+- Define as Mandated Dimensions
+- Envia atualizações toda sexta-feira
+- Fonte de verdade para nomenclatura
+
+---
+
+## Slide 15 — BRD / INF / UGC
+
+Existem **3 classificações** de influenciador:
+
+- **BRD** — Branded content. Não deve haver link de influenciador associado.
+- **INF** — Influencer pago. Obrigatório informar o link do influenciador no RM.
+- **UGC** — User Generated Content. Obrigatório informar o link do criador no RM.
+
+> Se a campanha for INF ou UGC, o link é campo obrigatório. Se for BRD, o campo deve ficar vazio.
+
+---
+
+## Slide 16 — SLAs: RM Geral
+
+Prazos padrão para o RM geral (em dias úteis):
+
+| Volume de linhas | Prazo |
+|---|---|
 | Até 10 linhas | 1 dia útil |
 | 11 a 40 linhas | 2 dias úteis |
 | 41 a 100 linhas | 3 dias úteis |
 | 101 a 200 linhas | 4 dias úteis |
 | 201 a 500 linhas | 5 dias úteis |
-| Acima de 500 | A combinar com a Stormx |
 
-> *"Todos os prazos são em dias úteis. Para RMs acima de 500 linhas, entrem em contato com a Stormx para combinar o prazo antes de enviar."*
+> ⚠️ **Atenção:** SLAs contados em dias úteis. Para RMs acima de 500 linhas, o prazo deve ser combinado diretamente com a Stormx.
 
 ---
 
-## SLAs: Flashtalking [S18]
+## Slide 17 — SLAs: RM Geral (continuação)
 
-> *"Flashtalking tem SLA específico:"*
+> *(Este slide complementa os SLAs — verificar se há conteúdo adicional na apresentação visual.)*
 
-| Volume | Prazo |
-|--------|-------|
+Reforçando: os prazos acima são para o fluxo padrão. Urgências devem ser comunicadas por e-mail com aprovação do cliente.
+
+---
+
+## Slide 18 — SLAs: Flashtalking
+
+Flashtalking tem prazos específicos:
+
+| Volume de linhas | Prazo |
+|---|---|
 | Até 10 linhas | 2 dias úteis |
 | 11 a 50 linhas | 3 dias úteis |
 | 51 a 150 linhas | 5 dias úteis |
 | 151+ linhas | A combinar |
 
-**Regras gerais:**
+**Regras gerais dos SLAs:**
 - SLAs em dias úteis, excluindo feriados
-- **Envio do RM até as 12h** para SLA contar no mesmo dia
+- Envio do RM até as 12h para SLA no mesmo dia
 - RMs incompletos reiniciam o prazo
-- Urgências por e-mail com aprovação do cliente
+- Urgências comunicadas por e-mail com aprovação do cliente
+- Prazos maiores negociados diretamente com a Stormx
 
 ---
 
-## Checklist Final [S19]
+## Slide 19 — Checklist Final
 
-> *"Antes de enviar qualquer RM para a Stormx, passem por esse checklist:"*
+Antes de enviar o RM, conferir todos os itens:
 
 **Preenchimento:**
-- [ ] Plano importado corretamente do Camphouse
-- [ ] Aba correta selecionada para a plataforma
-- [ ] Todos os campos roxos preenchidos
-- [ ] Nenhum caractere especial ou acento
-- [ ] Ad Names únicos por Ad Group
+- ✅ Plano importado corretamente do Camphouse
+- ✅ Aba correta selecionada para a plataforma
+- ✅ Todos os campos roxos preenchidos
+- ✅ Nenhum caractere especial ou acento
+- ✅ Ad Names únicos por Ad Group
 
 **Validação e envio:**
-- [ ] Campaign Name conforme o ADP
-- [ ] Campaign Local = Campaign Name Global
-- [ ] Links de influenciador informados (INF/UGC)
-- [ ] String validada na NC Tool
-- [ ] RM enviado com antecedência (respeitando o SLA)
+- ✅ Campaign Name conforme o ADP
+- ✅ Campaign Local = Campaign Name Global
+- ✅ Links de influenciador informados (INF/UGC)
+- ✅ String validada na NC Tool
+- ✅ RM enviado para Stormx com antecedência
 
-> *"RM validada = taxonomia correta = banco limpo = relatório confiável."*
+> **RM validada = taxonomia correta = banco limpo = relatório confiável**
 
 ---
 
-## Regras de Taxonomia [S20–S35]
+## Slide 20 — Regras de Taxonomia (introdução)
 
-> *"Agora vamos para as regras de taxonomia por plataforma. Vou passar pelas principais — para as demais, o material está disponível na apresentação."*
+Agora vamos para a parte de **referência por plataforma** — as regras específicas de como preencher, nomear ou adaptar a taxonomia em cenários específicos.
 
-### Geral
+O próximo slide é um **índice clicável**. Você pode navegar diretamente para a plataforma que quiser ver.
+
+---
+
+## Slide 21 — Índice de Regras de Taxonomia
+
+> *(Slide clicável — apresentar o índice e explicar a navegação antes de clicar.)*
+
+Temos **9 categorias** com regras específicas:
+
+| Categoria | Nº de regras |
+|---|---|
+| **Geral** | 3 regras (4 sub-slides) |
+| **Google** | 2 regras |
+| **Influenciadores** | 2 regras |
+| **Twitter** | 1 regra |
+| **TikTok** | 3 regras |
+| **YouTube** | 1 regra |
+| **Kwai** | 1 regra |
+| **Spotify** | 1 regra |
+| **Flashtalking** | 1 regra |
+
+**Total: 20 regras vigentes** em **9 categorias**
+
+> Seguir essas regras garante banco limpo e relatórios confiáveis.
+
+---
+
+## Sub-slides: Geral (Slides 22–25)
+
+> *(Acessado pelo índice. Navegar com as setas. Clicar "← Voltar ao índice" para retornar.)*
+
+### Slide 22 — Geral | Regra 1 de 4: Taxonomia por Plataforma + Ad Name Duplicado
 
 **Taxonomia por Plataforma:**
-> *"Cada plataforma tem sua própria estrutura. Não é possível usar a taxonomia de uma plataforma em outra, em nenhuma hipótese."*
+- Cada plataforma tem sua própria estrutura de quebra de taxonomia — elas **não são intercambiáveis**.
+- Não é permitido, em nenhuma hipótese, utilizar a taxonomia de uma plataforma em outra.
+- Confirme sempre a estrutura específica da plataforma antes de implementar.
+- ⚠️ Proibido subir campanha sem taxonomia criada pela Stormx.
+- Exceção: campanha urgente → comunicar a Stormx por e-mail com autorização do cliente. Prazo de até 24h.
 
-**Ad Name Duplicado:**
-> *"Cada Ad Group precisa de um Ad Name próprio, com ID exclusivo. Mesmo asset, Ad Group diferente → novo ID."*
+**Ad Name Duplicado entre Ad Groups:**
+- Cada Ad Group deve ter seu próprio Ad Name, com um ID correspondente e exclusivo.
+- Não é permitido utilizar o mesmo Ad Name em mais de um Ad Group, mesmo quando o asset é idêntico.
 
-**Cópia de Ad Group:**
-> *"Duplicar na plataforma sem solicitar nova taxonomia é proibido. Sempre pedir nova taxonomia à Stormx."*
+### Slide 23 — Geral | Regra 2 de 4: Cópia de Ad Group ou Ad Name
 
-**Caracteres Especiais:**
-> *"Sem acentos, apóstrofos, travessão. Para duração: '10s', não '10''. Use hífen, nunca travessão."*
+- Duplicar Ad Groups ou Ad Names diretamente na plataforma descaracteriza a taxonomia da Stormx.
+- Mesmo quando a configuração é a mesma, é obrigatório solicitar uma nova taxonomia à Stormx.
+- ⚠️ Nunca duplicar Ad Groups ou Ad Names — sempre solicitar nova taxonomia à Stormx.
+
+### Slide 24 — Geral | Regra 3 de 4: Proibição de Caractere Especial
+
+**Não usar:**
+- Acentos (á, é, í, ó, ú)
+- Apóstrofo (')
+- Travessão
+
+**Atenção:**
+- Para duração, use `s`. Ex: `10s`, não `10'`
+- Use apenas hífen (`-`), nunca travessão.
+
+### Slide 25 — Geral | Regra 4 de 4: Taxonomia Genérica + Campaign Name e Campaign Local
 
 **Taxonomia Genérica:**
-> *"Aceita apenas em casos específicos (feriado sem informações, urgência sem criativo). Corrigir em 24h úteis."*
+- Ad Names sem taxonomia comprometem o banco. Taxonomia genérica aceita apenas em casos específicos.
+- Obrigatório solicitar ajuste para versão correta em até 24h úteis.
+- Quando aceita: implementação em feriado/final de semana sem informações completas; campanha urgente sem informações ou criativo disponível.
 
-**Campaign Name:**
-> *"Proibido Campaign Name genérico, exceto quando o Global ainda não aprovou. Assim que chegar o nome oficial, atualizar tudo."*
-
----
-
-### Google
-
-- **PMax** — Incluir Format Type Local no Campaign. Publisher: `google-pmax`. Quebra extra de freetext: `pmax`.
-- **Search** — Publisher: `google-search`.
-- **Demand Gen** — Google → `google-ads` | YouTube → `youtube`.
+**Campaign Name e Campaign Local:**
+- O Campaign Name é o nome global, definido pela Unilever. O Campaign Local deve ser **igual** ao Campaign Name global.
+- ⚠️ Proibido Campaign Name genérico, exceto quando não aprovado pelo Global.
+- Assim que o Global enviar o nome oficial, ajustar todas as taxonomias.
+- Exceção: se o Campaign Local precisar ser diferente, enviar aprovação do cliente para carolina.dobner@Stormx.com.br.
 
 ---
 
-### Influenciadores
+## Sub-slides: Google (Slide 26)
 
-- Com Influencer Handle: Influencer Name cai; `@handle` vai para Influencer-Handle do Galileo.
-- **Influencer Post Type:** `bsay` → só `na` | `bhamp` → `dark` ou `boosted` | `ihamp` → `dark` ou `boosted`.
+### Slide 26 — Google | PMax / Search / Demand Gen
+
+**PMax:**
+- O PMax não possui Ad Group, impedindo identificação correta no banco.
+- Incluir Format Type Local no Campaign. Preencher `google-pmax` no ADP. Publisher: `google-pmax`.
+- PMax terá uma quebra a mais de freetext: o Format Type Local (`pmax`).
+
+**Search:**
+- O campo Publisher deve ser preenchido como `google-search`.
+
+**Demand Gen:**
+- Demand Gen pode veicular em Google e YouTube — o Publisher precisa refletir essa origem.
+- Quando Plataforma = Google: Google → `google-ads` | YouTube → `youtube`.
+- Verificar sempre o Publisher original antes de definir o valor final.
+
+---
+
+## Sub-slides: Influenciadores (Slide 27)
+
+### Slide 27 — Influenciadores | Classificação e Post Type
+
+**Classificação e Taxonomia por Handle:**
+- Com Influencer Handle, a quebra Influencer Name cai; o `@` passa para Influencer-Handle do Galileo.
+- Se BRD: não deve haver link de influenciador.
+- Se houver influenciador: informar link e usar INF ou UGC.
+
+**Influencer Post Type:**
+- O Influencer Post Type aceita opções específicas por valor de Influencer:
+  - `bsay`: só na
+  - `bhamp`: dark ou boosted
+  - `ihamp`: dark ou boosted
 - Usado em Social: Meta, TikTok, Pinterest e Twitter.
 
 ---
 
-### Twitter
+## Sub-slides: Twitter (Slide 28)
 
-- **Amplify** — Preencher "amplify" na RM e no ADP para gerar automaticamente "twitter-amplify" no Ad Group Extra.
+### Slide 28 — Twitter | Amplify
 
----
-
-### TikTok
-
-- **Branded Mission e Branded Buzz** — Não mais em Compra Direta. Solicitar na aba de TikTok.
-- **TikTok Search** — Position: `TikTok-Search`.
-- **TikTok Shop** — Só taxonomia de Campaign. Position: `TikTok-Shop-Skippable`.
+- Campanhas Twitter Amplify sem Ad Name não são reconhecidas corretamente.
+- Preenchimento obrigatório de `amplify` na RM e no ADP para gerar automaticamente `twitter-amplify` no Ad Group Extra.
 
 ---
 
-### YouTube
+## Sub-slides: TikTok (Slides 29–31)
 
-- **Masthead CPH** — Não mais em Compra Direta. Incluir Buying Type: `cph`. Solicitar na aba de YouTube.
+### Slide 29 — TikTok | 1 de 3: Branded Mission e Branded Buzz
 
----
+- Esses Position não são mais preenchidos em Compra Direta.
+- Solicitar apenas taxonomia de TikTok, implementada na própria plataforma.
+- ⚠️ Não é mais necessário solicitar taxonomia de Compra Direta — solicitar na aba de TikTok.
 
-### Kwai
+### Slide 30 — TikTok | 2 de 3: TikTok Search
 
-- **EyeMax** — Linhas de Reserva com Position EyeMax: Creative Name do Ad Group substituído por `eyemax`.
+- Inclusão de Position específico para TikTok Search.
+- Usar o Position `TikTok-Search`.
 
----
+### Slide 31 — TikTok | 3 de 3: TikTok Shop
 
-### Spotify
+- TikTok Shop ainda não permite extração via API; dados preenchidos manualmente.
+- Só possui taxonomia de Campaign. Usar Campaign padrão de TikTok com Publisher, Format e Location.
 
-- **Feed-Display, Feed-Video, Carousel** — Usar Placement Global `in-Feed`.
+**Campaign na Plataforma:**
+```
+CN-Code-Campaign-Name_Brand-Name_Market-Short-Name-(PCat)_Objective_CampaignLocal | Brandlift-YesorNo | Publisher | Format | Location | Pilar-da-Campanha | MidiaCampaignLocal-Extra
+```
 
----
+**Campaign planilha manual:**
+```
+CN-Code-Campaign-Name_Market-Short-Name-(PCat)_Brand-Name_Buy-Model_Objective_CampaignLocal|Brandlift-YesorNo|Pilar-da-Campanha|MidiaCampaignLocal-Extra
+```
 
-### Flashtalking
-
-- API só reconhece Campaign e Placement. Ad Group e Ad Name unificados em Placement Name. Campos que mudariam entre linhas: preencher como `na`.
-
----
-
-## Recap Final [S36]
-
-> *"Para fechar, os quatro pontos principais:"*
-
-1. **Fluxo** — Camphouse → RM_Stormx → ADP → Stormx → QA. Cada etapa tem responsável.
-2. **Regras** — Sem taxonomia, sem subida. Sem caractere especial. Campaign Local = Campaign Name Global.
-3. **SLAs** — RM até 10 linhas: 1 dia. Flashtalking 51–150: 5 dias. Urgências por e-mail.
-4. **Responsabilidades** — Mídia preenche e envia. Stormx cria e gerencia. Unilever aprova.
+- ⚠️ Solicitar na aba de TikTok. Position: `TikTok-Shop-Skippable`.
 
 ---
 
-## Encerramento [S37]
+## Sub-slides: YouTube (Slide 32)
 
-> *"Ficou alguma dúvida? Pode perguntar agora ou entrar em contato com a Stormx via Jira a qualquer momento."*
+### Slide 32 — YouTube | Masthead CPH
 
-> *"O material dessa apresentação vai ficar disponível para consulta. E lembrando: sempre que tiverem dúvida sobre Campaign Name ou ID, o ADP é a primeira referência — atualizado toda segunda-feira."*
-
-> *"Obrigado a todos!"*
-
----
-
-## Contatos e referências
-
-- **Dúvidas de taxonomia:** Abrir chamado via Jira para a equipe Stormx AdOps
-- **Campaign Local diferente do Global:** Enviar aprovação do cliente para `carolina.dobner@stormx.com.br`
-- **Urgências:** E-mail para Stormx com autorização do cliente
-- **ADP:** Atualizado toda segunda-feira — referência para Campaign Names e IDs
-- **Documentação UL:** Fonte de verdade para regras e exceções
+- YouTube Masthead CPH não é mais preenchido em Compra Direta.
+- Solicitar apenas taxonomia de YouTube, implementada na plataforma.
+- ⚠️ Inclusão do Buying Type: `cph`. Não é mais necessário solicitar Compra Direta. Solicitar na aba de YouTube.
 
 ---
 
-*Roteiro gerado a partir da apresentação RM_STORMX_ADP_Treinamento_Completo.pptx*
-*Stormx @2026 // Digital Forward*
+## Sub-slides: Kwai (Slide 33)
+
+### Slide 33 — Kwai | EyeMax
+
+- Regra para Ad Group de Reserva com Position EyeMax.
+- Nas linhas de Reserva com Position `EyeMax`, o Creative Name do Ad Group é substituído por `eyemax`.
+- Obs: substituição válida apenas para Reserva com Position EyeMax.
+
+---
+
+## Sub-slides: Spotify (Slide 34)
+
+### Slide 34 — Spotify | Positions
+
+- Novos Positions para Spotify com mesmo Placement Global.
+- `Feed-Display`, `Feed-Video` e `Carousel` devem ser usados com Placement Global `in-Feed`.
+
+---
+
+## Sub-slides: Flashtalking (Slide 35)
+
+### Slide 35 — Flashtalking | Limitações de Taxonomia via API
+
+- Compra direta via API da Flashtalking não segue estrutura padrão; só reconhece Campaign e Placement.
+- Ad Group e Ad Name são unificados em Placement Name.
+- Campaign tem limitações; alguns campos preenchidos como `na`.
+- Os campos `na` substituem informações que mudariam entre linhas de uma mesma campanha.
+
+---
+
+## Slide 36 — Recap Final
+
+> *(Voltar ao deck principal após os sub-slides. Este é o slide de fechamento do conteúdo.)*
+
+Recapitulando os 4 pilares do treinamento:
+
+**Fluxo Completo**  
+Camphouse → RM_Stormx → ADP → Stormx → QA. Cada etapa tem um responsável definido.
+
+**Regras de Preenchimento**  
+Sem taxonomia, sem implementação. Caracteres especiais proibidos. Campaign Local = Campaign Name Global.
+
+**SLAs e Prazos**  
+RM até 10 linhas: 1 dia útil. Flashtalking 51 a 150 linhas: 5 dias úteis. Urgências por e-mail com aprovação.
+
+**Responsabilidades**  
+Mídia preenche e envia. Stormx cria taxonomia e gera IDs. Unilever Global aprova Campaign Names.
+
+---
+
+## Slide 37 — Encerramento
+
+> *(Slide final de agradecimento.)*
+
+Obrigado a todos pela participação!
+
+Dúvidas sobre o RM_Stormx ou sobre casos específicos? Falar com a Stormx AdOps pelo Jira ou pelo e-mail de urgências.
+
+**Lembrem:** RM validada = taxonomia correta = banco limpo = relatório confiável.
+
+---
+
+*Roteiro gerado para uso interno — Stormx AdOps × Unilever BR × Grasp | Nov/2026*
