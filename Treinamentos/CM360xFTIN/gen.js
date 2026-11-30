@@ -932,8 +932,8 @@ sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
   card(sl, 5.7, 0.4, 3.9, 2.8, C.surface);
   txt(sl, 'StormX Data & Tech', 5.9, 0.6, 3.5, 0.3, { color:C.teal, fontSize:12, bold:true });
   txt(sl, 'Especialistas GMP no Brasil', 5.9, 0.95, 3.5, 0.25, { color:C.muted, fontSize:10 });
-  txt(sl, 'felipe.lima@stormx.com.br', 5.9, 1.4, 3.5, 0.25, { color:C.blue, fontSize:10 });
-  txt(sl, 'stormx.com.br', 5.9, 1.7, 3.5, 0.25, { color:C.blue, fontSize:10 });
+  txt(sl, 'stormx.com.br', 5.9, 1.4, 3.5, 0.25, { color:C.blue, fontSize:10 });
+  txt(sl, 'contato@stormx.com.br', 5.9, 1.7, 3.5, 0.25, { color:C.blue, fontSize:10 });
   txt(sl, 'LinkedIn: StormX Data & Tech', 5.9, 2.0, 3.5, 0.25, { color:C.muted, fontSize:9.5 });
 
   // Auditoria card
