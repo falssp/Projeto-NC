@@ -50,38 +50,38 @@ pres.title   = 'StormX – CM360xFT-IN v01';
 const W = 10, H = 5.625;
 
 // ─── Layout definitions ───────────────────────────────────────────────────────
-// StormX logo path (extracted from template)
-const LOGO = path.join(__dirname, 'stormx_logo_footer.png');
+// StormX asset paths (extracted from template_UL.pptx)
+const LOGO       = path.join(__dirname, 'stormx_logo_footer.png');
+const BG_COVER   = path.join(__dirname, 'bg_cover.png');   // X artwork — capa e fechamento
+const BG_CONTENT = path.join(__dirname, 'bg_content.png'); // gradiente roxo/azul — slides de conteúdo
+const BG_SECTION = path.join(__dirname, 'bg_section.jpg'); // variante section divider
 
 // Footer brand objects shared across layouts
 const FOOTER_OBJECTS = [
-  // Thin separator line across full width
-  { line: { x:0, y:5.22, w:10, h:0, line:{ color:'2A2A3E', pt:0.5 } } },
-  // Left label placeholder (overridden per slide in footer())
   // Right branding text
   { text: { text: 'Stormx Aprove | Creative | Marketing', options: { x:5.5, y:5.28, w:4.0, h:0.2, fontSize:8, color:'7A7898', fontFace:'Calibri', align:'right', isTextBox:true } } },
   // Logo StormX (bottom-right)
   { image: { x:7.5, y:5.32, w:0.9, h:0.225, path: LOGO } },
 ];
 
-// LAYOUT 1: Cover
+// LAYOUT 1: Cover  (bg_cover = X artwork)
 pres.defineSlideMaster({
   title: 'COVER',
-  background: { color: C.bg },
+  background: { path: BG_COVER },
   objects: [...FOOTER_OBJECTS],
 });
 
-// LAYOUT 2: Section divider
+// LAYOUT 2: Section divider (bg_section)
 pres.defineSlideMaster({
   title: 'DIVIDER',
-  background: { color: C.bg },
+  background: { path: BG_SECTION },
   objects: [...FOOTER_OBJECTS],
 });
 
-// LAYOUT 3: Content (title top-left + body area)
+// LAYOUT 3: Content (bg_content = gradiente roxo/azul do template)
 pres.defineSlideMaster({
   title: 'CONTENT',
-  background: { color: C.bg },
+  background: { path: BG_CONTENT },
   objects: [...FOOTER_OBJECTS],
 });
 
