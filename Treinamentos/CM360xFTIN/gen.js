@@ -56,33 +56,25 @@ const BG_COVER   = path.join(__dirname, 'bg_cover.png');   // X artwork — capa
 const BG_CONTENT = path.join(__dirname, 'bg_content.png'); // gradiente roxo/azul — slides de conteúdo
 const BG_SECTION = path.join(__dirname, 'bg_section.jpg'); // variante section divider
 
-// Footer brand objects shared across layouts
-const FOOTER_OBJECTS = [
-  // Right branding text
-  { text: { text: 'Stormx Aprove | Creative | Marketing', options: { x:5.5, y:5.28, w:4.0, h:0.2, fontSize:8, color:'7A7898', fontFace:'Calibri', align:'right', isTextBox:true } } },
-  // Logo StormX (bottom-right)
-  { image: { x:7.5, y:5.32, w:0.9, h:0.225, path: LOGO } },
-];
-
 // LAYOUT 1: Cover  (bg_cover = X artwork)
 pres.defineSlideMaster({
   title: 'COVER',
   background: { path: BG_COVER },
-  objects: [...FOOTER_OBJECTS],
+  objects: [],
 });
 
 // LAYOUT 2: Section divider (bg_section)
 pres.defineSlideMaster({
   title: 'DIVIDER',
   background: { path: BG_SECTION },
-  objects: [...FOOTER_OBJECTS],
+  objects: [],
 });
 
 // LAYOUT 3: Content (bg_content = gradiente roxo/azul do template)
 pres.defineSlideMaster({
   title: 'CONTENT',
   background: { path: BG_CONTENT },
-  objects: [...FOOTER_OBJECTS],
+  objects: [],
 });
 
 // ─── Utility: add slide with background ──────────────────────────────────────
@@ -111,24 +103,19 @@ function pill(sl, label, x, y, color, w=1.4) {
   txt(sl, label, x, y, w, 0.34, { color:color, fontSize:11, bold:true, align:'center', valign:'middle' });
 }
 
-// footer text: context label (left) + slide counter (center-left)
-function footer(sl, leftLabel, slideNum) {
-  txt(sl, leftLabel, 0.4, 5.28, 4.5, 0.2, { color:C.dim, fontSize:8 });
-  txt(sl, `${slideNum} / 28`, 4.9, 5.28, 1.2, 0.2, { color:C.dim, fontSize:8, align:'center' });
-}
+// footer removido a pedido do usuário
 
 // section divider slide builder
 function sectionDivider(secTitle, num, titleText, subtitleText, slideNum) {
   pres.addSection({ title: secTitle });
   const sl = addSlide('DIVIDER', secTitle);
-  // big number
-  txt(sl, num, 0.5, 1.2, 1.5, 1.8, { color:'2A4A44', fontSize:120, bold:true, valign:'top' });
+  // big number — semitransparente, cor accent visível
+  txt(sl, num, 0.4, 0.9, 1.8, 2.2, { color:'3A2060', fontSize:140, bold:true, valign:'top' });
   // section label
-  txt(sl, 'Seção', 0.5, 1.1, 2, 0.3, { color:C.dim, fontSize:11, bold:false });
-  // main title
-  txt(sl, titleText, 2.2, 1.6, 7.3, 1.2, { color:C.white, fontSize:38, bold:true });
-  if (subtitleText) txt(sl, subtitleText, 2.2, 2.8, 7.0, 0.4, { color:C.muted, fontSize:14 });
-  footer(sl, titleText, slideNum);
+  txt(sl, 'SEÇÃO', 2.4, 1.3, 3, 0.35, { color:C.muted, fontSize:11, bold:true, charSpacing:3 });
+  // main title — maior e mais legível
+  txt(sl, titleText, 2.4, 1.65, 7.1, 1.4, { color:C.white, fontSize:42, bold:true, lineSpacingMultiple:1.15 });
+  if (subtitleText) txt(sl, subtitleText, 2.4, 3.1, 7.0, 0.45, { color:C.teal, fontSize:15 });
   return sl;
 }
 
@@ -140,10 +127,10 @@ pres.addSection({ title: 'Capa' });
   const sl = addSlide('COVER', 'Capa');
 
   // Left panel
-  txt(sl, 'TREINAMENTO INTERNO', 0.5, 0.5, 5.5, 0.3, { color:C.dim, fontSize:9, bold:true, charSpacing:3 });
-  txt(sl, 'CM360', 0.5, 0.85, 5.5, 1.0, { color:C.teal, fontSize:52, bold:true });
-  txt(sl, 'x Floodlight', 0.5, 1.75, 5.5, 0.6, { color:C.white, fontSize:34, bold:true });
-  txt(sl, 'Como o ad server do Google unifica dados,\ndeduplicação e conecta o ecossistema GMP.', 0.5, 2.45, 5.0, 0.7, { color:C.muted, fontSize:13 });
+  txt(sl, 'TREINAMENTO INTERNO', 0.5, 0.5, 5.5, 0.3, { color:C.muted, fontSize:9, bold:true, charSpacing:3 });
+  txt(sl, 'CM360', 0.5, 0.85, 5.5, 1.0, { color:C.teal, fontSize:56, bold:true });
+  txt(sl, 'x Floodlight', 0.5, 1.75, 5.5, 0.65, { color:C.white, fontSize:36, bold:true });
+  txt(sl, 'Como o ad server do Google unifica dados,\ndeduplicação e conecta o ecossistema GMP.', 0.5, 2.5, 5.0, 0.75, { color:C.muted, fontSize:14, lineSpacingMultiple:1.4 });
 
   // Pills row
   pill(sl, 'CM360', 0.5, 3.75, C.teal, 1.2);
@@ -168,7 +155,6 @@ pres.addSection({ title: 'Capa' });
   txt(sl, 'Público-alvo', 6.0, 3.1, 3.5, 0.3, { color:C.blue, fontSize:10, bold:true });
   txt(sl, 'Equipe comercial, gestores de conta\ne profissionais de mídia interessados\nem ad tech e GMP.', 6.0, 3.45, 3.5, 1.1, { color:C.muted, fontSize:10, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Capa', 1);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -176,7 +162,7 @@ pres.addSection({ title: 'Capa' });
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Capa');
-  txt(sl, 'AGENDA', 0.5, 0.35, 9, 0.3, { color:C.dim, fontSize:9, bold:true, charSpacing:3 });
+  txt(sl, 'AGENDA', 0.5, 0.35, 9, 0.3, { color:C.muted, fontSize:9, bold:true, charSpacing:3 });
   txt(sl, 'O que vamos cobrir hoje', 0.5, 0.65, 9, 0.5, { color:C.white, fontSize:26, bold:true });
 
   const items = [
@@ -200,7 +186,6 @@ pres.addSection({ title: 'Capa' });
     txt(sl, item.label, x+0.15, y+0.6, cw-0.3, 0.6, { color:C.white, fontSize:12, bold:true, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'Agenda', 2);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -208,7 +193,7 @@ pres.addSection({ title: 'Capa' });
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Capa');
-  txt(sl, 'Sobre a StormX', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Sobre a StormX', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9 });
   txt(sl, 'Especialistas GMP no Brasil', 0.5, 0.65, 6, 0.45, { color:C.white, fontSize:22, bold:true });
 
   // ── Tagline banner ───────────────────────────────────────────────────────
@@ -229,8 +214,8 @@ pres.addSection({ title: 'Capa' });
     card(sl, sx, sStartY, sw, sh, C.surface);
     rect(sl, sx, sStartY, sw, 0.06, s.color);
     txt(sl, s.val, sx+0.1, sStartY+0.1, sw-0.2, 0.42, { color:s.color, fontSize:22, bold:true });
-    txt(sl, s.label, sx+0.1, sStartY+0.54, sw-0.2, 0.25, { color:C.white, fontSize:8.5, bold:true });
-    txt(sl, s.sub, sx+0.1, sStartY+0.78, sw-0.2, 0.22, { color:C.muted, fontSize:7.5 });
+    txt(sl, s.label, sx+0.1, sStartY+0.54, sw-0.2, 0.25, { color:C.white, fontSize:9.5, bold:true });
+    txt(sl, s.sub, sx+0.1, sStartY+0.78, sw-0.2, 0.22, { color:C.muted, fontSize:9 });
   });
 
   // ── O que fazemos (3 pilares) ─────────────────────────────────────────────
@@ -245,10 +230,9 @@ pres.addSection({ title: 'Capa' });
     card(sl, px, pStartY, pw, ph, C.surface);
     rect(sl, px, pStartY, pw, 0.06, C.teal);
     txt(sl, p.icon+' '+p.title, px+0.15, pStartY+0.12, pw-0.3, 0.28, { color:C.teal, fontSize:10, bold:true });
-    txt(sl, p.body, px+0.15, pStartY+0.46, pw-0.3, 0.8, { color:C.muted, fontSize:8.5, lineSpacingMultiple:1.35 });
+    txt(sl, p.body, px+0.15, pStartY+0.46, pw-0.3, 0.8, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.35 });
   });
 
-  footer(sl, 'Quem Somos', 3);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -262,7 +246,7 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Contexto');
-  txt(sl, 'Contexto de mercado', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Contexto de mercado', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'A pergunta que ninguém faz', 0.5, 0.65, 9, 0.5, { color:C.white, fontSize:24, bold:true });
   txt(sl, 'Seus relatórios mostram resultados. Mas o que eles escondem?', 0.5, 1.1, 9, 0.3, { color:C.muted, fontSize:12 });
 
@@ -283,7 +267,6 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
     txt(sl, c.body, x+0.15, startY+1.2, cw-0.3, 1.4, { color:C.muted, fontSize:10, lineSpacingMultiple:1.4 });
   });
 
-  footer(sl, 'A Pergunta que Ninguém Faz', 5);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -291,7 +274,7 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Contexto');
-  txt(sl, 'Deduplicação na Prática', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Deduplicação na Prática', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'O mesmo cliente, contado três vezes', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
   txt(sl, 'Cada canal usa sua própria lógica de atribuição. Sem um ad server central, os números somam — mas as conversões não.', 0.5, 1.1, 9, 0.3, { color:C.muted, fontSize:11 });
 
@@ -307,7 +290,7 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
     card(sl, x, y, cw, ch, C.surface);
     txt(sl, ch2.label, x+0.1, y+0.1, cw-0.2, 0.25, { color:ch2.color, fontSize:11, bold:true });
     txt(sl, ch2.conv, x+0.1, y+0.4, cw-0.2, 0.55, { color:C.white, fontSize:32, bold:true });
-    txt(sl, 'conversões reivindicadas', x+0.1, y+0.95, cw-0.2, 0.25, { color:C.dim, fontSize:8 });
+    txt(sl, 'conversões reivindicadas', x+0.1, y+0.95, cw-0.2, 0.25, { color:C.muted, fontSize:9 });
     txt(sl, `CPA ${ch2.cpa}`, x+0.1, y+1.25, cw-0.2, 0.25, { color:C.muted, fontSize:9 });
   });
 
@@ -319,7 +302,7 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
   sl.addShape(pres.ShapeType.roundRect, { x:7.5, y:y, w:2.1, h:ch, fill:{color:'0D0D14'}, line:{color:C.teal,pt:2}, rectRadius:0.08 });
   txt(sl, 'CM360 Real', 7.6, y+0.1, 1.9, 0.25, { color:C.teal, fontSize:11, bold:true });
   txt(sl, '310', 7.6, y+0.4, 1.9, 0.55, { color:C.white, fontSize:32, bold:true });
-  txt(sl, 'conversões únicas reais', 7.6, y+0.95, 1.9, 0.25, { color:C.dim, fontSize:8 });
+  txt(sl, 'conversões únicas reais', 7.6, y+0.95, 1.9, 0.25, { color:C.muted, fontSize:9 });
   txt(sl, 'CPA R$161', 7.6, y+1.25, 1.9, 0.25, { color:C.muted, fontSize:9 });
 
   // Insight cards
@@ -336,7 +319,6 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
   txt(sl, '✓  Com CM360', 5.25, inY+0.1, 4.0, 0.28, { color:C.teal, fontSize:11, bold:true });
   txt(sl, '310 conversões reais  ·  CPA R$161 confiável (decisão correta)', 5.25, inY+0.4, 4.1, 0.45, { color:C.muted, fontSize:10 });
 
-  footer(sl, 'Deduplicação na Prática', 6);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -344,7 +326,7 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Contexto');
-  txt(sl, 'Contexto de mercado', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Contexto de mercado', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'O que é o CM360', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
 
   // Left col: list
@@ -376,7 +358,6 @@ sectionDivider('Contexto', '01', 'Contexto de mercado',
     txt(sl, c.body, rx+0.65, ry+0.42, rcw-0.8, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'O que é o CM360', 7);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -390,7 +371,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
-  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Flashtalking e Innovid: onde estão e o que bloqueiam', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   // Left: 2 info cards
@@ -418,10 +399,9 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     card(sl, rx, ry, rw, rch, C.surface);
     rect(sl, rx, ry, rw, 0.06, C.red);
     txt(sl, w.icon+' '+w.label, rx+0.15, ry+0.12, rw-0.3, 0.28, { color:C.red, fontSize:10, bold:true });
-    txt(sl, w.body, rx+0.15, ry+0.44, rw-0.3, 0.62, { color:C.muted, fontSize:8.5, lineSpacingMultiple:1.3 });
+    txt(sl, w.body, rx+0.15, ry+0.44, rw-0.3, 0.62, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'Flashtalking e Innovid: Contexto', 9);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -429,7 +409,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
-  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Caso real: Kwai × FT/Innovid — discrepância de dados', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   // ── Contexto (top banner) ────────────────────────────────────────────────
@@ -450,7 +430,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     card(sl, nx, nStartY, nw, nh, C.surface);
     rect(sl, nx, nStartY, nw, 0.06, n.color);
     txt(sl, n.val, nx+0.1, nStartY+0.12, nw-0.2, 0.42, { color:n.color, fontSize:19, bold:true });
-    txt(sl, n.label, nx+0.1, nStartY+0.56, nw-0.2, 0.25, { color:C.white, fontSize:8.5, bold:true });
+    txt(sl, n.label, nx+0.1, nStartY+0.56, nw-0.2, 0.25, { color:C.white, fontSize:9.5, bold:true });
     txt(sl, n.sub, nx+0.1, nStartY+0.8, nw-0.2, 0.22, { color:C.muted, fontSize:8 });
   });
 
@@ -478,7 +458,6 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     txt(sl, d.body, dx+0.15, dStartY+0.46, dw-0.3, 0.75, { color:C.muted, fontSize:9, lineSpacingMultiple:1.35 });
   });
 
-  footer(sl, 'Caso Real: Kwai × FT/Innovid', 10);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -486,7 +465,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
-  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'X (Twitter): único ad server aceito é CM360', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   // ── Banner de contexto ──────────────────────────────────────────────────────
@@ -499,7 +478,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
   rect(sl, 0.5, 2.0, 0.06, 1.1, C.yellow);
   txt(sl, '"', 0.75, 2.0, 0.5, 0.6, { color:C.yellow, fontSize:36, bold:true });
   txt(sl, 'a única tag de impressão de terceiros aceita e integrada com a nossa plataforma é a do Google Campaign Manager 360. Tags de outro ad server não são aceitas.', 1.3, 2.08, 7.8, 0.75, { color:C.white, fontSize:11, italic:true, lineSpacingMultiple:1.5 });
-  txt(sl, '— Rafaella Giovannini, Omnicom  ·  Campanha Dove / Diná 2026', 1.3, 2.84, 7.8, 0.22, { color:C.dim, fontSize:8.5 });
+  txt(sl, '— Rafaella Giovannini, Omnicom  ·  Campanha Dove / Diná 2026', 1.3, 2.84, 7.8, 0.22, { color:C.muted, fontSize:9.5 });
 
   // ── Dois cards de impacto ───────────────────────────────────────────────────
   const impacts = [
@@ -522,10 +501,9 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     card(sl, ix, iStartY, iw, ih, C.surface);
     rect(sl, ix, iStartY, iw, 0.06, d.color);
     txt(sl, d.icon+' '+d.title, ix+0.15, iStartY+0.12, iw-0.3, 0.28, { color:d.color, fontSize:10, bold:true });
-    txt(sl, d.body, ix+0.15, iStartY+0.44, iw-0.3, 0.6, { color:C.muted, fontSize:8.5, lineSpacingMultiple:1.3 });
+    txt(sl, d.body, ix+0.15, iStartY+0.44, iw-0.3, 0.6, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'Caso Real: X (Twitter) — CM360 Exclusivo', 11);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -533,7 +511,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
-  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Comparativo de capacidades', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   const rows = [
@@ -573,7 +551,6 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     });
   });
 
-  footer(sl, 'Comparativo CM360 vs FT / Innovid', 12);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -581,7 +558,7 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'CM360 vs FT/Innovid');
-  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'CM360 vs Flashtalking / Innovid', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'A regra prática para o mercado brasileiro', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   txt(sl, 'Se a operação roda X, Pinterest ou depende de DV360/SA360 — CM360 é insubstituível.', 0.5, 1.2, 9, 0.4, { color:C.muted, fontSize:12 });
@@ -599,7 +576,6 @@ sectionDivider('CM360 vs FT/Innovid', '02', 'CM360 vs Flashtalking / Innovid',
     txt(sl, c.body, x+0.2, startY+0.65, cw-0.4, 1.6, { color:C.muted, fontSize:11, lineSpacingMultiple:1.4 });
   });
 
-  footer(sl, 'Regra Prática', 13);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -613,7 +589,7 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Ecossistema GMP');
-  txt(sl, 'O ecossistema GMP', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'O ecossistema GMP', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'DV360 — Display & Video 360', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
 
   txt(sl, 'O que acessa via CM360', 0.5, 1.25, 4.0, 0.3, { color:C.blue, fontSize:11, bold:true });
@@ -641,7 +617,6 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
     txt(sl, c.body, rx+0.15, ry+0.42, rw-0.3, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'DV360', 15);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -649,7 +624,7 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Ecossistema GMP');
-  txt(sl, 'O ecossistema GMP', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'O ecossistema GMP', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'SA360 — Search Ads 360', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
 
   txt(sl, 'O que conecta ao CM360', 0.5, 1.25, 4.0, 0.3, { color:C.violet, fontSize:11, bold:true });
@@ -677,7 +652,6 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
     txt(sl, c.body, rx+0.15, ry+0.42, rw-0.3, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'SA360', 16);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -685,7 +659,7 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Ecossistema GMP');
-  txt(sl, 'O ecossistema GMP', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'O ecossistema GMP', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Floodlight — o elo central do GMP', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
 
   const hubs = [
@@ -710,7 +684,6 @@ sectionDivider('Ecossistema GMP', '03', 'O ecossistema GMP',
   txt(sl, '» Insight-chave', 0.7, 3.2, 3, 0.3, { color:C.yellow, fontSize:11, bold:true });
   txt(sl, 'Sem Floodlight (CM360), DV360 e SA360 otimizam com base em conversões de plataforma — que podem ser duplicadas. Com Floodlight, o algoritmo recebe o sinal limpo e a performance real sobe.', 0.7, 3.5, 8.5, 0.6, { color:C.muted, fontSize:10, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Floodlight — Elo Central', 17);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -724,7 +697,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Stacks e Perfis');
-  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Três níveis de stack GMP', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
 
   const stacks = [
@@ -749,7 +722,6 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     }
   });
 
-  footer(sl, 'Três Níveis de Stack', 19);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -757,7 +729,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Stacks e Perfis');
-  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Modelo de conta: a decisão mais importante', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
   txt(sl, 'Como a conta é estruturada define quem fica com os dados quando o contrato termina.', 0.5, 1.15, 9, 0.3, { color:C.muted, fontSize:11 });
 
@@ -781,13 +753,12 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     card(sl, m.x, 1.6, 4.4, ch, C.surface);
     rect(sl, m.x, 1.6, 4.4, 0.08, m.color);
     txt(sl, m.title, m.x+0.2, 1.75, 4.1, 0.32, { color:m.color, fontSize:12, bold:true });
-    txt(sl, m.sub, m.x+0.2, 2.1, 4.1, 0.25, { color:C.dim, fontSize:9 });
+    txt(sl, m.sub, m.x+0.2, 2.1, 4.1, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
     m.items.forEach((item, i) => {
       txt(sl, `• ${item}`, m.x+0.2, 2.4+i*0.42, 4.0, 0.38, { color:C.muted, fontSize:10, lineSpacingMultiple:1.3 });
     });
   });
 
-  footer(sl, 'Modelo de Conta', 20);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -795,7 +766,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Stacks e Perfis');
-  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Perfis de operação — quem usa CM360 e por quê', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   const perfis = [
@@ -812,7 +783,6 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     txt(sl, p.body, x+0.15, startY+0.85, cw-0.3, 1.7, { color:C.muted, fontSize:10, lineSpacingMultiple:1.4 });
   });
 
-  footer(sl, 'Perfis de Operação', 21);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -820,7 +790,7 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Stacks e Perfis');
-  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Stacks e perfis de operação', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Posicionamento StormX no GMP', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:24, bold:true });
 
   const leftCards = [
@@ -847,7 +817,6 @@ sectionDivider('Stacks e Perfis', '04', 'Stacks e perfis de operação',
     txt(sl, c.body, 5.15, startY+i*(ch+gy)+0.42, cw-0.3, 0.55, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
   });
 
-  footer(sl, 'Posicionamento StormX', 22);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -861,7 +830,7 @@ sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Objeções Executivas');
-  txt(sl, 'Objeções executivas', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Objeções executivas', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'As objeções mais difíceis — e como endereçá-las', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   // Objeção 1: Custo / TCO
@@ -876,7 +845,6 @@ sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
   txt(sl, 'Q: "Temos contrato global com FT/Innovid — a decisão não é local."', 0.65, 3.12, 8.5, 0.32, { color:C.violet, fontSize:11, bold:true });
   txt(sl, 'Esta é a objeção mais estrutural, e honestidade é o melhor caminho: a decisão final não está na mesa do time local. O que podemos fazer agora é plantar a semente — documentar o caso técnico e financeiro, mapear os ganhos reais (caso Kwai é um exemplo concreto) e posicionar a discussão para o próximo ciclo de revisão de contratos. Uma vitória local bem documentada vira argumento global.', 0.65, 3.49, 8.5, 0.95, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Objeções: Custo & Contrato Global', 24);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -884,7 +852,7 @@ sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Objeções Executivas');
-  txt(sl, 'Objeções executivas', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Objeções executivas', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Convencer quem decide sem saber o que é ad server', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   // Contexto
@@ -916,7 +884,6 @@ sectionDivider('Objeções Executivas', '05', 'Objeções executivas',
     txt(sl, d.body, dx+0.15, dStartY+0.5, dw-0.3, 1.25, { color:C.muted, fontSize:9, lineSpacingMultiple:1.35 });
   });
 
-  footer(sl, 'Objeção: Decisor Não-Técnico', 25);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -930,7 +897,7 @@ sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
 // ─────────────────────────────────────────────────────────────────────────────
 {
   const sl = addSlide('CONTENT', 'Como a StormX Implementa');
-  txt(sl, 'Como a StormX implementa', 0.5, 0.35, 9, 0.25, { color:C.dim, fontSize:9 });
+  txt(sl, 'Como a StormX implementa', 0.5, 0.35, 9, 0.25, { color:C.muted, fontSize:9, bold:true, charSpacing:1 });
   txt(sl, 'Timeline de implementação — 30 dias', 0.5, 0.65, 9, 0.45, { color:C.white, fontSize:22, bold:true });
 
   const steps = [
@@ -958,7 +925,6 @@ sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
   txt(sl, '■  Pré-requisitos', 0.7, 3.72, 2, 0.28, { color:C.teal, fontSize:10, bold:true });
   txt(sl, 'Acesso ao Google Marketing Platform · Contrato de licença CM360 · Equipe técnica do anunciante ou agência parceira StormX', 0.7, 4.0, 8.5, 0.35, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.3 });
 
-  footer(sl, 'Timeline de Implementação', 27);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -995,7 +961,6 @@ sectionDivider('Como a StormX Implementa', '06', 'Como a StormX implementa',
   txt(sl, '◎  Auditoria gratuita', 5.9, 3.55, 3.5, 0.3, { color:C.teal, fontSize:11, bold:true });
   txt(sl, 'Solicite sua auditoria de ad tech sem custo.\nDiagnóstico em até 48h.', 5.9, 3.9, 3.5, 0.75, { color:C.muted, fontSize:9.5, lineSpacingMultiple:1.4 });
 
-  footer(sl, 'Fechamento', 28);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
