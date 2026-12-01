@@ -50,33 +50,39 @@ pres.title   = 'StormX – CM360xFT-IN v01';
 const W = 10, H = 5.625;
 
 // ─── Layout definitions ───────────────────────────────────────────────────────
+// StormX logo path (extracted from template)
+const LOGO = path.join(__dirname, 'stormx_logo_footer.png');
+
+// Footer brand objects shared across layouts
+const FOOTER_OBJECTS = [
+  // Thin separator line across full width
+  { line: { x:0, y:5.22, w:10, h:0, line:{ color:'2A2A3E', pt:0.5 } } },
+  // Left label placeholder (overridden per slide in footer())
+  // Right branding text
+  { text: { text: 'Stormx Aprove | Creative | Marketing', options: { x:5.5, y:5.28, w:4.0, h:0.2, fontSize:8, color:'7A7898', fontFace:'Calibri', align:'right', isTextBox:true } } },
+  // Logo StormX (bottom-right)
+  { image: { x:7.5, y:5.32, w:0.9, h:0.225, path: LOGO } },
+];
+
 // LAYOUT 1: Cover
 pres.defineSlideMaster({
   title: 'COVER',
   background: { color: C.bg },
-  objects: [
-    // footer brand
-    { text: { text: 'StormX', options: { x:0.4, y:5.3, w:1.2, h:0.2, fontSize:9, color:C.teal, bold:true, fontFace:'Calibri', isTextBox:true } } },
-  ],
+  objects: [...FOOTER_OBJECTS],
 });
 
 // LAYOUT 2: Section divider
 pres.defineSlideMaster({
   title: 'DIVIDER',
   background: { color: C.bg },
-  objects: [
-    { text: { text: 'StormX', options: { x:0.4, y:5.3, w:1.2, h:0.2, fontSize:9, color:C.teal, bold:true, fontFace:'Calibri', isTextBox:true } } },
-  ],
+  objects: [...FOOTER_OBJECTS],
 });
 
 // LAYOUT 3: Content (title top-left + body area)
 pres.defineSlideMaster({
   title: 'CONTENT',
   background: { color: C.bg },
-  objects: [
-    { text: { text: 'StormX', options: { x:0.4, y:5.3, w:1.2, h:0.2, fontSize:9, color:C.teal, bold:true, fontFace:'Calibri', isTextBox:true } } },
-  ],
-  slideNumber: { x:9.3, y:5.28, color:C.dim, fontSize:9, fontFace:'Calibri' },
+  objects: [...FOOTER_OBJECTS],
 });
 
 // ─── Utility: add slide with background ──────────────────────────────────────
@@ -105,10 +111,10 @@ function pill(sl, label, x, y, color, w=1.4) {
   txt(sl, label, x, y, w, 0.34, { color:color, fontSize:11, bold:true, align:'center', valign:'middle' });
 }
 
-// footer text (slide N / 28)
+// footer text: context label (left) + slide counter (center-left)
 function footer(sl, leftLabel, slideNum) {
-  txt(sl, leftLabel, 2.0, 5.28, 5, 0.2, { color:C.dim, fontSize:9 });
-  txt(sl, `${slideNum} / 28`, 8.6, 5.28, 1.0, 0.2, { color:C.dim, fontSize:9, align:'right' });
+  txt(sl, leftLabel, 0.4, 5.28, 4.5, 0.2, { color:C.dim, fontSize:8 });
+  txt(sl, `${slideNum} / 28`, 4.9, 5.28, 1.2, 0.2, { color:C.dim, fontSize:8, align:'center' });
 }
 
 // section divider slide builder
