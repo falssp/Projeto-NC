@@ -56,9 +56,10 @@ print(f'🔍 Chamando GAS (listarOpcoes): {env["gasUrl"]}')
 try:
     req       = urllib.request.urlopen(GAS_URL, timeout=20)
     raw       = json.loads(req.read().decode('utf-8'))
-    # O GAS retorna { ok, env, campos: { <chave>: [...] }, ts }
-    # Extraímos o dict interno "campos"; se não existir, usamos o objeto raiz
-    gas_data  = raw.get('campos', raw)
+    print(f'   → raw keys: {list(raw.keys())}')
+    campos    = raw.get('campos')
+    print(f'   → campos type: {type(campos).__name__}, len: {len(campos) if isinstance(campos, dict) else "n/a"}')
+    gas_data  = campos if isinstance(campos, dict) and campos else raw
     gas_keys  = set(gas_data.keys())
     n_opcoes  = sum(len(v) for v in gas_data.values() if isinstance(v, list))
     print(f'   → {len(gas_keys)} chaves, {n_opcoes} opções no total')
