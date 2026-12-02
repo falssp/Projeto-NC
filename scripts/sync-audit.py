@@ -54,10 +54,13 @@ if match:
 # ── 4. Chamar GAS listarOpcoes ────────────────────────────────────────────────
 print(f'🔍 Chamando GAS (listarOpcoes): {env["gasUrl"]}')
 try:
-    req      = urllib.request.urlopen(GAS_URL, timeout=20)
-    gas_data = json.loads(req.read().decode('utf-8'))
-    gas_keys = set(gas_data.keys())
-    n_opcoes = sum(len(v) for v in gas_data.values() if isinstance(v, list))
+    req       = urllib.request.urlopen(GAS_URL, timeout=20)
+    raw       = json.loads(req.read().decode('utf-8'))
+    # O GAS retorna { ok, env, campos: { <chave>: [...] }, ts }
+    # Extraímos o dict interno "campos"; se não existir, usamos o objeto raiz
+    gas_data  = raw.get('campos', raw)
+    gas_keys  = set(gas_data.keys())
+    n_opcoes  = sum(len(v) for v in gas_data.values() if isinstance(v, list))
     print(f'   → {len(gas_keys)} chaves, {n_opcoes} opções no total')
 except urllib.error.URLError as e:
     print(f'❌ ERRO ao chamar o GAS listarOpcoes: {e}')
@@ -132,20 +135,17 @@ if only_in_engine:
 
 ## 6d. Novas abas na planilha que não têm JSON no F2
 if abas_planilha and not abas_erro:
-    # Carrega not_in_f2 do baseline (abas intencionalmente fora do F2)
     not_in_f2 = []
     if BASELINE.exists():
         try:
             baseline_data = json.loads(BASELINE.read_text())
             not_in_f2 = baseline_data.get('not_in_f2', [])
-            # Coleta também os nomes de abas já mapeados no baseline
             known_tabs = {v['tab'] for v in baseline_data.get('platforms', {}).values()}
         except Exception:
             known_tabs = set()
     else:
         known_tabs = set()
 
-    # Abas que não estão em not_in_f2 e não estão mapeadas no baseline
     abas_novas = sorted(
         aba for aba in abas_planilha
         if aba not in not_in_f2 and aba not in known_tabs
@@ -160,8 +160,6 @@ if abas_planilha and not abas_erro:
         )
 
 # ── 7. Resultado ──────────────────────────────────────────────────────────────
-
-# Resumo de tamanho das listas (sempre imprime, útil para acompanhar crescimento)
 print('\n📊 Tamanho atual das listas no GAS:')
 for k in sorted(gas_keys):
     n = len(gas_data[k]) if isinstance(gas_data[k], list) else f'[{type(gas_data[k]).__name__}]'
