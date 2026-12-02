@@ -6,6 +6,7 @@ Materiais do treinamento sobre o fluxo RM → ADP na plataforma StormX — Unile
 
 | Treinamento | Edição | Link |
 |---|---|---|
+| **RM ADP — Completo v4 ← atual** | Nov/26 | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v4/RM_STORMX_ADP_Treinamento_Completo_v4.html) |
 | RM ADP — Completo v3 | Nov/26 | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v3/RM_STORMX_ADP_Treinamento_Completo_v3.html) |
 | RM ADP — Completo v2 | Nov/26 | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v2/RM_STORMX_ADP_Treinamento_Completo_v2.html) |
 | RM ADP — Completo v1 | Nov/26 | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v1/RM_STORMX_ADP_Treinamento_Completo.html) |
@@ -28,7 +29,8 @@ RM_STORMX_ADP/
     └── 24-11-26/           ← edição Nov/26 (versão mais recente)
         ├── v1/             ← layout anterior
         ├── v2/             ← novo template StormX
-        └── v3/             ← PPT + HTML idêntico ao PPT (versão final)
+        ├── v3/             ← PPT + HTML idêntico ao PPT
+        └── v4/             ← versão final Nov/26
 ```
 
 ## Conteúdo coberto
