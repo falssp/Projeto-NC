@@ -89,10 +89,23 @@ tr.fav-row:hover td{filter:brightness(.97)}
 .fav-btn:hover,.fav-btn.on{opacity:1}
 .empty-row td{text-align:center;padding:32px;color:var(--muted);font-size:13px}
 .mono-cell{font-family:var(--mono);font-size:11px;white-space:nowrap}
+.badge-new{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:#1F36C7;color:#fff;vertical-align:middle;margin-left:4px;letter-spacing:.03em}
+.spec-link{font-size:10px;color:var(--azul);text-decoration:none;opacity:.7;white-space:nowrap}
+.spec-link:hover{opacity:1}
+.footer{text-align:center;padding:16px 24px 32px;font-size:11px;color:var(--muted)}
+.footer strong{color:var(--body)}
+@media print{
+  .fixed-btns,.back,.controls-row,.btn-row,.cat-row,.section-title,.fav-btn{display:none!important}
+  body{background:#fff;color:#000}
+  .card{border:none;padding:0}
+  th{background:#eee;color:#333}
+  .tbl-wrap{border:1px solid #ccc}
+}
 </style>
 </head>
 <body>
 <div class="fixed-btns">
+  <button class="icon-btn" onclick="window.print()" title="Imprimir / salvar PDF">🖨</button>
   <button class="icon-btn" onclick="exportCSV()" title="Exportar CSV">⬇</button>
   <button class="icon-btn" onclick="toggleDark()" id="theme-btn">🌙</button>
 </div>
@@ -118,7 +131,9 @@ tr.fav-row:hover td{filter:brightness(.97)}
   </div>
   <div class="btn-row">
     <button class="btn-sm" id="btn-favs" onclick="toggleFavFilter()">⭐ Favoritos <span id="fav-count"></span></button>
+    <button class="btn-sm" id="btn-new" onclick="toggleNewFilter()">🆕 Novidades 2026</button>
     <button class="btn-sm" onclick="exportCSV()">⬇ Exportar CSV</button>
+    <button class="btn-sm" onclick="window.print()">🖨 Imprimir PDF</button>
   </div>
   <div class="section-title">Categoria</div>
   <div class="cat-row" id="cat-row"></div>
@@ -136,6 +151,7 @@ tr.fav-row:hover td{filter:brightness(.97)}
         <th class="no-sort">Formatos aceitos</th>
         <th data-col="8">Lead time <span class="arr">↕</span></th>
         <th class="no-sort">Notas técnicas</th>
+        <th class="no-sort">Spec oficial</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
     </table>
@@ -145,7 +161,8 @@ tr.fav-row:hover td{filter:brightness(.97)}
 
 <script>
 // ── DADOS ──────────────────────────────────────────────────────────────────
-// [tipo, formato, nome, categoria, [plataformas], proporcao, peso, [formatos_arquivo], lead_time, notas]
+// [tipo, formato, nome, categoria, [plataformas], proporcao, peso, [formatos_arquivo], lead_time, notas, novo2026, spec_url]
+// novo2026: true = badge "2026" exibido; spec_url: link para documentação oficial
 const DATA = [
   // ══ DISPLAY IAB / PADRÃO ══════════════════════════════════════════════
   ["Dimensão","1×1","Pixel de Rastreamento","Tracking",["Todos os DSPs","Ad Servers"],"","",["GIF","PNG","JS"],"","Floodlight / pixel de rastreamento; JS preferível"],
@@ -332,6 +349,39 @@ const DATA = [
   ["Dimensão","2560×423","YouTube Channel Art","Social",["YouTube"],"","6 MB",["JPG","PNG"],"","Banner canal YT; área segura central 1546×423"],
   ["Dimensão","2560×1440","QHD / 2K","Display",["DOOH","Programático","CTV"],"16:9","",["JPG","PNG","MP4"],"",""],
   ["Dimensão","3840×2160","4K UHD","Vídeo",["YouTube","Netflix","CTV","DOOH"],"16:9","",["MP4","MOV"],"","H.265 / H.264; 30–60fps"],
+
+  // ══ RETAIL MEDIA ════════════════════════════════════════════════════════
+  ["DSP","300×250","Amazon Sponsored Display","Retail Media",["Amazon DSP","Amazon Ads"],"6:5","200 KB",["GIF","JPG","PNG","HTML5"],"24h","On/off Amazon; remarketing de produto; imagem gerada automaticamente ou upload; logo obrigatório","","https://advertising.amazon.com/resources/ad-specs/en/sponsored-display"],
+  ["DSP","1200×628","Amazon Sponsored Brand Image","Retail Media",["Amazon Ads"],"1.91:1","1 MB",["JPG","PNG"],"24h","Resultado de busca no topo; logo + headline + produtos; fundo branco ou claro preferível","","https://advertising.amazon.com/resources/ad-specs/en/sponsored-brands"],
+  ["DSP","30s","Amazon Streaming TV Ad","CTV",["Amazon DSP","Fire TV","Prime Video"],"16:9","500 MB",["MP4","MOV"],"72h","H.264; 1920×1080; 30fps; non-skippable; Prime Video / Fire TV / parceiros; companion 300×250","","https://advertising.amazon.com/resources/ad-specs/en/ott"],
+  ["DSP","Variável","Amazon Sponsored Brand Video","Retail Media",["Amazon Ads"],"16:9","500 MB",["MP4","MOV"],"24h","Resultado de busca; autoplay sem som; H.264; 1280×720 mín; 6–45s; thumbnail obrigatória","","https://advertising.amazon.com/resources/ad-specs/en/sponsored-brands-video"],
+  ["DSP","300×250","Mercado Ads Display","Retail Media",["Mercado Ads","Mercado Livre"],"6:5","150 KB",["GIF","JPG","PNG"],"48h","Retail media Mercado Livre BR/LATAM; on-site product pages + parceiros","true",""],
+  ["DSP","1200×628","Mercado Ads Sponsored","Retail Media",["Mercado Ads","Mercado Livre"],"1.91:1","1 MB",["JPG","PNG"],"48h","Sponsored Products e Sponsored Brands no Mercado Livre; resultado de busca","true",""],
+  ["DSP","300×250","Carrefour Links Display","Retail Media",["Carrefour Links","Carrefour BR"],"6:5","150 KB",["JPG","PNG"],"72h","Retail media Carrefour BR; on-site + parceiros; contato via equipe comercial","true",""],
+  ["DSP","Variável","Retail Media Programático (OpenRTB)","Retail Media",["Amazon DSP","TTD","DV360"],"","",["GIF","JPG","PNG","HTML5"],"24h","Retail media via DSP; dados de shopper 1st-party; closed-loop measurement; IAB Retail Media guidelines 2024","","https://iabtechlab.com/standards/retail-media/"],
+
+  // ══ GAMING / IN-GAME ════════════════════════════════════════════════════
+  ["Dimensão","1920×1080","In-Game Billboard 16:9","Gaming",["Anzu","Bidstack","Frameplay","Unity Ads"],"16:9","",["JPG","PNG","MP4"],"72h","Painel no cenário do jogo; sem clique; brand awareness; specs variam por engine/publisher; contexto seguro obrigatório","true","https://www.iab.com/guidelines/iab-new-ad-portfolio/"],
+  ["Dimensão","320×480","In-Game Interstitial Mobile","Gaming",["Unity Ads","AppLovin","IronSource","Mintegral"],"2:3","",["JPG","PNG","MP4","HTML5"],"48h","Entre fases; fullscreen mobile; 15–30s; rewarded opcional; VAST ou HTML5","","https://unity.com/solutions/unity-ads/specifications"],
+  ["Vídeo","15–30s","Rewarded Video","Gaming",["Unity Ads","AppLovin","IronSource","AdMob"],"16:9 / 9:16","500 MB",["MP4","MOV"],"24h","Usuário opta por assistir para ganhar recompensa; completion rate alto; non-skippable até 30s; H.264","","https://support.google.com/admob/answer/3063050"],
+  ["Vídeo","15–30s","Playable Ad","Gaming",["Meta","AppLovin","Unity Ads","IronSource"],"","2 MB",["HTML5"],"72h","Mini-gameplay interativo; sem vídeo; HTML5 + JS; funciona offline após load; duração 15–30s; CTA no final","","https://www.facebook.com/business/help/412951382532338"],
+  ["Dimensão","320×50","In-App Banner","Mobile",["AdMob","AppLovin","Unity Ads","Meta Audience"],"","150 KB",["GIF","JPG","PNG","HTML5"],"24h","Banner fixo em apps/games; bottom ou top; H.264 para rich; IAB Mobile spec","",""],
+
+  // ══ CTV — NOVOS FORMATOS IAB 2026 ═══════════════════════════════════════
+  ["Vídeo","Variável","CTV Menu Ad","CTV",["Roku","Fire TV","Samsung TV Plus","LG Channels"],"16:9","",["JPG","PNG","MP4"],"72h","IAB CTV Ad Portfolio 2026; exibido no menu/launcher da Smart TV; imagem estática ou vídeo curto muted; alta visibilidade","true","https://iabtechlab.com/standards/ctv-ad-portfolio/"],
+  ["Vídeo","Variável","CTV L-Banner / Overlay","CTV",["CTV","OTT","Programático"],"16:9","",["JPG","PNG","MP4"],"72h","IAB CTV Ad Portfolio 2026; L-shaped overlay sobre conteúdo; sem interrupção; imagem + call-to-action; sem áudio","true","https://iabtechlab.com/standards/ctv-ad-portfolio/"],
+  ["Vídeo","Variável","CTV Interactive / Shoppable","CTV",["Roku","Fire TV","Samsung TV Plus","Amazon"],"16:9","",["MP4","MOV"],"72h","IAB CTV Ad Portfolio 2026; QR code ou pause-to-shop; vídeo + overlay de produto; em crescimento 2026","true","https://iabtechlab.com/standards/ctv-ad-portfolio/"],
+  ["Vídeo","6s","CTV Bumper","Non-Skippable",["CTV","OTT","Programático"],"16:9","",["MP4","MOV"],"48h","IAB CTV Ad Portfolio 2026; non-skippable; H.264; 1920×1080; 30fps; formato padronizado para Programmatic Guaranteed","true","https://iabtechlab.com/standards/ctv-ad-portfolio/"],
+
+  // ══ PROGRAMMATIC GUARANTEED (PG) ════════════════════════════════════════
+  ["DSP","300×250","Programmatic Guaranteed — Display","Programmatic Guaranteed",["DV360","TTD","Xandr (Microsoft)"],"6:5","150 KB",["GIF","JPG","PNG","HTML5"],"72h","Deal fixo de impressões; preço e inventário garantidos; Deal ID via OpenRTB; specs iguais ao display padrão","",""],
+  ["DSP","1920×1080","Programmatic Guaranteed — CTV","Programmatic Guaranteed",["DV360","TTD","Xandr (Microsoft)","Amazon DSP"],"16:9","1 GB",["MP4","MOV"],"72h","Compra garantida de GRPs em CTV; non-skippable; specs CTV padrão; Deal ID OpenRTB; medição Nielsen / Comscore","",""],
+  ["DSP","30s","Programmatic Guaranteed — Vídeo","Programmatic Guaranteed",["DV360","TTD","Xandr (Microsoft)"],"16:9","1 GB",["MP4","MOV"],"72h","Pre-roll garantido; preço fixo; Deal ID; H.264; 1920×1080; companion display opcional","",""],
+
+  // ══ pDOOH ══════════════════════════════════════════════════════════════
+  ["Dimensão","1920×1080","pDOOH — Billboard Programático","pDOOH",["Vistar Media","Hivestack","Broadsign","Place Exchange"],"16:9","",["MP4","JPG","PNG"],"24h","Outdoor digital comprado via DSP/SSP; H.264; loop 5–15s; 30fps; specs variam por veículo; IAB DOOH standards","true","https://iabtechlab.com/standards/dooh/"],
+  ["Dimensão","1080×1920","pDOOH — Totem Programático","pDOOH",["Vistar Media","Hivestack","Broadsign","Eletromidia"],"9:16","",["MP4","JPG","PNG"],"24h","Indoor/totem comprado programaticamente; H.264; loop 5–15s; sem áudio em ambiente fechado","true","https://iabtechlab.com/standards/dooh/"],
+  ["Dimensão","Variável","pDOOH — Aeroporto / Transit","pDOOH",["Clear Channel","JCDecaux","Hivestack"],"16:9 / 9:16","",["MP4","JPG","PNG"],"48h","Alta frequência; audiência qualificada; specs variam por operador; loop 5–15s; H.264","true",""],
 ];
 
 // ── FAVORITOS ──
@@ -341,9 +391,15 @@ try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch
 function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch(e){} }
 function rowKey(r) { return r[0]+'|'+r[1]+'|'+r[2]+'|'+r[4].join(','); }
 let showFavsOnly = false;
+let showNewOnly = false;
 function toggleFavFilter() {
   showFavsOnly = !showFavsOnly;
   document.getElementById('btn-favs').classList.toggle('active', showFavsOnly);
+  render();
+}
+function toggleNewFilter() {
+  showNewOnly = !showNewOnly;
+  document.getElementById('btn-new').classList.toggle('active', showNewOnly);
   render();
 }
 
@@ -357,7 +413,7 @@ allPlats.forEach(p => {
 });
 
 // ── CATEGORIAS ──
-const CATS = ["Todos","Dimensão","Vídeo","Áudio","Native","DSP","DOOH","Mobile","Social","CTV","Rich Media"];
+const CATS = ["Todos","Dimensão","Vídeo","Áudio","Native","DSP","DOOH","pDOOH","Retail Media","Gaming","Mobile","Social","CTV","Rich Media","Programmatic Guaranteed"];
 const catRowEl = document.getElementById('cat-row');
 let activeCat = "Todos";
 CATS.forEach(c => {
@@ -392,19 +448,24 @@ function matches(row) {
   const key = rowKey(row);
 
   if (showFavsOnly && !favs.has(key)) return false;
+  if (showNewOnly && !row[10]) return false;
 
   if (activeCat !== 'Todos') {
     const catMap = {
-      'Dimensão':   r => r[0] === 'Dimensão' && !['DOOH','Mobile','Social','Vídeo','Rich Media','Tablet'].some(x => r[3].includes(x)),
-      'Vídeo':      r => r[0] === 'Vídeo',
-      'Áudio':      r => r[0] === 'Áudio',
-      'Native':     r => r[3] === 'Native' || r[3] === 'Nativo',
-      'DSP':        r => r[0] === 'DSP' && !['Native','Nativo'].includes(r[3]),
-      'DOOH':       r => r[3] === 'DOOH' || r[4].some(p => p.includes('DOOH')),
-      'Mobile':     r => r[3].includes('Mobile') || r[4].some(p => ['TikTok','Snapchat','Kwai'].includes(p)),
-      'Social':     r => r[3].includes('Social') || r[4].some(p => ['Instagram','Meta','LinkedIn','Twitter/X','Pinterest','Snapchat'].includes(p)),
-      'CTV':        r => r[3].includes('CTV') || r[3] === 'CTV' || r[4].some(p => ['Netflix Ads','Roku','Fire TV','Apple TV'].includes(p)),
-      'Rich Media': r => r[3] === 'Rich Media' || r[3] === 'Interativo',
+      'Dimensão':               r => r[0] === 'Dimensão' && !['DOOH','Mobile','Social','Vídeo','Rich Media','Tablet','pDOOH'].some(x => r[3].includes(x)),
+      'Vídeo':                  r => r[0] === 'Vídeo' && !['CTV','Programmatic Guaranteed'].includes(r[3]),
+      'Áudio':                  r => r[0] === 'Áudio',
+      'Native':                 r => r[3] === 'Native' || r[3] === 'Nativo',
+      'DSP':                    r => r[0] === 'DSP' && !['Native','Nativo','Retail Media','Programmatic Guaranteed'].includes(r[3]),
+      'DOOH':                   r => r[3] === 'DOOH',
+      'pDOOH':                  r => r[3] === 'pDOOH',
+      'Retail Media':           r => r[3] === 'Retail Media',
+      'Gaming':                 r => r[3] === 'Gaming',
+      'Mobile':                 r => r[3].includes('Mobile') || r[4].some(p => ['TikTok','Snapchat','Kwai'].includes(p)),
+      'Social':                 r => r[3].includes('Social') || r[4].some(p => ['Instagram','Meta','LinkedIn','Twitter/X','Pinterest','Snapchat'].includes(p)),
+      'CTV':                    r => r[3] === 'CTV' || r[3] === 'Non-Skippable' && r[4].some(p => ['Netflix Ads','Roku','Fire TV','Apple TV','CTV','OTT'].includes(p)) || r[4].some(p => ['Netflix Ads','Roku','Fire TV','Apple TV'].includes(p)),
+      'Rich Media':             r => r[3] === 'Rich Media' || r[3] === 'Interativo',
+      'Programmatic Guaranteed':r => r[3] === 'Programmatic Guaranteed',
     };
     if (catMap[activeCat] && !catMap[activeCat](row)) return false;
   }
@@ -428,19 +489,21 @@ function render() {
 
   tbody.innerHTML = '';
   if (rows.length === 0) {
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="11">Nenhum formato encontrado.</td></tr>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="12">Nenhum formato encontrado.</td></tr>';
   } else {
     rows.forEach(row => {
-      const [tipo, fmt, nome, cat, plats, prop, peso, fmts, lead, notas] = row;
+      const [tipo, fmt, nome, cat, plats, prop, peso, fmts, lead, notas, novo, specUrl] = row;
       const key = rowKey(row);
       const isFav = favs.has(key);
       const tr = document.createElement('tr');
       if (isFav) tr.classList.add('fav-row');
+      const nomeHtml = nome + (novo ? ' <span class="badge-new">2026</span>' : '');
+      const specHtml = specUrl ? `<a class="spec-link" href="${specUrl}" target="_blank" rel="noopener">↗ spec</a>` : '';
       tr.innerHTML = `
         <td><button class="fav-btn ${isFav?'on':''}" title="${isFav?'Remover favorito':'Adicionar favorito'}" data-key="${key}">⭐</button></td>
         <td><span class="badge ${badgeClass(tipo)}">${tipo}</span></td>
         <td><span class="fmt-code">${fmt}</span></td>
-        <td>${nome}</td>
+        <td>${nomeHtml}</td>
         <td>${cat}</td>
         <td><div class="plat-tags">${plats.map(p=>`<span class="plat-tag">${p}</span>`).join('')}</div></td>
         <td class="mono-cell">${prop}</td>
@@ -448,6 +511,7 @@ function render() {
         <td><div class="fmt-tags">${(fmts||[]).map(f=>`<span class="fmt-tag">${f}</span>`).join('')}</div></td>
         <td class="mono-cell">${lead}</td>
         <td style="color:var(--muted);font-size:11px;min-width:220px">${notas}</td>
+        <td>${specHtml}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -471,15 +535,16 @@ document.getElementById('cnt-total').textContent = DATA.length;
 updateFavCount();
 
 // ── STATS ──
-const stats = {dim:0, vid:0, aud:0, dsp:0};
+const stats = {dim:0, vid:0, aud:0, dsp:0, novo:0};
 DATA.forEach(r => {
   if (r[0]==='Dimensão') stats.dim++;
   else if (r[0]==='Vídeo') stats.vid++;
   else if (r[0]==='Áudio') stats.aud++;
   else stats.dsp++;
+  if (r[10]) stats.novo++;
 });
 const sr = document.getElementById('stats-row');
-[['#1F36C7',stats.dim,'dimensões'],['#2e7d32',stats.vid,'vídeos'],['#00695c',stats.aud,'áudio'],['#e65100',stats.dsp,'DSP/native']].forEach(([c,n,l])=>{
+[['#1F36C7',stats.dim,'dimensões'],['#2e7d32',stats.vid,'vídeos'],['#00695c',stats.aud,'áudio'],['#e65100',stats.dsp,'DSP/native/retail'],['#1F36C7',stats.novo,'novidades 2026']].forEach(([c,n,l])=>{
   sr.innerHTML+=`<span class="stat-chip"><span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;background:${c};display:inline-block"></span><strong>${n}</strong>&nbsp;${l}</span>`;
 });
 
@@ -527,5 +592,11 @@ function toggleDark() {
 
 render();
 </script>
+
+<div class="footer">
+  <strong>Biblioteca de Formatos NC</strong> &nbsp;·&nbsp; v3.0 &nbsp;·&nbsp; Atualizado em dez/2026 &nbsp;·&nbsp;
+  <span id="footer-count"></span> formatos &nbsp;·&nbsp; Dados IAB, plataformas oficiais e experiência de mercado
+  <script>document.getElementById('footer-count').textContent=DATA.length;</script>
+</div>
 </body>
 </html>
