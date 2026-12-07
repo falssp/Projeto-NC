@@ -20,7 +20,7 @@ Treinamentos/
 │   ├── roteiro.md
 │   └── MotorTaxonomiaGenerico.bas
 │
-├── AdServer/                        ← Treinamento Ad Server (PPTX — v15 atual)
+├── AdServer/2026/v16/               ← Treinamento Ad Server (HTML interativo — v16 atual)
 │
 ├── RM_STORMX_ADP/                   ← Treinamento RM → ADP
 │   ├── 23-07-26/                    ← edição Jul/26 (v1/v2/v3)
@@ -71,7 +71,7 @@ Treinamentos/
 | UL Operação 2026 | Out/2026 | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/UL_Operacao/2026/index.html) |
 | UL Agência × StormX × Flashtalking | Out/2026 | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/UL_Agencia/2026/index.html) |
 | Custo de Produtos em Pacote | Out/2026 | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Custo_Produtos_Pacote/index.html) |
-| Ad Server | v15 — atual | PPTX + PDF | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/AdServer/index.html) |
+| Ad Server | v16 — atual | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/AdServer/2026/v16/) |
 | RM StormX ADP | Nov/2026 | Treinamento completo | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v4/RM_STORMX_ADP_Treinamento_Completo_v4.html) |
 | VAST vs VPAID | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/VAST_VPAID/index.html) |
 | Programático & Vídeo | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Programatico_Video/index.html) |
