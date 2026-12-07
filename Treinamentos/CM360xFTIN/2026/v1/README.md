@@ -19,7 +19,7 @@ Cobre contexto, fluxo de dados, ad server primário, qualidade de dados, verific
 ## Como usar
 
 Abrir `CM360xFTIN_Treinamento_Completo_v1.html` localmente ou pelo GitHub Pages:  
-`https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/2026/01-12-26/v1/CM360xFTIN_Treinamento_Completo_v1.html`
+`https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/2026/v1/CM360xFTIN_Treinamento_Completo_v1.html`
 
 ---
 *StormX Data & Tech — All rights reserved @2026*

@@ -24,7 +24,7 @@
 ## Como usar
 
 **Viewer online:**  
-`https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/2026/01-12-26/v2/CM360xFTIN_Treinamento_Completo_v2.html`
+`https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/2026/v2/CM360xFTIN_Treinamento_Completo_v2.html`
 
 **Download direto:** usar os arquivos `.pptx` ou `.pdf` desta pasta.
 
