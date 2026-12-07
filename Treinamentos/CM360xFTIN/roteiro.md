@@ -139,36 +139,48 @@
 
 ---
 
-## Slide 23 — Seção 05: Objeções executivas
+## Slide 23 — Por que ter equipe interna de AdOps capacitada
+
+> Essa pergunta aparece sempre: "não precisamos ter um time de AdOps — a agência faz isso." A resposta é: depende do que você quer controlar. O ecossistema GMP — CM360, DV360, SA360 — tem uma curva de aprendizado real. Um profissional terceirizado começa do zero toda vez que troca de cliente. Equipe interna acumula contexto — sabe por que o naming foi definido assim, sabe qual Floodlight mede o quê, sabe interpretar um relatório de Ad Verification sem ligar para o fornecedor. Falando especificamente de Ad Verification: viewability, brand safety e IVT precisam de quem entende a campanha. Um número de viewability sozinho não significa nada sem o contexto do inventário. E naming convention — a taxonomia de nomenclatura — é a base de qualquer relatório confiável. Um campo errado contamina todas as análises. Essa é uma decisão com impacto duradouro, e quem toma essa decisão precisa estar dentro de casa. Resultado: controle total do ciclo, da tag ao relatório, com rastreabilidade, histórico e capacidade de resposta que nenhum modelo terceirizado garante na mesma velocidade.
+
+---
+
+## Slide 24 — Por que a operação é humana, não automatizada por IA
+
+> A outra pergunta frequente: "por que não usar IA para configurar as campanhas?" A resposta começa antes do CM360. O plano de mídia chega do cliente — em formato proprietário, sem estrutura padronizada. Cada entrega tem campos diferentes, nomes distintos, lógica própria. IA não consegue mapear isso sem contexto humano. A segunda razão é a plataforma Camphouse — onde vivem o briefing e a aprovação de materiais. Não existe API pública. Acesso é exclusivamente via interface web. A extração de dados é manual, feita pelo operador a cada ciclo. Não tem como automatizar o que não tem integração. E a terceira razão é a consequência de erro: um campo incorreto no naming contamina o relatório inteiro. Um Floodlight mal configurado invalida toda a mensuração de conversão. IA não assume responsabilidade — o operador humano sim, e é quem corrige antes de ir ao ar. IA entra como apoio — revisão de padrões, detecção de inconsistências — mas a decisão final, a interpretação do plano e a configuração das tags são sempre de responsabilidade do operador capacitado.
+
+---
+
+## Slide 25 — Seção 05: Objeções executivas
 
 > As dúvidas mais comuns — com resposta direta.
 
 ---
 
-## Slide 24 — As objeções mais difíceis
+## Slide 26 — As objeções mais difíceis
 
-> Duas objeções que sempre aparecem. Primeira: "FT/IN já está pago no pacote, CM360 é mais caro." O CPM isolado não conta a história completa. Com DV360 e Google Ads — que provavelmente já operam — CM360 vem no bundle GMP, diluindo o custo marginal. Some o custo de reconciliação manual de dados entre plataformas e o risco de dupla contagem de conversões: o custo total real costuma favorecer o CM360. Segunda: "Temos contrato global com FT/Innovid." Honestidade é o melhor caminho — a decisão final pode não estar na mesa local. O que fazer: documentar o caso técnico e financeiro, usar o caso Kwai como exemplo concreto e posicionar para o próximo ciclo de revisão de contratos. Uma vitória local bem documentada vira argumento global.
-
----
-
-## Slide 25 — Convencer quem decide sem entender ad server
-
-> O decisor tem visão de negócio, não de tecnologia. Dois princípios para essa conversa. Primeiro: evite falar de tags, impressões ou CPM. Fale em: "hoje dependemos do número que o fornecedor nos dá — sem forma de auditar." Depois mostre o caso Kwai: 19% de discrepância, R$ pagos por ads que nunca apareceram na tela. Risco financeiro é uma linguagem que qualquer diretor entende. Segundo: prepare um one-pager para ele usar internamente — (1) "Problema: pagamos por impressões que não são entregues" com o número do caso real; (2) "Solução: fonte única de dados independente do fornecedor." Ele não precisa saber o que é CM360 — precisa conseguir explicar o problema.
+> Duas objeções que sempre aparecem. Primeira: "FT/IN já está pago no pacote, CM360 é mais caro." O CPM isolado não conta a história completa. Com DV360 e Google Ads — que provavelmente já operam — CM360 vem no bundle GMP, diluindo o custo marginal. Some o custo de reconciliação manual de dados entre plataformas e o risco de dupla contagem de conversões: o custo total real costuma favorecer o CM360. Segunda: "Temos contrato global com FT/Innovid." Honestidade é o melhor caminho — a decisão final pode não estar na mesa local. O que fazer: documentar o caso técnico e financeiro, usar o caso como exemplo concreto e posicionar para o próximo ciclo de revisão de contratos. Uma vitória local bem documentada vira argumento global.
 
 ---
 
-## Slide 26 — Seção 06: Como a StormX implementa
+## Slide 27 — Convencer quem decide sem entender ad server
+
+> O decisor tem visão de negócio, não de tecnologia. Dois princípios para essa conversa. Primeiro: evite falar de tags, impressões ou CPM. Fale em: "hoje dependemos do número que o fornecedor nos dá — sem forma de auditar." Depois mostre o caso real: discrepância expressiva, R$ pagos por ads que nunca apareceram na tela. Risco financeiro é uma linguagem que qualquer diretor entende. Segundo: prepare um one-pager para ele usar internamente — (1) "Problema: pagamos por impressões que não são entregues" com o número do caso real; (2) "Solução: fonte única de dados independente do fornecedor." Ele não precisa saber o que é CM360 — precisa conseguir explicar o problema.
+
+---
+
+## Slide 28 — Seção 06: Como a StormX implementa
 
 > Do diagnóstico ao go-live em 30 dias.
 
 ---
 
-## Slide 27 — Timeline de implementação
+## Slide 29 — Timeline de implementação
 
 > Semanas 1 e 2: auditoria — diagnóstico de contas existentes, levantamento de Floodlights, mapeamento de integrações. Semana 3: implementação das tags CM360 em produção, validação com parceiro de verificação. Semana 4: treinamento da equipe interna, configuração de relatórios e dashboards. Go-live: primeira campanha rodando com CM360, suporte StormX nas primeiras semanas. Pré-requisitos: acesso ao Google Marketing Platform, contrato de licença CM360 e equipe técnica do anunciante ou agência parceira.
 
 ---
 
-## Slide 28 — Próximos passos
+## Slide 30 — Próximos passos
 
 > A pergunta que fica: qual é o custo de continuar sem CM360? Já vimos — dupla contagem, dados que ficam com a agência, X e Pinterest sem mensuração. O primeiro passo é uma auditoria do setup atual. Sem compromisso — mas com clareza de onde estão os riscos e o que muda com a migração. stormx.com.br.
