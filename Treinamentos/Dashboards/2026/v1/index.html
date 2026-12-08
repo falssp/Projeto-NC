@@ -511,8 +511,65 @@ REGEXP_EXTRACT(URL, "utm_medium=([^&]+)")</pre>
         <div class="wm">12</div>
       </div>
 
-      <!-- S13 · SEÇÃO POWER BI -->
+      <!-- S13 · SQL CROSS-TOOL -->
       <div class="slide" id="s13">
+        <div class="sl">
+          <h2>SQL nas ferramentas de dashboard — o mesmo conceito, contextos diferentes</h2>
+          <div class="two">
+            <div>
+              <div class="pre-label">Google Sheets · QUERY (SQL simplificado)</div>
+              <pre>=QUERY(DADOS!A:H,
+  "SELECT A, SUM(C), SUM(D)/SUM(C)*100
+   WHERE  F = 'Display'
+   GROUP  BY A
+   ORDER  BY SUM(C) DESC
+   LABEL  SUM(D)/SUM(C)*100 'CTR%'", 1)</pre>
+              <div class="pre-label" style="margin-top:10px">Looker Studio · BigQuery connector + SQL</div>
+              <pre>-- Campo calculado via BigQuery como fonte
+SELECT
+  campaign_name,
+  SUM(impressions)                   AS impressoes,
+  SAFE_DIVIDE(SUM(clicks),
+              SUM(impressions))      AS ctr,
+  SAFE_DIVIDE(SUM(cost_micros),
+              1e6)                   AS custo_brl
+FROM `projeto.dataset.campanha`
+WHERE DATE(date) >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
+GROUP BY 1
+ORDER BY custo_brl DESC</pre>
+            </div>
+            <div>
+              <div class="pre-label">Power BI · SQL nativo no DirectQuery</div>
+              <pre>-- Fonte: SQL Server / BigQuery / Redshift
+SELECT
+  campaign_name,
+  placement_name,
+  SUM(impressions)  AS impressoes,
+  SUM(clicks)       AS cliques,
+  SUM(cost)         AS custo
+FROM fato_campanha  f
+JOIN dim_placement  p ON f.placement_id = p.id
+WHERE month_key = FORMAT(GETDATE(),'yyyyMM')
+GROUP BY campaign_name, placement_name</pre>
+              <div class="pre-label" style="margin-top:10px">Tableau · Custom SQL</div>
+              <pre>-- Em "Connect to Data" → Custom SQL
+SELECT
+  campaign_name,
+  ad_format,
+  SUM(impressions) AS impressoes,
+  SUM(cost)        AS custo
+FROM campanha_fato
+WHERE ad_format IN ('Video','Display')
+GROUP BY 1, 2</pre>
+              <div class="callout info" style="margin-top:8px"><span>🔑</span><div class="callout-body"><strong>Regra de ouro:</strong> filtre e agregue no SQL antes de carregar. Quanto menos linhas chegar na ferramenta, mais rápido e estável o dashboard.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wm">13</div>
+      </div>
+
+      <!-- S14 · SEÇÃO POWER BI -->
+      <div class="slide" id="s14">
         <div class="s-section" style="position:absolute;inset:0">
           <div class="sec-num">03</div>
           <div class="sec-label" style="color:var(--orange)">Módulo 3</div>
@@ -521,8 +578,8 @@ REGEXP_EXTRACT(URL, "utm_medium=([^&]+)")</pre>
         </div>
       </div>
 
-      <!-- S14 · POWER BI LÓGICA -->
-      <div class="slide" id="s14">
+      <!-- S15 · POWER BI LÓGICA -->
+      <div class="slide" id="s15">
         <div class="sl">
           <h2>A lógica do Power BI — como os dados fluem</h2>
           <pre style="font-size:12px">Fonte (CSV/Excel/API)  →  Power Query (ETL)  →  Modelo de Dados (relações)  →  Relatório (visuais + DAX)</pre>
@@ -558,86 +615,90 @@ REGEXP_EXTRACT(URL, "utm_medium=([^&]+)")</pre>
             </div>
           </div>
         </div>
-        <div class="wm">14</div>
+        <div class="wm">15</div>
       </div>
 
-      <!-- S15 · DAX -->
-      <div class="slide" id="s15">
+      <!-- S16 · DAX -->
+      <div class="slide" id="s16">
         <div class="sl">
           <h2>DAX — Medidas para AdOps</h2>
           <div class="two">
             <div>
-              <div class="pre-label">Métricas base</div>
-              <pre>Impressões  = SUM(Fato[Impressoes])
-Cliques     = SUM(Fato[Cliques])
-Custo       = SUM(Fato[Custo])
-Conversoes  = SUM(Fato[Conversoes])
-
+              <div class="pre-label">Métricas base AdOps</div>
+              <pre>Impressoes = SUM(Fato[Impressoes])
+Cliques    = SUM(Fato[Cliques])
+Custo      = SUM(Fato[Custo])
 CTR  = DIVIDE([Cliques], [Impressoes], 0)
 CPM  = DIVIDE([Custo], [Impressoes], 0) * 1000
-CPC  = DIVIDE([Custo], [Cliques], 0)
-CPA  = DIVIDE([Custo], [Conversoes], 0)
-VTR  = DIVIDE(SUM(Fato[Views_Completas]),
+CPA  = DIVIDE([Custo], SUM(Fato[Conversoes]), 0)
+VTR  = DIVIDE(SUM(Fato[Views]),
               [Impressoes], 0)</pre>
               <div class="pre-label" style="margin-top:10px">Comparativo de período</div>
-              <pre>Imp_Mes_Anterior =
+              <pre>Imp_MesAnterior =
   CALCULATE([Impressoes],
     PREVIOUSMONTH(Calendario[Data]))
 
-Var_Impressoes% =
-  DIVIDE([Impressoes] - [Imp_Mes_Anterior],
-         [Imp_Mes_Anterior], 0)</pre>
+Var_Imp% =
+  DIVIDE([Impressoes] - [Imp_MesAnterior],
+         [Imp_MesAnterior], 0)
+
+Custo_MTD =
+  CALCULATE([Custo],
+    DATESMTD(Calendario[Data]))</pre>
             </div>
             <div>
-              <div class="pre-label">Classificações</div>
+              <div class="pre-label">Classificação de performance</div>
               <pre>Performance_CTR =
   SWITCH(TRUE(),
     [CTR] >= 0.005, "🟢 Acima benchmark",
     [CTR] >= 0.002, "🟡 Na média",
-    "🔴 Abaixo benchmark"
+                    "🔴 Abaixo"
   )
 
-Top_Campanha =
+Top5_Campanha =
   IF(RANKX(ALL(Dim_Camp[Nome]),
-     [Impressoes],,DESC) <= 5,
+     [Impressoes],,DESC) &lt;= 5,
      "Top 5", "Demais")</pre>
-              <div class="pre-label" style="margin-top:10px">Acumulado no mês</div>
-              <pre>Custo_MTD =
-  CALCULATE([Custo],
-    DATESMTD(Calendario[Data]))</pre>
-              <div class="callout info"><span>💻</span><div class="callout-body"><strong>Download:</strong> powerbi.microsoft.com/pt-br/desktop · gratuito · Windows. Mac: use VM ou Power BI Service online.</div></div>
+              <h3 class="o" style="margin-top:14px">Boas práticas DAX</h3>
+              <ul>
+                <li>Use <strong>DIVIDE()</strong> em vez de "/" — evita erro de divisão por zero</li>
+                <li>Sempre crie uma <strong>tabela Calendário</strong> com CALENDARAUTO()</li>
+                <li>Medidas ficam em tabela separada <code>_Medidas</code> — fácil de achar</li>
+                <li>Nomeie com padrão: <code>Custo_MTD</code>, <code>Var_CTR%</code></li>
+              </ul>
+              <div class="callout info" style="margin-top:8px"><span>💻</span><div class="callout-body"><strong>Download:</strong> powerbi.microsoft.com/pt-br/desktop · gratuito · Windows. Mac: use Power BI Service online.</div></div>
             </div>
-          </div>
-        </div>
-        <div class="wm">15</div>
-      </div>
-
-      <!-- S16 · TRILHA 6 SEMANAS -->
-      <div class="slide" id="s16">
-        <div class="sl">
-          <h2>Trilha Power BI — 6 semanas do zero ao relatório real</h2>
-          <table class="wk-tbl" style="margin-top:16px">
-            <thead><tr><th style="width:90px">Semana</th><th>Foco</th><th>Entregável da semana</th><th>Recurso gratuito</th></tr></thead>
-            <tbody>
-              <tr><td><span class="wk-lbl">Sem 1</span></td><td>Interface, importar CSV, primeiro gráfico</td><td>Relatório simples: linha + tabela + scorecard</td><td>Microsoft Learn: Get started with Power BI</td></tr>
-              <tr><td><span class="wk-lbl">Sem 2</span></td><td>Power Query — limpeza e transformação de dados</td><td>CSV de campanha limpo e categorizado via PQ</td><td>DataCamp: Data Preparation in Power BI</td></tr>
-              <tr><td><span class="wk-lbl">Sem 3</span></td><td>Modelo de dados + relacionamentos entre tabelas</td><td>Modelo Fato + Dimensão + Calendário conectados</td><td>Microsoft Learn: Model data in Power BI</td></tr>
-              <tr><td><span class="wk-lbl">Sem 4</span></td><td>DAX — medidas e cálculos para AdOps</td><td>Medidas: CTR, CPM, CPA, Var Mês Anterior</td><td>DataCamp: Introduction to DAX in Power BI</td></tr>
-              <tr><td><span class="wk-lbl">Sem 5</span></td><td>Visuais avançados + filtros + bookmarks</td><td>Dashboard com 3 páginas: Overview, Canal, Criativo</td><td>YouTube: Guy in a Cube — Power BI Tips</td></tr>
-              <tr><td><span class="wk-lbl">Sem 6</span></td><td>Relatório completo com dados reais de campanha</td><td>Relatório de campanha real pronto para apresentar</td><td>Seus dados do CM360/DV360 — prática livre</td></tr>
-            </tbody>
-          </table>
-          <div class="three" style="margin-top:16px;gap:16px">
-            <div class="callout info" style="margin:0"><span>💻</span><div class="callout-body"><strong>Download:</strong> powerbi.microsoft.com/pt-br/desktop · gratuito · Windows</div></div>
-            <div class="callout tip" style="margin:0"><span>⏱️</span><div class="callout-body"><strong>Ritmo:</strong> 1–2h por semana é suficiente. O projeto da Sem 6 é o seu portfólio.</div></div>
-            <div class="callout warn" style="margin:0"><span>🍎</span><div class="callout-body"><strong>Mac:</strong> use o Power BI Service (app.powerbi.com) no browser — gratuito com conta Microsoft.</div></div>
           </div>
         </div>
         <div class="wm">16</div>
       </div>
 
-      <!-- S17 · SEÇÃO TABLEAU -->
+      <!-- S17 · TRILHA 6 SEMANAS -->
       <div class="slide" id="s17">
+        <div class="sl">
+          <h2>Trilha Power BI — 6 semanas do zero ao relatório real</h2>
+          <table class="wk-tbl" style="margin-top:12px;font-size:13px">
+            <thead><tr><th style="width:80px">Semana</th><th>Foco</th><th>Entregável</th><th>Recurso gratuito</th></tr></thead>
+            <tbody>
+              <tr><td><span class="wk-lbl">Sem 1</span></td><td>Interface, importar CSV, primeiro gráfico</td><td>Linha + tabela + scorecard</td><td>MS Learn: Get started with Power BI</td></tr>
+              <tr><td><span class="wk-lbl">Sem 2</span></td><td>Power Query — limpeza e transformação</td><td>CSV de campanha limpo via PQ</td><td>DataCamp: Data Preparation in Power BI</td></tr>
+              <tr><td><span class="wk-lbl">Sem 3</span></td><td>Modelo de dados e relacionamentos</td><td>Fato + Dimensão + Calendário ligados</td><td>MS Learn: Model data in Power BI</td></tr>
+              <tr><td><span class="wk-lbl">Sem 4</span></td><td>DAX — medidas e cálculos para AdOps</td><td>CTR, CPM, CPA, Var Mês Anterior</td><td>DataCamp: Introduction to DAX</td></tr>
+              <tr><td><span class="wk-lbl">Sem 5</span></td><td>Visuais avançados + filtros + bookmarks</td><td>Dashboard 3 páginas: Overview / Canal / Criativo</td><td>YouTube: Guy in a Cube</td></tr>
+              <tr><td><span class="wk-lbl">Sem 6</span></td><td>Relatório completo com dados reais</td><td>Relatório de campanha real para apresentar</td><td>Seus dados CM360/DV360</td></tr>
+            </tbody>
+          </table>
+          <div class="three" style="margin-top:14px;gap:14px">
+            <div class="callout info" style="margin:0"><span>💻</span><div class="callout-body"><strong>Download:</strong> powerbi.microsoft.com/pt-br/desktop · gratuito · Windows</div></div>
+            <div class="callout tip" style="margin:0"><span>⏱️</span><div class="callout-body"><strong>Ritmo:</strong> 1–2h/semana é suficiente. A Sem 6 é o seu portfólio.</div></div>
+            <div class="callout warn" style="margin:0"><span>🍎</span><div class="callout-body"><strong>Mac:</strong> Power BI Service no browser (app.powerbi.com) — gratuito com conta Microsoft.</div></div>
+          </div>
+        </div>
+        <div class="wm">17</div>
+      </div>
+
+      <!-- S18 · SEÇÃO TABLEAU -->
+      <div class="slide" id="s18">
         <div class="s-section" style="position:absolute;inset:0">
           <div class="sec-num">04</div>
           <div class="sec-label" style="color:var(--purple)">Módulo 4</div>
@@ -646,72 +707,74 @@ Top_Campanha =
         </div>
       </div>
 
-      <!-- S18 · TABLEAU -->
-      <div class="slide" id="s18">
+      <!-- S19 · TABLEAU -->
+      <div class="slide" id="s19">
         <div class="sl">
           <h2>Tableau — Exploração visual de alto nível</h2>
-          <div class="callout warn"><span>⚠️</span><div class="callout-body"><strong>Tableau Public:</strong> tudo fica público na internet. Use apenas dados fictícios para aprender. Nunca dados de cliente.</div></div>
-          <div class="two" style="margin-top:12px">
+          <div class="callout warn" style="margin-bottom:12px"><span>⚠️</span><div class="callout-body"><strong>Tableau Public:</strong> dados ficam públicos. Use apenas dados fictícios para aprender — nunca dados de cliente.</div></div>
+          <div class="two">
             <div>
               <h3>Lógica de arraste</h3>
               <ul>
-                <li><strong>Linhas</strong> = dimensão = quebra os dados (campanha, formato, dia)</li>
-                <li><strong>Colunas</strong> = medida = valores (impressões, custo, CTR)</li>
-                <li><strong>Cor</strong> = dimensão adicional = diferencia séries</li>
-                <li><strong>Tamanho / Detalhe</strong> = enriquece sem criar novo visual</li>
+                <li><strong>Linhas</strong> = dimensão — quebra os dados (campanha, formato, dia)</li>
+                <li><strong>Colunas</strong> = medida — valores (impressões, custo, CTR)</li>
+                <li><strong>Cor / Tamanho</strong> = dimensão adicional sem novo visual</li>
                 <li>Mais intuitivo que Power BI para exploração rápida</li>
               </ul>
-              <h3 style="margin-top:14px">LOD Expressions</h3>
+              <h3 style="margin-top:12px">LOD Expressions</h3>
               <ul>
                 <li><strong>FIXED</strong> — agrega ignorando filtros de visualização</li>
-                <li><strong>INCLUDE</strong> — agrega em nível mais detalhado</li>
-                <li><strong>EXCLUDE</strong> — remove dimensão do contexto</li>
+                <li><strong>INCLUDE / EXCLUDE</strong> — ajusta granularidade do contexto</li>
               </ul>
-              <pre style="font-size:11px">{ FIXED [Campanha] : SUM([Custo]) }
--- Custo total por campanha, independente de outros filtros</pre>
+              <pre style="font-size:11.5px;margin-top:6px">{ FIXED [Campanha] : SUM([Custo]) }
+-- Custo total por campanha, sem depender de filtros</pre>
+              <div class="callout tip" style="margin-top:8px"><span>🎯</span><div class="callout-body"><strong>Accelerators:</strong> templates de marketing prontos. Busque "Marketing" na biblioteca de aceleradores do Tableau.</div></div>
             </div>
             <div>
               <h3 class="p">Quando recomendar</h3>
               <ul>
                 <li>Cliente com equipe de Analytics madura</li>
-                <li>Dados de múltiplos canais (TV + Digital + OOH + PDV)</li>
-                <li>Visualizações complexas: geo, Sankey, waterfall, bump chart</li>
+                <li>Dados multi-canal: TV + Digital + OOH + PDV</li>
+                <li>Visualizações complexas: geo, Sankey, waterfall</li>
                 <li>Portfolio pessoal — Tableau Public é o "GitHub dos dados"</li>
               </ul>
-              <h3 style="margin-top:14px">Quando NÃO recomendar</h3>
+              <h3 style="margin-top:12px">Quando NÃO usar</h3>
               <ul>
                 <li>Projeto cotidiano de AdOps — overkill</li>
-                <li>Cliente no ecossistema Google — use Looker</li>
-                <li>Cliente com Office 365 — use Power BI</li>
-                <li>Budget limitado — Cloud é caro (~R$250/usuário/mês)</li>
+                <li>Cliente no ecossistema Google → Looker Studio</li>
+                <li>Cliente com Office 365 → Power BI</li>
+                <li>Budget limitado — Cloud ~R$250/user/mês</li>
               </ul>
-              <div class="callout tip"><span>🎯</span><div class="callout-body"><strong>Tableau Accelerators:</strong> templates prontos de marketing digital. Busque "Marketing" na biblioteca de aceleradores.</div></div>
+              <div class="callout info" style="margin-top:8px"><span>🆓</span><div class="callout-body"><strong>Tableau Public:</strong> gratuito, sem limite de views. Ideal para aprender e montar portfólio com dados públicos.</div></div>
             </div>
-          </div>
-        </div>
-        <div class="wm">18</div>
-      </div>
-
-      <!-- S19 · QUANDO USAR -->
-      <div class="slide" id="s19">
-        <div class="sl">
-          <h2>Quando usar o quê — guia de decisão</h2>
-          <div class="when-grid">
-            <div class="when-row"><span class="when-sit">Relatório de campanha Google (GA4, CM360, DV360) para cliente</span><span class="when-tool wt-blue">Looker Studio</span></div>
-            <div class="when-row"><span class="when-sit">Dashboard interno com dados manuais, planilha de custo ou exportação</span><span class="when-tool wt-green">Google Sheets</span></div>
-            <div class="when-row"><span class="when-sit">Relatório corporativo com múltiplas fontes heterogêneas</span><span class="when-tool wt-orange">Power BI</span></div>
-            <div class="when-row"><span class="when-sit">Cliente usa Office 365 / Teams / SharePoint como stack principal</span><span class="when-tool wt-orange">Power BI</span></div>
-            <div class="when-row"><span class="when-sit">Row-level security — agência vê tudo, cliente vê só seus dados</span><span class="when-tool wt-blue">Looker Studio Pro</span></div>
-            <div class="when-row"><span class="when-sit">Volume alto de dado (milhões de linhas) + SQL direto no DB</span><span class="when-tool wt-orange">Power BI + BigQuery</span></div>
-            <div class="when-row"><span class="when-sit">Visualização complexa: geo, Sankey, waterfall, dados multi-canal</span><span class="when-tool wt-purple">Tableau</span></div>
-            <div class="when-row"><span class="when-sit">Portfolio pessoal e estudo — sem custo, dados fictícios</span><span class="when-tool wt-purple">Tableau Public</span></div>
           </div>
         </div>
         <div class="wm">19</div>
       </div>
 
-      <!-- S20 · ENCERRAMENTO -->
-      <div class="slide s-capa" id="s20">
+      <!-- S20 · QUANDO USAR -->
+      <div class="slide" id="s20">
+        <div class="sl">
+          <h2>Quando usar o quê — guia de decisão</h2>
+          <div class="when-grid" style="margin-top:10px;gap:8px">
+            <div class="when-row"><span class="when-sit">Relatório de campanha Google (GA4, CM360, DV360) para cliente</span><span class="when-tool wt-blue">Looker Studio</span></div>
+            <div class="when-row"><span class="when-sit">Dashboard interno com dados manuais ou exportação de planilha</span><span class="when-tool wt-green">Google Sheets</span></div>
+            <div class="when-row"><span class="when-sit">Cruzar duas fontes sem banco de dados (CM360 + GA4)</span><span class="when-tool wt-blue">Looker · Blend</span></div>
+            <div class="when-row"><span class="when-sit">Relatório corporativo multi-fonte (SQL + Excel + API)</span><span class="when-tool wt-orange">Power BI</span></div>
+            <div class="when-row"><span class="when-sit">Cliente usa Office 365 / Teams / SharePoint como stack principal</span><span class="when-tool wt-orange">Power BI</span></div>
+            <div class="when-row"><span class="when-sit">Row-level security — agência vê tudo, cliente vê só seus dados</span><span class="when-tool wt-blue">Looker Studio Pro</span></div>
+            <div class="when-row"><span class="when-sit">Volume alto (milhões de linhas) + SQL direto no banco</span><span class="when-tool wt-orange">Power BI + BigQuery</span></div>
+            <div class="when-row"><span class="when-sit">Visualização avançada: geo, Sankey, waterfall, dados multi-canal</span><span class="when-tool wt-purple">Tableau</span></div>
+            <div class="when-row"><span class="when-sit">Portfolio pessoal e aprendizado — sem custo, dados fictícios</span><span class="when-tool wt-purple">Tableau Public</span></div>
+            <div class="when-row"><span class="when-sit">SQL no Sheets sem banco de dados externo</span><span class="when-tool wt-green">Sheets · QUERY</span></div>
+          </div>
+          <div class="callout tip" style="margin-top:14px"><span>🧭</span><div class="callout-body"><strong>Regra de ouro para AdOps:</strong> Comece com Looker Studio (gratuito, integrado ao Google). Adicione Sheets para dados manuais. Power BI quando o cliente usa Microsoft. Tableau apenas para portfolio ou clientes com Analytics maduro.</div></div>
+        </div>
+        <div class="wm">20</div>
+      </div>
+
+      <!-- S21 · ENCERRAMENTO -->
+      <div class="slide s-capa" id="s21">
         <div class="sl-inner">
           <div class="kicker">Próximos passos</div>
           <div class="sl-h1" style="font-size:54px">Comece pelo<br>que você já usa</div>
@@ -733,8 +796,8 @@ Top_Campanha =
   <div id="navbar">
     <span class="nav-brand">Dashboards para AdOps · v1</span>
     <div class="nav-sep"></div>
-    <span id="counter">1 / 20</span>
-    <div id="progress-track"><div id="progress-fill" style="width:5%"></div></div>
+    <span id="counter">1 / 21</span>
+    <div id="progress-track"><div id="progress-fill" style="width:4.8%"></div></div>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)" disabled title="Anterior">
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,2 4,7 9,12"/></svg>
     </button>
@@ -748,7 +811,7 @@ Top_Campanha =
 </div>
 
 <script>
-const TOTAL = 20;
+const TOTAL = 21;
 let cur = 0;
 const slides = Array.from(document.querySelectorAll('.slide'));
 
