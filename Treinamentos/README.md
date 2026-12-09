@@ -26,6 +26,7 @@ Treinamentos/
 ├── UL_Agencia/                   ← Agência × StormX (V1, V2, V3)
 ├── UL_Operacao/                  ← Operação Unilever
 └── VAST_VPAID/                   ← VAST vs VPAID
+└── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
 ```
 
 ## Treinamentos disponíveis
@@ -38,6 +39,7 @@ Treinamentos/
 | Ad Server | v16 — atual | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/AdServer/2026/v16/) |
 | RM StormX ADP | Nov/2026 | Treinamento completo | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v4/RM_STORMX_ADP_Treinamento_Completo_v4.html) |
 | VAST vs VPAID | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/VAST_VPAID/index.html) |
+| Playbook tag rejeitada em DSP | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/index.html) |
 | Programático & Vídeo | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Programatico_Video/index.html) |
 | Brand Safety & Viewability | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Brand_Safety_Viewability/index.html) |
 | Flashtalking — Especificações | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Flashtalking_Especificacoes/index.html) |
@@ -69,6 +71,7 @@ Treinamentos/
 - [📁 UL_Agencia](UL_Agencia/README.md)
 - [📁 UL_Operacao](UL_Operacao/README.md)
 - [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
+- [📁 Playbook_Tag_DSP](Playbook_Tag_DSP/README.md) — Playbook · tag rejeitada em DSP
 
 ### Arquivos
 
