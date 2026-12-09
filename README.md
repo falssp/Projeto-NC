@@ -113,3 +113,32 @@ Não há pipeline de build — os arquivos HTML são servidos diretamente.
 ---
 
 *NC Tool © 2026 · Unilever BR × Grasp*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 .github](.github/)
+- [📁 Arquivos](Arquivos/README.md) — Arquivos · Unilever BR
+- [📁 dashboard](dashboard/README.md) — Dashboard · NC Tool Unilever BR
+- [📁 docs](docs/README.md) — Docs · NC Tool Unilever BR
+- [📁 F1-IDs-AdServer](F1-IDs-AdServer/README.md) — F1 — IDs AdServer · NC Tool Unilever BR
+- [📁 F2-Gerador](F2-Gerador/README.md) — F2 — Gerador NC · NC Tool Unilever BR
+- [📁 F3-Validador](F3-Validador/README.md) — NC Tool · F3 — Validator
+- [📁 F4-Acessorios](F4-Acessorios/README.md) — F4 — Acessórios · NC Tool Unilever BR
+- [📁 F5-Flashtalking](F5-Flashtalking/README.md) — F5 — FT Flashtalking Validator · NC Tool Unilever BR
+- [📁 ferramentas](ferramentas/README.md) — Ferramentas — NC Tool · Unilever BR
+- [📁 scripts](scripts/README.md)
+- [📁 SuperApp](SuperApp/README.md) — Super App · NC Tool Unilever BR
+- [📁 Treinamentos](Treinamentos/README.md) — Treinamentos | NC Tool — Unilever BR × Grasp
+- [📁 workers](workers/README.md) — Cloudflare Workers — nc-proxy
+
+### Arquivos
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [index.html](index.html)
+- [links.md](links.md)
+- [sync-adp-rm.bat](sync-adp-rm.bat)
+<!-- links:end -->

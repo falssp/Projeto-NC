@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-nomenclatura** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🏷️ Gerador de Nomenclatura em Lote
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/gerador-nomenclatura/
@@ -49,3 +53,14 @@ Exemplo: NIKE_AIRMAX_AWA_META_IMG_202411_v1
 - Sem backend — tudo processado no browser
 - Convenções salvas no `localStorage` do navegador
 - Funciona 100% offline após carregamento
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-nomenclatura/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **checklist-golive** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Checklist de Go-Live
 
 Checklist de Go-Live para campanhas digitais — verificação de tags ativas, criativos aprovados, pixels validados, budget configurado e segmentações conferidas antes do início.
@@ -15,3 +19,12 @@ Checklist · Operação
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-convention-tester** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Convention Tester
 
 Valida NCs contra regras de convenção customizáveis definidas posição por posição.
@@ -35,3 +39,14 @@ ferramentas/nc-convention-tester/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-convention-tester/)
+<!-- links:end -->

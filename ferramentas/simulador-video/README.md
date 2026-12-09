@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-video** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🎬 Simulador de Campanha de Vídeo
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/simulador-video/
@@ -34,3 +38,14 @@ Ferramenta de planejamento para campanhas de vídeo digital, com projeção de G
 4. Marque plataformas e distribua % do budget (deve somar 100%)
 5. Clique em **Simular Campanha**
 6. Navegue pelas 4 abas para análise completa
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/simulador-video/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Analisador de NC
 
 Analisa estrutura e composição de nomenclaturas de campanha. Decompõe cada segmento da NC, valida a hierarquia de campos e apresenta estatísticas de uso por segmento em um conjunto de NCs.
@@ -12,3 +16,14 @@ Analisa estrutura e composição de nomenclaturas de campanha. Decompõe cada se
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/analisador-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-nc/)
+<!-- links:end -->

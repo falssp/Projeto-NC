@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **governanca-ti** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Governança de TI — Hub de Ferramentas
 
 Hub de ferramentas de Governança de TI — centraliza referências de frameworks (COBIT, ITIL, ISO 27001, NIST, LGPD) e processos de TI corporativa.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

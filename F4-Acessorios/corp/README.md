@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [F4-Acessorios](../README.md) / **corp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F4 — Acessorios · Corp
 
 Suite de ferramentas HTML/GAS — ambiente Corp (Original).
@@ -62,3 +66,24 @@ Mapeamento validado diretamente no XLSX v4.8. `adpKey` = coluna "Placement Name"
 Gerador de IDs · ANS · Campaign Local · Dicionario de Influs ·
 Extrator de Influencer · Merge/Mapeador RM→ADP · Influencer Name Tool ·
 Extrator de Formulas · Comparador · Contador ADP · Removedor de Caracteres
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [appsscript.json](appsscript.json)
+- [Code.gs](Code.gs)
+- [DicionarioCondicional.gs](DicionarioCondicional.gs)
+- [ExportadorDicionario.gs](ExportadorDicionario.gs)
+- [F4_acessorios.html](F4_acessorios.html)
+- [Historico.gs](Historico.gs)
+- [index.html](index.html)
+- [InfluencerNameTool.gs](InfluencerNameTool.gs)
+- [Menu.gs](Menu.gs)
+- [NC_Tool_Dicionario_Dados_F4.md](NC_Tool_Dicionario_Dados_F4.md)
+- [NC_Tool_Documentacao_Tecnica_F4.md](NC_Tool_Documentacao_Tecnica_F4.md)
+- [NC_Tool_Manual_Usuario_F4.md](NC_Tool_Manual_Usuario_F4.md)
+- [ValidadorLinks.gs](ValidadorLinks.gs)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **itil-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # ITIL 4 — Referência
 
 Referência do framework ITIL 4 — práticas de gerenciamento de serviços de TI, cadeia de valor do serviço, processos de incidente, mudança e service desk.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

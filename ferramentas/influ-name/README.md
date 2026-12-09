@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **influ-name** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Influencer Name · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/influ-name/)**
@@ -81,3 +85,12 @@ Sem Cloud Run: apenas o handle é extraído da URL — nome e seguidores devem s
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Influencer Name"). A versão standalone aqui é idêntica em funcionalidade.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

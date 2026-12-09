@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **conversor-sep** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Conversor de Separador
 
 Converte separadores de nomenclaturas e planilhas entre diferentes padrões (ponto, vírgula, ponto-e-vírgula, pipe, underscore). Útil para adaptar exports de plataformas a formatos internos de nomenclatura.
@@ -12,3 +16,14 @@ Converte separadores de nomenclaturas e planilhas entre diferentes padrões (pon
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/conversor-sep/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/conversor-sep/)
+<!-- links:end -->

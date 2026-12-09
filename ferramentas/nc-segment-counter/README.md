@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-segment-counter** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Segment Counter
 
 Agrupa NCs pela quantidade de segmentos e exibe a distribuição em gráfico de donut SVG interativo.
@@ -24,3 +28,14 @@ ferramentas/nc-segment-counter/
 ## Stack
 
 Vanilla JS + CSS + SVG inline — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-counter/)
+<!-- links:end -->

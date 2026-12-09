@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-scorecard** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Scorecard
 
 Scorecard comparativo de múltiplas NCs — avalia e pontua com critérios customizáveis.
@@ -25,3 +29,14 @@ ferramentas/nc-scorecard/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/)
+<!-- links:end -->

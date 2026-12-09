@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **dashboard-cn** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dashboard Campaign Local (CN Code)
 
 Dashboard para visualizar e monitorar os dados da planilha **[UL] Inclusão Campaign Local**.
@@ -51,3 +55,15 @@ Uma entrada é considerada possível duplicata quando outra linha tem **exatamen
 - EXTRA (coluna D) — campo complementar
 
 A comparação usa: Data de Inclusão, Novo Campaign Local, DE/PARA Campaign Local, DE/PARA EXTRA, Brand Name, Responsável, Agência e Obs.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+- [WEBAPP_CN.gs](WEBAPP_CN.gs)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-cn/)
+<!-- links:end -->

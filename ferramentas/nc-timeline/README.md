@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-timeline** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Timeline
 
 Mapeia NCs em uma grade período × grupo, extraindo o segmento de data/fase e montando uma linha do tempo visual.
@@ -25,3 +29,14 @@ ferramentas/nc-timeline/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-timeline/)
+<!-- links:end -->

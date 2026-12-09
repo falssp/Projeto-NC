@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **grasp-naming** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Grasp Naming
 
 Referência interativa de estrutura de naming por plataforma — Unilever BR.
@@ -40,3 +44,15 @@ Meta, TikTok, Pinterest, Twitter, Twitter Amplify, Compra Direta, Flashtalking, 
 ## Fonte de dados
 
 Dados extraídos da planilha `[UL] Dicionário | Grasp 2026 - Atualizado` (Google Drive).
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [grasp-naming.html](grasp-naming.html)
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/grasp-naming/)
+<!-- links:end -->

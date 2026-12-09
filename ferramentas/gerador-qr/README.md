@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-qr** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de QR Code
 
 Gerador de QR Code para campanhas digitais — cria QR codes com URL de destino customizável, útil para campanhas OOH, impressos e ações de integração on/offline.
@@ -15,3 +19,12 @@ Gerador · Produtividade
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

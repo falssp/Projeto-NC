@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **char-cleaner** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Removedor de Caracteres · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/char-cleaner/)**
@@ -58,3 +62,12 @@ ferramentas/char-cleaner/
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Removedor de Caracteres"). A versão standalone aqui é idêntica em funcionalidade, porém executada fora do F4.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

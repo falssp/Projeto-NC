@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **decodificador-vast** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Decodificador VAST
 
 Decodifica e exibe a árvore de um VAST Tag — resolve wrappers aninhados, lista impressions trackers, click trackers e exibe o media file final.
@@ -15,3 +19,12 @@ Decodificador · Técnico
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

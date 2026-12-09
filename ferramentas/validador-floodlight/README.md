@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **validador-floodlight** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Validador de Floodlight
 
 Ferramenta standalone para validar tags Floodlight antes de elas irem ao ar. Zero dependências, roda 100% no browser.
@@ -70,3 +74,14 @@ Cole várias URLs (uma por linha) para validar em bulk. Cada linha mostra um sco
 - Google Fonts (Space Grotesk)
 - Score de 0–100 por tag
 - Modo batch para validação em volume
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/validador-floodlight/)
+<!-- links:end -->

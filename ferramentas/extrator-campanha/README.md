@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **extrator-campanha** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Extrator de Campaign Local · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/extrator-campanha/)**
@@ -91,3 +95,12 @@ Cada linha é gravada com os seguintes campos na planilha:
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Campaign Local"). A versão standalone aqui é idêntica em funcionalidade.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

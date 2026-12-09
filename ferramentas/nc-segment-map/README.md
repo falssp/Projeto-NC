@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-segment-map** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Segment Map
 
 Mapa visual de valores únicos por posição × grupo — grade interativa de quem usa o quê em cada slot da NC.
@@ -24,3 +28,14 @@ ferramentas/nc-segment-map/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-map/)
+<!-- links:end -->

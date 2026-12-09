@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-segment-normalizer** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Segment Normalizer
 
 Padroniza e limpa valores de segmento em lotes de NCs com pipeline de regras configurável.
@@ -35,3 +39,14 @@ ferramentas/nc-segment-normalizer/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-normalizer/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **auditor-vast** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Auditor de Tag VAST
 
 Valida e analisa tags VAST XML (versões 2.0–4.2) com score de qualidade e checklist completo.
@@ -12,3 +16,14 @@ Valida e analisa tags VAST XML (versões 2.0–4.2) com score de qualidade e che
 - Destaque de sintaxe XML no painel de visualização
 - Modo URL: instruções para obter o XML via DevTools
 - Exporta relatório de auditoria em texto
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/auditor-vast/)
+<!-- links:end -->

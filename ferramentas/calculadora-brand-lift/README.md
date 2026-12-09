@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-brand-lift** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora Brand Lift
 
 Estima o impacto de Brand Lift de uma campanha — aumento de awareness, recall e consideração — com base em exposição, frequência e categoria de produto.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

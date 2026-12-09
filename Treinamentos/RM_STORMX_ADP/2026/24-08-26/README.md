@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../README.md) / [Treinamentos](../../../README.md) / [RM_STORMX_ADP](../../README.md) / [2026](../README.md) / **24-08-26** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Treinamento RM StormX ADP — 24/08/26
 
 **Projeto:** RM StormX ADP — Unilever BR  
@@ -29,5 +33,17 @@
 
 ## Recursos relacionados
 
-- **Dicionário interativo de taxonomias:** [`docs/UL-taxonomias/`](../../../docs/UL-taxonomias/)
-- **NC Tool:** [`F2-Gerador/`](../../../F2-Gerador/) e [`F3-Validador/`](../../../F3-Validador/)
+- **Dicionário interativo de taxonomias:** [`ferramentas/ul-taxonomias/`](../../../../ferramentas/ul-taxonomias/)
+- **NC Tool:** [`F2-Gerador/`](../../../../F2-Gerador/) e [`F3-Validador/`](../../../../F3-Validador/)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [regras-taxonomia.html](regras-taxonomia.html)
+- [RM_STORMX_ADP_Treinamento.pptx](RM_STORMX_ADP_Treinamento.pptx)
+- [RM_STORMX_ADP_Treinamento_Completo.html](RM_STORMX_ADP_Treinamento_Completo.html)
+- [Roteiro_Apresentacao_RM_STORMX_ADP.docx](Roteiro_Apresentacao_RM_STORMX_ADP.docx)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [F5-Flashtalking](../README.md) / **corp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F5 — FT Flashtalking Validator · Corp
 
 Validador de specs de criativos para a plataforma Flashtalking — ambiente Corp (Original).
@@ -22,3 +26,18 @@ Validador de specs de criativos para a plataforma Flashtalking — ambiente Corp
 
 > ⚠️ Este ambiente NÃO sabe da existência do Pessoal.
 > GAS e GitHub Pages alimentam a mesma planilha via mesmo BACKEND_URL.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [appsscript.json](appsscript.json)
+- [Code.gs](Code.gs)
+- [F5_Flashtalking.html](F5_Flashtalking.html)
+- [index.html](index.html)
+- [NC_Tool_Dicionario_Dados_F5.md](NC_Tool_Dicionario_Dados_F5.md)
+- [NC_Tool_Documentacao_Tecnica_F5.md](NC_Tool_Documentacao_Tecnica_F5.md)
+- [NC_Tool_Manual_Usuario_F5.md](NC_Tool_Manual_Usuario_F5.md)
+<!-- links:end -->

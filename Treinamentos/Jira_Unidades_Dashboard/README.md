@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **Jira_Unidades_Dashboard** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Jira → Dashboard | Unidades Pai/Filho
 
 Documentação completa de como contabilizar unidades de tarefas filhas no pai (Jira) **sem duplicar** no total do dashboard (BigQuery/Sheets → Looker Studio).
@@ -28,3 +32,25 @@ Documentação completa de como contabilizar unidades de tarefas filhas no pai (
 ## Manutenção
 
 Editar os `.md` e rodar `python3 gerar_html.py` para regenerar os `.html`. Depois de qualquer mudança na regra, atualizar `exemplos/resultados_esperados.csv` e rodar os 4 scripts de `testes/`.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 exemplos](exemplos/README.md) — Exemplos · Jira → Dashboard
+- [📁 sql](sql/README.md) — SQL · Jira → Dashboard
+- [📁 testes](testes/README.md) — Testes · Jira → Dashboard
+
+### Arquivos
+
+- [gerar_html.py](gerar_html.py)
+- [guia-unidades.md](guia-unidades.md)
+- [index.html](index.html)
+- [JIRA_EXTRACAO_UNIDADES.gs](JIRA_EXTRACAO_UNIDADES.gs)
+- [Jira_Unidades_Dashboard.zip](Jira_Unidades_Dashboard.zip)
+- [passo-a-passo-jira-sheets.html](passo-a-passo-jira-sheets.html)
+- [passo-a-passo-jira-sheets.md](passo-a-passo-jira-sheets.md)
+- [ROLLUP_UNIDADES_PAI_FILHO.gs](ROLLUP_UNIDADES_PAI_FILHO.gs)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **timezone-converter** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Conversor de Timezone
 
 Conversor de timezone para operações de AdOps — converte horários de início e fim de campanhas entre fusos, essencial para equipes que operam com parceiros globais.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

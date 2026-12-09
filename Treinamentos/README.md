@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **Treinamentos** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Treinamentos | NC Tool — Unilever BR × Grasp
 
 Materiais de treinamento organizados por tema. Cada pasta contém o HTML interativo, o roteiro de apresentação e, quando disponível, o PPTX e DOCX de suporte.
@@ -83,3 +87,30 @@ Treinamentos/
 | Audience Type × Audience Party | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audience_Type_Party/index.html) |
 | CM360 × Flashtalking/Innovid | Nov/2026 | Guia + Deck boardroom | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/CM360XFT-IN/index.html) |
 | Dashboards para AdOps | Dez/2026 | Deck interno (só apresentar) | — |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 AdServer](AdServer/README.md) — Treinamentos · AdServer
+- [📁 Audience_Type_Party](Audience_Type_Party/README.md) — Audience Type × Audience Party | Guia de Referência
+- [📁 Brand_Safety_Viewability](Brand_Safety_Viewability/README.md) — Treinamentos · Brand Safety & Viewability
+- [📁 Camphouse](Camphouse/README.md) — Camphouse — Media Operations Platform
+- [📁 CM360xFTIN](CM360xFTIN/README.md) — Treinamento Interno · CM360 × Floodlight
+- [📁 Custo_Produtos_Pacote](Custo_Produtos_Pacote/README.md) — Custo de Produtos Vendidos em Pacote | ADP × BI
+- [📁 Dashboards](Dashboards/README.md) — Dashboards para AdOps
+- [📁 Flashtalking_Especificacoes](Flashtalking_Especificacoes/README.md) — Flashtalking — Especificações de Mídia · Treinamentos NC Tool
+- [📁 Influencer_Dicionario](Influencer_Dicionario/README.md) — Dicionário Influencer — Fórmulas e Cores por Rede
+- [📁 Jira_Unidades_Dashboard](Jira_Unidades_Dashboard/README.md) — Jira → Dashboard | Unidades Pai/Filho
+- [📁 Programatico_Video](Programatico_Video/README.md) — Treinamentos · Programático & Vídeo
+- [📁 RM_STORMX_ADP](RM_STORMX_ADP/README.md) — RM STORMX ADP | Treinamento
+- [📁 UL_Agencia](UL_Agencia/README.md)
+- [📁 UL_Operacao](UL_Operacao/README.md)
+- [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

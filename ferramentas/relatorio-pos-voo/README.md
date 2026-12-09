@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **relatorio-pos-voo** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # ✈️ Relatório Pós-Voo de Campanha
 
 **AdOps Suite — NC Tools**
@@ -42,3 +46,14 @@ Gerador de relatório pós-voo (post-flight report) com preview em tempo real. P
 
 ---
 *Parte do projeto [NC Tools — AdOps Suite](https://falssp.github.io/Projeto-NC/ferramentas/)*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-pos-voo/)
+<!-- links:end -->

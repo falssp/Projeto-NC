@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-plano-midia** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Plano de Mídia
 
 Gera um plano de mídia digital estruturado — define canais, formatos, CPMs estimados, impressões e distribuição de budget com exportação para planilha.
@@ -15,3 +19,12 @@ Gerador · Produtividade
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

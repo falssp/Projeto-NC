@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-pattern-finder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Pattern Finder
 
 Descobre padrões e estruturas recorrentes em listas de NCs.
@@ -25,3 +29,14 @@ ferramentas/nc-pattern-finder/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-pattern-finder/)
+<!-- links:end -->

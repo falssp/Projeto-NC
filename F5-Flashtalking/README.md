@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **F5-Flashtalking** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F5 — FT Flashtalking Validator · NC Tool Unilever BR
 
 Validador de specs de criativos para a plataforma Flashtalking.
@@ -48,3 +52,13 @@ F5-Flashtalking/
 > ⚠️ Os dois ambientes são **completamente independentes**.
 > GAS e GitHub Pages alimentam a mesma planilha via mesmo `BACKEND_URL`.
 > Nenhum ambiente sabe da existência do outro.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — F5 — FT Flashtalking Validator · Corp
+- [📁 pessoal](pessoal/README.md) — F5 — FT Flashtalking Validator · Pessoal
+<!-- links:end -->

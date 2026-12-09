@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **decodificador-url** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Decodificador de URL de Tracking
 
 Decodifica URLs de tracking de campanhas — extrai e exibe todos os parâmetros UTM, macros de ad server, redirect chains e valores encoded de forma legível.
@@ -15,3 +19,12 @@ Decodificador · Técnico
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

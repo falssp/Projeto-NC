@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **okr-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # OKR para AdOps — Referência
 
 Referência bilíngue (PT/EN) com 90+ termos de OKR aplicados a operações de mídia digital. Cobre framework, objetivos, key results, check-ins, papéis e integração com plataformas DV360 e CM360.
@@ -12,3 +16,14 @@ Referência bilíngue (PT/EN) com 90+ termos de OKR aplicados a operações de m
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/okr-ref/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/okr-ref/)
+<!-- links:end -->

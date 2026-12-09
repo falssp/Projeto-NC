@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-cpa-meta** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de CPA Meta
 
 Define o CPA meta de uma campanha com base em margem de produto, taxa de conversão esperada e ticket médio — útil para campanhas de performance e lower funnel.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-migration-planner** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Migration Planner
 
 Planeja migrações de Naming Convention com dois modos e gera pares find-replace automáticos.
@@ -31,3 +35,14 @@ ferramentas/nc-migration-planner/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-migration-planner/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-proposta-midia** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 📄 Gerador de Proposta de Mídia
 
 Cria propostas de mídia digital formatadas, prontas para apresentar ao cliente.
@@ -12,3 +16,14 @@ Cria propostas de mídia digital formatadas, prontas para apresentar ao cliente.
 - Validação do budget total vs soma das linhas
 - Preview ao vivo da proposta formatada
 - Exportação: Copiar texto ou Imprimir/PDF
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-proposta-midia/)
+<!-- links:end -->

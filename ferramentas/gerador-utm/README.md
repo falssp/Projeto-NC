@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-utm** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🔗 Gerador de UTM em Lote
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/gerador-utm/
@@ -33,3 +37,14 @@ Gera 4 URLs: meta/cpc, meta/display, google/cpc, google/display
 ## Dados e privacidade
 - Sem backend — tudo processado no browser
 - Funciona 100% offline após carregamento
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-utm/)
+<!-- links:end -->

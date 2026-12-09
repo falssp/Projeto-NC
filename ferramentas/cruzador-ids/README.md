@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **cruzador-ids** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🔗 Cruzador de IDs — ADP × RM
 
 > **StormX / Unilever BR** · NC Tool · Taxonomia
@@ -210,3 +214,14 @@ ferramentas/cruzador-ids/
 ---
 
 *Mantido pelo time de Taxonomia · StormX · Grasp*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/cruzador-ids/)
+<!-- links:end -->

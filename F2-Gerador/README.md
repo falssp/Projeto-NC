@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **F2-Gerador** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F2 — Gerador NC · NC Tool Unilever BR
 
 Gerador de Naming Conventions para 14 plataformas com cores oficiais de marca.
@@ -62,3 +66,14 @@ F2-Gerador/
 > ⚠️ Os dois ambientes são **completamente independentes**.
 > `Core.gs`: `SPREADSHEET_ID` diferente por ambiente.
 > `WebApp.gs`: responde com `env: "corp"` ou `env: "pes"`.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — F2 — Gerador NC · Corp
+- [📁 pessoal](pessoal/README.md) — F2 — Gerador NC · Pessoal
+- [📁 web](web/README.md) — F2 Naming Tool — Manual de Uso
+<!-- links:end -->

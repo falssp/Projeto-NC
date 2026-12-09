@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **dict-cross** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dict Cross
 
 Cruza dicionários de nomenclatura para verificar consistência entre diferentes fontes ou versões. Compara dois conjuntos de termos e identifica divergências, termos ausentes e mapeamentos conflitantes.
@@ -12,3 +16,14 @@ Cruza dicionários de nomenclatura para verificar consistência entre diferentes
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/dict-cross/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/dict-cross/)
+<!-- links:end -->

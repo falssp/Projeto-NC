@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../README.md) / [Treinamentos](../../README.md) / [UL_Agencia](../README.md) / **2026** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Treinamento Agência × Stormx × Innovid | Unilever 2026
 
 Apresentações interativas de treinamento operacional para o ecossistema Unilever BR — cobrindo RROI, taxonomia, RM, Jira, AD Media, AdServer Innovid e validação de dados.
@@ -46,3 +50,18 @@ UL_Agencia/2026/
 ---
 
 *All rights reserved to Stormx @2026 // Digital Forward*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 V1](V1/README.md) — Treinamento UL 2026 — V1 | Flashtalking
+- [📁 V2](V2/README.md) — Treinamento UL 2026 — V2 | Innovid
+- [📁 V3](V3/README.md) — Treinamento UL 2026 — V3 | RROI + Processos
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

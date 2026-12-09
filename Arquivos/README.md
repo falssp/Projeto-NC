@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **Arquivos** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Arquivos · Unilever BR
 
 Repositório de arquivos de mídia e referência para operações StormX × Unilever BR.
@@ -23,3 +27,22 @@ Arquivos/
 ## Nota
 
 `RM_STORMX_2026_v5.2.xlsx` (79 MB) excede o limite do GitHub — mantido apenas no OneDrive.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 ADP](ADP/README.md) — ADP · String Tool Merge
+- [📁 Geral](Geral/README.md) — Geral · Referências e Documentação
+- [📁 RM](RM/README.md) — RM · Requisição de Material
+- [📁 Taxonomia](Taxonomia/README.md) — Taxonomia · Regras StormX
+
+### Arquivos
+
+- [COMO-SUBIR.md](COMO-SUBIR.md)
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/)
+<!-- links:end -->

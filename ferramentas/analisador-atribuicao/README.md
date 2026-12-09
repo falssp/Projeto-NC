@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-atribuicao** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Atribuição Multi-Touch
 
 Analisa modelos de atribuição multi-touch (linear, posicional, time-decay, data-driven) e compara o crédito distribuído entre touchpoints de uma jornada de conversão.
@@ -15,3 +19,12 @@ Análise · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

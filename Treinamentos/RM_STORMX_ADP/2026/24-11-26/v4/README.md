@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../../README.md) / [Treinamentos](../../../../README.md) / [RM_STORMX_ADP](../../../README.md) / [2026](../../README.md) / [24-11-26](../README.md) / **v4** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # RM STORMX ADP | Nov/26 — v4
 
 Versão final da edição de novembro/2026. Apresentação image-based com índice clicável de regras de taxonomia.
@@ -16,3 +20,18 @@ Versão final da edição de novembro/2026. Apresentação image-based com índi
 - 14 sub-slides de taxonomia (22–35), acessados pelo índice clicável do slide 21
 - Slide 36: Recap Final
 - Slide 37: Encerramento
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 slides](slides/README.md)
+
+### Arquivos
+
+- [RM_STORMX_ADP_Treinamento_Completo.pptx](RM_STORMX_ADP_Treinamento_Completo.pptx)
+- [RM_STORMX_ADP_Treinamento_Completo_v4.html](RM_STORMX_ADP_Treinamento_Completo_v4.html)
+- [Roteiro_Apresentacao_RM_STORMX_ADP.md](Roteiro_Apresentacao_RM_STORMX_ADP.md)
+<!-- links:end -->

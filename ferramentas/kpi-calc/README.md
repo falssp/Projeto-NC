@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **kpi-calc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de KPIs
 
 Calculadora de KPIs de campanha — define metas, calcula índices de performance (delivery rate, viewability, CTR, CPA) e gera um scorecard resumido da campanha.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

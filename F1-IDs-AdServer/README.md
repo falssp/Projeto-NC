@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **F1-IDs-AdServer** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F1 — IDs AdServer · NC Tool Unilever BR
 
 Planilha de gestão de IDs únicos por campanha/plataforma.
@@ -48,3 +52,19 @@ F1-IDs-AdServer/
 
 > ⚠️ Os dois ambientes são **completamente independentes**.
 > Nenhum arquivo referencia IDs do outro ambiente.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — F1 — IDs AdServer · Corp
+- [📁 pessoal](pessoal/README.md) — F1 — IDs AdServer · Pessoal
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/F1-IDs-AdServer/)
+<!-- links:end -->

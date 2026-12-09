@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-alcance** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de Alcance e Cobertura
 
 Planejamento de reach & frequency com curvas de saturação e análise de frequência efetiva.
@@ -13,3 +17,14 @@ Planejamento de reach & frequency com curvas de saturação e análise de frequ�
 - Milestones de budget para 50%, 70% e 90% de cobertura
 - Recomendações automáticas por objetivo
 - Referência de frequência efetiva por objetivo (awareness, consideração, conversão, remarketing)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-alcance/)
+<!-- links:end -->

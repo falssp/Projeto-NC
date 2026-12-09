@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **relatorio-tag** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Relatório de Tag
 
 Cadastre as tags de uma campanha, defina status de cada uma e exporte um relatório HTML pronto para enviar ao cliente ou ao veículo.
@@ -39,3 +43,14 @@ Floodlight Counter, Floodlight Sales, Click Tracker CM360, VAST Tracking, gtag.j
 - HTML + CSS + JS vanilla — zero dependências
 - Dados em memória (sessão) — nada é enviado ao servidor
 - Print CSS para saída em PDF limpa
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-tag/)
+<!-- links:end -->

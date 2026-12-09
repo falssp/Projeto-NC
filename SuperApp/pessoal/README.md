@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [SuperApp](../README.md) / **pessoal** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Super App · Pessoal
 
 Hub central card-based consolidando acesso a F3, F4 e F5 — ambiente Pessoal (Backup).
@@ -31,3 +35,17 @@ Vive dentro da Capa da planilha Pessoal.
 3. Criar os arquivos listados acima
 4. Colar o conteudo de cada arquivo
 5. Publicar como Web App
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [Capa.gs](Capa.gs)
+- [Code.gs](Code.gs)
+- [index.html](index.html)
+- [NC_Tool_Dicionario_Dados_SuperApp.md](NC_Tool_Dicionario_Dados_SuperApp.md)
+- [NC_Tool_Documentacao_Tecnica_SuperApp.md](NC_Tool_Documentacao_Tecnica_SuperApp.md)
+- [NC_Tool_Manual_Usuario_SuperApp.md](NC_Tool_Manual_Usuario_SuperApp.md)
+<!-- links:end -->

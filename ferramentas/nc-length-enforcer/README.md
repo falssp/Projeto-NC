@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-length-enforcer** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Length Enforcer
 
 Visualiza o comprimento de cada NC e aplica limites de aviso e erro configuráveis.
@@ -24,3 +28,14 @@ ferramentas/nc-length-enforcer/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-length-enforcer/)
+<!-- links:end -->

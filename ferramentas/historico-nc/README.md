@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **historico-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Histórico NC — Snapshots de Nomenclatura
 
 Registra e armazena snapshots do histórico de nomenclaturas de campanha ao longo do tempo. Permite comparar versões anteriores de NCs, rastrear mudanças e recuperar padrões passados com facilidade.
@@ -12,3 +16,14 @@ Registra e armazena snapshots do histórico de nomenclaturas de campanha ao long
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/historico-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/historico-nc/)
+<!-- links:end -->

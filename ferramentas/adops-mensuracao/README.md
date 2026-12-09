@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **adops-mensuracao** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # AdOps Mensuração
 
 Ferramenta standalone de referência e construção de tags de mensuração digital. Roda 100% no browser, sem instalação, sem dependências externas.
@@ -64,3 +68,14 @@ Ferramenta standalone de referência e construção de tags de mensuração digi
 ## Atualização
 
 Substitua `index.html` por nova versão e faça push. O GitHub Pages atualiza em ~1 min.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/adops-mensuracao/)
+<!-- links:end -->

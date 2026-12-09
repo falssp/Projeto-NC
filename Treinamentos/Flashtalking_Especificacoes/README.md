@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **Flashtalking_Especificacoes** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Flashtalking — Especificações de Mídia · Treinamentos NC Tool
 
 Guia de referência técnica de especificações de criativos para a plataforma Flashtalking.
@@ -19,3 +23,13 @@ Formatos, dimensões, pesos e requisitos por tipo de peça.
 |---------|-----------|
 | `index.html` | Guia interativo de especificações (versão web) |
 | `flashtalking-especificacoes.md` | Fonte Markdown do guia |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [flashtalking-especificacoes.md](flashtalking-especificacoes.md)
+- [index.html](index.html)
+<!-- links:end -->

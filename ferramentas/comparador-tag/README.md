@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **comparador-tag** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Comparador de Tag
 
 Compara duas versões de uma tag ou URL e mostra exatamente o que mudou — parâmetros adicionados, removidos e alterados, com destaque por cor.
@@ -54,3 +58,14 @@ Use o botão **↕ Inverter A/B** para trocar os lados.
 - HTML + CSS + JS vanilla — zero dependências
 - Parsing de formato Floodlight (`;key=value;`) e query string (`?key=value&`)
 - Auto-compare ao digitar (delay de 600ms)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/comparador-tag/)
+<!-- links:end -->

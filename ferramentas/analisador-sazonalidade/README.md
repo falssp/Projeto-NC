@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-sazonalidade** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Sazonalidade
 
 Exibe padrões históricos de sazonalidade por categoria de produto/mercado, ajudando a calibrar CPMs, volumes e períodos de investimento ao longo do ano.
@@ -15,3 +19,12 @@ Análise · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

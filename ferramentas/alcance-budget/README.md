@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **alcance-budget** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de Alcance e Budget
 
 Calculadora que estima alcance potencial e distribuição de budget entre canais e formatos de mídia digital, com base em CPM médio e impressões planejadas.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

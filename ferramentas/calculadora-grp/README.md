@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-grp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de GRP/TRP
 
 Calcula GRP (Gross Rating Point) e TRP (Target Rating Point) para campanhas digitais — converte alcance e frequência em GRP e permite comparação com TV.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **consolidador-multiplataforma** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Consolidador Multi-Plataforma
 
 Unifica dados de até 5 plataformas de mídia em uma visão consolidada para relatórios de campanha.
@@ -16,3 +20,14 @@ Unifica dados de até 5 plataformas de mídia em uma visão consolidada para rel
 - Análise de mix com insights automáticos
 - Tabela formatada pronta para copiar em relatório (Sheets/Word)
 - Export: Copiar tabela (TSV), copiar insights, baixar CSV
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/consolidador-multiplataforma/)
+<!-- links:end -->

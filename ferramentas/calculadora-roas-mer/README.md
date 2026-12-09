@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-roas-mer** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de ROAS e MER
 
 Calcula ROAS (atribuição direta) e MER (Marketing Efficiency Ratio, visão holística) — diferencia o retorno atribuível de mídia do retorno total da operação.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

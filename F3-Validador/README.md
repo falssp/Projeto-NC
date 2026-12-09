@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **F3-Validador** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Tool · F3 — Validator
 
 > **Projeto:** NC Tool | Unilever BR × Grasp  
@@ -206,3 +210,20 @@ Campos de ticket no Modo Ticket fazem busca automática via API REST:
 - `ANYONE_ANONYMOUS` no `appsscript.json` é obrigatório para CORS funcionar no GitHub Pages
 - A aba `Exceções` deve ter nome com acento — `_getExcecoesSheet()` renomeia automaticamente
 - Frontend usa `fetch()` com `Content-Type: text/plain` no POST para evitar preflight CORS
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — F3 — Validator · Corp
+- [📁 pessoal](pessoal/README.md) — F3 — Validator · Pessoal
+
+### Arquivos
+
+- [F3 Validator - Backup OFF.html](F3%20Validator%20-%20Backup%20OFF.html)
+- [F3 Validator - Original OFF.html](F3%20Validator%20-%20Original%20OFF.html)
+- [F3validator-v2.html](F3validator-v2.html)
+- [NCTool_PrintProva_UL-4614_Completo.pdf](NCTool_PrintProva_UL-4614_Completo.pdf)
+<!-- links:end -->

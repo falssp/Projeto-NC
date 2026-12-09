@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **mapeador-pixels** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Mapeador de Pixels
 
 Mapeia pixels de conversão ativos em campanhas — identifica quais páginas têm pixels implementados, valida disparo e cruza com o plano de Floodlight.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-alcance-cobertura** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de Alcance e Cobertura
 
 Calcula alcance e cobertura de campanhas digitais com base em impressões, frequência média e universo de público-alvo definido.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

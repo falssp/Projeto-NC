@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-ltv-cac** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de LTV e CAC
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/calculadora-ltv-cac/
@@ -38,3 +42,14 @@ Preencha o Tab 1 com dados reais de ticket médio, frequência, retenção e mar
 - Layout full-width responsivo
 - Fonte: Space Grotesk (Google Fonts)
 - Moeda: R$ BRL (formato 1.000,00)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-ltv-cac/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **bulk-trafficking** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Editor de Trafficking em Lote
 
 Gerador de assets CM360 em 5 etapas — ad names, trafficking sheet, Floodlight tags e lista de placements.
@@ -11,3 +15,14 @@ Gerador de assets CM360 em 5 etapas — ad names, trafficking sheet, Floodlight 
 - Step 4: Configuração Floodlight + u-variables
 - Step 5: Gera ad names, trafficking sheet, tag Floodlight, lista de placements — tudo copiável + CSV
 - LocalStorage: salva rascunho automaticamente
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/bulk-trafficking/)
+<!-- links:end -->

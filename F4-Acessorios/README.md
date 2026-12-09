@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **F4-Acessorios** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F4 — Acessórios · NC Tool Unilever BR
 
 Suite de ferramentas de apoio ao processo de naming conventions.
@@ -89,3 +93,17 @@ Token via `?token=NC_TOKEN` — obrigatório só se vier errado.
 
 Trigger instalado: `setupKeepAliveTrigger()` — roda a cada 30 minutos.
 Mantém o script aquecido para evitar timeout na primeira chamada.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — F4 — Acessorios · Corp
+- [📁 pessoal](pessoal/README.md) — F4 — Acessorios · Pessoal
+
+### Arquivos
+
+- [F4_acessorios.html](F4_acessorios.html)
+<!-- links:end -->

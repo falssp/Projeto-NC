@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-glossary** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Glossary
 
 Dicionário visual de termos NC organizado por segmentos.
@@ -25,3 +29,14 @@ ferramentas/nc-glossary/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-glossary/)
+<!-- links:end -->

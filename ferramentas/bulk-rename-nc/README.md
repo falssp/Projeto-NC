@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **bulk-rename-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Renomeador NC em Massa
 
 Renomeia nomenclaturas de campanha em lote aplicando regras de padronização. Processa listas de NCs, corrige segmentos fora do padrão e gera o output renomeado de forma consistente.
@@ -12,3 +16,14 @@ Renomeia nomenclaturas de campanha em lote aplicando regras de padronização. P
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/bulk-rename-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/bulk-rename-nc/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **Camphouse** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Camphouse — Media Operations Platform
 
 Guia de referência sobre o Camphouse: o que é, como funciona a taxonomia e onde se encaixa no fluxo UL/StormX.
@@ -24,3 +28,12 @@ Guia de referência sobre o Camphouse: o que é, como funciona a taxonomia e ond
 
 ---
 *StormX Data & Tech · out/2026*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

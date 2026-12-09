@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **naming-audit** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Naming Audit
 
 Audita listas de nomenclaturas de campanha contra regras de convenção definidas. Identifica inconsistências, segmentos inválidos e desvios do padrão NC Tool com relatório detalhado por item.
@@ -12,3 +16,14 @@ Audita listas de nomenclaturas de campanha contra regras de convenção definida
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/naming-audit/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/naming-audit/)
+<!-- links:end -->

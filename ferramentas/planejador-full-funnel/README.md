@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **planejador-full-funnel** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🎯 Planejador de Campanha Full-Funnel
 
 Ferramenta estratégica para planejar campanhas distribuindo budget por etapa do funil e projetando KPIs com benchmarks de mercado BR.
@@ -28,3 +32,14 @@ E-commerce · Serviços B2C · B2B · Aplicativo · Financeiro · Educação · 
 ## Canais suportados
 
 YouTube · DV360 Display · Meta Ads (Alcance/Vídeo/Tráfego/Conversões/Remarketing) · Google Display · Google Search · LinkedIn · Programático Open
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/planejador-full-funnel/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **conversor-fusos** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Conversor de Fusos
 
 Conversor de fusos horários para operações de AdOps — útil para alinhar horários de início/fim de campanhas entre Brasil (BRT), EST, GMT e outros fusos de parceiros globais.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **cloud-gov-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Governança Cloud — Referência
 
 Referência de Governança Cloud — frameworks AWS Well-Architected, Azure CAF e GCP Landing Zones aplicados à gestão de custos, segurança e conformidade em nuvem.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

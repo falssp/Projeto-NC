@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **validador-consent** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Validador de Consent String (TCF)
 
 Valida Consent Strings do TCF (Transparency & Consent Framework) v2 — decodifica o string, exibe consentimentos por finalidade e verifica conformidade com LGPD/GDPR.
@@ -15,3 +19,12 @@ Validador · Técnico
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

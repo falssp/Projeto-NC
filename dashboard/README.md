@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **dashboard** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dashboard · NC Tool Unilever BR
 
 Dashboard centralizado de monitoramento das ferramentas NC Tool.
@@ -33,3 +37,19 @@ Exibe status em tempo real de F1, F2, F3, F4 e F5 — Corp e Pessoal.
 | F4 Pessoal | `?action=ping` |
 | F5 Corp | GAS Web App |
 | F5 Pessoal | GAS Web App |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — Dashboard NC Tool · Corporativo
+- [📁 pessoal](pessoal/README.md) — Dashboard NC Tool · Pessoal
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/dashboard/)
+<!-- links:end -->

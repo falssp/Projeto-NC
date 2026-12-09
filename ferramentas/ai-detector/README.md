@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **ai-detector** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # AI Detector · NC Tools
 
 Ferramenta standalone de detecção de conteúdo gerado por IA — vídeo, imagem, áudio e texto.
@@ -58,3 +62,12 @@ ai-detector/
 ```
 
 Arquivo único, sem dependências externas além das fontes Google Fonts. Roda offline após o primeiro carregamento (exceto chamadas às APIs).
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

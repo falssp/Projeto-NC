@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **tag-generator** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Tag Tracker
 
 Gerador de tags de rastreamento para campanhas digitais — cria snippets de JavaScript/HTML para impression trackers, click trackers e pixels de conversão.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

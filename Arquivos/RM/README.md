@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Arquivos](../README.md) / **RM** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # RM · Requisição de Material
 
 Planilha RM StormX — geração automática de nomenclaturas para campanhas Unilever BR.
@@ -25,3 +29,22 @@ RM/
 1. Faça upload do novo `.xlsx` na pasta do ano correspondente (ex: `RM/2026/`)
 2. O GitHub Actions detecta o push e atualiza `latest.json` automaticamente
 3. O botão de download na página e no Manual já refletem a nova versão
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 2025](2025/README.md) — RM 2025
+- [📁 2026](2026/README.md) — RM 2026
+- [📁 Manual](Manual/README.md) — Manual RM 2026 · Unilever BR
+
+### Arquivos
+
+- [index.html](index.html)
+- [latest.json](latest.json)
+- [years.json](years.json)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/RM/)
+<!-- links:end -->

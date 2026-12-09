@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **influencer-formulas** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Fórmulas — Influencer Dicionário · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/influencer-formulas/)**
@@ -37,3 +41,12 @@ ferramentas/influencer-formulas/
 ## Redes originais (Out/2026)
 
 TikTok · Instagram · Facebook · YouTube · X/Twitter · Pinterest · LinkedIn · Snapchat · Twitch · Kwai
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-incrementalidade** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de Incrementalidade
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/calculadora-incrementalidade/
@@ -28,3 +32,14 @@ Responde a pergunta: *quanto das conversões são realmente causadas pelos anún
 
 ## Stack
 HTML/CSS/JS puro — zero dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-incrementalidade/)
+<!-- links:end -->

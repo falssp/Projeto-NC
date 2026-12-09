@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **decodificador-vast-url** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Decodificador de VAST URL
 
 Decodifica URLs presentes em VAST Tags — expande parâmetros encodados, macros de verificação e tokens de rastreamento para facilitar o debug de tags de vídeo.
@@ -15,3 +19,12 @@ Decodificador · Técnico
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

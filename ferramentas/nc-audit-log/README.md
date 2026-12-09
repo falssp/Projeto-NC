@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-audit-log** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Audit Log
 
 Timeline de ciclo de vida de NCs — registra criação, modificações, deprecações e revisões.
@@ -27,3 +31,14 @@ ferramentas/nc-audit-log/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-audit-log/)
+<!-- links:end -->

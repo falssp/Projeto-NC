@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **brand-safety-checklist** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Brand Safety Checklist
 
 Checklist completo de brand safety para campanhas digitais.
@@ -16,3 +20,12 @@ Verifica todas as configurações de brand safety em campanhas digitais: targeti
 - Exportação de relatório
 
 *NC Tool — AdOps Suite*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

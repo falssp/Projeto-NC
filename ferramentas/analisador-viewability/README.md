@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-viewability** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Analisador de Viewability
 
 Analisa dados de viewability de campanhas — taxa por formato e plataforma, comparação com benchmark de mercado (MRC/IAB) e recomendações de otimização.
@@ -15,3 +19,12 @@ Análise · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../../README.md) / [Treinamentos](../../../../README.md) / [UL_Agencia](../../../README.md) / [2026](../../README.md) / [V3](../README.md) / **v2** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # V3 · v2
 
 **Slides:** 51  
@@ -28,3 +32,17 @@ Versão corrigida diretamente no PowerPoint pelo autor. Resolve os problemas de 
 ---
 
 *All rights reserved to Stormx @2026 // Digital Forward*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 slides](slides/README.md) — Slides — UL Agência 2026 · V3 · V2
+
+### Arquivos
+
+- [index.html](index.html)
+- [TreinamentoTaxonomia_RROI_TP1_v2.pptx](TreinamentoTaxonomia_RROI_TP1_v2.pptx)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [F1-IDs-AdServer](../README.md) / **corp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F1 — IDs AdServer · Corp
 
 Planilha de gestão de IDs únicos por campanha/plataforma — ambiente Corp (Original).
@@ -44,3 +48,33 @@ Planilha de gestão de IDs únicos por campanha/plataforma — ambiente Corp (Or
 4. Colar o conteúdo de cada arquivo
 5. Rodar `configurarTriggers()` uma vez
 6. Rodar `cargaInicial()` para popular a equipe
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+<details>
+<summary>Ver os 17 arquivos</summary>
+
+- [AbasUsuarios.gs](AbasUsuarios.gs)
+- [AlertasDuplicata.gs](AlertasDuplicata.gs)
+- [appsscript.json](appsscript.json)
+- [Config.gs](Config.gs)
+- [DashboardOperador.gs](DashboardOperador.gs)
+- [ExportadorPDF.gs](ExportadorPDF.gs)
+- [Geral.gs](Geral.gs)
+- [GeralSync.gs](GeralSync.gs)
+- [index.html](index.html)
+- [Main.gs](Main.gs)
+- [Painel.gs](Painel.gs)
+- [Plataformas.gs](Plataformas.gs)
+- [ReprocessadorIDs.gs](ReprocessadorIDs.gs)
+- [Seguranca.gs](Seguranca.gs)
+- [Setup.gs](Setup.gs)
+- [Usuarios.gs](Usuarios.gs)
+- [WebApp.gs](WebApp.gs)
+
+</details>
+<!-- links:end -->

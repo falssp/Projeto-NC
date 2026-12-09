@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **Custo_Produtos_Pacote** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Custo de Produtos Vendidos em Pacote | ADP × BI
 
 Treinamento sobre como tratar custo e taxonomia de produtos vendidos em pacote (Masthead CPH, TikTok Branded Mission, Branded Buzz) sem criar exceções no ADP.
@@ -38,3 +42,16 @@ Data: Out/2026
 ## Se o ADP for recriado do zero
 
 Ver o anexo no [roteiro](roteiro.html). Resumo: o motor e a `Config_Produtos` já nascem no arquivo novo (`.xlsm`), mas é preciso garantir strings idênticas às atuais (campanhas em veiculação e joins do BI), remapear as letras de coluna da config (ideal: referenciar por nome de cabeçalho), migrar validações e abas de apoio, e rodar os dois ADPs em paralelo antes do corte. O VBA não roda no Excel Online.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [Config_Produtos.tsv](Config_Produtos.tsv)
+- [index.html](index.html)
+- [MotorTaxonomiaGenerico.bas](MotorTaxonomiaGenerico.bas)
+- [roteiro.html](roteiro.html)
+- [roteiro.md](roteiro.md)
+<!-- links:end -->

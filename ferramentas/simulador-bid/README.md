@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-bid** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Simulador de Bid
 
 Simula o impacto de ajustes de bid (lance) em campanhas programáticas — projeta como variações de CPM afetam impressões ganhas, alcance e custo total.
@@ -15,3 +19,12 @@ Simulador · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

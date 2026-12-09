@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **monitor-viewability** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Viewability
 
 Monitora viewability de campanhas em tempo real — consolida dados de IAS/DV/MOAT, exibe taxa por placement e alerta para posicionamentos abaixo do benchmark.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

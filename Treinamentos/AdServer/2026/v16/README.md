@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../README.md) / [Treinamentos](../../../README.md) / [AdServer](../../README.md) / [2026](../README.md) / **v16** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # AdServer v16 — Apresentação Interativa
 
 > [Projeto-NC](https://github.com/falssp/Projeto-NC) › [Treinamentos](https://github.com/falssp/Projeto-NC/tree/main/Treinamentos) › [AdServer](https://github.com/falssp/Projeto-NC/tree/main/Treinamentos/AdServer) › [2026](https://github.com/falssp/Projeto-NC/tree/main/Treinamentos/AdServer/2026) › **v16**
@@ -34,3 +38,16 @@ v16/
 ## Fonte
 
 Exportado de [`StormX_-_AdServer_v16.pptx`](https://github.com/falssp/Projeto-NC/tree/main/Treinamentos/AdServer/StormX_-_AdServer_v16.pptx) · 25 slides · 2026
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 slides](slides/README.md)
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

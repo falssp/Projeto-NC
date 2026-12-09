@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **taxonomy-builder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Taxonomy Builder
 
 Builder de taxonomia para campanhas digitais — constrói hierarquias de categorização de campanha, criativo e público-alvo usadas em relatórios e nomenclaturas.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

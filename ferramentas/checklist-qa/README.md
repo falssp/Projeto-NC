@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **checklist-qa** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # QA Checklist
 
 QA Checklist de campanhas digitais — verificação de qualidade de trafficking, coerência entre plano de mídia e setup no ad server, e validação de relatórios de entrega.
@@ -15,3 +19,12 @@ Checklist · Operação
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

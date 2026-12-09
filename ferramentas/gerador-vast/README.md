@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-vast** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de VAST Tag
 
 Gera XML VAST 2.0/3.0 completo com tracking de Floodlight (CM360) para todos os eventos de vídeo, pronto para colar no ad server.
@@ -52,3 +56,14 @@ dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=;gdpr_consent
 - Google Fonts (Space Grotesk + JetBrains Mono)
 - Geração em tempo real ao digitar
 - Suporte a VAST 2.0 e 3.0
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-vast/)
+<!-- links:end -->

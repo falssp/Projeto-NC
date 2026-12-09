@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **floodlight-plan** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Floodlight Plan
 
 Gerador de Floodlight Plan para CM360 — cria o mapa de tags Floodlight com Activity Groups, parâmetros de conversão, janelas de atribuição e owners por anunciante.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

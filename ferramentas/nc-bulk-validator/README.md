@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-bulk-validator** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Bulk Validator
 
 Valida centenas de NCs de uma vez com score e grade por NC.
@@ -27,3 +31,14 @@ ferramentas/nc-bulk-validator/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-bulk-validator/)
+<!-- links:end -->

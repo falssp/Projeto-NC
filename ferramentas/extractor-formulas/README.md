@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **extractor-formulas** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Extractor de Fórmulas · Planilhas
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/extractor-formulas/)**
@@ -58,3 +62,12 @@ O arquivo carregado **não é enviado a nenhum servidor**.
 - [SheetJS `xlsx.full.min.js`](https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js) via CDN (cdnjs)
 - [DM Sans + DM Mono](https://fonts.google.com/) via Google Fonts
 - GitHub Pages (hospedagem)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

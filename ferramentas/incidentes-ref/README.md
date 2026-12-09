@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **incidentes-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Resposta a Incidentes — Referência
 
 Referência de Resposta a Incidentes de TI — processo de triagem, escalada, contenção e pós-mortem seguindo boas práticas ITIL e frameworks de segurança.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

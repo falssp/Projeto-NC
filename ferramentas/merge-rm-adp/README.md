@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **merge-rm-adp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Merge RM→ADP · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/merge-rm-adp/)**
@@ -73,3 +77,13 @@ ferramentas/merge-rm-adp/
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Merge RM→ADP"). A versão standalone aqui é idêntica em funcionalidade.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+- [mapeamento_RM_ADP_v2.xlsx](mapeamento_RM_ADP_v2.xlsx)
+<!-- links:end -->

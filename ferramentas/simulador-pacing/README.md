@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-pacing** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 📈 Simulador de Pacing
 
 Monitora o ritmo de entrega de campanhas e projeta o gasto até o fim do período.
@@ -14,3 +18,14 @@ Monitora o ritmo de entrega de campanhas e projeta o gasto até o fim do períod
 - Tabela de 3 cenários: manter ritmo, ajustar, acelerar máximo
 - Histórico dos últimos 5 checks (localStorage)
 - Datas auto-calculam dias decorridos e duração total
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/simulador-pacing/)
+<!-- links:end -->

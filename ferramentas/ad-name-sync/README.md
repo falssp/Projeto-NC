@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **ad-name-sync** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Ad Name Sync · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/ad-name-sync/)**
@@ -80,3 +84,12 @@ O valor padrão aponta para o ambiente **corp**. Para outros ambientes, substitu
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Ad Name Sync"). A versão standalone aqui é idêntica em funcionalidade.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

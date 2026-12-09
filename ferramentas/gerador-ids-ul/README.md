@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-ids-ul** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de IDs UL · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/gerador-ids-ul/)**
@@ -96,3 +100,12 @@ Cole uma lista de plataformas em texto livre (ex.: saída de planejamento) e a f
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Gerador de IDs"). A versão standalone aqui é idêntica em funcionalidade.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

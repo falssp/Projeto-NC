@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **rastreador-orcamento** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Rastreador de Orçamento
 
 Rastreia o orçamento de campanhas ao longo do tempo — compara planejado vs. realizado, identifica desvios de budget e projeta o gasto até o fim do período.
@@ -15,3 +19,12 @@ Rastreador · Operação
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

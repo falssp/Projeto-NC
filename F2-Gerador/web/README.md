@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [F2-Gerador](../README.md) / **web** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F2 Naming Tool — Manual de Uso
 
 Ferramenta web para geração de nomes padronizados de campanhas, ad groups e anúncios em múltiplas plataformas de mídia.
@@ -156,3 +160,19 @@ web/
 - **Hosting**: Cloudflare Pages — `nc-tool-f2.pages.dev`
 - **Auto-deploy**: push para branch `main` → deploy automático em ~1 min
 - **Repositório**: `github.com/falssp/Projeto-NC` — pasta `F2-Gerador/web/`
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 config](config/README.md) — Config · F2 Gerador Web
+- [📁 js](js/README.md) — JS · F2 Gerador Web
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/F2-Gerador/web/)
+<!-- links:end -->

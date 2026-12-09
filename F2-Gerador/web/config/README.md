@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../README.md) / [F2-Gerador](../../README.md) / [web](../README.md) / **config** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Config · F2 Gerador Web
 
 Arquivos de configuração JSON por plataforma para o frontend do gerador.
@@ -28,3 +32,35 @@ Arquivos de configuração JSON por plataforma para o frontend do gerador.
 | `pinterest.json` | Pinterest |
 | `tiktok.json` | TikTok |
 | `twitter.json` | Twitter / X |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+<details>
+<summary>Ver os 19 arquivos</summary>
+
+- [amazon-dsp.json](amazon-dsp.json)
+- [compra-direta.json](compra-direta.json)
+- [dv360-prog.json](dv360-prog.json)
+- [dv360-td.json](dv360-td.json)
+- [dv360-yt-auction.json](dv360-yt-auction.json)
+- [dv360-yt-reserva.json](dv360-yt-reserva.json)
+- [env.corp.json](env.corp.json)
+- [env.pes.json](env.pes.json)
+- [flashtalking.json](flashtalking.json)
+- [google-others.json](google-others.json)
+- [google-pmax.json](google-pmax.json)
+- [google-search.json](google-search.json)
+- [google-video.json](google-video.json)
+- [lists.json](lists.json)
+- [meta.json](meta.json)
+- [pinterest.json](pinterest.json)
+- [tiktok.json](tiktok.json)
+- [twitter-amplify.json](twitter-amplify.json)
+- [twitter.json](twitter.json)
+
+</details>
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **ul-taxonomias** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dicionário de Taxonomias UL
 
 Dicionário interativo de taxonomias Galileo e Freetext — Unilever BR.  
@@ -68,3 +72,17 @@ Consulta todos os parâmetros de naming (Galileo e Freetext) com siglas, descri�
 
 ### Forçar atualização manual
 Planilha → Extensões → Apps Script → `atualizarTaxonomias` → Executar
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [atualizar-taxonomias-pessoal.gs](atualizar-taxonomias-pessoal.gs)
+- [atualizar-taxonomias.gs](atualizar-taxonomias.gs)
+- [index.html](index.html)
+- [taxonomias-ul.html](taxonomias-ul.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/)
+<!-- links:end -->

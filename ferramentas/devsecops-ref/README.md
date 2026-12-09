@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **devsecops-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # DevSecOps — Referência
 
 Referência de DevSecOps — integração de segurança no ciclo de desenvolvimento (shift-left), ferramentas de SAST/DAST, gestão de vulnerabilidades e pipeline seguro.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

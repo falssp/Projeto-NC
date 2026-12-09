@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **utm-builder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # UTM Builder v2.5
 
 Ferramenta web para criação, gerenciamento e análise de parâmetros UTM — hospedada no GitHub Pages, sem backend, 100% client-side.
@@ -89,3 +93,12 @@ Todas as URLs geradas e templates ficam no `localStorage` do navegador — nada 
 - HTML + CSS + JS vanilla — sem framework
 - [qrcodejs](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js) para geração de QR Code
 - Hospedagem: GitHub Pages (deploy automático via Actions)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

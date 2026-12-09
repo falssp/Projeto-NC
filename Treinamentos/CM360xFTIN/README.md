@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **CM360xFTIN** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Treinamento Interno · CM360 × Floodlight
 
 Deck de treinamento interno StormX sobre Campaign Manager 360 e Floodlight —
@@ -29,3 +33,19 @@ Equipe comercial, gestores de conta e profissionais de mídia interessados em ad
 | 04 | O ecossistema GMP | CM360 + DV360 + SA360 · modelo de conta |
 | 05 | Stacks e perfis de operação | Três níveis · perfis ideais de uso |
 | 06 | Como a StormX implementa | Timeline 30 dias · objeções executivas · próximos passos |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 2026](2026/README.md) — CM360 × FTIN — Treinamento 2026
+- [📁 project](project/README.md)
+
+### Arquivos
+
+- [index.html](index.html)
+- [roteiro.html](roteiro.html)
+- [roteiro.md](roteiro.md)
+<!-- links:end -->

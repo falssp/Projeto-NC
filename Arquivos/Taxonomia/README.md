@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Arquivos](../README.md) / **Taxonomia** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Taxonomia · Regras StormX
 
 Manual de regras de taxonomia para campanhas Unilever BR — exceções e quebras especiais por plataforma.
@@ -28,3 +32,12 @@ Manual de regras de taxonomia para campanhas Unilever BR — exceções e quebra
 Taxonomia/
   regras_taxonomia_stormx_2026.html   → manual interativo (versão 2026)
 ```
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [regras_taxonomia_stormx_2026.html](regras_taxonomia_stormx_2026.html)
+<!-- links:end -->

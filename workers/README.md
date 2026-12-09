@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **workers** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Cloudflare Workers — nc-proxy
 
 Proxy para resolver CORS entre GitHub Pages e Google Apps Script.
@@ -40,3 +44,12 @@ Se alguma URL do GAS mudar:
 2. Acessa https://dash.cloudflare.com → Workers & Pages → nc-proxy → Edit code
 3. Cola o novo conteudo e clica em Deploy
 4. Nao gera URL nova do worker
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [worker.js](worker.js)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-template-builder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Template Builder
 
 Cria templates de NC com slots fixos e variáveis e gera o produto cartesiano de combinações.
@@ -26,3 +30,14 @@ ferramentas/nc-template-builder/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-template-builder/)
+<!-- links:end -->

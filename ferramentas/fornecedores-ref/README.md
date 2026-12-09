@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **fornecedores-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gestão de Fornecedores — Referência
 
 Referência de Gestão de Fornecedores de TI e mídia — processo de qualificação, SLA, contratos, avaliação de risco e conformidade com política de terceiros.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

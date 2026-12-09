@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **checklist-tag-impl** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # ✅ Checklist de Implementação de Tag
 
 **AdOps Suite — NC Tools**
@@ -79,3 +83,14 @@ Todos os dados são salvos localmente via **localStorage** do navegador. Nenhuma
 
 *Parte do projeto [NC Tools — AdOps Suite](https://falssp.github.io/Projeto-NC/ferramentas/)*
 *Desenvolvido para profissionais de AdOps, trafficking e operações de mídia digital.*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/checklist-tag-impl/)
+<!-- links:end -->

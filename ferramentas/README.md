@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **ferramentas** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Ferramentas — NC Tool · Unilever BR
 
 Ferramentas standalone de apoio a operações de mídia — geração de IDs, naming, taxonomias, cruzamento de planilhas e scraping de influencers.  
@@ -94,7 +98,6 @@ Interface offline com atualização automática via GAS.
 |---|---|---|
 | [**Dicionário de Taxonomias UL**](ul-taxonomias/) | Dicionário interativo de todos os parâmetros Galileo e Freetext | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/taxonomias-ul.html) |
 | [**Location**](location/) | Gera o campo Location do naming (cidade, estado, região, nacional) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/location/) |
-| [**Location 2**](location-2/) | Versão atualizada da taxonomia Location (UL_Location_Corp.html) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/location-2/) |
 
 ---
 
@@ -105,3 +108,247 @@ Ferramentas de consulta e aprendizado.
 | Ferramenta | Descrição | Link |
 |---|---|---|
 | [**Excel Reference**](excel-reference/) | Referência completa de fórmulas Excel/Sheets — trilíngue (PT/EN/ES), exemplos, modo flashcard e assistente IA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/excel-reference/) |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
+- [📁 adops-mensuracao](adops-mensuracao/README.md) — AdOps Mensuração
+- [📁 adserver-map](adserver-map/README.md) — Mapa de Ad Servers
+- [📁 agenda-nc](agenda-nc/README.md) — Agenda de NC
+- [📁 ai-detector](ai-detector/README.md) — AI Detector · NC Tools
+- [📁 ai-gov-ref](ai-gov-ref/README.md) — Governança de IA — Referência
+- [📁 alcance-budget](alcance-budget/README.md) — Calculadora de Alcance e Budget
+- [📁 analisador-atribuicao](analisador-atribuicao/README.md) — Atribuição Multi-Touch
+- [📁 analisador-criativos](analisador-criativos/README.md) — Analisador de Criativos
+- [📁 analisador-discrepancia](analisador-discrepancia/README.md) — Analisador de Discrepância
+- [📁 analisador-floodlight](analisador-floodlight/README.md) — Analisador de Floodlight
+- [📁 analisador-funil](analisador-funil/README.md) — 📊 Analisador de Funil de Conversão
+- [📁 analisador-nc](analisador-nc/README.md) — Analisador de NC
+- [📁 analisador-p2c](analisador-p2c/README.md) — Analisador de Path to Conversion
+- [📁 analisador-qualidade-lead](analisador-qualidade-lead/README.md) — Analisador de Qualidade de Lead
+- [📁 analisador-relatorio-csv](analisador-relatorio-csv/README.md) — Analisador de Relatório de Plataforma
+- [📁 analisador-sazonalidade](analisador-sazonalidade/README.md) — Sazonalidade
+- [📁 analisador-viewability](analisador-viewability/README.md) — Analisador de Viewability
+- [📁 arquitetura-ref](arquitetura-ref/README.md) — Arquitetura Empresarial — Referência
+- [📁 audience-overlap](audience-overlap/README.md) — Calculadora de Audience Overlap
+- [📁 auditor-vast](auditor-vast/README.md) — Auditor de Tag VAST
+- [📁 auditoria-ti-ref](auditoria-ti-ref/README.md) — Auditoria de TI — Referência
+- [📁 benchmarks-br](benchmarks-br/README.md) — 📊 Benchmarks de Mercado Digital BR
+- [📁 biblioteca-formatos](biblioteca-formatos/README.md)
+- [📁 brand-safety-checklist](brand-safety-checklist/README.md) — Brand Safety Checklist
+- [📁 brand-safety-report](brand-safety-report/README.md) — Relatório de Brand Safety
+- [📁 branded-buzz-taxo](branded-buzz-taxo/README.md) — Branded Buzz Taxonomy
+- [📁 brief-criativo](brief-criativo/README.md) — Brief de Criativo
+- [📁 budget-distribuidor](budget-distribuidor/README.md) — Distribuidor de Budget
+- [📁 bulk-rename-nc](bulk-rename-nc/README.md) — Renomeador NC em Massa
+- [📁 bulk-trafficking](bulk-trafficking/README.md) — Editor de Trafficking em Lote
+- [📁 calculadora-adops](calculadora-adops/README.md) — Calculadora AdOps
+- [📁 calculadora-alcance](calculadora-alcance/README.md) — Calculadora de Alcance e Cobertura
+- [📁 calculadora-alcance-cobertura](calculadora-alcance-cobertura/README.md) — Calculadora de Alcance e Cobertura
+- [📁 calculadora-atencao](calculadora-atencao/README.md) — Atenção
+- [📁 calculadora-brand-lift](calculadora-brand-lift/README.md) — Calculadora Brand Lift
+- [📁 calculadora-brand-safety](calculadora-brand-safety/README.md) — Brand Safety
+- [📁 calculadora-budget-mix](calculadora-budget-mix/README.md) — Calculadora de Budget Mix
+- [📁 calculadora-cpa-meta](calculadora-cpa-meta/README.md) — Calculadora de CPA Meta
+- [📁 calculadora-cpm](calculadora-cpm/README.md) — Calculadora CPM/CPC/CPA
+- [📁 calculadora-cpm-cpc](calculadora-cpm-cpc/README.md) — Calculadora CPM / CPC / CPA
+- [📁 calculadora-cpm-efetivo](calculadora-cpm-efetivo/README.md) — Calculadora de CPM Efetivo
+- [📁 calculadora-cpv-video](calculadora-cpv-video/README.md) — Calculadora CPV / VCR
+- [📁 calculadora-cross-device](calculadora-cross-device/README.md) — Cross-Device
+- [📁 calculadora-ctr-otimizacao](calculadora-ctr-otimizacao/README.md) — Calculadora de CTR e Otimização
+- [📁 calculadora-frequencia](calculadora-frequencia/README.md) — Calculadora de Frequência
+- [📁 calculadora-frequencia-cap](calculadora-frequencia-cap/README.md) — Calculadora de Frequency Cap
+- [📁 calculadora-grp](calculadora-grp/README.md) — Calculadora de GRP/TRP
+- [📁 calculadora-incrementalidade](calculadora-incrementalidade/README.md) — Calculadora de Incrementalidade
+- [📁 calculadora-lift](calculadora-lift/README.md) — Calculadora de Lift / Incrementalidade
+- [📁 calculadora-ltv-cac](calculadora-ltv-cac/README.md) — Calculadora de LTV e CAC
+- [📁 calculadora-metricas](calculadora-metricas/README.md) — Calculadora de Métricas
+- [📁 calculadora-midia](calculadora-midia/README.md) — Calculadora de Mídia
+- [📁 calculadora-pacing](calculadora-pacing/README.md) — Pacing
+- [📁 calculadora-reach](calculadora-reach/README.md) — Calculadora de Reach & Frequency
+- [📁 calculadora-remarketing](calculadora-remarketing/README.md) — Remarketing
+- [📁 calculadora-roas](calculadora-roas/README.md) — 💰 Calculadora de ROAS e Break-even
+- [📁 calculadora-roas-breakeven](calculadora-roas-breakeven/README.md) — Calculadora ROAS / Break-even
+- [📁 calculadora-roas-mer](calculadora-roas-mer/README.md) — Calculadora de ROAS e MER
+- [📁 calculadora-share-of-voice](calculadora-share-of-voice/README.md) — Share of Voice
+- [📁 calculadora-verba](calculadora-verba/README.md) — Calculadora de Verba
+- [📁 calculadora-viewability](calculadora-viewability/README.md) — Calculadora de Viewability
+- [📁 calendario-sazonalidade](calendario-sazonalidade/README.md) — Calendário de Sazonalidade
+- [📁 campaign-local](campaign-local/README.md)
+- [📁 campaign-setup-guide](campaign-setup-guide/README.md) — Campaign Setup Guide
+- [📁 char-cleaner](char-cleaner/README.md) — Removedor de Caracteres · NC Tools
+- [📁 checklist-campanha](checklist-campanha/README.md) — Checklist de Campanha
+- [📁 checklist-encerramento](checklist-encerramento/README.md) — Checklist de Encerramento de Campanha
+- [📁 checklist-golive](checklist-golive/README.md) — Checklist de Go-Live
+- [📁 checklist-preflight](checklist-preflight/README.md) — Checklist de Pre-flight
+- [📁 checklist-qa](checklist-qa/README.md) — QA Checklist
+- [📁 checklist-tag-impl](checklist-tag-impl/README.md) — ✅ Checklist de Implementação de Tag
+- [📁 cloud-gov-ref](cloud-gov-ref/README.md) — Governança Cloud — Referência
+- [📁 cobit-ref](cobit-ref/README.md) — COBIT 2019 — Referência
+- [📁 comparador-adp](comparador-adp/README.md) — Comparador de Estruturas · NC Tools
+- [📁 comparador-atribuicao](comparador-atribuicao/README.md) — ⏱️ Comparador de Janelas de Atribuição
+- [📁 comparador-nc](comparador-nc/README.md) — Comparador de NC
+- [📁 comparador-plataformas](comparador-plataformas/README.md) — Comparador de Plataformas
+- [📁 comparador-tag](comparador-tag/README.md) — Comparador de Tag
+- [📁 compliance-br-ref](compliance-br-ref/README.md) — Conformidade Regulatória BR — Referência
+- [📁 conditional-format-builder](conditional-format-builder/README.md) — Conditional Format Builder — NC Tool · Unilever BR
+- [📁 consolidador-multiplataforma](consolidador-multiplataforma/README.md) — Consolidador Multi-Plataforma
+- [📁 contador-adp](contador-adp/README.md) — Contador ADP · NC Tools
+- [📁 continuidade-ref](continuidade-ref/README.md) — Continuidade de Negócios — Referência
+- [📁 conversor-fusos](conversor-fusos/README.md) — Conversor de Fusos
+- [📁 conversor-metricas](conversor-metricas/README.md) — 🔢 Conversor de Métricas
+- [📁 conversor-sep](conversor-sep/README.md) — Conversor de Separador
+- [📁 cpm-calc](cpm-calc/README.md) — Calculadora CPM Equivalente
+- [📁 creative-taxonomy](creative-taxonomy/README.md) — Creative Taxonomy
+- [📁 cruzador-ids](cruzador-ids/README.md) — 🔗 Cruzador de IDs — ADP × RM
+- [📁 dashboard-cn](dashboard-cn/README.md) — Dashboard Campaign Local (CN Code)
+- [📁 dashboard-jira](dashboard-jira/README.md) — [UL] Dashboard_Taxonomias
+- [📁 decodificador-tcf](decodificador-tcf/README.md) — Decodificador TCF Consent String
+- [📁 decodificador-url](decodificador-url/README.md) — Decodificador de URL de Tracking
+- [📁 decodificador-vast](decodificador-vast/README.md) — Decodificador VAST
+- [📁 decodificador-vast-url](decodificador-vast-url/README.md) — Decodificador de VAST URL
+- [📁 detector-discrepancia](detector-discrepancia/README.md) — Detector de Discrepância
+- [📁 devsecops-ref](devsecops-ref/README.md) — DevSecOps — Referência
+- [📁 dict-cross](dict-cross/README.md) — Dict Cross
+- [📁 discrepancia](discrepancia/README.md) — Troubleshooter de Discrepância
+- [📁 excel-reference](excel-reference/README.md) — Excel Reference — NC Tool · Unilever BR
+- [📁 exportador-nc](exportador-nc/README.md) — Exportador NC — Documento de Nomenclatura
+- [📁 extractor-formulas](extractor-formulas/README.md) — Extractor de Fórmulas · Planilhas
+- [📁 extrator-campanha](extrator-campanha/README.md) — Extrator de Campaign Local · NC Tools
+- [📁 extrator-influs](extrator-influs/README.md) — Extrator de Influs · NC Tools
+- [📁 floodlight-plan](floodlight-plan/README.md) — Gerador de Floodlight Plan
+- [📁 fornecedores-ref](fornecedores-ref/README.md) — Gestão de Fornecedores — Referência
+- [📁 freq-calculator](freq-calculator/README.md) — Calculadora de Frequência
+- [📁 galileo-ids](galileo-ids/README.md) — Galileo IDs · Ferramentas NC Tool
+- [📁 gerador-audiences](gerador-audiences/README.md) — Gerador de Audiências
+- [📁 gerador-dicionario-dados](gerador-dicionario-dados/README.md) — Dicionário de Dados AdOps
+- [📁 gerador-floodlight](gerador-floodlight/README.md) — 🏷️ Gerador de Tag Floodlight em Lote
+- [📁 gerador-ids-ul](gerador-ids-ul/README.md) — Gerador de IDs UL · NC Tools
+- [📁 gerador-naming-convention](gerador-naming-convention/README.md) — Gerador de Naming Convention
+- [📁 gerador-nc](gerador-nc/README.md) — Gerador NC — Combinatório de Nomenclaturas
+- [📁 gerador-nc-bulk](gerador-nc-bulk/README.md) — Gerador NC Bulk
+- [📁 gerador-nomenclatura](gerador-nomenclatura/README.md) — 🏷️ Gerador de Nomenclatura em Lote
+- [📁 gerador-plano-midia](gerador-plano-midia/README.md) — Gerador de Plano de Mídia
+- [📁 gerador-plano-teste-ab](gerador-plano-teste-ab/README.md) — Gerador de Plano de Teste A/B
+- [📁 gerador-proposta-midia](gerador-proposta-midia/README.md) — 📄 Gerador de Proposta de Mídia
+- [📁 gerador-qr](gerador-qr/README.md) — Gerador de QR Code
+- [📁 gerador-tag-script](gerador-tag-script/README.md) — Gerador de Tag Script
+- [📁 gerador-utm](gerador-utm/README.md) — 🔗 Gerador de UTM em Lote
+- [📁 gerador-utm-bulk](gerador-utm-bulk/README.md) — Gerador UTM em Massa
+- [📁 gerador-vast](gerador-vast/README.md) — Gerador de VAST Tag
+- [📁 gestao-acessos](gestao-acessos/README.md) — Gestão de Acessos
+- [📁 glossario-adtech](glossario-adtech/README.md) — Glossário AdTech
+- [📁 glossario-nc](glossario-nc/README.md) — Glossário AdTech
+- [📁 governanca-ti](governanca-ti/README.md) — Governança de TI — Hub de Ferramentas
+- [📁 grasp-naming](grasp-naming/README.md) — Grasp Naming
+- [📁 green-it-ref](green-it-ref/README.md) — Green IT e Sustentabilidade — Referência
+- [📁 historico-nc](historico-nc/README.md) — Histórico NC — Snapshots de Nomenclatura
+- [📁 incidentes-ref](incidentes-ref/README.md) — Resposta a Incidentes — Referência
+- [📁 influ-name](influ-name/README.md) — Influencer Name · NC Tools
+- [📁 influencer-formulas](influencer-formulas/README.md) — Gerador de Fórmulas — Influencer Dicionário · NC Tools
+- [📁 inspector-tag-cm360](inspector-tag-cm360/README.md) — Inspector de Tag CM360
+- [📁 iso27001-ref](iso27001-ref/README.md) — ISO 27001:2022 — Referência
+- [📁 itam-ref](itam-ref/README.md) — Gestão de Ativos de TI — Referência
+- [📁 itil-ref](itil-ref/README.md) — ITIL 4 — Referência
+- [📁 kpi-calc](kpi-calc/README.md) — Calculadora de KPIs
+- [📁 lgpd-ref](lgpd-ref/README.md) — LGPD / GDPR — Referência de Privacidade
+- [📁 link-extrator](link-extrator/README.md) — Extrator de Links de Influencer · NC Tools
+- [📁 location](location/README.md) — Location Taxonomy · Unilever BR
+- [📁 mapeador-pixels](mapeador-pixels/README.md) — Mapeador de Pixels
+- [📁 mapeador-rm](mapeador-rm/README.md) — Mapeador RM → ADP · NC Tools
+- [📁 merge-rm-adp](merge-rm-adp/README.md) — Merge RM→ADP · NC Tools
+- [📁 monitor-campanha](monitor-campanha/README.md) — 🩺 Monitor de Saúde de Campanha
+- [📁 monitor-viewability](monitor-viewability/README.md) — Viewability
+- [📁 naming-audit](naming-audit/README.md) — Naming Audit
+- [📁 naming-convention](naming-convention/README.md) — Naming Convention Builder
+- [📁 nc-audit-log](nc-audit-log/README.md) — NC Audit Log
+- [📁 nc-bulk-validator](nc-bulk-validator/README.md) — NC Bulk Validator
+- [📁 nc-case-checker](nc-case-checker/README.md) — NC Case Checker
+- [📁 nc-changelog](nc-changelog/README.md) — NC Changelog
+- [📁 nc-convention-tester](nc-convention-tester/README.md) — NC Convention Tester
+- [📁 nc-diff](nc-diff/README.md) — NC Diff
+- [📁 nc-duplicate-finder](nc-duplicate-finder/README.md) — NC Duplicate Finder
+- [📁 nc-glossary](nc-glossary/README.md) — NC Glossary
+- [📁 nc-length-enforcer](nc-length-enforcer/README.md) — NC Length Enforcer
+- [📁 nc-migration-planner](nc-migration-planner/README.md) — NC Migration Planner
+- [📁 nc-pattern-finder](nc-pattern-finder/README.md) — NC Pattern Finder
+- [📁 nc-preview](nc-preview/README.md) — NC Preview
+- [📁 nc-rulebook](nc-rulebook/README.md) — NC Rulebook
+- [📁 nc-score](nc-score/README.md) — NC Score
+- [📁 nc-scorecard](nc-scorecard/README.md) — NC Scorecard
+- [📁 nc-segment-counter](nc-segment-counter/README.md) — NC Segment Counter
+- [📁 nc-segment-heatmap](nc-segment-heatmap/README.md) — NC Segment Heatmap
+- [📁 nc-segment-map](nc-segment-map/README.md) — NC Segment Map
+- [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
+- [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
+- [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
+- [📁 nc-timeline](nc-timeline/README.md) — NC Timeline
+- [📁 nc-vocab-builder](nc-vocab-builder/README.md) — NC Vocab Builder
+- [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
+- [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
+- [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
+- [📁 padroes-nc](padroes-nc/README.md) — Padrões de NC
+- [📁 pixel-tester](pixel-tester/README.md) — Pixel Tester
+- [📁 planejador-audiencia](planejador-audiencia/README.md) — Planejador de Audiência
+- [📁 planejador-full-funnel](planejador-full-funnel/README.md) — 🎯 Planejador de Campanha Full-Funnel
+- [📁 planejador-voo](planejador-voo/README.md) — Planejador de Voo (Flight)
+- [📁 posicionamentos-nc](posicionamentos-nc/README.md) — Posicionamentos NC
+- [📁 projetos-ref](projetos-ref/README.md) — Gestão de Projetos de TI — Referência
+- [📁 proposta-midia](proposta-midia/README.md) — Gerador de Proposta de Mídia
+- [📁 qa-checklist](qa-checklist/README.md) — QA Checklist Pré-Launch
+- [📁 rastreador-criativos](rastreador-criativos/README.md) — 🎨 Rastreador de Performance de Criativos
+- [📁 rastreador-orcamento](rastreador-orcamento/README.md) — Rastreador de Orçamento
+- [📁 rastreador-redirect](rastreador-redirect/README.md) — Rastreador de Redirect
+- [📁 relatorio-executivo](relatorio-executivo/README.md) — Gerador de Relatório Executivo
+- [📁 relatorio-nc](relatorio-nc/README.md) — Relatório de Taxonomia
+- [📁 relatorio-performance](relatorio-performance/README.md) — Relatório de Performance
+- [📁 relatorio-pos-voo](relatorio-pos-voo/README.md) — ✈️ Relatório Pós-Voo de Campanha
+- [📁 relatorio-tag](relatorio-tag/README.md) — Relatório de Tag
+- [📁 riscos-ref](riscos-ref/README.md) — Gestão de Riscos — Referência
+- [📁 seg-analyzer](seg-analyzer/README.md) — Analisador de Segmentos
+- [📁 segment-coverage](segment-coverage/README.md) — Segment Coverage
+- [📁 similarity-checker](similarity-checker/README.md) — Similarity Checker
+- [📁 simulador-bid](simulador-bid/README.md) — Simulador de Bid
+- [📁 simulador-bid-cpm](simulador-bid-cpm/README.md) — Simulador de Bid / CPM
+- [📁 simulador-budget-pacing](simulador-budget-pacing/README.md) — Simulador de Budget Pacing
+- [📁 simulador-frequencia](simulador-frequencia/README.md) — Simulador de Frequência
+- [📁 simulador-funil](simulador-funil/README.md) — Simulador de Funil
+- [📁 simulador-funil-conversao](simulador-funil-conversao/README.md) — Simulador de Funil de Conversão
+- [📁 simulador-incrementalidade](simulador-incrementalidade/README.md) — Incrementalidade
+- [📁 simulador-leilao](simulador-leilao/README.md) — Simulador de Leilão CPM
+- [📁 simulador-leilao-programatico](simulador-leilao-programatico/README.md) — Leilão Programático
+- [📁 simulador-mix-midia](simulador-mix-midia/README.md) — Simulador de Mix de Mídia
+- [📁 simulador-pacing](simulador-pacing/README.md) — 📈 Simulador de Pacing
+- [📁 simulador-rtb](simulador-rtb/README.md) — Simulador de Leilão RTB
+- [📁 simulador-video](simulador-video/README.md) — 🎬 Simulador de Campanha de Vídeo
+- [📁 simulador-viewability](simulador-viewability/README.md) — Simulador de Viewability
+- [📁 spec-finder](spec-finder/README.md) — Spec Finder
+- [📁 specs-criativos](specs-criativos/README.md) — Specs de Criativos
+- [📁 tag-generator](tag-generator/README.md) — Gerador de Tag Tracker
+- [📁 tag-inspector](tag-inspector/README.md) — 🔬 Tag Inspector
+- [📁 taxonomy-builder](taxonomy-builder/README.md) — Taxonomy Builder
+- [📁 term-health-check](term-health-check/README.md) — Term Health Check
+- [📁 timezone-converter](timezone-converter/README.md) — Conversor de Timezone
+- [📁 trafficking-sheet](trafficking-sheet/README.md) — Trafficking Sheet Generator
+- [📁 ul-taxonomias](ul-taxonomias/README.md) — Dicionário de Taxonomias UL
+- [📁 utm-builder](utm-builder/README.md) — UTM Builder v2.5
+- [📁 validador-consent](validador-consent/README.md) — Validador de Consent String (TCF)
+- [📁 validador-floodlight](validador-floodlight/README.md) — Validador de Floodlight
+- [📁 vast-chain-debugger](vast-chain-debugger/README.md) — VAST Chain Debugger
+- [📁 vast-wrapper-builder](vast-wrapper-builder/README.md) — VAST Wrapper Builder
+- [📁 viabilidade-adops](viabilidade-adops/README.md) — Viabilidade AdOps
+- [📁 viewability-calc](viewability-calc/README.md) — Calculadora de Viewability
+- [📁 viewability-map](viewability-map/README.md) — Viewability & Brand Safety Map
+
+### Arquivos
+
+- [index.html](index.html)
+- [README-adops-suite.md](README-adops-suite.md)
+- [SECURITY.md](SECURITY.md)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/)
+<!-- links:end -->

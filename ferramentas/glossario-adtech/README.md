@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **glossario-adtech** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Glossário AdTech
 
 Glossário completo de termos de AdTech e mídia digital — definições de siglas, métricas, tecnologias e conceitos do ecossistema de publicidade programática.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

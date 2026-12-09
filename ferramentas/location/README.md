@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **location** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Location Taxonomy · Unilever BR
 
 Ferramenta web para geração do campo **Location** em campanhas Unilever BR.
@@ -75,3 +79,25 @@ python reprocessar_location.py
 2. Colar `UL_Location_Pessoal.gs` + `UL_Location_Pessoal.html`
 3. Menu 📍 UL Location → **Configurar espelho da Corp** → colar URL da Corp
 4. Publicar → Web App → Acesso: **Somente eu**
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [ABAS_CONTEUDO.md](ABAS_CONTEUDO.md)
+- [faq.html](faq.html)
+- [index.html](index.html)
+- [location.json](location.json)
+- [municipios.json](municipios.json)
+- [reprocessar_location.py](reprocessar_location.py)
+- [UL_Location.gs](UL_Location.gs)
+- [UL_Location_Corp.gs](UL_Location_Corp.gs)
+- [UL_Location_Corp.html](UL_Location_Corp.html)
+- [UL_Location_Pessoal.gs](UL_Location_Pessoal.gs)
+- [UL_Location_Pessoal.html](UL_Location_Pessoal.html)
+- [UL_Location_Taxonomy.xlsx](UL_Location_Taxonomy.xlsx)
+- [v1_CORP_location.gs](v1_CORP_location.gs)
+- [v1_PESSOAL_location.gs](v1_PESSOAL_location.gs)
+<!-- links:end -->

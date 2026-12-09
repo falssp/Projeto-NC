@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-tag-script** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Tag Script
 
 Gera scripts de tag para implementação em páginas web — cria trechos de JavaScript/HTML para pixels de conversão, Floodlight e tags de verificação.
@@ -15,3 +19,12 @@ Gerador · Produtividade
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

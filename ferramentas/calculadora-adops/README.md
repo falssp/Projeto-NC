@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-adops** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora AdOps
 
 Ferramenta offline para cálculo de 22 métricas de AdOps a partir de dados base de campanha.
@@ -115,3 +119,12 @@ ferramentas/calculadora-adops/
 - **Vanilla JS** — sem frameworks ou dependências de biblioteca
 - **Google Fonts** — Plus Jakarta Sans + JetBrains Mono (via CDN)
 - HTML + CSS vanilla com CSS custom properties para theming
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

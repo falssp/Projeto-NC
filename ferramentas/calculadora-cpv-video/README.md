@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-cpv-video** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora CPV / VCR
 
 Calcula CPV (Cost Per View) e VCR (View Completion Rate) de campanhas de vídeo, com comparativo entre formatos (skippable, non-skip, bumper, outstream).
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

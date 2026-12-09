@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-funil** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 📊 Analisador de Funil de Conversão
 
 **AdOps Suite — NC Tools**
@@ -47,3 +51,14 @@ Ferramenta interativa para análise de funil click-to-conversion em campanhas di
 ---
 
 *Parte do projeto [NC Tools — AdOps Suite](https://falssp.github.io/Projeto-NC/ferramentas/)*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-funil/)
+<!-- links:end -->

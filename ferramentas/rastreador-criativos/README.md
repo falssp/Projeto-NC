@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **rastreador-criativos** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🎨 Rastreador de Performance de Criativos
 
 Ferramenta para análise e comparação de criativos em campanhas de mídia digital. Identifica top performers, detecta fadiga criativa e gera recomendações de rotação.
@@ -46,3 +50,14 @@ Ferramenta para análise e comparação de criativos em campanhas de mídia digi
 - HTML/CSS/JS puro — zero dependências externas
 - Responsivo, layout full-width
 - Font: Space Grotesk
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/rastreador-criativos/)
+<!-- links:end -->

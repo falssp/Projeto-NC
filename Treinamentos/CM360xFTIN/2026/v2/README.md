@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../README.md) / [Treinamentos](../../../README.md) / [CM360xFTIN](../../README.md) / [2026](../README.md) / **v2** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # CM360 × FTIN — Treinamento Completo v2
 
 **Versão:** v2 — Dezembro 2026  
@@ -30,3 +34,18 @@
 
 ---
 *StormX Data & Tech — All rights reserved @2026*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 slides](slides/README.md)
+
+### Arquivos
+
+- [CM360xFTIN_Treinamento_Completo_v2.html](CM360xFTIN_Treinamento_Completo_v2.html)
+- [CM360xFTIN_Treinamento_Completo_v2.pdf](CM360xFTIN_Treinamento_Completo_v2.pdf)
+- [CM360xFTIN_Treinamento_Completo_v2.pptx](CM360xFTIN_Treinamento_Completo_v2.pptx)
+<!-- links:end -->

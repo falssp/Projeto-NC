@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-preview** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Preview
 
 Visualizador de Naming Convention com chips coloridos por posição — suporta múltiplos clientes/configurações.
@@ -24,3 +28,14 @@ ferramentas/nc-preview/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/)
+<!-- links:end -->

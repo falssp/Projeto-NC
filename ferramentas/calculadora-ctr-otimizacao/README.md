@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-ctr-otimizacao** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de CTR e Otimização
 
 Calcula CTR atual, CTR meta e sugere ajustes de lance e segmentação para campanhas que precisam melhorar taxa de clique sem aumentar CPM.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

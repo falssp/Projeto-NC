@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-qualidade-lead** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Analisador de Qualidade de Lead
 
 Analisa métricas de qualidade de leads gerados por campanhas digitais — taxa de preenchimento, validação de formulário, lead score e taxa de aproveitamento.
@@ -15,3 +19,12 @@ Análise · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

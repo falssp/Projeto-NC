@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **dashboard-jira** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # [UL] Dashboard_Taxonomias
 
 Dashboard operacional de taxonomias Unilever BR — Grasp x StormX.
@@ -120,3 +124,21 @@ Para renovar: [id.atlassian.com](https://id.atlassian.com) → Segurança → To
 
 **Responsável técnico:** StormX Data & Tech  
 **Projeto:** Unilever BR · Grasp x StormX
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [01_Config.gs](01_Config.gs)
+- [02_Sync.gs](02_Sync.gs)
+- [03_Abas.gs](03_Abas.gs)
+- [04_WebApp.gs](04_WebApp.gs)
+- [appsscript.json](appsscript.json)
+- [index.html](index.html)
+- [Manual_Dashboard_Taxonomias_UL.docx](Manual_Dashboard_Taxonomias_UL.docx)
+- [Painel.html](Painel.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-jira/)
+<!-- links:end -->

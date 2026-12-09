@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-remarketing** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Remarketing
 
 Calcula o potencial de audiência de remarketing com base em tráfego do site, taxa de match, janela de lookback e plataformas de veiculação.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

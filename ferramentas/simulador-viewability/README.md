@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-viewability** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Simulador de Viewability
 
 Simula o impacto da viewability na performance de campanhas — estima como aumentar a taxa de impressões viewable afeta CPM efetivo, alcance e conversão.
@@ -15,3 +19,12 @@ Simulador · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

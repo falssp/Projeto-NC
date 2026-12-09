@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-cross-device** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Cross-Device
 
 Estima alcance e frequência de campanhas cross-device considerando sobreposição entre dispositivos, uso de DMP/identidade e taxa de match de audiência.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

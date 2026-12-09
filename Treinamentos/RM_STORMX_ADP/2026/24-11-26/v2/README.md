@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../../README.md) / [Treinamentos](../../../../README.md) / [RM_STORMX_ADP](../../../README.md) / [2026](../../README.md) / [24-11-26](../README.md) / **v2** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # RM STORMX ADP | Treinamento Completo — v2 (Nov/26)
 
 Versão mais recente do treinamento RM → ADP na plataforma StormX — Unilever BR.
@@ -35,3 +39,14 @@ Versão mais recente do treinamento RM → ADP na plataforma StormX — Unilever
 18. Checklist Final
 19. Regras de Taxonomia (interativo)
 20. Recap
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [RM_STORMX_ADP_Treinamento_Completo_v2.html](RM_STORMX_ADP_Treinamento_Completo_v2.html)
+- [RM_STORMX_ADP_Treinamento_Completo_v2.pptx](RM_STORMX_ADP_Treinamento_Completo_v2.pptx)
+- [RM_STORMX_ADP_Treinamento_v2.pptx](RM_STORMX_ADP_Treinamento_v2.pptx)
+<!-- links:end -->

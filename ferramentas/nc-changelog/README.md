@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-changelog** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Changelog
 
 Registro de mudanças na Naming Convention com timeline e estatísticas.
@@ -24,3 +28,14 @@ ferramentas/nc-changelog/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/)
+<!-- links:end -->

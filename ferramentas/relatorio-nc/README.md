@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **relatorio-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Relatório de Taxonomia
 
 Gera relatórios consolidados de taxonomia de campanha com análise de conformidade de NCs. Sumariza o uso de segmentos, identifica desvios do padrão e apresenta estatísticas de qualidade de nomenclatura por campanha, canal e período.
@@ -12,3 +16,14 @@ Gera relatórios consolidados de taxonomia de campanha com análise de conformid
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/relatorio-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-nc/)
+<!-- links:end -->

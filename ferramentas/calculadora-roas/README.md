@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-roas** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 💰 Calculadora de ROAS e Break-even
 
 **AdOps Suite — NC Tools**
@@ -37,3 +41,14 @@ ROI = (Lucro ÷ Budget) × 100
 
 ---
 *Parte do projeto [NC Tools — AdOps Suite](https://falssp.github.io/Projeto-NC/ferramentas/)*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-roas/)
+<!-- links:end -->

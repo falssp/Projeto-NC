@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **decodificador-tcf** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Decodificador TCF Consent String
 
 Decodifica strings `gdpr_consent=` (TCF v1 e v2) e exibe propósitos de consentimento, vendors autorizados e metadados técnicos.
@@ -37,3 +41,14 @@ Decodifica strings `gdpr_consent=` (TCF v1 e v2) e exibe propósitos de consenti
 - Decodificação 100% client-side — a string não sai do browser
 - Parsing manual dos bits TCF (Base64URL → BitArray → campos)
 - HTML + CSS + JS vanilla, zero dependências
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/decodificador-tcf/)
+<!-- links:end -->

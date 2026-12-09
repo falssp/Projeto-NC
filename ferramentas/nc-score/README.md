@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-score** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Score
 
 Validador e pontuador de Naming Convention em tempo real.
@@ -24,3 +28,14 @@ ferramentas/nc-score/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-score/)
+<!-- links:end -->

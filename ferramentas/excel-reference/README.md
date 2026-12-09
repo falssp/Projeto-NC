@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **excel-reference** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Excel Reference — NC Tool · Unilever BR
 
 Guia interativo de referência para Excel/Google Sheets: funções, erros, exercícios práticos e assistente IA.
@@ -26,3 +30,14 @@ Guia interativo de referência para Excel/Google Sheets: funções, erros, exerc
 ## Dependências
 
 Nenhuma — HTML/CSS/JS vanilla, sem build.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/excel-reference/)
+<!-- links:end -->

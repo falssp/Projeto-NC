@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **link-extrator** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Extrator de Links de Influencer · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/link-extrator/)**
@@ -54,3 +58,12 @@ ferramentas/link-extrator/
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Extrator de Influencer"). A versão standalone aqui é idêntica em funcionalidade — exceto pelo botão "Salvar no Dicionário", que requer Google Apps Script e só funciona dentro do F4.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

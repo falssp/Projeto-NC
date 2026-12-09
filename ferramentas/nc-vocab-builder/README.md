@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-vocab-builder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Vocab Builder
 
 Dicionário de valores permitidos por posição — define, importa de NCs existentes e verifica cobertura.
@@ -24,3 +28,14 @@ ferramentas/nc-vocab-builder/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-vocab-builder/)
+<!-- links:end -->

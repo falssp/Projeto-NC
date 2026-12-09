@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador NC — Combinatório de Nomenclaturas
 
 Gerador combinatório de nomenclaturas de campanha. Cria todas as combinações possíveis de segmentos a partir de listas de valores por campo, seguindo a estrutura de NC Tool.
@@ -12,3 +16,14 @@ Gerador combinatório de nomenclaturas de campanha. Cria todas as combinações 
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/gerador-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-nc/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **brief-criativo** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Brief de Criativo
 
 Template interativo de Brief de Criativo para campanhas digitais — define objetivo, público, mensagem principal, formatos, dimensões e prazo de entrega para o time criativo.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

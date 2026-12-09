@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **tag-inspector** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🔬 Tag Inspector
 
 Detecta e valida automaticamente tags de mídia digital — Floodlight, Meta Pixel, GTM, TikTok, LinkedIn, Google Ads, VAST, UTMs e genéricas.
@@ -13,3 +17,14 @@ Detecta e valida automaticamente tags de mídia digital — Floodlight, Meta Pix
 - URL decodificada (quando aplicável)
 - Botão Copiar resultado
 - Auto-análise ao colar (Ctrl+V)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/tag-inspector/)
+<!-- links:end -->

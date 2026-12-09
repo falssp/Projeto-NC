@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **comparador-adp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Comparador de Estruturas · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/comparador-adp/)**
@@ -48,3 +52,12 @@ ferramentas/comparador-adp/
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Comparador de Estruturas"). A versão standalone aqui é idêntica em funcionalidade, porém executada fora do F4.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

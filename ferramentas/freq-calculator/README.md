@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **freq-calculator** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de Frequência
 
 Calculadora de frequência de campanha — calcula frequência média e cap de exposição por usuário com base em impressões, alcance e período da campanha.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

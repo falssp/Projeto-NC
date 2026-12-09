@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-diff** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Diff
 
 Compara duas listas de NCs (antes × depois de migração) e exibe as diferenças.
@@ -24,3 +28,14 @@ ferramentas/nc-diff/
 ## Stack
 
 Vanilla JS + CSS — algoritmo Levenshtein e LCS inline. Offline, sem dependências.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff/)
+<!-- links:end -->

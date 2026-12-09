@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **planejador-voo** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Planejador de Voo (Flight)
 
 Planeja o voo (flight) de campanhas — define períodos de início/fim, distribuição de budget por voo, sazonalidade e ajustes de pacing entre fases da campanha.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

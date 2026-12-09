@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [dashboard](../README.md) / **pessoal** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dashboard NC Tool · Pessoal
 
 Dashboard do NC Tool — visão **Pessoal**.
@@ -15,3 +19,12 @@ Painel consolidado de acompanhamento do NC Tool com métricas de uso, campanhas 
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

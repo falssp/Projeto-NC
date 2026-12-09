@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-viewability** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calculadora de Viewability
 
 Calcula viewable rate, CPVI (custo por viewable impression), taxa de mensuração, ajuste de IVT e compara com benchmarks do mercado por formato e parceiro de verificação.
@@ -46,3 +50,14 @@ IAS, DoubleVerify, MOAT (Oracle), CM360 Active View, sem verificação.
 - Aviso de IVT alto (> 3%)
 - Alerta MOAT descontinuado
 - Aviso de mensurabilidade baixa (< 70%)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-viewability/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **pixel-tester** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Pixel Tester
 
 Testa o disparo de pixels de conversão — valida se o pixel está ativo, se os parâmetros estão corretos e se o evento está sendo registrado na plataforma de ad serving.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

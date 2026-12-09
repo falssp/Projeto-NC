@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-rulebook** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Rulebook
 
 Editor de documentação de Naming Convention — registra regras, segmentos e exemplos.
@@ -25,3 +29,14 @@ ferramentas/nc-rulebook/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-rulebook/)
+<!-- links:end -->

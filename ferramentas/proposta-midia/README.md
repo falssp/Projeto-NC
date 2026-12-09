@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **proposta-midia** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Proposta de Mídia
 
 Ferramenta para gerar propostas de mídia digital formatadas com preview ao vivo.
@@ -33,3 +37,14 @@ Meta Ads · Google Ads · DV360 · LinkedIn · TikTok · X Ads · Display Direto
 - Tabela de planejamento com total e % do budget
 - Barra de distribuição de budget por plataforma (cores por plataforma)
 - Rodapé com data de geração
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/proposta-midia/)
+<!-- links:end -->

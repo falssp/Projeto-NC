@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **comparador-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Comparador de NC
 
 Compara duas ou mais NCs de campanha lado a lado, destacando diferenças por segmento. Útil para detectar variações entre versões, identificar erros de digitação e validar consistência entre múltiplas nomenclaturas de um mesmo projeto.
@@ -12,3 +16,14 @@ Compara duas ou mais NCs de campanha lado a lado, destacando diferenças por seg
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/comparador-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/comparador-nc/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-case-checker** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Case Checker
 
 Valida o case (lowercase / UPPERCASE / TitleCase) de cada segmento da NC por posição configurável.
@@ -24,3 +28,14 @@ ferramentas/nc-case-checker/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-checker/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **vast-chain-debugger** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # VAST Chain Debugger
 
 Debugger de cadeia VAST — percorre todos os wrappers de uma tag VAST aninhada, valida cada camada, exibe impression/click trackers e identifica o media file final.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

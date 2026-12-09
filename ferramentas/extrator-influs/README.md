@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **extrator-influs** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Extrator de Influs · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/extrator-influs/)**
@@ -110,3 +114,12 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 ## Também disponível no F4
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Dicionário de Influs"). A versão standalone aqui é idêntica em funcionalidade de extração e edição.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **relatorio-executivo** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gerador de Relatório Executivo
 
 Formulário guiado que gera relatórios de performance de campanha formatados, com preview ao vivo.
@@ -14,3 +18,14 @@ Formulário guiado que gera relatórios de performance de campanha formatados, c
 - Próximos passos com responsável, prazo e prioridade
 - Exporta: Imprimir/PDF, Copiar HTML, Copiar texto
 - LocalStorage: salva rascunho automaticamente
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-executivo/)
+<!-- links:end -->

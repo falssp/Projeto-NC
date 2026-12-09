@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **ai-gov-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Governança de IA — Referência
 
 Referência rápida sobre frameworks e boas práticas de Governança de IA — uso responsável, auditabilidade de modelos, controles de viés e conformidade regulatória.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

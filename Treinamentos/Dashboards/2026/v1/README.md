@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../../README.md) / [Treinamentos](../../../README.md) / [Dashboards](../../README.md) / [2026](../README.md) / **v1** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dashboards para AdOps — v1 (Dez/2026)
 
 ## Arquivos
@@ -26,3 +30,16 @@ Abertura e KPIs · Data Studio (blends, campos calculados, parâmetros, novidade
 - Preços citados (Power BI Pro, Data Studio Pro, Tableau) mudam: confira antes de apresentar.
 
 > Material interno. Para enviar a alguém, use o PDF ou o PPTX da pasta acima, nunca o link do GitHub Pages.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [cola-e-quiz.html](cola-e-quiz.html)
+- [cola-e-quiz.md](cola-e-quiz.md)
+- [index.html](index.html)
+- [roteiro.html](roteiro.html)
+- [roteiro.md](roteiro.md)
+<!-- links:end -->

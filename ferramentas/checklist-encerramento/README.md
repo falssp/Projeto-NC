@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **checklist-encerramento** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Checklist de Encerramento de Campanha
 
 Checklist estruturado de pós-voo cobrindo todas as etapas para encerrar uma campanha de mídia digital com qualidade.
@@ -21,3 +25,14 @@ Checklist estruturado de pós-voo cobrindo todas as etapas para encerrar uma cam
 - Suporte a até 5 campanhas simultâneas via localStorage
 - Progress bar geral + contador por seção
 - Exporta relatório de encerramento (texto) e PDF
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/checklist-encerramento/)
+<!-- links:end -->

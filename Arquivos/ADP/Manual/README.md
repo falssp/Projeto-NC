@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../README.md) / [Arquivos](../../README.md) / [ADP](../README.md) / **Manual** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Manual ADP StormX
 
 Manual interativo da ferramenta **ADP String Tool Merge** — geração de strings para Ad Platform (Camphouse → CM360 / DV360).
@@ -32,3 +36,16 @@ Manual interativo da ferramenta **ADP String Tool Merge** — geração de strin
 |---------|-----------|
 | `index.html` | Redirect para o manual |
 | `manual_adp_stormx.html` | Manual interativo completo |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+- [manual_adp_stormx.html](manual_adp_stormx.html)
+- [onde-guardar-adp.html](onde-guardar-adp.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/)
+<!-- links:end -->

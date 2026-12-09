@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **spec-finder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Spec Finder
 
 Encontra especificações técnicas de formatos de mídia digital por plataforma — dimensões, peso máximo, duração de vídeo, formatos aceitos e restrições criativas.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

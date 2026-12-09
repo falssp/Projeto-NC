@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **riscos-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Gestão de Riscos — Referência
 
 Referência de Gestão de Riscos de TI — frameworks ISO 31000, identificação e avaliação de riscos, matriz de probabilidade/impacto e planos de resposta.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

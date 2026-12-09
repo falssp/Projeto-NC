@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **term-health-check** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Term Health Check
 
 Verifica a saúde e consistência de termos usados em nomenclaturas de campanha. Detecta termos obsoletos, variações não padronizadas, caracteres inválidos e frequência de uso por segmento.
@@ -12,3 +16,14 @@ Verifica a saúde e consistência de termos usados em nomenclaturas de campanha.
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/term-health-check/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/term-health-check/)
+<!-- links:end -->

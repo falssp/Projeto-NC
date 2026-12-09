@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **mapeador-rm** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Mapeador RM → ADP · NC Tools
 
 > 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/mapeador-rm/)**
@@ -56,3 +60,12 @@ A ferramenta converte automaticamente.
 - **SheetJS** `xlsx.full.min.js` v0.18.5 — leitura de `.xlsx` (via CDN cdnjs)
 - **JSZip** v3.10.1 — patch ZIP-level preservando formatação (via CDN cdnjs)
 - HTML + CSS + JS vanilla (sem frameworks)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

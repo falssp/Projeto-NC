@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-funil** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Simulador de Funil
 
 Simula o funil de conversão de campanhas digitais — projeta volumes em cada etapa (impressão → clique → visita → lead → venda) com taxas de passagem ajustáveis.
@@ -15,3 +19,12 @@ Simulador · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

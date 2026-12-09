@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [F2-Gerador](../README.md) / **pessoal** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F2 — Gerador NC · Pessoal
 
 Gerador de Naming Conventions — ambiente Pessoal (Backup).
@@ -54,3 +58,16 @@ clasp push
 - `Core.gs`: `SPREADSHEET_ID` aponta para planilha Pessoal (`1fOPF6JLH29rY15Obb-QC88jVGuR1t0c4wuB4SyDmqyc`)
 - `WebApp.gs`: responde com `env: "pes"`
 - `Tabs1.gs` e `Tabs2.gs`: idênticos ao Corp
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [appsscript.json](appsscript.json)
+- [Core.gs](Core.gs)
+- [Tabs1.gs](Tabs1.gs)
+- [Tabs2.gs](Tabs2.gs)
+- [WebApp.gs](WebApp.gs)
+<!-- links:end -->

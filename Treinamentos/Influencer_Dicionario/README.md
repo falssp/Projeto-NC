@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **Influencer_Dicionario** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Dicionário Influencer — Fórmulas e Cores por Rede
 
 Guia de referência para a planilha `[UL] Dicionário_InfluencerName`: lógica de cada coluna automatizada (B, C, D, E, F) e regras de formatação condicional por plataforma na coluna D.
@@ -29,3 +33,14 @@ TikTok · Instagram · Facebook · YouTube · X/Twitter · Pinterest · LinkedIn
 ## Abre o guia
 
 🔗 [Abrir guia interativo](https://falssp.github.io/Projeto-NC/Treinamentos/Influencer_Dicionario/index.html)
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [formula-gen.html](formula-gen.html)
+- [index.html](index.html)
+- [influencer-dicionario.md](influencer-dicionario.md)
+<!-- links:end -->

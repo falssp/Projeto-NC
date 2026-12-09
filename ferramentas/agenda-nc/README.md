@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **agenda-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Agenda de NC
 
 Calendário de nomenclaturas de campanha com visualização por período. Permite planejar e organizar campanhas com suas respectivas NCs, datas de início/fim e plataformas. Facilita o controle de conflitos de naming e sobreposição de períodos.
@@ -12,3 +16,14 @@ Calendário de nomenclaturas de campanha com visualização por período. Permit
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/agenda-nc/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/agenda-nc/)
+<!-- links:end -->

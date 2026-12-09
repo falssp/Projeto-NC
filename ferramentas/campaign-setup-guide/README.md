@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **campaign-setup-guide** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Campaign Setup Guide
 
 Guia interativo passo a passo para configuração de campanhas nas principais plataformas de mídia digital.
@@ -33,3 +37,14 @@ PLATAFORMAS = {
   }
 }
 ```
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/campaign-setup-guide/)
+<!-- links:end -->

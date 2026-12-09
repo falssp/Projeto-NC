@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-floodlight** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Analisador de Floodlight
 
 Analisa tags Floodlight de CM360 — verifica configuração de Activity Group, parâmetros de conversão, janela de atribuição e alerta sobre possíveis sobreposições.
@@ -15,3 +19,12 @@ Análise · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

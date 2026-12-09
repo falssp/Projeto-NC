@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **arquitetura-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Arquitetura Empresarial — Referência
 
 Referência de Arquitetura Empresarial — frameworks TOGAF, Zachman e modelos de mapeamento de sistemas, processos e dados para TI corporativa.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

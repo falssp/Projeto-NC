@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **qa-checklist** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # QA Checklist Pré-Launch
 
 Checklist de qualidade para validação de campanhas antes do go-live. Cobre verificação de NCs, tags de conversão, criativos, targeting, budget, datas e configurações de plataforma. Garante que todos os pontos críticos foram revisados antes da ativação.
@@ -12,3 +16,14 @@ Checklist de qualidade para validação de campanhas antes do go-live. Cobre ver
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/qa-checklist/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/qa-checklist/)
+<!-- links:end -->

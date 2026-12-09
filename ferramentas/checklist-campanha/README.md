@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **checklist-campanha** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Checklist de Campanha
 
 Checklist completo de campanha digital — cobre pré-lançamento, go-live e encerramento com itens para trafficking, pixels, criativos, relatórios e aprovações.
@@ -15,3 +19,12 @@ Checklist · Operação
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

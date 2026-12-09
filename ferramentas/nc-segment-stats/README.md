@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-segment-stats** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Segment Stats
 
 Estatísticas detalhadas de cada posição de segmento em uma lista de NCs.
@@ -24,3 +28,14 @@ ferramentas/nc-segment-stats/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-stats/)
+<!-- links:end -->

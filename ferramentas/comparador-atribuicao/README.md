@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **comparador-atribuicao** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # ⏱️ Comparador de Janelas de Atribuição
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/comparador-atribuicao/
@@ -34,3 +38,14 @@ Compare modelos e janelas de atribuição e veja o impacto nas conversões repor
 ## Dados e privacidade
 - Sem backend — tudo processado no browser
 - Funciona offline após carregamento
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/comparador-atribuicao/)
+<!-- links:end -->

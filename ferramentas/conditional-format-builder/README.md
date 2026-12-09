@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **conditional-format-builder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Conditional Format Builder — NC Tool · Unilever BR
 
 Gera fórmulas de formatação condicional para Google Sheets e Excel — detecta duplicatas por linha (bloco linhas) ou por coluna (bloco colunas), com suporte a PT-BR e inglês.
@@ -27,3 +31,14 @@ Gera fórmulas de formatação condicional para Google Sheets e Excel — detect
 ## Dependências
 
 Nenhuma — HTML/CSS/JS vanilla, sem build.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/conditional-format-builder/)
+<!-- links:end -->

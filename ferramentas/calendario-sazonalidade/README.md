@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calendario-sazonalidade** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Calendário de Sazonalidade
 
 Calendário visual de datas sazonais relevantes para o mercado brasileiro de mídia digital. Mapeia feriados, datas comemorativas, eventos de varejo e períodos de alta demanda para planejamento de campanhas.
@@ -12,3 +16,14 @@ Calendário visual de datas sazonais relevantes para o mercado brasileiro de mí
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/calendario-sazonalidade/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calendario-sazonalidade/)
+<!-- links:end -->

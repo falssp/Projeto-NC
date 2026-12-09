@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **gerador-floodlight** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🏷️ Gerador de Tag Floodlight em Lote
 
 Ferramenta para gerar tags de Floodlight (CM360) em lote — Img Tag legado e Global Site Tag (gtag.js) modernos — com todos os parâmetros obrigatórios e opcionais preenchidos automaticamente.
@@ -42,3 +46,14 @@ Ferramenta para gerar tags de Floodlight (CM360) em lote — Img Tag legado e Gl
 ## Tecnologia
 
 HTML5 + CSS3 + JavaScript puro · Zero dependências externas · PT-BR
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-floodlight/)
+<!-- links:end -->

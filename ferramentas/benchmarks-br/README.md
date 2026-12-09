@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **benchmarks-br** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 📊 Benchmarks de Mercado Digital BR
 
 Ferramenta de referência para performance de publicidade digital no Brasil, com dados de IAB Brasil, Google Think, Meta Business Insights, DoubleVerify e Kantar — referência 2024/2025.
@@ -113,3 +117,14 @@ Consulte a ferramenta para todos os valores — mais de 60 benchmarks no total.
 - Zero dependências externas
 - Funciona offline (após primeiro carregamento)
 - Layout responsivo full-width
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/benchmarks-br/)
+<!-- links:end -->

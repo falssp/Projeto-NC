@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-leilao** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Simulador de Leilão CPM
 
 Simula leilões CPM programáticos com múltiplos bidders.
@@ -9,3 +13,12 @@ Simula leilões CPM programáticos com múltiplos bidders.
 Simula leilões second-price e first-price com múltiplos bidders, floor price e fee do SSP. Exibe clearing price e curva de win rate.
 
 *NC Tool — AdOps Suite*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

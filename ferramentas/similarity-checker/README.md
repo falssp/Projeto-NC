@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **similarity-checker** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Similarity Checker
 
 Detecta NCs semelhantes ou duplicadas em um conjunto de nomenclaturas de campanha. Calcula grau de similaridade entre strings, identificando variações sutis (typos, ordem de segmentos, caracteres especiais) que poderiam gerar duplicatas ou dados inconsistentes nos relatórios.
@@ -12,3 +16,14 @@ Detecta NCs semelhantes ou duplicadas em um conjunto de nomenclaturas de campanh
 ## Acesso
 
 https://falssp.github.io/Projeto-NC/ferramentas/similarity-checker/
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/similarity-checker/)
+<!-- links:end -->

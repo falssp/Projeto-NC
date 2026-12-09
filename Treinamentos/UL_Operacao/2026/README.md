@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../../README.md) / [Treinamentos](../../README.md) / [UL_Operacao](../README.md) / **2026** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # UL Operação 2026 | Treinamento StormX
 
 Treinamento completo sobre o fluxo operacional da conta Unilever 2026.
@@ -45,3 +49,13 @@ Treinamento completo sobre o fluxo operacional da conta Unilever 2026.
 
 Gerado a partir de: **UL | Operação Unilever | 2026.pptx** (Google Drive)  
 Data: Out/2026
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+- [roteiro.md](roteiro.md)
+<!-- links:end -->

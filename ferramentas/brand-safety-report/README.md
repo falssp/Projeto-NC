@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **brand-safety-report** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Relatório de Brand Safety
 
 Gera relatórios de Brand Safety consolidando dados de verificação (DV, IAS, MOAT) — categorias de conteúdo bloqueado, taxa de invalidade e distribuição de risco por publisher.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

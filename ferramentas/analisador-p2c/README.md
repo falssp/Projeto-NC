@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **analisador-p2c** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Analisador de Path to Conversion
 
 Análise de atribuição assistida com dados do relatório Path to Conversion do CM360.
@@ -37,3 +41,14 @@ Display, Search, Social, Direct, E-mail, Vídeo, Native
 ## Limitação
 
 O P2C do CM360 captura apenas touchpoints de ads servidos via CM360 — não inclui search orgânico, social fora do GMP nem e-mail.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-p2c/)
+<!-- links:end -->

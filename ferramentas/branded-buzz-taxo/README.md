@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **branded-buzz-taxo** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Branded Buzz Taxonomy
 
 Ferramenta offline para preenchimento e geração de linhas de taxonomia de assets de Branded Buzz.  
@@ -63,3 +67,15 @@ Linha TSV com os 22 campos na ordem acima — pronta para colar no Excel ou Goog
 | Arquivo | Descrição |
 |---|---|
 | `branded-buzz-taxo.html` | App completo standalone (HTML + CSS + JS inline) |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [branded-buzz-taxo.html](branded-buzz-taxo.html)
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/branded-buzz-taxo/)
+<!-- links:end -->

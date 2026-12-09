@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **creative-taxonomy** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Creative Taxonomy
 
 Ferramenta para geração de taxonomia de criativos Unilever BR.  
@@ -50,3 +54,17 @@ Preencha os campos e copie as duas saídas prontas para uso.
 
 Dados extraídos de `Creative_Taxonomy_Creation_1_21.xlsx` (v1.21, mai/2026) — aba `Tables and Connections`.  
 Para atualizar, reprocessar o xlsx e regenerar o HTML.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [Creative Taxonomy Creation Guide mai2026.pptx](Creative%20Taxonomy%20Creation%20Guide%20mai2026.pptx)
+- [Creative Taxonomy Creation_1.21.xlsx](Creative%20Taxonomy%20Creation_1.21.xlsx)
+- [creative-taxonomy.html](creative-taxonomy.html)
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/creative-taxonomy/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [F2-Gerador](../README.md) / **corp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # F2 — Gerador NC · Corp
 
 Gerador de Naming Conventions — ambiente Corp (Original).
@@ -54,3 +58,16 @@ clasp push
 - `Core.gs`: `SPREADSHEET_ID` aponta para planilha Corp (`1_6SEjmDdYvSkxoLwLLpqORitM-QxX5flBpF8LoSX8Lc`)
 - `WebApp.gs`: responde com `env: "corp"`
 - `Tabs1.gs` e `Tabs2.gs`: idênticos ao Pessoal
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [appsscript.json](appsscript.json)
+- [Core.gs](Core.gs)
+- [Tabs1.gs](Tabs1.gs)
+- [Tabs2.gs](Tabs2.gs)
+- [WebApp.gs](WebApp.gs)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **simulador-mix-midia** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Simulador de Mix de Mídia
 
 Simula diferentes alocações de mix de mídia — compara cenários de distribuição de budget entre canais e projeta o impacto nas métricas de campanha.
@@ -15,3 +19,12 @@ Simulador · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

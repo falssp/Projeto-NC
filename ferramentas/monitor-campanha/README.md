@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **monitor-campanha** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # 🩺 Monitor de Saúde de Campanha
 
 Dashboard de monitoramento diário para campanhas de mídia digital. Calcula um **Health Score 0–100** com alertas em tempo real, análise de pacing e matriz de saúde por placement.
@@ -106,3 +110,14 @@ Dados salvos via `localStorage` — permanecem no navegador entre sessões. Até
 ---
 
 *NC AdOps Suite — ferramentas para profissionais de mídia programática*
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/monitor-campanha/)
+<!-- links:end -->

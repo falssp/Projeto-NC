@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-segment-heatmap** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Segment Heatmap
 
 Heatmap interativo de co-ocorrências entre dois segmentos de NCs.
@@ -25,3 +29,14 @@ ferramentas/nc-segment-heatmap/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-heatmap/)
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **green-it-ref** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Green IT e Sustentabilidade — Referência
 
 Referência de Green IT e Sustentabilidade — práticas de TI sustentável, métricas de carbono digital, eficiência energética e frameworks de responsabilidade ambiental em TI.
@@ -15,3 +19,12 @@ Referência · Governança TI
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

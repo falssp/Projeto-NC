@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **nc-duplicate-finder** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # NC Duplicate Finder
 
 Detecta NCs duplicadas exatas e similares em uma lista usando distância de Levenshtein.
@@ -25,3 +29,14 @@ ferramentas/nc-duplicate-finder/
 ## Stack
 
 Vanilla JS + CSS — offline, sem dependências externas.
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-duplicate-finder/)
+<!-- links:end -->

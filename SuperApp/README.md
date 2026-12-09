@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **SuperApp** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Super App · NC Tool Unilever BR
 
 Hub central card-based consolidando acesso a F3, F4 e F5.
@@ -46,3 +50,13 @@ SuperApp/
 | F3 — Validador NC | Valida naming conventions contra o dicionário |
 | F4 — Acessórios | Suite de apoio ao processo de naming |
 | F5 — FT Validator | Valida specs de criativos Flashtalking |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 corp](corp/README.md) — Super App · Corp
+- [📁 pessoal](pessoal/README.md) — Super App · Pessoal
+<!-- links:end -->

@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **budget-distribuidor** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Distribuidor de Budget
 
 Distribui o budget total de uma campanha entre canais, formatos e períodos de voo, respeitando pesos e metas definidas pelo planejamento de mídia.
@@ -15,3 +19,12 @@ Ferramenta · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->

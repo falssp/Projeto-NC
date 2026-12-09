@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Arquivos](../README.md) / **ADP** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # ADP · String Tool Merge
 
 Ferramenta de geração de strings para Ad Platform — integra dados do Camphouse e exporta para CM360 / DV360.
@@ -25,3 +29,22 @@ ADP/
 1. Faça upload do novo `.xlsx` na pasta do ano correspondente (ex: `ADP/2026/`)
 2. O GitHub Actions detecta o push e atualiza `latest.json` automaticamente
 3. O botão de download na página já reflete a nova versão
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 2025](2025/README.md) — ADP 2025
+- [📁 2026](2026/README.md) — ADP 2026
+- [📁 Manual](Manual/README.md) — Manual ADP StormX
+
+### Arquivos
+
+- [index.html](index.html)
+- [latest.json](latest.json)
+- [years.json](years.json)
+
+🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/ADP/)
+<!-- links:end -->

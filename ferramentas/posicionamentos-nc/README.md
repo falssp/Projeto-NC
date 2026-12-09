@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **posicionamentos-nc** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Posicionamentos NC
 
 Consulta interativa de posicionamentos (placements) conforme a Naming Convention do projeto — cruza posicionamento, dimensão e plataforma para garantir nomenclatura correta nos planos de mídia.
@@ -17,3 +21,14 @@ Ferramenta de referência para validação de posicionamentos NC — permite con
 | `index.html` | Página principal — entrada da ferramenta |
 | `posicionamentos.html` | Tabela completa de posicionamentos por plataforma |
 | `dimensoes.html` | Dimensões por formato e posicionamento |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [dimensoes.html](dimensoes.html)
+- [index.html](index.html)
+- [posicionamentos.html](posicionamentos.html)
+<!-- links:end -->

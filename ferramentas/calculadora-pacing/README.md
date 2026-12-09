@@ -1,3 +1,7 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **calculadora-pacing** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
 # Pacing
 
 Calcula o pacing diário necessário para entregar o budget restante de uma campanha dentro do prazo, considerando dias restantes, impressões a entregar e ritmo atual.
@@ -15,3 +19,12 @@ Calculadora · AdOps
 | Arquivo | Descrição |
 |---------|---------- |
 | `index.html` | Página web / ferramenta interativa |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Arquivos
+
+- [index.html](index.html)
+<!-- links:end -->
