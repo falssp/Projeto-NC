@@ -82,3 +82,4 @@ Treinamentos/
 | Jira → Dashboard: Unidades Pai/Filho | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Jira_Unidades_Dashboard/index.html) |
 | Audience Type × Audience Party | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audience_Type_Party/index.html) |
 | CM360 × Flashtalking/Innovid | Nov/2026 | Guia + Deck boardroom | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/CM360XFT-IN/index.html) |
+| Dashboards para AdOps | Dez/2026 | Deck interno (só apresentar) | — |
