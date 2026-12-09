@@ -14,7 +14,7 @@ Suite de ferramentas de apoio ao processo de naming conventions.
 
 | Recurso | URL |
 |---------|-----|
-| **GitHub Pages** | https://falssp.github.io/nc-tool/f4-corp/ |
+| **GitHub Pages** | https://falssp.github.io/Projeto-NC/F4-Acessorios/corp/ |
 | **GAS Web App** | https://script.google.com/a/macros/stormx.com.br/s/AKfycbxiWW0zVuFdRJCvzwCBeH8OIqsFJyKkhqZotgHX8vrD0UARbU3SUtJ7IxZsg2BXc_QrPw/exec |
 | **Planilha principal** | https://docs.google.com/spreadsheets/d/1K3wO3b8BOOQldtHv7pBtOubmhoidoZBI0Y8yk4_UnmI |
 | **Planilha do chefe** | https://docs.google.com/spreadsheets/d/1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc |
@@ -25,7 +25,7 @@ Suite de ferramentas de apoio ao processo de naming conventions.
 
 | Recurso | URL |
 |---------|-----|
-| **GitHub Pages** | https://falssp.github.io/nc-tool/f4-pessoal/ |
+| **GitHub Pages** | https://falssp.github.io/Projeto-NC/F4-Acessorios/pessoal/ |
 | **GAS Web App** | https://script.google.com/macros/s/AKfycby6h6qvXqacFrf2TmcXYaflRQp7rvhklpnR27VWhIueh9pLxWvUCRYkFToJPxYezUN7cw/exec |
 | **Planilha principal** | https://docs.google.com/spreadsheets/d/16OdPmc-SeqXn1VefT0xRsIQJ-LdICRfUZnahsARuw4w |
 | **Planilha do chefe** | https://docs.google.com/spreadsheets/d/17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s |

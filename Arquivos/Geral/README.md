@@ -20,7 +20,7 @@ Geral/
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `BEST-PRACTICES-ADSERVER.pdf` | Boas práticas de ad server |
+| `BEST-PRACTICES-ADSERVER.pdf#_~_text=A função de um AD SERVER é,empresas prestadoras de serviços de ad serving..pdf` | Boas práticas de ad server |
 | `Posicionamentos_Mercado_v2.xlsx` | Mapeamento de posicionamentos de mercado |
 | `Posicionamentos_por_plataforma_v5.xlsx` | Posicionamentos por plataforma |
 | `[UL] Fluxo por BU.pptx` | Fluxo operacional por Business Unit |

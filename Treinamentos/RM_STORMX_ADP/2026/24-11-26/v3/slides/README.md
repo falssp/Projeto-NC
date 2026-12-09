@@ -4,7 +4,7 @@
 
 # slides
 
-Conteúdo da pasta `Treinamentos/RM_STORMX_ADP/2026/24-11-26/v3/slides/`.
+36 imagens do treinamento RM StormX ADP v3 (Nov/26), carregadas pelo HTML da pasta acima. Não renomeie os arquivos.
 
 <!-- links:start -->
 ---

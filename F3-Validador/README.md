@@ -15,8 +15,8 @@
 
 | Ambiente | GitHub Pages | GAS (API) |
 |---|---|---|
-| Corp | `https://falssp.github.io/nc-tool/f3-corp/` | `https://script.google.com/macros/s/AKfycbzKKuKhr111DFtk5jAhx3ofQzZL78sQvliDKtxDj_FlBZmbPaLuufd6-oHxq7Tsr9sp_w/exec` |
-| Pessoal | `https://falssp.github.io/nc-tool/f3-pessoal/` | `https://script.google.com/macros/s/AKfycby6uFxVBlvGx2bC93m1NK9ixTG8Oa61CA2qeKCEc8FR9JnGJCv5m1AlOgoq4kmzbpS3/exec` |
+| Corp | `https://falssp.github.io/Projeto-NC/F3-Validador/corp/` | `https://script.google.com/macros/s/AKfycbzKKuKhr111DFtk5jAhx3ofQzZL78sQvliDKtxDj_FlBZmbPaLuufd6-oHxq7Tsr9sp_w/exec` |
+| Pessoal | `https://falssp.github.io/Projeto-NC/F3-Validador/pessoal/` | `https://script.google.com/macros/s/AKfycby6uFxVBlvGx2bC93m1NK9ixTG8Oa61CA2qeKCEc8FR9JnGJCv5m1AlOgoq4kmzbpS3/exec` |
 
 ---
 
@@ -197,7 +197,7 @@ Campos de ticket no Modo Ticket fazem busca automática via API REST:
    ```
 4. Deploy → App da Web → Qualquer pessoa → Implantar
 5. Atualizar `GAS_URL` no `index.html` e `F3validator.html`
-6. Push para `nc-tool/f3-corp/` ou `nc-tool/f3-pessoal/`
+6. Push para `F3-Validador/corp/` ou `F3-Validador/pessoal/`
 7. NC Tool Admin → `🔄 Setup Completo`
 8. NC Tool Admin → `⚙️ Configurar Token Jira`
 

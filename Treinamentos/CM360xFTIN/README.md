@@ -9,15 +9,15 @@ como o ad server do Google unifica dados, deduplicação e conecta o ecossistema
 
 ## Acesso
 
-🔗 **[Abrir apresentação online](https://falssp.github.io/Projeto-NC/Treinamentos/CM360XFT-IN/StormX_-_CM360xFTIN_v01.html)**
+Versão atual: [2026/v2](2026/v2/README.md). O deck abaixo é o da v1.
 
 ## Arquivos
 
 | Arquivo | Formato | Link | Uso |
 |---------|---------|------|-----|
-| `StormX_-_CM360xFTIN_v01.html` | HTML | [▶ Abrir deck](https://falssp.github.io/Projeto-NC/Treinamentos/CM360XFT-IN/StormX_-_CM360xFTIN_v01.html) | Apresentação online (GitHub Pages) |
-| `StormX_-_CM360xFTIN_v01.pptx` | PPTX | — | Edição / armazenamento Git |
-| `StormX_-_CM360xFTIN_v01.pdf` | PDF | — | Distribuição por e-mail |
+| `StormX_-_CM360xFTIN_v01.html` | HTML | [Arquivo](2026/v1/StormX_-_CM360xFTIN_v01.html) | Apresentação |
+| `StormX_-_CM360xFTIN_v01.pptx` | PPTX | [Arquivo](2026/v1/StormX_-_CM360xFTIN_v01.pptx) | Edição / armazenamento Git |
+| `StormX_-_CM360xFTIN_v01.pdf` | PDF | [Arquivo](2026/v1/StormX_-_CM360xFTIN_v01.pdf) | Distribuição por e-mail |
 
 ## Público-alvo
 

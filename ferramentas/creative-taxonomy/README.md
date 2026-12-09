@@ -52,7 +52,7 @@ Preencha os campos e copie as duas saídas prontas para uso.
 
 ## Fonte de dados
 
-Dados extraídos de `Creative_Taxonomy_Creation_1_21.xlsx` (v1.21, mai/2026) — aba `Tables and Connections`.  
+Dados extraídos de `Creative Taxonomy Creation_1.21.xlsx` (v1.21, mai/2026) — aba `Tables and Connections`.  
 Para atualizar, reprocessar o xlsx e regenerar o HTML.
 
 <!-- links:start -->

@@ -21,7 +21,7 @@ ADP/
   index.html    → página de download
   latest.json   → aponta para a versão mais recente (atualizado pelo GitHub Actions)
   2025/         → versões v12.4 a v15.8
-  2026/         → versões v1.0 a v5.5
+  2026/         → versões v1.0 a v5.9
 ```
 
 ## Como adicionar nova versão

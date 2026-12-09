@@ -4,7 +4,7 @@
 
 # slides
 
-Conteúdo da pasta `Treinamentos/CM360xFTIN/2026/v2/slides/`.
+32 imagens do treinamento CM360 × FTIN v2, carregadas pelo HTML da pasta acima. Não renomeie os arquivos. O visualizador v2 usa 28 delas; os slides 23 e 24 são HTML dentro do próprio visualizador.
 
 <!-- links:start -->
 ---

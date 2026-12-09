@@ -4,7 +4,7 @@
 
 # biblioteca-formatos
 
-Conteúdo da pasta `ferramentas/biblioteca-formatos/`.
+Biblioteca de Formatos de Mídia Digital: página única (`index.html`) que roda no navegador.
 
 <!-- links:start -->
 ---

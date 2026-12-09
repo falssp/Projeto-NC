@@ -4,7 +4,7 @@
 
 # project
 
-Conteúdo da pasta `Treinamentos/CM360xFTIN/project/`.
+Slides avulsos em HTML do treinamento CM360 × FTIN, na subpasta [slides](slides/README.md).
 
 <!-- links:start -->
 ---

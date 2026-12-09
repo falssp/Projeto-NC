@@ -4,7 +4,7 @@
 
 # slides
 
-Conteúdo da pasta `Treinamentos/CM360xFTIN/2026/v1/slides/`.
+28 imagens do treinamento CM360 × FTIN v1, carregadas pelo HTML da pasta acima. Não renomeie os arquivos.
 
 <!-- links:start -->
 ---

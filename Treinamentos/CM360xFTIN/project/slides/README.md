@@ -4,7 +4,8 @@
 
 # slides
 
-Conteúdo da pasta `Treinamentos/CM360xFTIN/project/slides/`.
+- `human-ops.html`: "Por que ter equipe interna de AdOps".
+- `why-not-ai.html`: "Por que a operação é humana".
 
 <!-- links:start -->
 ---

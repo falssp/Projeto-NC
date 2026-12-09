@@ -39,17 +39,21 @@ O portal `/ferramentas/` também lista ferramentas para outros fluxos:
 
 ```
 Projeto-NC/
-├── index.html              # Portal principal (NC Tool)
-├── ferramentas/
-│   ├── index.html          # Índice de todas as ferramentas
-│   ├── kpi-calc/
-│   ├── naming-convention/
-│   ├── checklist-golive/
-│   ├── timezone-converter/
-│   ├── alcance-budget/
-│   ├── glossario-nc/
-│   └── ...                 # demais ferramentas
-└── README.md
+├── index.html        # Portal principal (NC Tool)
+├── Arquivos/         # ADP, RM, taxonomia e referências
+├── F1-IDs-AdServer/  # IDs de ad server (Apps Script)
+├── F2-Gerador/       # Gerador de nomes (Apps Script e web)
+├── F3-Validador/     # Validador
+├── F4-Acessorios/    # Acessórios
+├── F5-Flashtalking/  # Flashtalking
+├── SuperApp/         # SuperApp (Apps Script)
+├── Treinamentos/     # Material interno de treinamento
+├── dashboard/        # Dashboard
+├── docs/             # Documentação técnica e manuais
+├── ferramentas/      # Ferramentas AdOps standalone
+├── scripts/          # Scripts de auditoria
+├── workers/          # Cloudflare Worker
+└── .github/          # Automações
 ```
 
 ---

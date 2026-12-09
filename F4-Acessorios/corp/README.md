@@ -21,17 +21,16 @@ Suite de ferramentas HTML/GAS — ambiente Corp (Original).
 
 ## Arquivos HTML
 
-Os 3 arquivos HTML devem ser mantidos sempre em sincronia (mesmas features, mesmo MRG_COLS).
-Alterar qualquer um → alterar os outros 2 também.
+Os 2 arquivos HTML devem ser mantidos sempre em sincronia (mesmas features, mesmo MRG_COLS).
+Alterar qualquer um → alterar o outro também.
 
 | Arquivo | Serve como | Obs |
 |---------|-----------|-----|
 | `index.html` | ON (GAS-connected) | Cole no Apps Script Editor e faça redeploy |
-| `F4_acessorios.html` | OFF (standalone) | Copia de F4_acessorios_off.html — identicos |
-| `F4_acessorios_off.html` | OFF (standalone) | Copia de F4_acessorios.html — identicos |
+| `F4_acessorios.html` | OFF (standalone) | Cópia idêntica de index.html |
 
-> **Por que 3 arquivos?** O GAS exige que o arquivo se chame `index.html`. Os outros dois existem para
-> facilitar testes offline e uma futura migração sem GAS. Enquanto o GAS não for eliminado, os 3 ficam iguais.
+> **Por que 2 arquivos?** O GAS exige que o arquivo se chame `index.html`. O outro existe para
+> facilitar testes offline e uma futura migração sem GAS. Enquanto o GAS não for eliminado, os 2 ficam iguais.
 
 ## MRG_COLS — ADP v4.8 (Placement Name · linha 14)
 

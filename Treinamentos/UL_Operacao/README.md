@@ -4,7 +4,7 @@
 
 # UL_Operacao
 
-Conteúdo da pasta `Treinamentos/UL_Operacao/`.
+Treinamento do fluxo operacional da conta Unilever. A edição atual está em [2026](2026/README.md).
 
 <!-- links:start -->
 ---

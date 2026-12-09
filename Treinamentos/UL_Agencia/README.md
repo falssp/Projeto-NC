@@ -4,7 +4,7 @@
 
 # UL_Agencia
 
-Conteúdo da pasta `Treinamentos/UL_Agencia/`.
+Treinamento Agência × StormX para Unilever BR. As versões V1, V2 e V3 ficam em [2026](2026/README.md).
 
 <!-- links:start -->
 ---

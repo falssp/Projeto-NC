@@ -21,7 +21,7 @@ Planilha de gestão de IDs únicos por campanha/plataforma — ambiente Pessoal 
 | `Main.gs` | onOpen, onEdit, onChange, triggers, log |
 | `Painel.gs` | Dashboard executivo com contagem por plataforma |
 | `Usuarios.gs` | Gestão de usuários, perfis, proteções e e-mails |
-| `AbaUsuario.gs` | Menu, criação de linhas, onEdit por aba, formatação |
+| `AbasUsuarios.gs` | Menu, criação de linhas, onEdit por aba, formatação |
 | `Geral.gs` | Formatação e sincronização da aba Geral |
 | `GeralSync.gs` | Consolidação de todas as abas de usuário na aba Geral |
 | `Setup.gs` | Carga inicial e migração de abas existentes |

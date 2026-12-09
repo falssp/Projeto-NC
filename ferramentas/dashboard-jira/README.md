@@ -90,7 +90,7 @@ A diferença entre os dois números é sempre `Pais + Incorretos` — e muda con
 
 1. Suba o `index.html` na raiz do repositório
 2. Settings → Pages → Source: main / root
-3. URL ativa em ~1 min: `https://falssp.github.io/Projeto-NC/dashboard-jira/`
+3. URL ativa em ~1 min: `https://falssp.github.io/Projeto-NC/ferramentas/dashboard-jira/`
 
 ---
 

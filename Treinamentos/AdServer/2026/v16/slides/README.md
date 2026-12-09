@@ -4,7 +4,7 @@
 
 # slides
 
-Conteúdo da pasta `Treinamentos/AdServer/2026/v16/slides/`.
+25 imagens do treinamento Ad Server v16, carregadas pelo HTML da pasta acima. Não renomeie os arquivos.
 
 <!-- links:start -->
 ---

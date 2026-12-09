@@ -36,7 +36,7 @@ F1-IDs-AdServer/
 │   ├── Main.gs           ← onOpen, onEdit, onChange, triggers, log
 │   ├── Painel.gs         ← dashboard executivo com contagem por plataforma
 │   ├── Usuarios.gs       ← gestão de usuários, perfis, proteções e e-mails
-│   ├── AbaUsuario.gs     ← menu, criação de linhas, onEdit por aba, formatação
+│   ├── AbasUsuarios.gs     ← menu, criação de linhas, onEdit por aba, formatação
 │   ├── Geral.gs          ← formatação e sincronização da aba Geral
 │   ├── GeralSync.gs      ← consolidação de todas as abas de usuário na Geral
 │   ├── Setup.gs          ← carga inicial com equipe real StormX

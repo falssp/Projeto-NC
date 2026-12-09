@@ -10,62 +10,22 @@ Materiais de treinamento organizados por tema. Cada pasta contém o HTML interat
 
 ```
 Treinamentos/
-├── index.html                       ← portal de acesso (GitHub Pages)
-│
-├── UL_Operacao/2026/                ← Operação Unilever 2026 (Out/26)
-│   ├── index.html
-│   └── roteiro.md
-│
-├── UL_Agencia/2026/                 ← Agência × StormX × Flashtalking (Out/26)
-│   └── index.html
-│
-├── Custo_Produtos_Pacote/           ← Custo de produtos em pacote (Out/26)
-│   ├── index.html
-│   ├── roteiro.md
-│   └── MotorTaxonomiaGenerico.bas
-│
-├── AdServer/2026/v16/               ← Treinamento Ad Server (HTML interativo — v16 atual)
-│
-├── RM_STORMX_ADP/                   ← Treinamento RM → ADP
-│   ├── 23-07-26/                    ← edição Jul/26 (v1/v2/v3)
-│   ├── 24-08-26/                    ← edição Ago/26
-│   └── 24-11-26/                    ← edição Nov/26 (versão mais recente)
-│
-├── VAST_VPAID/                      ← VAST vs VPAID — guia técnico e operacional
-│   ├── index.html
-│   └── vast-vs-vpaid.md
-│
-├── Programatico_Video/              ← Ecossistema programático de vídeo
-│   └── index.html
-│
-├── Brand_Safety_Viewability/        ← Brand Safety, Viewability, IVT e Geo
-│   └── index.html
-│
-├── Flashtalking_Especificacoes/     ← Specs de criativo Flashtalking
-│   ├── index.html
-│   └── flashtalking-especificacoes.md
-│
-├── Camphouse/                       ← Camphouse — visão geral e operação
-│   └── index.html
-│
-├── Influencer_Dicionario/           ← Dicionário Influencer: fórmulas e cores por rede (Out/26)
-│   ├── index.html
-│   ├── README.md
-│   └── influencer-dicionario.md
-│
-├── Jira_Unidades_Dashboard/         ← Jira → Dashboard: Unidades Pai/Filho
-│   └── index.html
-│
-└── Audience_Type_Party/             ← Guia Audience Type × Audience Party
-    ├── index.html
-    └── audience-type-party.md
-│
-└── CM360XFT-IN/                     ← CM360 × Flashtalking/Innovid (Nov/26)
-    ├── index.html                   ← guia fullscreen (boardroom/executivos)
-    ├── StormX_-_CM360xFTIN_v01.html ← deck interativo standalone
-    ├── StormX_-_CM360xFTIN_v01.pdf
-    ├── StormX_-_CM360xFTIN_v01.pptx
-    └── README.md
+├── index.html                    ← portal de acesso
+├── AdServer/                     ← Ad Server (PPTX v01–v16; HTML em 2026/v16)
+├── Audience_Type_Party/          ← Audience Type × Audience Party
+├── Brand_Safety_Viewability/     ← Brand Safety, Viewability, IVT e Geo
+├── CM360xFTIN/                   ← CM360 × Flashtalking/Innovid (atual: 2026/v2)
+├── Camphouse/                    ← Camphouse: visão geral e operação
+├── Custo_Produtos_Pacote/        ← Custo de produtos em pacote
+├── Dashboards/                   ← Dashboards para AdOps (Dez/26)
+├── Flashtalking_Especificacoes/  ← Specs de criativo Flashtalking
+├── Influencer_Dicionario/        ← Dicionário Influencer
+├── Jira_Unidades_Dashboard/      ← Jira → Dashboard: unidades pai/filho
+├── Programatico_Video/           ← Programático de vídeo
+├── RM_STORMX_ADP/                ← RM → ADP (edição mais recente: 2026/24-11-26)
+├── UL_Agencia/                   ← Agência × StormX (V1, V2, V3)
+├── UL_Operacao/                  ← Operação Unilever
+└── VAST_VPAID/                   ← VAST vs VPAID
 ```
 
 ## Treinamentos disponíveis
@@ -85,7 +45,7 @@ Treinamentos/
 | Influencer — Fórmulas e Cores | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Influencer_Dicionario/index.html) |
 | Jira → Dashboard: Unidades Pai/Filho | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Jira_Unidades_Dashboard/index.html) |
 | Audience Type × Audience Party | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audience_Type_Party/index.html) |
-| CM360 × Flashtalking/Innovid | Nov/2026 | Guia + Deck boardroom | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/CM360XFT-IN/index.html) |
+| CM360 × Flashtalking/Innovid | Nov/2026 | Guia + Deck boardroom | [Pasta](CM360xFTIN/README.md) |
 | Dashboards para AdOps | Dez/2026 | Deck interno (só apresentar) | — |
 
 <!-- links:start -->

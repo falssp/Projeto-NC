@@ -146,7 +146,7 @@ web/
 ├── js/
 │   ├── engine.js           # Lógica principal + fetch GAS
 │   └── download.js         # Exportação CSV e XLSX
-└── platforms/              # JSONs de configuração por plataforma
+└── config/ (plataformas)   # JSONs de configuração por plataforma
     ├── amazon-dsp.json
     ├── compra-direta.json
     ├── dv360-prog.json
