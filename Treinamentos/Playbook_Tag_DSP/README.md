@@ -15,6 +15,9 @@ Documento de referência interna: caso (genérico) de rejeição de tag com veri
 | Arquivo | Formato | Descrição |
 |---------|---------|-----------|
 | `index.html` | HTML | Playbook renderizado |
+| `Playbook_Tag_DSP_v1.html` | HTML | Apresentação (8 slides, image-based) |
+| `Playbook_Tag_DSP_v1.pptx` / `.pdf` | PPTX / PDF | Mesma apresentação, para enviar |
+| `Roteiro_Playbook_Tag_DSP.html` / `.md` | HTML / MD | Roteiro do apresentador |
 | `playbook-tag-dsp.md` | Markdown | Versão texto puro |
 
 Relacionado: [CM360 × FTIN](../CM360xFTIN/README.md)
@@ -27,4 +30,7 @@ Relacionado: [CM360 × FTIN](../CM360xFTIN/README.md)
 
 - [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/)
 - [playbook-tag-dsp.md](playbook-tag-dsp.md)
+- [Playbook_Tag_DSP_v1.html](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Playbook_Tag_DSP_v1.html)
+- [Roteiro_Playbook_Tag_DSP.html](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Roteiro_Playbook_Tag_DSP.html)
+- [Roteiro_Playbook_Tag_DSP.md](Roteiro_Playbook_Tag_DSP.md)
 <!-- links:end -->
