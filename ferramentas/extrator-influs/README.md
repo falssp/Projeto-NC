@@ -121,5 +121,5 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Dicion
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/extrator-influs/)
 <!-- links:end -->

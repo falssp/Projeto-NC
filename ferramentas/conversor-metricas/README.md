@@ -21,7 +21,7 @@ Calculadora completa de métricas de mídia digital com 4 módulos.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/conversor-metricas/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/conversor-metricas/)
 <!-- links:end -->

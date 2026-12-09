@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/trafficking-sheet/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/trafficking-sheet/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/trafficking-sheet/)
 <!-- links:end -->

@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/cpm-calc/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/cpm-calc/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/cpm-calc/)
 <!-- links:end -->

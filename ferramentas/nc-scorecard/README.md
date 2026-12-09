@@ -36,7 +36,7 @@ Vanilla JS + CSS — offline, sem dependências externas.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/)
 <!-- links:end -->

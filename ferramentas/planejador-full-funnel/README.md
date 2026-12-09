@@ -39,7 +39,7 @@ YouTube · DV360 Display · Meta Ads (Alcance/Vídeo/Tráfego/Conversões/Remark
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/planejador-full-funnel/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/planejador-full-funnel/)
 <!-- links:end -->

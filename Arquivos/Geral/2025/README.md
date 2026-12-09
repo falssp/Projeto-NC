@@ -14,7 +14,7 @@ Referências e documentação de plataforma do ano de 2025.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Arquivos/Geral/2025/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/Geral/2025/)
 <!-- links:end -->

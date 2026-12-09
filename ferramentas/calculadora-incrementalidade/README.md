@@ -39,7 +39,7 @@ HTML/CSS/JS puro — zero dependências externas.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-incrementalidade/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-incrementalidade/)
 <!-- links:end -->

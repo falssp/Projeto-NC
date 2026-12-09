@@ -24,6 +24,6 @@ diferenças, eventos de tracking, quando usar cada um e substitutos modernos (OM
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/VAST_VPAID/)
 - [vast-vs-vpaid.md](vast-vs-vpaid.md)
 <!-- links:end -->

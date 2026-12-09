@@ -117,7 +117,7 @@ Dados salvos via `localStorage` — permanecem no navegador entre sessões. Até
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/monitor-campanha/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/monitor-campanha/)
 <!-- links:end -->

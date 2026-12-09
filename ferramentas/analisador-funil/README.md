@@ -58,7 +58,7 @@ Ferramenta interativa para análise de funil click-to-conversion em campanhas di
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/analisador-funil/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-funil/)
 <!-- links:end -->

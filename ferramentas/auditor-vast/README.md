@@ -23,7 +23,7 @@ Valida e analisa tags VAST XML (versões 2.0–4.2) com score de qualidade e che
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/auditor-vast/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/auditor-vast/)
 <!-- links:end -->

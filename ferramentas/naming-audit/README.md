@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/naming-audit/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/naming-audit/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/naming-audit/)
 <!-- links:end -->

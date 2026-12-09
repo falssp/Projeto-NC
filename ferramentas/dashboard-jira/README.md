@@ -136,9 +136,9 @@ Para renovar: [id.atlassian.com](https://id.atlassian.com) → Segurança → To
 - [03_Abas.gs](03_Abas.gs)
 - [04_WebApp.gs](04_WebApp.gs)
 - [appsscript.json](appsscript.json)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-jira/)
 - [Manual_Dashboard_Taxonomias_UL.docx](Manual_Dashboard_Taxonomias_UL.docx)
-- [Painel.html](Painel.html)
+- [Painel.html](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-jira/Painel.html)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-jira/)
 <!-- links:end -->

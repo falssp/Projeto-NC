@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/bulk-rename-nc/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/bulk-rename-nc/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/bulk-rename-nc/)
 <!-- links:end -->

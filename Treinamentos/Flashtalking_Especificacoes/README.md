@@ -31,5 +31,5 @@ Formatos, dimensões, pesos e requisitos por tipo de peça.
 ### Arquivos
 
 - [flashtalking-especificacoes.md](flashtalking-especificacoes.md)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Flashtalking_Especificacoes/)
 <!-- links:end -->

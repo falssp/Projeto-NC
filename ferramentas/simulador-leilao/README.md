@@ -20,5 +20,5 @@ Simula leilões second-price e first-price com múltiplos bidders, floor price e
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/simulador-leilao/)
 <!-- links:end -->

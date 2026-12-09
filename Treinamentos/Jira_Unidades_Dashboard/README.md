@@ -47,10 +47,10 @@ Editar os `.md` e rodar `python3 gerar_html.py` para regenerar os `.html`. Depoi
 
 - [gerar_html.py](gerar_html.py)
 - [guia-unidades.md](guia-unidades.md)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Jira_Unidades_Dashboard/)
 - [JIRA_EXTRACAO_UNIDADES.gs](JIRA_EXTRACAO_UNIDADES.gs)
 - [Jira_Unidades_Dashboard.zip](Jira_Unidades_Dashboard.zip)
-- [passo-a-passo-jira-sheets.html](passo-a-passo-jira-sheets.html)
+- [passo-a-passo-jira-sheets.html](https://falssp.github.io/Projeto-NC/Treinamentos/Jira_Unidades_Dashboard/passo-a-passo-jira-sheets.html)
 - [passo-a-passo-jira-sheets.md](passo-a-passo-jira-sheets.md)
 - [ROLLUP_UNIDADES_PAI_FILHO.gs](ROLLUP_UNIDADES_PAI_FILHO.gs)
 <!-- links:end -->

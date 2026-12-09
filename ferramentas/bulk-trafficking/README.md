@@ -22,7 +22,7 @@ Gerador de assets CM360 em 5 etapas — ad names, trafficking sheet, Floodlight 
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/bulk-trafficking/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/bulk-trafficking/)
 <!-- links:end -->

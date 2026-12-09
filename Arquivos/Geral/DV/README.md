@@ -27,7 +27,7 @@ Documentação e referências da plataforma DoubleVerify para Unilever BR.
 - [DV.pdf](DV.pdf)
 - [DV.txt](DV.txt)
 - [Implementation Guide - DV Site-Served Monitoring Tags.pdf](Implementation%20Guide%20-%20DV%20Site-Served%20Monitoring%20Tags.pdf)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Arquivos/Geral/DV/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/Geral/DV/)
 <!-- links:end -->

@@ -91,5 +91,5 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Ad Nam
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/ad-name-sync/)
 <!-- links:end -->

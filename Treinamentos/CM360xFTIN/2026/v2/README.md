@@ -45,7 +45,7 @@
 
 ### Arquivos
 
-- [CM360xFTIN_Treinamento_Completo_v2.html](CM360xFTIN_Treinamento_Completo_v2.html)
+- [CM360xFTIN_Treinamento_Completo_v2.html](https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/2026/v2/CM360xFTIN_Treinamento_Completo_v2.html)
 - [CM360xFTIN_Treinamento_Completo_v2.pdf](CM360xFTIN_Treinamento_Completo_v2.pdf)
 - [CM360xFTIN_Treinamento_Completo_v2.pptx](CM360xFTIN_Treinamento_Completo_v2.pptx)
 <!-- links:end -->

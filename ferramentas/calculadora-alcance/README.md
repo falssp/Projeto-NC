@@ -24,7 +24,7 @@ Planejamento de reach & frequency com curvas de saturação e análise de frequ�
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-alcance/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-alcance/)
 <!-- links:end -->

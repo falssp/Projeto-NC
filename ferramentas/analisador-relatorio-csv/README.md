@@ -16,7 +16,7 @@ Plataformas: CM360 · Meta Ads · Google Ads · DV360 · LinkedIn · TikTok · G
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/analisador-relatorio-csv/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-relatorio-csv/)
 <!-- links:end -->

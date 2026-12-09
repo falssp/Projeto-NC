@@ -42,7 +42,7 @@ Vanilla JS + CSS — offline, sem dependências externas.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/nc-migration-planner/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-migration-planner/)
 <!-- links:end -->

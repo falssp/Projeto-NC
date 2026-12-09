@@ -45,7 +45,7 @@ Compare modelos e janelas de atribuição e veja o impacto nas conversões repor
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/comparador-atribuicao/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/comparador-atribuicao/)
 <!-- links:end -->

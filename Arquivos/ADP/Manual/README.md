@@ -43,9 +43,9 @@ Manual interativo da ferramenta **ADP String Tool Merge** — geração de strin
 
 ### Arquivos
 
-- [index.html](index.html)
-- [manual_adp_stormx.html](manual_adp_stormx.html)
-- [onde-guardar-adp.html](onde-guardar-adp.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/)
+- [manual_adp_stormx.html](https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/manual_adp_stormx.html)
+- [onde-guardar-adp.html](https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/onde-guardar-adp.html)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/)
 <!-- links:end -->

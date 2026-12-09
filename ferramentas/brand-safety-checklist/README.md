@@ -27,5 +27,5 @@ Verifica todas as configurações de brand safety em campanhas digitais: targeti
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/brand-safety-checklist/)
 <!-- links:end -->

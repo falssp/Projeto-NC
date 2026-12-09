@@ -45,7 +45,7 @@ Equipe comercial, gestores de conta e profissionais de mídia interessados em ad
 
 ### Arquivos
 
-- [index.html](index.html)
-- [roteiro.html](roteiro.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/)
+- [roteiro.html](https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/roteiro.html)
 - [roteiro.md](roteiro.md)
 <!-- links:end -->

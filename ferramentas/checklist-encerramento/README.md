@@ -32,7 +32,7 @@ Checklist estruturado de pós-voo cobrindo todas as etapas para encerrar uma cam
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/checklist-encerramento/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/checklist-encerramento/)
 <!-- links:end -->

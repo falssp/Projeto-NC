@@ -40,7 +40,7 @@ TikTok · Instagram · Facebook · YouTube · X/Twitter · Pinterest · LinkedIn
 
 ### Arquivos
 
-- [formula-gen.html](formula-gen.html)
-- [index.html](index.html)
+- [formula-gen.html](https://falssp.github.io/Projeto-NC/Treinamentos/Influencer_Dicionario/formula-gen.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Influencer_Dicionario/)
 - [influencer-dicionario.md](influencer-dicionario.md)
 <!-- links:end -->

@@ -35,8 +35,8 @@ Validador de specs de criativos para a plataforma Flashtalking — ambiente Pess
 
 - [appsscript.json](appsscript.json)
 - [Code.gs](Code.gs)
-- [F5_Flashtalking.html](F5_Flashtalking.html)
-- [index.html](index.html)
+- [F5_Flashtalking.html](https://falssp.github.io/Projeto-NC/F5-Flashtalking/pessoal/F5_Flashtalking.html)
+- [index.html](https://falssp.github.io/Projeto-NC/F5-Flashtalking/pessoal/)
 - [NC_Tool_Dicionario_Dados_F5.md](NC_Tool_Dicionario_Dados_F5.md)
 - [NC_Tool_Documentacao_Tecnica_F5.md](NC_Tool_Documentacao_Tecnica_F5.md)
 - [NC_Tool_Manual_Usuario_F5.md](NC_Tool_Manual_Usuario_F5.md)

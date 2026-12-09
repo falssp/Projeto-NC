@@ -34,5 +34,5 @@ Edição de dezembro de 2026. Data Studio, Google Sheets, Power BI e Tableau apl
 
 - [Dashboards para AdOps 2026.pdf](Dashboards%20para%20AdOps%202026.pdf)
 - [Dashboards para AdOps 2026.pptx](Dashboards%20para%20AdOps%202026.pptx)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Dashboards/2026/)
 <!-- links:end -->

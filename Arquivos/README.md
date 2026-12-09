@@ -42,7 +42,7 @@ Arquivos/
 ### Arquivos
 
 - [COMO-SUBIR.md](COMO-SUBIR.md)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Arquivos/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/)
 <!-- links:end -->

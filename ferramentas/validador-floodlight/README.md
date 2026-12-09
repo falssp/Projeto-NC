@@ -81,7 +81,7 @@ Cole várias URLs (uma por linha) para validar em bulk. Cada linha mostra um sco
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/validador-floodlight/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/validador-floodlight/)
 <!-- links:end -->

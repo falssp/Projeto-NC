@@ -38,7 +38,7 @@ Nenhuma — HTML/CSS/JS vanilla, sem build.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/conditional-format-builder/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/conditional-format-builder/)
 <!-- links:end -->

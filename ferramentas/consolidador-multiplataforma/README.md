@@ -27,7 +27,7 @@ Unifica dados de até 5 plataformas de mídia em uma visão consolidada para rel
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/consolidador-multiplataforma/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/consolidador-multiplataforma/)
 <!-- links:end -->

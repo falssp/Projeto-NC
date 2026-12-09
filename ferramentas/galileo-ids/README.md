@@ -32,8 +32,8 @@ Busca por ID, campanha, plataforma e operador com visualização em tabela.
 ### Arquivos
 
 - [data.json](data.json)
-- [galileo-ul.html](galileo-ul.html)
-- [index.html](index.html)
+- [galileo-ul.html](https://falssp.github.io/Projeto-NC/ferramentas/galileo-ids/galileo-ul.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/galileo-ids/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/galileo-ids/)
 <!-- links:end -->

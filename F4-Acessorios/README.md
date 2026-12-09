@@ -105,5 +105,5 @@ Mantém o script aquecido para evitar timeout na primeira chamada.
 
 ### Arquivos
 
-- [F4_acessorios.html](F4_acessorios.html)
+- [F4_acessorios.html](https://falssp.github.io/Projeto-NC/F4-Acessorios/F4_acessorios.html)
 <!-- links:end -->

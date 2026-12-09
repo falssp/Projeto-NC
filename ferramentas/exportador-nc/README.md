@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/exportador-nc/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/exportador-nc/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/exportador-nc/)
 <!-- links:end -->

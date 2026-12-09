@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/term-health-check/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/term-health-check/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/term-health-check/)
 <!-- links:end -->

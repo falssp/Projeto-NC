@@ -222,8 +222,8 @@ Campos de ticket no Modo Ticket fazem busca automática via API REST:
 
 ### Arquivos
 
-- [F3 Validator - Backup OFF.html](F3%20Validator%20-%20Backup%20OFF.html)
-- [F3 Validator - Original OFF.html](F3%20Validator%20-%20Original%20OFF.html)
-- [F3validator-v2.html](F3validator-v2.html)
+- [F3 Validator - Backup OFF.html](https://falssp.github.io/Projeto-NC/F3-Validador/F3%20Validator%20-%20Backup%20OFF.html)
+- [F3 Validator - Original OFF.html](https://falssp.github.io/Projeto-NC/F3-Validador/F3%20Validator%20-%20Original%20OFF.html)
+- [F3validator-v2.html](https://falssp.github.io/Projeto-NC/F3-Validador/F3validator-v2.html)
 - [NCTool_PrintProva_UL-4614_Completo.pdf](NCTool_PrintProva_UL-4614_Completo.pdf)
 <!-- links:end -->

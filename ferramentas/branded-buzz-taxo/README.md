@@ -74,8 +74,8 @@ Linha TSV com os 22 campos na ordem acima — pronta para colar no Excel ou Goog
 
 ### Arquivos
 
-- [branded-buzz-taxo.html](branded-buzz-taxo.html)
-- [index.html](index.html)
+- [branded-buzz-taxo.html](https://falssp.github.io/Projeto-NC/ferramentas/branded-buzz-taxo/branded-buzz-taxo.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/branded-buzz-taxo/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/branded-buzz-taxo/)
 <!-- links:end -->

@@ -124,7 +124,7 @@ Consulte a ferramenta para todos os valores — mais de 60 benchmarks no total.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/benchmarks-br/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/benchmarks-br/)
 <!-- links:end -->

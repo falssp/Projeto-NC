@@ -26,5 +26,5 @@ Referência · Governança TI
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/continuidade-ref/)
 <!-- links:end -->

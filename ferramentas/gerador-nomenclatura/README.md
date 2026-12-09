@@ -60,7 +60,7 @@ Exemplo: NIKE_AIRMAX_AWA_META_IMG_202411_v1
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/gerador-nomenclatura/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-nomenclatura/)
 <!-- links:end -->

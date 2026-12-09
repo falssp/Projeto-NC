@@ -44,7 +44,7 @@ Gera 4 URLs: meta/cpc, meta/display, google/cpc, google/display
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/gerador-utm/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-utm/)
 <!-- links:end -->

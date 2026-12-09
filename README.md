@@ -142,7 +142,7 @@ Não há pipeline de build — os arquivos HTML são servidos diretamente.
 ### Arquivos
 
 - [CONTRIBUTING.md](CONTRIBUTING.md)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/)
 - [links.md](links.md)
 - [sync-adp-rm.bat](sync-adp-rm.bat)
 <!-- links:end -->

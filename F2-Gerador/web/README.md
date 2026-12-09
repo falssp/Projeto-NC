@@ -172,7 +172,7 @@ web/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/F2-Gerador/web/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/F2-Gerador/web/)
 <!-- links:end -->

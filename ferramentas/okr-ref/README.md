@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/okr-ref/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/okr-ref/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/okr-ref/)
 <!-- links:end -->

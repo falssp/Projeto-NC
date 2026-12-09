@@ -35,7 +35,7 @@ Vanilla JS + CSS — algoritmo Levenshtein e LCS inline. Offline, sem dependênc
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff/)
 <!-- links:end -->

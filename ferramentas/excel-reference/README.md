@@ -37,7 +37,7 @@ Nenhuma — HTML/CSS/JS vanilla, sem build.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/excel-reference/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/excel-reference/)
 <!-- links:end -->

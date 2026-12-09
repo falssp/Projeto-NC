@@ -29,5 +29,5 @@ v1. Rmkt consta só na UNCC e ainda precisa ser incorporado ao Dicionário/Gloss
 
 - [audience-type-party.md](audience-type-party.md)
 - [Audience_Type_x_Audience_Party_Rmkt.pdf](Audience_Type_x_Audience_Party_Rmkt.pdf)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Audience_Type_Party/)
 <!-- links:end -->

@@ -25,8 +25,8 @@ Manual do RM (Rate Media) StormX 2026.
 
 ### Arquivos
 
-- [index.html](index.html)
-- [manual_rm_stormx_2026.html](manual_rm_stormx_2026.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/)
+- [manual_rm_stormx_2026.html](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/manual_rm_stormx_2026.html)
 - [manual_rm_stormx_2026.md](manual_rm_stormx_2026.md)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/)

@@ -50,8 +50,8 @@ Ver o anexo no [roteiro](roteiro.html). Resumo: o motor e a `Config_Produtos` j√
 ### Arquivos
 
 - [Config_Produtos.tsv](Config_Produtos.tsv)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Custo_Produtos_Pacote/)
 - [MotorTaxonomiaGenerico.bas](MotorTaxonomiaGenerico.bas)
-- [roteiro.html](roteiro.html)
+- [roteiro.html](https://falssp.github.io/Projeto-NC/Treinamentos/Custo_Produtos_Pacote/roteiro.html)
 - [roteiro.md](roteiro.md)
 <!-- links:end -->

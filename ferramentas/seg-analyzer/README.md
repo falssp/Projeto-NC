@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/seg-analyzer/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/seg-analyzer/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/seg-analyzer/)
 <!-- links:end -->

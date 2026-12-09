@@ -92,5 +92,5 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Influe
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/influ-name/)
 <!-- links:end -->

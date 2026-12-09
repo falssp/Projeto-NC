@@ -48,7 +48,7 @@ ROI = (Lucro ÷ Budget) × 100
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-roas/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-roas/)
 <!-- links:end -->

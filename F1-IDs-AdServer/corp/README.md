@@ -66,7 +66,7 @@ Planilha de gestão de IDs únicos por campanha/plataforma — ambiente Corp (Or
 - [ExportadorPDF.gs](ExportadorPDF.gs)
 - [Geral.gs](Geral.gs)
 - [GeralSync.gs](GeralSync.gs)
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/F1-IDs-AdServer/corp/)
 - [Main.gs](Main.gs)
 - [Painel.gs](Painel.gs)
 - [Plataformas.gs](Plataformas.gs)

@@ -14,7 +14,7 @@ Gerador de relatórios de performance semanal/diário/mensal — comparação pe
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-performance/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-performance/)
 <!-- links:end -->

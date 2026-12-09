@@ -39,5 +39,5 @@ Taxonomia/
 
 ### Arquivos
 
-- [regras_taxonomia_stormx_2026.html](regras_taxonomia_stormx_2026.html)
+- [regras_taxonomia_stormx_2026.html](https://falssp.github.io/Projeto-NC/Arquivos/Taxonomia/regras_taxonomia_stormx_2026.html)
 <!-- links:end -->

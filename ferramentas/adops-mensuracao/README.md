@@ -75,7 +75,7 @@ Substitua `index.html` por nova versão e faça push. O GitHub Pages atualiza em
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/adops-mensuracao/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/adops-mensuracao/)
 <!-- links:end -->

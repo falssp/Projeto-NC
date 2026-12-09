@@ -63,8 +63,8 @@ Para atualizar, reprocessar o xlsx e regenerar o HTML.
 
 - [Creative Taxonomy Creation Guide mai2026.pptx](Creative%20Taxonomy%20Creation%20Guide%20mai2026.pptx)
 - [Creative Taxonomy Creation_1.21.xlsx](Creative%20Taxonomy%20Creation_1.21.xlsx)
-- [creative-taxonomy.html](creative-taxonomy.html)
-- [index.html](index.html)
+- [creative-taxonomy.html](https://falssp.github.io/Projeto-NC/ferramentas/creative-taxonomy/creative-taxonomy.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/creative-taxonomy/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/creative-taxonomy/)
 <!-- links:end -->

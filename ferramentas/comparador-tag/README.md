@@ -65,7 +65,7 @@ Use o botão **↕ Inverter A/B** para trocar os lados.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/comparador-tag/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/comparador-tag/)
 <!-- links:end -->

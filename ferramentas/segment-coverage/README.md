@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/segment-coverage/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/segment-coverage/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/segment-coverage/)
 <!-- links:end -->

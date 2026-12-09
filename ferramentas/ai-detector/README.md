@@ -69,5 +69,5 @@ Arquivo único, sem dependências externas além das fontes Google Fonts. Roda o
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/ai-detector/)
 <!-- links:end -->

@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/analisador-nc/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/analisador-nc/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-nc/)
 <!-- links:end -->

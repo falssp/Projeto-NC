@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/calendario-sazonalidade/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/calendario-sazonalidade/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calendario-sazonalidade/)
 <!-- links:end -->

@@ -81,8 +81,8 @@ Planilha → Extensões → Apps Script → `atualizarTaxonomias` → Executar
 
 - [atualizar-taxonomias-pessoal.gs](atualizar-taxonomias-pessoal.gs)
 - [atualizar-taxonomias.gs](atualizar-taxonomias.gs)
-- [index.html](index.html)
-- [taxonomias-ul.html](taxonomias-ul.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/)
+- [taxonomias-ul.html](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/taxonomias-ul.html)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/)
 <!-- links:end -->

@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/qa-checklist/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/qa-checklist/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/qa-checklist/)
 <!-- links:end -->

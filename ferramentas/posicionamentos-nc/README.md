@@ -28,7 +28,7 @@ Ferramenta de referência para validação de posicionamentos NC — permite con
 
 ### Arquivos
 
-- [dimensoes.html](dimensoes.html)
-- [index.html](index.html)
-- [posicionamentos.html](posicionamentos.html)
+- [dimensoes.html](https://falssp.github.io/Projeto-NC/ferramentas/posicionamentos-nc/dimensoes.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/posicionamentos-nc/)
+- [posicionamentos.html](https://falssp.github.io/Projeto-NC/ferramentas/posicionamentos-nc/posicionamentos.html)
 <!-- links:end -->

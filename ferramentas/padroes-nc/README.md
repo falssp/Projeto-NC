@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/padroes-nc/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/padroes-nc/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/padroes-nc/)
 <!-- links:end -->

@@ -23,7 +23,7 @@ Cria propostas de mídia digital formatadas, prontas para apresentar ao cliente.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/gerador-proposta-midia/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-proposta-midia/)
 <!-- links:end -->

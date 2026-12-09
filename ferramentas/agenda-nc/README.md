@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/agenda-nc/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/agenda-nc/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/agenda-nc/)
 <!-- links:end -->

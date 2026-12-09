@@ -57,7 +57,7 @@ IAS, DoubleVerify, MOAT (Oracle), CM360 Active View, sem verificação.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-viewability/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-viewability/)
 <!-- links:end -->

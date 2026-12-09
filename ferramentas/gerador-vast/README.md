@@ -63,7 +63,7 @@ dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=;gdpr_consent
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/gerador-vast/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-vast/)
 <!-- links:end -->

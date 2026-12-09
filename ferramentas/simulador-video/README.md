@@ -45,7 +45,7 @@ Ferramenta de planejamento para campanhas de vídeo digital, com projeção de G
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/simulador-video/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/simulador-video/)
 <!-- links:end -->

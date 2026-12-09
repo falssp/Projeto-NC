@@ -90,7 +90,7 @@ Todos os dados são salvos localmente via **localStorage** do navegador. Nenhuma
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/checklist-tag-impl/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/checklist-tag-impl/)
 <!-- links:end -->

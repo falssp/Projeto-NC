@@ -48,5 +48,5 @@ TikTok · Instagram · Facebook · YouTube · X/Twitter · Pinterest · LinkedIn
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/influencer-formulas/)
 <!-- links:end -->

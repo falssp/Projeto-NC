@@ -44,7 +44,7 @@ Meta Ads · Google Ads · DV360 · LinkedIn · TikTok · X Ads · Display Direto
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/proposta-midia/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/proposta-midia/)
 <!-- links:end -->

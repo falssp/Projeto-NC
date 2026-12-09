@@ -51,8 +51,8 @@ Dados extraídos da planilha `[UL] Dicionário | Grasp 2026 - Atualizado` (Googl
 
 ### Arquivos
 
-- [grasp-naming.html](grasp-naming.html)
-- [index.html](index.html)
+- [grasp-naming.html](https://falssp.github.io/Projeto-NC/ferramentas/grasp-naming/grasp-naming.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/grasp-naming/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/grasp-naming/)
 <!-- links:end -->

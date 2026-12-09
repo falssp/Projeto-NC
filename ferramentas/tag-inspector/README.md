@@ -24,7 +24,7 @@ Detecta e valida automaticamente tags de mídia digital — Floodlight, Meta Pix
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/tag-inspector/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/tag-inspector/)
 <!-- links:end -->

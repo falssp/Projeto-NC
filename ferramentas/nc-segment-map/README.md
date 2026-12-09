@@ -35,7 +35,7 @@ Vanilla JS + CSS — offline, sem dependências externas.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-map/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-map/)
 <!-- links:end -->

@@ -49,7 +49,7 @@ Exibe status em tempo real de F1, F2, F3, F4 e F5 — Corp e Pessoal.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/dashboard/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/dashboard/)
 <!-- links:end -->

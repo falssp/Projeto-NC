@@ -24,6 +24,6 @@ Os arquivos `index.html` e `roteiro.html` na raiz desta pasta são da versão an
 
 ### Arquivos
 
-- [index.html](index.html)
-- [roteiro.html](roteiro.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Dashboards/)
+- [roteiro.html](https://falssp.github.io/Projeto-NC/Treinamentos/Dashboards/roteiro.html)
 <!-- links:end -->

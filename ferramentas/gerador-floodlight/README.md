@@ -53,7 +53,7 @@ HTML5 + CSS3 + JavaScript puro · Zero dependências externas · PT-BR
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/gerador-floodlight/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-floodlight/)
 <!-- links:end -->

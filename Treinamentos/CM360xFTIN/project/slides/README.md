@@ -13,6 +13,6 @@
 
 ### Arquivos
 
-- [human-ops.html](human-ops.html)
-- [why-not-ai.html](why-not-ai.html)
+- [human-ops.html](https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/project/slides/human-ops.html)
+- [why-not-ai.html](https://falssp.github.io/Projeto-NC/Treinamentos/CM360xFTIN/project/slides/why-not-ai.html)
 <!-- links:end -->

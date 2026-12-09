@@ -25,7 +25,7 @@ Monitora o ritmo de entrega de campanhas e projeta o gasto até o fim do períod
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/simulador-pacing/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/simulador-pacing/)
 <!-- links:end -->

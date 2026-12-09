@@ -24,5 +24,5 @@ e como a verificação funciona sem VPAID via VAST pixels.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/Brand_Safety_Viewability/)
 <!-- links:end -->

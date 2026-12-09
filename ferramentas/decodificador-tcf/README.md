@@ -48,7 +48,7 @@ Decodifica strings `gdpr_consent=` (TCF v1 e v2) e exibe propósitos de consenti
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/decodificador-tcf/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/decodificador-tcf/)
 <!-- links:end -->

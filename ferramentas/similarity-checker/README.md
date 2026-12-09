@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/similarity-checker/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/similarity-checker/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/similarity-checker/)
 <!-- links:end -->

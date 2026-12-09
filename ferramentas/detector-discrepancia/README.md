@@ -21,7 +21,7 @@ Compara métricas entre duas fontes (CM360 vs plataforma) e identifica discrepâ
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/detector-discrepancia/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/detector-discrepancia/)
 <!-- links:end -->

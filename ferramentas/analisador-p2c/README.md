@@ -48,7 +48,7 @@ O P2C do CM360 captura apenas touchpoints de ads servidos via CM360 — não inc
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/analisador-p2c/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/analisador-p2c/)
 <!-- links:end -->

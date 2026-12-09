@@ -44,7 +44,7 @@ PLATAFORMAS = {
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/campaign-setup-guide/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/campaign-setup-guide/)
 <!-- links:end -->

@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/gerador-nc-bulk/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/gerador-nc-bulk/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/gerador-nc-bulk/)
 <!-- links:end -->

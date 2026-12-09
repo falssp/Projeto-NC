@@ -49,7 +49,7 @@ Preencha o Tab 1 com dados reais de ticket médio, frequência, retenção e mar
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-ltv-cac/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/calculadora-ltv-cac/)
 <!-- links:end -->

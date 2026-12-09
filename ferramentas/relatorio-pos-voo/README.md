@@ -53,7 +53,7 @@ Gerador de relatório pós-voo (post-flight report) com preview em tempo real. P
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-pos-voo/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/relatorio-pos-voo/)
 <!-- links:end -->

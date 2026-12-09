@@ -221,7 +221,7 @@ ferramentas/cruzador-ids/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/cruzador-ids/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/cruzador-ids/)
 <!-- links:end -->

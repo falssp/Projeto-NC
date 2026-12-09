@@ -23,7 +23,7 @@ https://falssp.github.io/Projeto-NC/ferramentas/conversor-sep/
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/conversor-sep/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/conversor-sep/)
 <!-- links:end -->

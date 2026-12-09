@@ -14,7 +14,7 @@ Histórico de versões da planilha RM referente ao ano de 2025.
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/Arquivos/RM/2025/)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/RM/2025/)
 <!-- links:end -->

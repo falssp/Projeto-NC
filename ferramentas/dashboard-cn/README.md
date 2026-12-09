@@ -62,7 +62,7 @@ A comparação usa: Data de Inclusão, Novo Campaign Local, DE/PARA Campaign Loc
 
 ### Arquivos
 
-- [index.html](index.html)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-cn/)
 - [WEBAPP_CN.gs](WEBAPP_CN.gs)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-cn/)
