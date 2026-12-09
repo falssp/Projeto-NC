@@ -151,36 +151,48 @@
 
 ---
 
-## Slide 25 — Seção 05: Objeções executivas
+## Slide 25 — Vantagem operacional: CM360 como ad server primário
+
+> Hoje, com o FT/IN como ad server, cada placement é criado três vezes: no FT/IN, no CM360 para mensuração e no ADP para nomenclatura. Com o CM360 como primário, o operador cadastra advertiser e campanha uma única vez; o bulk sheet gera todos os placements, o Ad Verification é ativado na campanha inteira e as tags saem em massa. Passe pela tabela linha a linha: criação de placements, Ad Verification nativo, tags para o veículo e inventários restritivos, como o Amazon DSP, onde a tag nativa do CM360 é aceita sem workaround. Feche com o resultado prático: menos horas de trafficking, menos risco de inconsistência entre sistemas e menos sincronização manual entre verificação, ad serving e nomenclatura.
+
+---
+
+## Slide 26 — Recomendação: migrar para o CM360 como ad server primário
+
+> Aqui está a recomendação. Migrar para o CM360 como ad server primário e encerrar a operação no FT/IN. Cinco razões: um sistema a menos e menos pontos de falha; mensuração única, sem discrepância entre FT/IN e CM360 a cada fechamento; dado na conta da própria operação, pronto para BigQuery e Looker Studio; independência do contrato, do SLA e do roadmap do FT/IN; e uma transição em fases. Sobre a transição: proponha uma campanha piloto, operação em paralelo para validar os números e só então a migração do restante do portfólio, com a equipe interna já capacitada conduzindo cada etapa. Termine pedindo a decisão: consolidar tudo no CM360.
+
+---
+
+## Slide 27 — Seção 05: Objeções executivas
 
 > As dúvidas mais comuns — com resposta direta.
 
 ---
 
-## Slide 26 — As objeções mais difíceis
+## Slide 28 — As objeções mais difíceis
 
 > Duas objeções que sempre aparecem. Primeira: "FT/IN já está pago no pacote, CM360 é mais caro." O CPM isolado não conta a história completa. Com DV360 e Google Ads — que provavelmente já operam — CM360 vem no bundle GMP, diluindo o custo marginal. Some o custo de reconciliação manual de dados entre plataformas e o risco de dupla contagem de conversões: o custo total real costuma favorecer o CM360. Segunda: "Temos contrato global com FT/Innovid." Honestidade é o melhor caminho — a decisão final pode não estar na mesa local. O que fazer: documentar o caso técnico e financeiro, usar o caso como exemplo concreto e posicionar para o próximo ciclo de revisão de contratos. Uma vitória local bem documentada vira argumento global.
 
 ---
 
-## Slide 27 — Convencer quem decide sem entender ad server
+## Slide 29 — Convencer quem decide sem entender ad server
 
 > O decisor tem visão de negócio, não de tecnologia. Dois princípios para essa conversa. Primeiro: evite falar de tags, impressões ou CPM. Fale em: "hoje dependemos do número que o fornecedor nos dá — sem forma de auditar." Depois mostre o caso real: discrepância expressiva, R$ pagos por ads que nunca apareceram na tela. Risco financeiro é uma linguagem que qualquer diretor entende. Segundo: prepare um one-pager para ele usar internamente — (1) "Problema: pagamos por impressões que não são entregues" com o número do caso real; (2) "Solução: fonte única de dados independente do fornecedor." Ele não precisa saber o que é CM360 — precisa conseguir explicar o problema.
 
 ---
 
-## Slide 28 — Seção 06: Como a StormX implementa
+## Slide 30 — Seção 06: Como a StormX implementa
 
 > Do diagnóstico ao go-live em 30 dias.
 
 ---
 
-## Slide 29 — Timeline de implementação
+## Slide 31 — Timeline de implementação
 
 > Semanas 1 e 2: auditoria — diagnóstico de contas existentes, levantamento de Floodlights, mapeamento de integrações. Semana 3: implementação das tags CM360 em produção, validação com parceiro de verificação. Semana 4: treinamento da equipe interna, configuração de relatórios e dashboards. Go-live: primeira campanha rodando com CM360, suporte StormX nas primeiras semanas. Pré-requisitos: acesso ao Google Marketing Platform, contrato de licença CM360 e equipe técnica do anunciante ou agência parceira.
 
 ---
 
-## Slide 30 — Próximos passos
+## Slide 32 — Próximos passos
 
 > A pergunta que fica: qual é o custo de continuar sem CM360? Já vimos — dupla contagem, dados que ficam com a agência, X e Pinterest sem mensuração. O primeiro passo é uma auditoria do setup atual. Sem compromisso — mas com clareza de onde estão os riscos e o que muda com a migração. stormx.com.br.
