@@ -40,6 +40,9 @@ Treinamentos/
 | RM StormX ADP | Nov/2026 | Treinamento completo | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v4/RM_STORMX_ADP_Treinamento_Completo_v4.html) |
 | VAST vs VPAID | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/VAST_VPAID/index.html) |
 | Playbook tag rejeitada em DSP | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/index.html) |
+| Playbook tag em DSP — Deck | Dez/2026 | Apresentação (8 slides) | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Playbook_Tag_DSP_v1.html) |
+| Playbook tag em DSP — Checklist | Dez/2026 | Checklist pré-trafficking | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Checklist_Pre_Trafficking_DSP.html) |
+| Playbook tag em DSP — Roteiro | Dez/2026 | Roteiro do apresentador | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Roteiro_Playbook_Tag_DSP.html) |
 | Programático & Vídeo | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Programatico_Video/index.html) |
 | Brand Safety & Viewability | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Brand_Safety_Viewability/index.html) |
 | Flashtalking — Especificações | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Flashtalking_Especificacoes/index.html) |
