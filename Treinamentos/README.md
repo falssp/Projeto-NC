@@ -27,7 +27,7 @@ Treinamentos/
 ├── UL_Operacao/                  ← Operação Unilever
 ├── VAST_VPAID/                   ← VAST vs VPAID
 ├── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
-└── Mapa_Plataformas_Tracking/    ← Mapa de plataformas × tracking de terceiros (lotes 1 e 2)
+└── Mapa_Plataformas_Tracking/    ← Mapa de plataformas e formatos × tracking de terceiros (A–Z, 15 plataformas e 49 veículos)
 ```
 
 ## Treinamentos disponíveis
@@ -44,7 +44,7 @@ Treinamentos/
 | Playbook tag em DSP — Deck | Dez/2026 | Apresentação (8 slides) | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Playbook_Tag_DSP_v1.html) |
 | Playbook tag em DSP — Checklist | Dez/2026 | Checklist pré-trafficking | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Checklist_Pre_Trafficking_DSP.html) |
 | Playbook tag em DSP — Roteiro | Dez/2026 | Roteiro do apresentador | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Roteiro_Playbook_Tag_DSP.html) |
-| Mapa de plataformas × tracking (lotes 1 e 2) | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Plataformas_Tracking/index.html) |
+| Mapa de plataformas e formatos × tracking (A–Z) | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Plataformas_Tracking/index.html) |
 | Programático & Vídeo | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Programatico_Video/index.html) |
 | Brand Safety & Viewability | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Brand_Safety_Viewability/index.html) |
 | Flashtalking — Especificações | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Flashtalking_Especificacoes/index.html) |
@@ -77,7 +77,7 @@ Treinamentos/
 - [📁 UL_Operacao](UL_Operacao/README.md)
 - [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
 - [📁 Playbook_Tag_DSP](Playbook_Tag_DSP/README.md) — Playbook · tag rejeitada em DSP
-- [📁 Mapa_Plataformas_Tracking](Mapa_Plataformas_Tracking/README.md) — Mapa de plataformas × tracking (lotes 1 e 2)
+- [📁 Mapa_Plataformas_Tracking](Mapa_Plataformas_Tracking/README.md) — Mapa de plataformas e formatos × tracking (A–Z)
 
 ### Arquivos
 
