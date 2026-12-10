@@ -1,6 +1,9 @@
-# Mapa de plataformas × tracking de terceiros
+# Mapa de plataformas e formatos × tracking de terceiros
 
-Pinterest e X (por formato), TikTok, LinkedIn, Snapchat, Amazon DSP, Meta, YouTube e Google, DV360, Spotify, Kwai, Netflix, Roku, Apple News e podcast, com status e fonte oficial. X e Pinterest estão em [Mapa_Formatos_X_Pinterest](../Mapa_Formatos_X_Pinterest/README.md).
+Referência interna (dez/2026), em ordem alfabética, com índice A–Z.
+
+- **Parte 1 · Plataformas** (documentação oficial): Amazon DSP, Apple News, DV360, Kwai, LinkedIn, Meta, Netflix, Pinterest, Podcast, Roku, Snapchat, Spotify, TikTok, X, YouTube e Google. Status e fonte em cada linha.
+- **Parte 2 · Veículos** (specs de publisher, 49 veículos): formato, dimensão, tipo de tracking, quartis e VAST. Origem: planilha de specs do Innovid compartilhada pela agência; confirmar a spec vigente com o veículo.
 
 - [Abrir mapa](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Plataformas_Tracking/index.html)
 - [Markdown](mapa-plataformas-tracking.md)

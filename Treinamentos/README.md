@@ -27,7 +27,6 @@ Treinamentos/
 ├── UL_Operacao/                  ← Operação Unilever
 ├── VAST_VPAID/                   ← VAST vs VPAID
 ├── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
-├── Mapa_Formatos_X_Pinterest/    ← redirecionamento para o mapa unificado
 └── Mapa_Plataformas_Tracking/    ← Mapa de plataformas × tracking de terceiros (lotes 1 e 2)
 ```
 
@@ -78,7 +77,6 @@ Treinamentos/
 - [📁 UL_Operacao](UL_Operacao/README.md)
 - [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
 - [📁 Playbook_Tag_DSP](Playbook_Tag_DSP/README.md) — Playbook · tag rejeitada em DSP
-- [📁 Mapa_Formatos_X_Pinterest](Mapa_Formatos_X_Pinterest/README.md) — redireciona para o mapa unificado de plataformas e formatos
 - [📁 Mapa_Plataformas_Tracking](Mapa_Plataformas_Tracking/README.md) — Mapa de plataformas × tracking (lotes 1 e 2)
 
 ### Arquivos
