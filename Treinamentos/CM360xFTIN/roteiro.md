@@ -57,7 +57,7 @@
 
 ## Slide 09 — Flashtalking e Innovid
 
-> Flashtalking e Innovid são ferramentas com casos de uso reais — com presença em CTV e DOOH. Mas esse território deixou de ser exclusivo deles: no GMP, o DV360 compra CTV e DOOH e o CM360 serve e mede de forma nativa (fontes: ajuda do DV360 sobre DOOH e CTV e blog do Google Marketing Platform, 2022 e 2025). Mas têm três limitações críticas para o mercado brasileiro. Um: X — o Twitter — confirmou à agência que a única tag de impressão de terceiros aceita é a do CM360. FT e Innovid são rejeitados. Dois: Pinterest não suporta tags de terceiros no nível de anúncio no formato Carrossel. Três: sem Floodlight nativo, DV360 e SA360 perdem os sinais de bidding mais ricos — remarketing e otimização ficam cegos. Contexto: a Mediaocean comprou a Flashtalking (anúncio de 13/07/2021) e a Innovid (conclusão em 13/02/2025), e hoje as duas operam sob a mesma empresa. Fontes: comunicados da Mediaocean em mediaocean.com/flashtalking-acquisition e no comunicado de conclusão da compra da Innovid (SEC, Exhibit 99.1).
+> Flashtalking e Innovid são ferramentas com casos de uso reais — com presença em CTV e DOOH. Mas esse território deixou de ser exclusivo deles: no GMP, o DV360 compra CTV e DOOH e o CM360 serve e mede de forma nativa (fontes: ajuda do DV360 sobre DOOH e CTV e blog do Google Marketing Platform, 2022 e 2025). Mas têm três limitações críticas para o mercado brasileiro. Um: X — o Twitter — confirmou à agência que a única tag de impressão de terceiros aceita é a do CM360. FT e Innovid são rejeitados. Dois: no Pinterest, a ajuda oficial lista o CM360 (e também a Flashtalking) como parceiro de contagem de impressão, sem citar exceção para o formato Carrossel; esse ponto fica a validar com o Pinterest (fonte: Pinterest Business, Add third-party and dynamic tracking to your ads). Três: sem Floodlight nativo, DV360 e SA360 perdem os sinais de bidding mais ricos — remarketing e otimização ficam cegos. Contexto: a Mediaocean comprou a Flashtalking (anúncio de 13/07/2021) e a Innovid (conclusão em 13/02/2025), e hoje as duas operam sob a mesma empresa. Fontes: comunicados da Mediaocean em mediaocean.com/flashtalking-acquisition e no comunicado de conclusão da compra da Innovid (SEC, Exhibit 99.1).
 
 ---
 
@@ -75,13 +75,13 @@
 
 ## Slide 12 — Comparativo de capacidades
 
-> Tabela direta. X: CM360 sim, FT não, Innovid não. Pinterest: CM360 sim, FT não, Innovid parcial. DV360/SA360: CM360 nativo, FT e Innovid limitados. Floodlight: apenas CM360. Remarketing e bidding signals: apenas CM360. Conta do anunciante: apenas CM360.
+> Tabela direta. X: CM360 sim, FT não, Innovid não. Pinterest: CM360 sim, FT sim (listada pelo Pinterest), Innovid a validar. DV360/SA360: CM360 nativo, FT e Innovid limitados. Floodlight: apenas CM360. Remarketing e bidding signals: apenas CM360. Conta do anunciante: apenas CM360.
 
 ---
 
 ## Slide 13 — A regra prática para o mercado BR
 
-> Regra simples: se a operação roda X, Pinterest, ou depende de DV360 e SA360 — CM360 é insubstituível. Não é uma preferência técnica, é uma limitação das plataformas e do ecossistema.
+> Regra simples: se a operação roda X, ou depende de DV360 e SA360 — CM360 é insubstituível. Não é uma preferência técnica, é uma limitação das plataformas e do ecossistema.
 
 ---
 
@@ -201,4 +201,4 @@
 
 ## Slide 33 — Próximos passos
 
-> A pergunta que fica: qual é o custo de continuar sem CM360? Já vimos — dupla contagem, dados que ficam com a agência, X e Pinterest sem mensuração. O primeiro passo é uma auditoria do setup atual. Sem compromisso — mas com clareza de onde estão os riscos e o que muda com a migração. stormx.com.br.
+> A pergunta que fica: qual é o custo de continuar sem CM360? Já vimos — dupla contagem, dados que ficam com a agência, X sem mensuração. O primeiro passo é uma auditoria do setup atual. Sem compromisso — mas com clareza de onde estão os riscos e o que muda com a migração. stormx.com.br.
