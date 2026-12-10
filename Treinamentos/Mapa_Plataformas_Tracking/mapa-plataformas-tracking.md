@@ -812,4 +812,4 @@ Fonte: planilha de specs de publishers do Innovid, compartilhada pela agência. 
 - [Twitch Advertising, First Impression Takeover](https://twitchadvertising.tv/ad-products/first-impression-takeover/)
 - [Amazon Ads, Twitch Stream Display Ads](https://advertising.amazon.com/en-ca/resources/ad-specs/twitch/stream-display-ads)
 - [Disney Advertising, Disney+ automação e medição (out/2023)](https://press.disneyadvertising.com/disney+-expands-advertising-automation-and-measurement-capabilities,-10-months-after-successful-avod-launch)
-- Planilha de specs de publishers do Innovid, compartilhada pela agência (dez/2026), material interno
+- [Planilha de specs de publishers do Innovid, compartilhada pela agência (dez/2026), material interno](https://docs.google.com/spreadsheets/d/1jLQW_auMaVPMKsut8B2bUGgAZEGvRyTo-pX3hDd1e9M/edit?gid=0)
