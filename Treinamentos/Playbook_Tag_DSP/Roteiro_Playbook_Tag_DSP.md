@@ -19,7 +19,7 @@ Segundo o CS do ad server: a homologação da DSP exige código customizado; a e
 O CM360 evitaria? É hipótese. A DSP lista o CM360 e o IN/FT como aprovados e diz aceitar verificação S2S em ad server de terceiros. Mas há uma nota restringindo verificação em audiência custom a criativos hospedados na própria DSP, e não há evidência de que DV S2S sobre CM360 funcione sem atrito. Validar com a DSP no caso real.
 
 ## Slide 6 — Checklist pré-trafficking
-Sete itens: lista de aprovados; perguntas à DSP (wrapper, domínio, restrição por audiência); perguntas ao ad server (estrutura customizada, API, nomenclatura); tag S2S específica do verificador; teste de um criativo por formato antes de gerar tudo; alinhamento com analytics; prazo de homologação no cronograma.
+Oito itens: lista de aprovados; perguntas à DSP (wrapper, domínio, restrição por audiência); perguntas ao ad server (estrutura customizada, API, nomenclatura); tag S2S específica do verificador, conferindo que a URL aponta para o domínio da DSP; ID da campanha vinculado no portal do verificador (se falhar, pedir resync); teste de um criativo por formato antes de gerar tudo; alinhamento com analytics; prazo de homologação no cronograma.
 
 ## Slide 7 — Tabela por DSP
 Documento vivo. Amazon DSP e X preenchidas; o resto a confirmar. Cada caso novo vira uma linha.

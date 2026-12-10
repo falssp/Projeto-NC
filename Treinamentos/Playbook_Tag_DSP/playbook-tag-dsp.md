@@ -9,6 +9,11 @@ Documento interno. Players identificados apenas de forma genérica: IN/FT (ad se
 - Tag com wrapper, sem contador separado → aprovada.
 - Explicação oficial do CS do ad server: a homologação Amazon exige código customizado; a estrutura padrão de publisher não funciona na Amazon DSP, então as linhas são recriadas com a Amazon como publisher. Domínio aprovado: vfw.amazon-adsystem.com; o domínio padrão da DV é rejeitado. Efeito colateral: as linhas Amazon passam a vir via API com outra identificação, o que pode afetar o processamento de dados do time de analytics.
 
+### Etapa do verificador (atualização)
+- A geração da tag no portal do DV falhou três vezes porque o ID da campanha do ad server não estava vinculado à campanha criada no portal. O Account Manager do DV fez um resync e o fluxo seguiu.
+- O DV confirmou que a tag S2S correta é a hospedada no domínio da DSP: a URL deve começar com o domínio da DSP, e não com domínios genéricos (tps, cdn).
+- A tag de vídeo envelopada foi confirmada pelo DV. A tag de display foi enviada para a mesma conferência e ainda não tem resposta; o domínio dela difere do padrão do vídeo, então não tratar como confirmada.
+
 ## 2. Perguntas em aberto (respostas honestas)
 **O CM360 evitaria?** Provavelmente reduziria o risco, mas não está provado.
 - A Amazon lista o CM360 como ad server aprovado (exige cachebuster). O IN/FT também consta como aprovado.
@@ -23,10 +28,11 @@ Documento interno. Players identificados apenas de forma genérica: IN/FT (ad se
 1. Consultar a lista de ad servers/verificadores aprovados da plataforma.
 2. Perguntar ao suporte da DSP: wrapper de verificação é aceito? Qual domínio? Há restrição por tipo de audiência?
 3. Perguntar ao ad server: precisa de estrutura/publisher customizado para esta DSP? Impacto em API, nomenclatura e dados?
-4. Pedir ao verificador a tag específica da DSP (S2S), não a padrão.
-5. Testar 1 criativo de cada formato (display, vídeo, CTV) antes de gerar todas as linhas.
-6. Alinhar com analytics se a identificação das linhas muda.
-7. Registrar prazo de homologação no cronograma (pedir com antecedência).
+4. Pedir ao verificador a tag específica da DSP (S2S), não a padrão, e conferir a URL: deve apontar para o domínio da DSP, não para domínios genéricos.
+5. Confirmar que o ID da campanha está vinculado no portal do verificador. Se a geração falhar, pedir resync ao Account Manager.
+6. Testar 1 criativo de cada formato (display, vídeo, CTV) antes de gerar todas as linhas.
+7. Alinhar com analytics se a identificação das linhas muda.
+8. Registrar prazo de homologação no cronograma (pedir com antecedência).
 
 ## 4. Por DSP: tabela viva
 | DSP/Plataforma | Ad server aceito | Verificação | Restrições conhecidas | Última validação |
