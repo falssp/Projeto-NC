@@ -4,7 +4,7 @@
 
 # slides
 
-32 imagens do treinamento CM360 × FTIN v2, carregadas pelo HTML da pasta acima. Não renomeie os arquivos. O visualizador v2 usa 28 delas; os slides 23 e 24 são HTML dentro do próprio visualizador.
+33 imagens do treinamento CM360 × FTIN v2, carregadas pelo HTML da pasta acima. Não renomeie os arquivos. O visualizador v2 usa todas: os slides 01 a 22 e 28 a 33 vêm de `slide-01` a `slide-28`, e os slides 23 a 27 de `slide-s23`, `s24`, `s25`, `s25c` (caso) e `s25b` (recomendação).
 
 <!-- links:start -->
 ---
@@ -13,7 +13,7 @@
 ### Arquivos
 
 <details>
-<summary>Ver os 32 arquivos</summary>
+<summary>Ver os 33 arquivos</summary>
 
 - [slide-01.jpg](slide-01.jpg)
 - [slide-02.jpg](slide-02.jpg)
@@ -43,6 +43,7 @@
 - [slide-26.jpg](slide-26.jpg)
 - [slide-27.jpg](slide-27.jpg)
 - [slide-28.jpg](slide-28.jpg)
+- [slide-s25c.jpg](slide-s25c.jpg)
 - [slide-s23.jpg](slide-s23.jpg)
 - [slide-s24.jpg](slide-s24.jpg)
 - [slide-s25.jpg](slide-s25.jpg)

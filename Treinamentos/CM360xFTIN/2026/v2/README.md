@@ -6,23 +6,26 @@
 
 **Versão:** v2 — Dezembro 2026  
 **Formato:** Viewer HTML híbrido + PPTX + PDF  
-**Slides:** 30
+**Slides:** 33
 
 ## O que há de novo em relação à v1
 
 | Slide | Título | Tipo |
 |---|---|---|
-| 23 | Por que ter equipe interna de AdOps capacitada | HTML inline (novo) |
-| 24 | Por que a operação é humana, não automatizada por IA | HTML inline (novo) |
-| 25–30 | Objeções, implementação e próximos passos | Imagens (antigos slides 23–28 do v1) |
+| 23 | Por que ter equipe interna de AdOps capacitada | Imagem (novo) |
+| 24 | Por que a operação é humana, não automatizada por IA | Imagem (novo) |
+| 25 | Vantagem operacional: CM360 × FT/IN | Imagem (novo) |
+| 26 | Caso real: Amazon DSP, quando o ad server terceiro atrasa a entrada no ar | Imagem (novo) |
+| 27 | Recomendação: migrar para o CM360 como ad server primário | Imagem (novo) |
+| 28–33 | Objeções, implementação e próximos passos | Imagens (antigos slides 23–28 do v1) |
 
 ## Arquivos
 
 | Arquivo | Descrição |
 |---|---|
 | `CM360xFTIN_Treinamento_Completo_v2.html` | Viewer interativo (abrir no browser) |
-| `CM360xFTIN_Treinamento_Completo_v2.pptx` | PowerPoint editável — 30 slides |
-| `CM360xFTIN_Treinamento_Completo_v2.pdf` | PDF para distribuição — 30 slides |
+| `CM360xFTIN_Treinamento_Completo_v2.pptx` | PowerPoint (slides em imagem) — 33 slides |
+| `CM360xFTIN_Treinamento_Completo_v2.pdf` | PDF para distribuição — 33 slides |
 | `slides/slide-01.jpg` … `slide-28.jpg` | Slides em imagem (1500×844px) |
 
 ## Como usar
