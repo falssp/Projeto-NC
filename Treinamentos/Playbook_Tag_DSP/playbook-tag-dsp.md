@@ -12,7 +12,7 @@ Documento interno. Players identificados apenas de forma genérica: IN/FT (ad se
 ### Etapa do verificador (atualização)
 - A geração da tag no portal do DV falhou três vezes porque o ID da campanha do ad server não estava vinculado à campanha criada no portal. O Account Manager do DV fez um resync e o fluxo seguiu.
 - O DV confirmou que a tag S2S correta é a hospedada no domínio da DSP: a URL deve começar com o domínio da DSP, e não com domínios genéricos (tps, cdn).
-- A tag de vídeo envelopada foi confirmada pelo DV. A tag de display foi enviada para a mesma conferência e ainda não tem resposta; o domínio dela difere do padrão do vídeo, então não tratar como confirmada.
+- A tag de vídeo envelopada foi confirmada pelo DV. A tag de display também foi confirmada no dia seguinte: contém a macro S2S da DSP, embora o domínio dela seja diferente do padrão do vídeo. Conclusão prática: o critério é a macro S2S da DSP, e o prefixo da URL pode variar por formato; na dúvida, pedir a confirmação do verificador por formato.
 
 ## 2. Perguntas em aberto (respostas honestas)
 **O CM360 evitaria?** Provavelmente reduziria o risco, mas não está provado.
