@@ -63,7 +63,7 @@
 
 ## Slide 10 — Caso real: Kwai × FT/Innovid
 
-> Caso real, dados reais. Campanha ativa no Kwai com contadores Innovid e Flashtalking. A FT registrou 17,3 milhões de ad requests. O Kwai registrou 14,5 milhões de impressões — uma discrepância de 19,3%. Por quê? A FT conta no momento do ad request, no servidor. O Kwai só conta após renderização no app. Em scroll rápido, parte dos ads nunca chega a aparecer na tela — mas a FT já contabilizou. Com CM360 e Floodlight, o dado vem de uma fonte agnóstica, independente da plataforma. Sem reconciliação manual, sem dupla contagem.
+> Caso real, dados reais. Campanha ativa no Kwai com contadores Innovid e Flashtalking. A FT registrou 17,3 milhões de ad requests. O Kwai registrou 14,5 milhões de impressões — uma discrepância de 19,3%. Por quê? A FT conta no momento do ad request, no servidor. O Kwai só conta após renderização no app. Em scroll rápido, parte dos ads nunca chega a aparecer na tela — mas a FT já contabilizou. O CM360 não elimina essa diferença de contagem: o que ele muda é que impressão e conversão (Floodlight) ficam na mesma conta, com os mesmos dados no DV360 e SA360, e a diferença passa a ser medida numa única fonte, sem dupla contagem entre ad servers. Os números do caso são dados internos de operação.
 
 ---
 
