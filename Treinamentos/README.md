@@ -27,7 +27,7 @@ Treinamentos/
 ├── UL_Operacao/                  ← Operação Unilever
 ├── VAST_VPAID/                   ← VAST vs VPAID
 ├── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
-└── Mapa_Plataformas_Tracking/    ← Mapa de plataformas e formatos × tracking de terceiros (A–Z, 15 plataformas e 49 veículos)
+└── Mapa_Plataformas_Tracking/    ← Mapa de plataformas e formatos × tracking de terceiros (A–Z)
 ```
 
 ## Treinamentos disponíveis

@@ -1,6 +1,6 @@
 # Mapa de plataformas e formatos × tracking de terceiros
 
-Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **não listado**. Pesquisado em dez/2026. Próximos lotes: Disney+, Max, Globoplay, Reddit, Microsoft Advertising, Apple Search Ads, retail media e DSPs (The Trade Desk, Yahoo).
+Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **não listado**. Pesquisado em dez/2026. Próximos lotes: Max, Globoplay, Apple Search Ads, retail media e DSP Yahoo.
 
 ## Índice A–Z
 
@@ -12,7 +12,9 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 - Band (veículo)
 - Canal Rural (veículo)
 - Clima Tempo (veículo)
+- CM360 · click IDs de plataformas
 - Cybba (veículo)
+- Disney+
 - DV360
 - Eletromidia (veículo)
 - Equativ (veículo)
@@ -32,6 +34,7 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 - Logan (veículo)
 - Meta (Facebook e Instagram)
 - Meta X (veículo)
+- Microsoft Advertising (Invest, ex-Xandr)
 - Netflix
 - Netflix · specs (veículo)
 - OLX (veículo)
@@ -40,6 +43,7 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 - Pinterest
 - Pluto TV (veículo)
 - Podcast (Acast)
+- Reddit
 - Relevan C (veículo)
 - Roku
 - Samsung Ads (veículo)
@@ -54,8 +58,10 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 - Super Interessante (veículo)
 - Teads (veículo)
 - Terra (veículo)
+- The Trade Desk
 - TikTok (auction)
-- Twitch (veículo)
+- Twitch
+- Twitch · specs (veículo)
 - Twitter (veículo)
 - Uber (veículo)
 - UOL (veículo)
@@ -85,6 +91,19 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 |---|---|---|---|
 | Tracker de terceiros | Impressão e clique (1x1) | confirmado | Só pixel de imagem seguro; JavaScript, iFrame e cookie não; até dois trackers por impressão e por clique, no nível da linha ou do anúncio. |
 | Macros | Em tags ou VAST | não listado | Não são expandidas; remover antes de usar. |
+
+## CM360 · click IDs de plataformas
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| Click IDs mantidos na URL de destino | Snapchat (ScCID), Meta (fbclid), Reddit (rdt_cid), TikTok (ttcid), Yahoo (vmcid) | confirmado | Recurso do CM360 que detecta e preserva o ID da plataforma no clique. Outros IDs: pedir ao representante do Google. |
+
+## Disney+
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| Verificação e entrega | DoubleVerify, Moat, IAS, Adform, DCM, Extreme Reach, Flashtalking, Innovid, Jivox, Sizmek | confirmado | Anúncio de outubro de 2023; conferir a lista vigente com a Disney. |
+| Programático | PMP e leilões por convite | confirmado | Mesma fonte. |
 
 ## DV360
 
@@ -120,6 +139,16 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 | CM360 | Impressão | confirmado | Meta envia a impressão ao Google server-to-server quando o anúncio aparece na tela ou o criativo é renderizado. |
 | CM360 | Clique | sem doc pública | A página do CM360 trata a contagem de cliques; conferir o texto completo e a ajuda da Meta antes de trafegar. |
 | Flashtalking e Innovid | Impressão e clique | sem doc pública | Sem lista pública de ad servers vista; validar com a Meta. |
+
+## Microsoft Advertising (Invest, ex-Xandr)
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| Tag de terceiros | Clique | confirmado | Exige a macro ${CLICK_URL} (ou ${CLICK_URL_ENC} para alguns ad servers) na tag. |
+| Cache buster | Impressão | confirmado | Sem ${CACHEBUSTER} a contagem de impressões pode sair errada. |
+| Inserção automática de macros | Sizmek, Atlas e outros reconhecidos | confirmado | A plataforma insere ${CLICK_URL} e ${CACHEBUSTER} quando reconhece o formato da tag. |
+| Impression e click trackers | Criativos de ad server externo | confirmado | Usados quando o ad server do publisher não aceita a tag da plataforma ou em campanhas fora de banner. |
+| Conversão (UET) | Universal Event Tracking | confirmado | Mede conversão no site; não é tag de ad server. |
 
 ## Netflix
 
@@ -158,6 +187,14 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 |---|---|---|---|
 | Tracking tags | Impressão, verificação, atribuição | confirmado | URLs por posição (pre, mid, post); sem redirect VAST, porque a inserção é server-side. |
 
+## Reddit
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| Trackers de impressão e clique | Parceiros aprovados (Adjust, AppsFlyer e outros) | sem doc pública | Visto em cópia da ajuda, não na página oficial; conferir antes de usar. A ajuda cita o Campaign Manager com macros. |
+| CM360 | Click ID rdt_cid | confirmado | O CM360 detecta o click ID do Reddit e o mantém na URL de destino. |
+| Flashtalking e Innovid | Impressão e clique | sem doc pública | Não aparecem nas fontes vistas. |
+
 ## Roku
 
 | Item | Detalhe | Status | Observação |
@@ -183,6 +220,14 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 | CM360 | Impressão e clique | confirmado | Há página própria na ajuda do CM360 para anúncios do Spotify. |
 | Programático | Pixels e macros no VAST | confirmado | Toda medição de terceiros vai por pixel ou macro dentro do VAST; o Spotify não hospeda pixel de terceiros. |
 
+## The Trade Desk
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| CM360 | Sincronização de tags | confirmado | Integração envia as tags do CM360 para o The Trade Desk automaticamente; placements arquivados não são suportados. |
+| VAST | 2.0, 3.0 e 4.0 | confirmado | O padrão é 4.0 para vídeo e 2.0 para áudio. |
+| Flashtalking e Innovid | Tags de criativo | sem doc pública | Não vistos nas fontes; validar no suporte da plataforma. |
+
 ## TikTok (auction)
 
 | Item | Detalhe | Status | Observação |
@@ -191,6 +236,17 @@ Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **
 | Flashtalking | Impressão e clique | confirmado | Só campanhas de landing page; não vale para app install. |
 | Innovid | Impressão e clique | sem doc pública | Não aparece nos trechos consultados da lista; validar com o TikTok. |
 | Reservation ads | Parceiros suportados | sem doc pública | A lista vale só para leilão; para reservation, falar com o account manager. |
+
+## Twitch
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| Eventos de terceiros (1x1) | Impressão, clique, quartis e completes | confirmado | Para vídeo (First Impression Takeover e Premium Video). |
+| Ad servers em VAST | CM360 (DCM), Amazon Ad Server, Innovid, Flashtalking | confirmado | A página da Twitch ainda cita a Sizmek. |
+| VAST em vídeo | VPAID, skip, redirect e tags de 4º nível | não listado | Não são suportados; também não pode haver targeting de geo ou browser no lado do terceiro. |
+| SSL | Criativo e tracking em HTTPS | confirmado | Exigência de todos os componentes. |
+| Stream Display Ads | Trackers de impressão e clique | confirmado | Servidos pelo site; aceitam trackers de terceiros aprovados. |
+| Tecnologia não aprovada | Qualquer | não listado | A Twitch não permite ad tech de terceiros fora da lista aprovada. |
 
 ## X
 
@@ -746,4 +802,14 @@ Fonte: planilha de specs de publishers do Innovid, compartilhada pela agência. 
 - [Pinterest Business, Add third-party and dynamic tracking to your ads](https://help.pinterest.com/en/business/article/third-party-and-dynamic-tracking)
 - [Campaign Manager 360 Help, X ads](https://support.google.com/campaignmanager/answer/6390228)
 - [X Business, Creative ad specifications](https://help.x.com/en/business-and-advertising/creative-ad-specifications)
+- [CM360 Help, click IDs de terceiros na URL de destino](https://support.google.com/campaignmanager/answer/16742554)
+- [Reddit Ads, third-party measurement (cópia da ajuda)](https://papaya-kheer-4b8a70.netlify.app/advertise/campaign-setup/third-party-measurement)
+- [Microsoft Learn, click tracking (Invest)](https://learn.microsoft.com/en-us/xandr/invest/click-tracking)
+- [Microsoft Learn, impression e click trackers (Invest)](https://learn.microsoft.com/en-us/xandr/invest/working-with-impression-and-click-trackers)
+- [Microsoft Learn, inserção automática de macros](https://learn.microsoft.com/en-us/xandr/monetize/auto-macro-insertion)
+- [CM360 Help, integração com The Trade Desk](https://support.google.com/campaignmanager/answer/15639560)
+- [Amazon Ads, Twitch First Impression Takeover](https://advertising.amazon.com/resources/ad-specs/twitch/first-impression)
+- [Twitch Advertising, First Impression Takeover](https://twitchadvertising.tv/ad-products/first-impression-takeover/)
+- [Amazon Ads, Twitch Stream Display Ads](https://advertising.amazon.com/en-ca/resources/ad-specs/twitch/stream-display-ads)
+- [Disney Advertising, Disney+ automação e medição (out/2023)](https://press.disneyadvertising.com/disney+-expands-advertising-automation-and-measurement-capabilities,-10-months-after-successful-avod-launch)
 - Planilha de specs de publishers do Innovid, compartilhada pela agência (dez/2026), material interno
