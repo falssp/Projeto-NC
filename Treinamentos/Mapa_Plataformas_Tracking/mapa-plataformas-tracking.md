@@ -1,6 +1,52 @@
-# Mapa de plataformas × tracking de terceiros (lotes 1 e 2)
+# Mapa de plataformas e formatos × tracking de terceiros
 
-Material interno. Status: **confirmado** (doc oficial), **validar**, **não listado**. Pesquisado em dez/2026. X e Pinterest estão no [mapa anterior](../Mapa_Formatos_X_Pinterest/mapa-formatos-x-pinterest.md). Próximos lotes: Disney+, Max, Globoplay, Twitch, Reddit, Microsoft Advertising, Apple Search Ads, Waze, Uber, retail media e DSPs (The Trade Desk, Yahoo).
+Material interno. Status: **confirmado** (doc oficial), **sem doc pública**, **não listado**. Pesquisado em dez/2026. Próximos lotes: Disney+, Max, Globoplay, Twitch, Reddit, Microsoft Advertising, Apple Search Ads, Waze, Uber, retail media e DSPs (The Trade Desk, Yahoo).
+
+## Pinterest
+
+### Tracking de terceiros
+
+| Item | Partners | Status | Observação |
+|---|---|---|---|
+| Contagem de impressão (ad server) | CM360 (Doubleclick), Flashtalking, Sizmek, Trueffect | confirmado | Nível anúncio ou grupo de anúncios; o do anúncio prevalece. Innovid não aparece na lista. |
+| Clique cross-domain (redirect) | CM360, FT e outros ad servers | confirmado | Descrito no nível do anúncio (URL de destino). |
+| Clique paralelo | Domínios doubleclick.net, serving-sys.com, flashtalking.com | confirmado | Anúncio ou grupo; a URL não redireciona para a landing. |
+| Innovid | Impressão e clique | não listado | Não consta entre os parceiros de impressão da ajuda. Sem doc pública: com o Pinterest. |
+
+### Por formato
+
+| Formato | Status | Observação |
+|---|---|---|
+| Imagem padrão | sem doc pública | A ajuda não separa por formato. |
+| Vídeo (padrão e max width) | sem doc pública | Idem. |
+| Carrossel | sem doc pública | Sem exceção citada na ajuda. Não prometer contagem por criativo. |
+| Idea ads | confirmado | Único formato citado nos passos de impressão, clique cross-domain e paralelo. |
+| Coleções e Shopping | sem doc pública | Aparecem só na seção de parâmetros dinâmicos, não de contagem de terceiros. |
+
+## X
+
+### Tracking de terceiros
+
+| Item | Detalhe | Status | Observação |
+|---|---|---|---|
+| CM360: tag de impressão | X compartilha impressões e engajamentos (incluindo cliques) com o CM360 | confirmado | Fonte de medição "provided". |
+| CM360: tag de clique | X compartilha eventos de clique; conversão por clique exige enhanced attribution e Google tag | confirmado | Requisito de configuração do lado do anunciante. |
+| Tags dinâmicas de publisher | Third-party tracking com dynamic publisher tags no CM360 | não listado | A ajuda do CM360 diz que não é suportado para X. |
+| Flashtalking e Innovid | Tag de impressão de terceiros | interno | Sem doc pública encontrada. Em campanha real, o X informou via agência que só aceita a tag de impressão do CM360. Registrar o e-mail como evidência. |
+
+### Por formato
+
+| Formato | Status | Observação |
+|---|---|---|
+| Imagem e vídeo | sem doc pública | Existem como formato (specs do X), mas a página de specs não trata tag de terceiros. |
+| Carrossel (2 a 6 cards) | sem doc pública | Idem. |
+| Amplify (pré-roll) | sem doc pública | Formato de vídeo in-stream; contagem de terceiros não documentada nas fontes consultadas. |
+| Takeovers | sem doc pública | Idem. |
+
+## Como usar
+
+- Antes de prometer contagem por criativo em carrossel (Pinterest) ou em qualquer formato do X com FT ou Innovid, pedir confirmação por escrito à plataforma.
+- Se algum dia houver confirmação oficial, trocar "sem doc pública" por "confirmado" com a data.
 
 ## TikTok (auction)
 
@@ -8,8 +54,8 @@ Material interno. Status: **confirmado** (doc oficial), **validar**, **não list
 |---|---|---|---|
 | CM360 (Double Click) | Impressão e clique | confirmado | Lista oficial marca impressão e clique como suportados; sem evento in-app. |
 | Flashtalking | Impressão e clique | confirmado | Só campanhas de landing page; não vale para app install. |
-| Innovid | Impressão e clique | validar | Não aparece nos trechos consultados da lista; validar com o TikTok. |
-| Reservation ads | Parceiros suportados | validar | A lista vale só para leilão; para reservation, falar com o account manager. |
+| Innovid | Impressão e clique | sem doc pública | Não aparece nos trechos consultados da lista; validar com o TikTok. |
+| Reservation ads | Parceiros suportados | sem doc pública | A lista vale só para leilão; para reservation, falar com o account manager. |
 
 ## LinkedIn
 
@@ -27,7 +73,7 @@ Material interno. Status: **confirmado** (doc oficial), **validar**, **não list
 | Item | Detalhe | Status | Observação |
 |---|---|---|---|
 | Tag de impressão de terceiros | Por anúncio | confirmado | A API tem campo próprio de impressão e de swipe-up por anúncio, restritos a domínios aprovados. |
-| Domínios aprovados | CM360, FT, Innovid | validar | A lista de domínios aprovados não foi vista; validar quais ad servers entram. |
+| Domínios aprovados | CM360, FT, Innovid | sem doc pública | A lista de domínios aprovados não foi vista; validar quais ad servers entram. |
 | Contagem de impressão | Snap Ads, Lenses e Filters | confirmado | Impressão registrada quando o criativo é renderizado. |
 | Contagem de impressão | Story Ads | confirmado | Usam o padrão de impressão viewable, com menos impressões no total. |
 
@@ -37,15 +83,15 @@ Material interno. Status: **confirmado** (doc oficial), **validar**, **não list
 |---|---|---|---|
 | Verificação de terceiros | DV, IAS, Adloox | confirmado | Suportada via S2S, em criativo hospedado na DSP ou em ad server de terceiro. |
 | Audiências customizadas | Verificação | confirmado | Só em criativo hospedado na DSP; não vale para criativo de ad server de terceiro. |
-| Ad servers aprovados | Lista de provedores | validar | A lista é por tipo de criativo e é atualizada; conferir a versão vigente antes de trafegar. |
+| Ad servers aprovados | Lista de provedores | sem doc pública | A lista é por tipo de criativo e é atualizada; conferir a versão vigente antes de trafegar. |
 
 ## Meta (Facebook e Instagram)
 
 | Item | Detalhe | Status | Observação |
 |---|---|---|---|
 | CM360 | Impressão | confirmado | Meta envia a impressão ao Google server-to-server quando o anúncio aparece na tela ou o criativo é renderizado. |
-| CM360 | Clique | validar | A página do CM360 trata a contagem de cliques; conferir o texto completo e a ajuda da Meta antes de trafegar. |
-| Flashtalking e Innovid | Impressão e clique | validar | Sem lista pública de ad servers vista; validar com a Meta. |
+| CM360 | Clique | sem doc pública | A página do CM360 trata a contagem de cliques; conferir o texto completo e a ajuda da Meta antes de trafegar. |
+| Flashtalking e Innovid | Impressão e clique | sem doc pública | Sem lista pública de ad servers vista; validar com a Meta. |
 
 ## YouTube e Google Ads
 
@@ -83,7 +129,7 @@ Material interno. Status: **confirmado** (doc oficial), **validar**, **não list
 
 | Item | Detalhe | Status | Observação |
 |---|---|---|---|
-| Ad server (CM360, FT, Innovid) | Impressão e clique | validar | Sem doc pública de ad server vista; o que existe é atribuição de app (MMP) com link de clique e impressão. Tratar como interno e validar com o Kwai. |
+| Ad server (CM360, FT, Innovid) | Impressão e clique | sem doc pública | Sem doc pública de ad server vista; o que existe é atribuição de app (MMP) com link de clique e impressão. Tratar como interno e validar com o Kwai. |
 | MMPs | Link de clique e impressão | confirmado | Adjust e Singular listam link de clique e impressão para o Kwai for Business; Singular indica que S2S não é suportado. |
 
 ## Netflix
@@ -93,7 +139,7 @@ Material interno. Status: **confirmado** (doc oficial), **validar**, **não list
 | CM360 | Impressão e VAST | confirmado | Integração permite servir VAST do CM360 no inventário da Netflix e medir a entrega de impressão no CM360. |
 | Innovid | Verificação de impressão | confirmado | Anunciada junto com o CM360. |
 | DoubleVerify e IAS | Fraude e viewability | confirmado | Estendidos aos canais programáticos. |
-| Flashtalking | Impressão | validar | Não aparece nas fontes vistas; validar. |
+| Flashtalking | Impressão | sem doc pública | Não aparece nas fontes vistas; validar. |
 | Programático | Amazon, DV360, The Trade Desk, Yahoo, AJA | confirmado | Netflix amplia a oferta programática por esses DSPs. |
 
 ## Roku
@@ -144,3 +190,6 @@ Material interno. Status: **confirmado** (doc oficial), **validar**, **não list
 - [Roku Ads, measuring with third-party solutions](https://help.ads.roku.com/en/articles/10386309-measuring-campaigns-with-third-party-solutions)
 - [Apple, third-party ad tracking](https://support.apple.com/guide/adguide/apd2f76c9d45/icloud)
 - [Acast, tracking and attribution](https://learn.acast.com/en/articles/6949216-ad-manager-tracking-and-attribution)
+- [Pinterest Business, Add third-party and dynamic tracking to your ads](https://help.pinterest.com/en/business/article/third-party-and-dynamic-tracking)
+- [Campaign Manager 360 Help, X ads](https://support.google.com/campaignmanager/answer/6390228)
+- [X Business, Creative ad specifications](https://help.x.com/en/business-and-advertising/creative-ad-specifications)

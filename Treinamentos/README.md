@@ -27,7 +27,7 @@ Treinamentos/
 ├── UL_Operacao/                  ← Operação Unilever
 ├── VAST_VPAID/                   ← VAST vs VPAID
 ├── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
-├── Mapa_Formatos_X_Pinterest/    ← Mapa de formatos X e Pinterest × tracking de terceiros
+├── Mapa_Formatos_X_Pinterest/    ← redirecionamento para o mapa unificado
 └── Mapa_Plataformas_Tracking/    ← Mapa de plataformas × tracking de terceiros (lotes 1 e 2)
 ```
 
@@ -45,7 +45,6 @@ Treinamentos/
 | Playbook tag em DSP — Deck | Dez/2026 | Apresentação (8 slides) | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Playbook_Tag_DSP_v1.html) |
 | Playbook tag em DSP — Checklist | Dez/2026 | Checklist pré-trafficking | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Checklist_Pre_Trafficking_DSP.html) |
 | Playbook tag em DSP — Roteiro | Dez/2026 | Roteiro do apresentador | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Roteiro_Playbook_Tag_DSP.html) |
-| Mapa de formatos X e Pinterest | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Formatos_X_Pinterest/index.html) |
 | Mapa de plataformas × tracking (lotes 1 e 2) | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Plataformas_Tracking/index.html) |
 | Programático & Vídeo | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Programatico_Video/index.html) |
 | Brand Safety & Viewability | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Brand_Safety_Viewability/index.html) |
@@ -79,7 +78,7 @@ Treinamentos/
 - [📁 UL_Operacao](UL_Operacao/README.md)
 - [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
 - [📁 Playbook_Tag_DSP](Playbook_Tag_DSP/README.md) — Playbook · tag rejeitada em DSP
-- [📁 Mapa_Formatos_X_Pinterest](Mapa_Formatos_X_Pinterest/README.md) — Mapa de formatos X e Pinterest
+- [📁 Mapa_Formatos_X_Pinterest](Mapa_Formatos_X_Pinterest/README.md) — redireciona para o mapa unificado de plataformas e formatos
 - [📁 Mapa_Plataformas_Tracking](Mapa_Plataformas_Tracking/README.md) — Mapa de plataformas × tracking (lotes 1 e 2)
 
 ### Arquivos

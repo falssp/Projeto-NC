@@ -1,6 +1,3 @@
-# Mapa de formatos: X e Pinterest
+# Mapa de formatos X e Pinterest
 
-Mapa interno de quais formatos e tipos de tracking de terceiros (CM360, Flashtalking, Innovid) estão confirmados em documentação oficial, com status e fonte.
-
-- [Abrir mapa](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Formatos_X_Pinterest/index.html)
-- [Markdown](mapa-formatos-x-pinterest.md)
+Unificado em [Mapa de plataformas e formatos](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Plataformas_Tracking/index.html) ([Markdown](../Mapa_Plataformas_Tracking/mapa-plataformas-tracking.md)). Esta pasta só mantém o link antigo funcionando (redireciona).
