@@ -165,7 +165,7 @@
 
 ## Slide 27 — Recomendação: migrar para o CM360 como ad server primário
 
-> Aqui está a recomendação. Migrar para o CM360 como ad server primário e encerrar a operação no FT/IN. Cinco razões: um sistema a menos e menos pontos de falha; mensuração única, sem discrepância entre FT/IN e CM360 a cada fechamento; dado na conta da própria operação, pronto para BigQuery e Looker Studio; independência do contrato, do SLA e do roadmap do FT/IN; e uma transição em fases. Sobre a transição: proponha uma campanha piloto, operação em paralelo para validar os números e só então a migração do restante do portfólio, com a equipe interna já capacitada conduzindo cada etapa. Termine pedindo a decisão: consolidar tudo no CM360.
+> Aqui está a recomendação. Migrar para o CM360 como ad server primário por plataforma, a começar pelas que o FT/IN não atende bem. O FT/IN segue onde já entrega, sem ruptura de contrato: é coexistência, não substituição total. Cinco razões: um sistema a menos e menos pontos de falha; mensuração única, sem discrepância entre FT/IN e CM360 a cada fechamento; dado na conta da própria operação, pronto para BigQuery e Looker Studio; independência do contrato, do SLA e do roadmap do FT/IN; e uma transição em fases. Sobre a transição: proponha uma campanha piloto, operação em paralelo para validar os números e só então a migração do restante do portfólio, com a equipe interna já capacitada conduzindo cada etapa. Termine pedindo a decisão: consolidar tudo no CM360.
 
 ---
 
