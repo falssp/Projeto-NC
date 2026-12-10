@@ -22,6 +22,7 @@ RM/
   Manual/       → manual interativo em HTML
   2025/         → (sem versões — histórico pré-repositório)
   2026/         → versões v1 a v6.1
+  2027/         → (pasta criada — aguardando primeira versão)
 ```
 
 ## Como adicionar nova versão
@@ -38,6 +39,7 @@ RM/
 
 - [📁 2025](2025/README.md) — RM 2025
 - [📁 2026](2026/README.md) — RM 2026
+- [📁 2027](2027/README.md) — RM 2027
 - [📁 Manual](Manual/README.md) — Manual RM 2026 · Unilever BR
 
 ### Arquivos
