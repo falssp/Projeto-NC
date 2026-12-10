@@ -57,7 +57,7 @@
 
 ## Slide 09 — Flashtalking e Innovid
 
-> Flashtalking e Innovid são ferramentas com casos de uso reais — especialmente em CTV e DOOH, onde o CM360 ainda é secundário. Mas têm três limitações críticas para o mercado brasileiro. Um: X — o Twitter — confirmou à agência que a única tag de impressão de terceiros aceita é a do CM360. FT e Innovid são rejeitados. Dois: Pinterest não suporta tags de terceiros no nível de anúncio no formato Carrossel. Três: sem Floodlight nativo, DV360 e SA360 perdem os sinais de bidding mais ricos — remarketing e otimização ficam cegos.
+> Flashtalking e Innovid são ferramentas com casos de uso reais — especialmente em CTV e DOOH, onde o CM360 ainda é secundário. Mas têm três limitações críticas para o mercado brasileiro. Um: X — o Twitter — confirmou à agência que a única tag de impressão de terceiros aceita é a do CM360. FT e Innovid são rejeitados. Dois: Pinterest não suporta tags de terceiros no nível de anúncio no formato Carrossel. Três: sem Floodlight nativo, DV360 e SA360 perdem os sinais de bidding mais ricos — remarketing e otimização ficam cegos. Contexto: a Mediaocean comprou a Flashtalking (anúncio de 13/07/2021) e a Innovid (conclusão em 13/02/2025), e hoje as duas operam sob a mesma empresa. Fontes: comunicados da Mediaocean em mediaocean.com/flashtalking-acquisition e no comunicado de conclusão da compra da Innovid (SEC, Exhibit 99.1).
 
 ---
 
