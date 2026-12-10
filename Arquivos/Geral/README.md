@@ -12,6 +12,7 @@ Documentos de referência transversais — plataformas, cronogramas, glossários
 Geral/
   2025/     → cronogramas, guias e referências de plataforma de 2025
   2026/     → cronogramas, guias e referências de plataforma de 2026
+  2027/     → cronogramas, guias e referências de plataforma de 2027
   DV/       → DoubleVerify — guias de implementação e dicionário de métricas
   Emails/   → templates e histórico de e-mails de operação
 ```
@@ -35,6 +36,7 @@ Geral/
 
 - [📁 2025](2025/README.md) — Geral 2025
 - [📁 2026](2026/README.md) — Geral 2026
+- [📁 2027](2027/README.md) — Geral 2027
 - [📁 DV](DV/README.md) — DoubleVerify (DV) · Arquivos Gerais
 - [📁 Emails](Emails/README.md) — Emails · Arquivos Gerais
 

@@ -22,6 +22,7 @@ ADP/
   latest.json   → aponta para a versão mais recente (atualizado pelo GitHub Actions)
   2025/         → versões v12.4 a v15.8
   2026/         → versões v1.0 a v5.9
+  2027/         → (pasta criada — aguardando primeira versão)
 ```
 
 ## Como adicionar nova versão
@@ -38,6 +39,7 @@ ADP/
 
 - [📁 2025](2025/README.md) — ADP 2025
 - [📁 2026](2026/README.md) — ADP 2026
+- [📁 2027](2027/README.md) — ADP 2027
 - [📁 Manual](Manual/README.md) — Manual ADP StormX
 
 ### Arquivos
