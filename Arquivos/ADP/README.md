@@ -11,6 +11,7 @@ Ferramenta de geração de strings para Ad Platform — integra dados do Camphou
 | Recurso | URL |
 |---------|-----|
 | **Download (versão mais recente)** | https://falssp.github.io/Projeto-NC/Arquivos/ADP/ |
+| **Manual de uso** | https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/manual_adp_stormx.html |
 
 A página lê `latest.json` automaticamente e oferece sempre o arquivo mais novo, independente do ano.
 
@@ -20,6 +21,7 @@ A página lê `latest.json` automaticamente e oferece sempre o arquivo mais novo
 ADP/
   index.html    → página de download
   latest.json   → aponta para a versão mais recente (atualizado pelo GitHub Actions)
+  Manual/       → manual interativo (manual_adp_stormx.html)
   2025/         → versões v12.4 a v15.8
   2026/         → versões v1.0 a v5.9
   2027/         → (pasta criada — aguardando primeira versão)
@@ -41,6 +43,7 @@ ADP/
 - [📁 2026](2026/README.md) — ADP 2026
 - [📁 2027](2027/README.md) — ADP 2027
 - [📁 Manual](Manual/README.md) — Manual ADP StormX
+  - [manual_adp_stormx.html](https://falssp.github.io/Projeto-NC/Arquivos/ADP/Manual/manual_adp_stormx.html)
 
 ### Arquivos
 
