@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboards para AdOps · v1 · StormX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0f1117; --bg2:#1a1d27; --bg3:#22263a;
+  --surface:#1e2235; --border:#2e3350;
+  --blue:#4f8ef7; --green:#34d399; --orange:#f59e0b;
+  --purple:#a78bfa; --red:#f87171;
+  --white:#f1f5f9; --muted:#94a3b8; --dim:#7b8aa3;
+  --slide-w:1280px; --slide-h:720px; --nav-h:52px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white)}
+
+/* DECK SHELL */
+#deck{position:fixed;inset:0;display:flex;flex-direction:column}
+#viewport{flex:1;position:relative;overflow:hidden}
+#scaler{position:absolute;top:50%;left:50%;width:var(--slide-w);height:var(--slide-h);transform-origin:center center}
+
+/* NAV */
+#navbar{height:var(--nav-h);display:flex;align-items:center;gap:10px;padding:0 18px;background:var(--bg2);border-top:1px solid var(--border);flex-shrink:0;z-index:100}
+.nav-brand{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;white-space:nowrap}
+.nav-sep{width:1px;height:18px;background:var(--border);flex-shrink:0}
+#counter{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;color:var(--muted);min-width:46px;white-space:nowrap}
+#progress-track{flex:1;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .4s cubic-bezier(.4,0,.2,1)}
+#dots{display:flex;gap:5px;align-items:center}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s;cursor:pointer}
+.dot.active{background:var(--blue);transform:scale(1.5)}
+.nav-btn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:background .15s,color .15s;flex-shrink:0}
+.nav-btn:hover{background:var(--border);color:var(--white)}
+.nav-btn svg{width:13px;height:13px;pointer-events:none}
+.nav-btn:disabled{opacity:.3;cursor:default}
+
+/* SLIDES */
+.slide{position:absolute;inset:0;background:var(--bg);overflow:hidden;opacity:0;pointer-events:none;transform:translateX(28px);transition:opacity .3s ease,transform .3s ease}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.slide.prev{opacity:0;transform:translateX(-28px)}
+
+/* ── SLIDE CONTENT ── */
+/* Tipografia base dentro do scaler */
+#scaler{font-family:'Space Grotesk',sans-serif}
+
+/* Capa */
+.s-capa{background:linear-gradient(135deg,#0a0d18 0%,#111827 55%,#0d1829 100%)}
+.s-capa::after{content:'';position:absolute;top:-120px;right:-120px;width:600px;height:600px;background:radial-gradient(circle,rgba(79,142,247,.22) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+.sl-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:70px 90px}
+.kicker{font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:20px}
+.sl-h1{font-size:72px;font-weight:800;line-height:1.0;color:#fff;margin-bottom:16px}
+.sl-sub{font-size:25px;color:var(--muted);margin-bottom:40px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:24px;font-size:19px;font-weight:600}
+.pill-blue{background:rgba(79,142,247,.15);color:var(--blue);border:1px solid rgba(79,142,247,.3)}
+.pill-green{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+.pill-orange{background:rgba(245,158,11,.12);color:var(--orange);border:1px solid rgba(245,158,11,.25)}
+.pill-purple{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25)}
+.sl-meta{margin-top:48px;font-size:18px;color:var(--dim)}
+
+/* Seção */
+.s-section{display:flex;flex-direction:column;justify-content:center;padding:70px 90px;background:linear-gradient(135deg,#1a1d27,#0f1117)}
+.sec-num{font-size:140px;font-weight:800;line-height:1;color:rgba(79,142,247,.08);position:absolute;right:70px;top:50px;pointer-events:none}
+.sec-label{font-size:17px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.sl-h2{font-size:54px;font-weight:800;line-height:1.1;color:#fff}
+.sl-desc{font-size:23px;color:var(--muted);margin-top:14px;max-width:620px;line-height:1.65}
+
+/* Slide normal */
+.sl{display:flex;flex-direction:column;justify-content:flex-start;padding:32px 64px 24px}
+.sl.mid{justify-content:center}
+.sl h2{font-size:38px;font-weight:800;color:#fff;margin-bottom:14px;line-height:1.1}
+.sl h3{font-size:21px;font-weight:700;color:var(--white);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sl h3::before{content:'';display:inline-block;width:3px;height:14px;background:var(--blue);border-radius:2px;flex-shrink:0}
+.sl h3.g::before{background:var(--green)}
+.sl h3.o::before{background:var(--orange)}
+.sl h3.p::before{background:var(--purple)}
+.sl p{color:var(--muted);font-size:19px;line-height:1.65;margin-bottom:10px}
+.sl ul{color:var(--muted);font-size:19px;line-height:1.75;margin:4px 0 12px 18px}
+.sl li{margin-bottom:3px}
+.sl strong{color:var(--white);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:19px;margin:14px 0}
+.tbl th{background:rgba(255,255,255,.04);color:var(--dim);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl td{padding:9px 14px;border-bottom:1px solid rgba(46,51,80,.5);color:var(--muted);font-size:19px;vertical-align:middle;line-height:1.5}
+.tbl tr:last-child td{border-bottom:none}
+.bf{display:inline-block;background:rgba(52,211,153,.15);color:var(--green);padding:3px 10px;border-radius:6px;font-size:17px;font-weight:600}
+.bp{display:inline-block;background:rgba(245,158,11,.12);color:var(--orange);padding:3px 10px;border-radius:6px;font-size:17px;font-weight:600}
+
+/* Code */
+pre{background:#0a0c14;border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-family:'Fira Code','Courier New',monospace;font-size:17px;line-height:1.6;color:#c8d3e8;overflow-x:auto;margin:8px 0}
+.pre-label{font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+
+/* Callout */
+.callout{display:flex;gap:10px;padding:11px 16px;border-radius:8px;margin:10px 0;font-size:18px}
+.callout.tip{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2)}
+.callout.warn{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)}
+.callout.info{background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.2)}
+.callout-body{color:var(--muted);line-height:1.5}
+.callout-body strong{color:var(--white)}
+
+/* Module cards */
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.mod{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:20px 22px;position:relative;overflow:hidden}
+.mod::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mod.blue::before{background:var(--blue)}
+.mod.green::before{background:var(--green)}
+.mod.orange::before{background:var(--orange)}
+.mod.purple::before{background:var(--purple)}
+.mod-num{font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.mod-title{font-size:23px;font-weight:800;color:#fff;margin-bottom:5px}
+.mod-tag{font-size:18px;color:var(--muted);line-height:1.4}
+
+/* When-use */
+.when-grid{display:grid;gap:10px;margin-top:12px}
+.when-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.when-sit{font-size:19px;color:var(--muted)}
+.when-tool{font-size:17px;font-weight:700;padding:4px 11px;border-radius:8px;white-space:nowrap}
+.wt-blue{background:rgba(79,142,247,.15);color:var(--blue)}
+.wt-green{background:rgba(52,211,153,.12);color:var(--green)}
+.wt-orange{background:rgba(245,158,11,.12);color:var(--orange)}
+.wt-purple{background:rgba(167,139,250,.12);color:var(--purple)}
+
+/* Week table */
+.wk-tbl{width:100%;border-collapse:collapse;font-size:19px}
+.wk-tbl th{color:var(--dim);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.wk-tbl td{padding:13px 12px;border-bottom:1px solid rgba(46,51,80,.4);color:var(--muted);line-height:1.45}
+.wk-lbl{display:inline-block;background:rgba(79,142,247,.12);color:var(--blue);padding:3px 9px;border-radius:6px;font-size:17px;font-weight:700}
+
+.roi-field{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:9px 14px;margin-bottom:8px}
+.roi-field label{font-size:19px;color:var(--muted)}
+.roi-field input{width:84px;background:#0a0c14;border:1px solid var(--border);border-radius:6px;color:var(--white);font-family:inherit;font-size:21px;font-weight:600;padding:6px 8px;text-align:right}
+.roi-field input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.roi-out{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.roi-out span{font-size:19px;color:var(--muted)}
+.roi-out strong{font-size:33px;font-weight:800;color:var(--white)}
+.roi-out.hi{background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.3)}
+.roi-out.hi strong{color:var(--green)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+
+
+      <!-- S01 · CAPA -->
+      <div class="slide s-capa active" id="s1">
+        <div class="sl-inner">
+          <div class="kicker">StormX Data &amp; Tech · Treinamento</div>
+          <div class="sl-h1">Dashboards<br>para AdOps</div>
+          <div class="sl-sub">Data Studio (ex-Looker Studio) · Google Sheets · Power BI · Tableau<br>Trilha completa de aprendizado aplicado a mídia digital</div>
+          <div class="pills">
+            <span class="pill pill-blue">📊 Data Studio</span>
+            <span class="pill pill-green">📋 Google Sheets</span>
+            <span class="pill pill-orange">🔵 Power BI</span>
+            <span class="pill pill-purple">📈 Tableau</span>
+          </div>
+          <div class="sl-meta">Dezembro 2026 · Felipe Lima · StormX Data &amp; Tech</div>
+        </div>
+      </div>
+
+      <!-- S02 · O PROBLEMA -->
+      <div class="slide" id="s2"><div class="sl"><h2>O problema não é ter dado — é o loop manual (1/2)</h2><h3>O loop atual (sem dashboard)</h3><ul>
+                <li>Exporta relatório do CM360 / DV360</li>
+                <li>Cola no Excel, formata manualmente</li>
+                <li>Manda por e-mail como anexo</li>
+                <li>Cliente responde pedindo atualização</li>
+                <li>Você repete o processo inteiro</li>
+                <li>Versão desatualizada já circulando</li>
+                <li><strong>Horas gastas toda semana no mesmo processo</strong></li>
+              </ul><div class="callout warn"><span>⚠️</span><div class="callout-body">Relatório estático = fotografia do passado. Ninguém age sobre dado de ontem apresentado hoje.</div></div><h3 style="margin-top:16px">Quanto tempo isso custa?</h3><ul>
+                <li>~2h por relatório formatado manualmente</li>
+                <li>3–5 campanhas simultâneas = <strong>6–10h/semana só em formatação</strong></li>
+                <li>Cada pedido de atualização = mais 30–60min</li>
+                <li>Dado com 24–48h de atraso na tomada de decisão</li>
+              </ul></div></div><div class="slide" id="s2_2"><div class="sl"><h2>O problema não é ter dado — é o loop manual (2/2)</h2><h3 class="g">Com dashboard</h3><ul>
+                <li>Dados atualizados automaticamente (ou 1 clique)</li>
+                <li>Cliente acessa quando e onde quer</li>
+                <li>Time e cliente veem exatamente o mesmo número</li>
+                <li>Filtros interativos — cliente explora sozinho</li>
+                <li>Decisões em tempo real, campanha ainda no ar</li>
+                <li>Você para de fazer planilha manual</li>
+                <li><strong>Mais tempo para otimização e estratégia</strong></li>
+              </ul><div class="callout tip"><span>💡</span><div class="callout-body">Um dashboard bem feito <strong>reduz reuniões de status</strong> — o cliente já viu os números antes de entrar na call.</div></div><h3 class="g" style="margin-top:16px">O que você recupera</h3><ul>
+                <li>Tempo de formatação → tempo de análise e otimização</li>
+                <li>E-mails de "me manda o relatório" → link compartilhado permanente</li>
+                <li>Versões desatualizadas → dado sempre ao vivo</li>
+                <li>Reunião para apresentar → cliente já chegou preparado</li>
+              </ul></div></div>
+
+      <!-- S03 · AGENDA -->
+      <div class="slide" id="s3">
+        <div class="sl">
+          <h2>O que vamos cobrir neste treinamento</h2>
+          <div class="mod-grid">
+            <div class="mod blue">
+              <div class="mod-num">Módulo 1</div>
+              <div class="mod-title">Data Studio</div>
+              <div class="mod-tag" style="margin-top:8px;line-height:1.6">Blends e JOIN entre fontes · Campos calculados com CASE/IF · Parâmetros interativos · Desempenho e atualização · Novidades 2026: Conversational Analytics, Viewer refresh, Union · Quando usar o Pro</div>
+            </div>
+            <div class="mod green">
+              <div class="mod-num">Módulo 2</div>
+              <div class="mod-title">Google Sheets</div>
+              <div class="mod-tag" style="margin-top:8px;line-height:1.6">Separação de camadas (DADOS / CÁLCULOS / DASH) · QUERY como SQL nativo · SPARKLINE inline · SUMIFS dinâmico · Pacing de campanha · Apps Script: alertas e rotinas</div>
+            </div>
+            <div class="mod orange">
+              <div class="mod-num">Módulo 3</div>
+              <div class="mod-title">Power BI</div>
+              <div class="mod-tag" style="margin-top:8px;line-height:1.6">Do zero: instalação e interface · Power Query: ETL visual · Modelo de dados e relacionamentos · DAX para AdOps: CPM, CTR, CPA · Power BI Service e RLS · Trilha de 6 semanas</div>
+            </div>
+            <div class="mod purple">
+              <div class="mod-num">Módulo 4</div>
+              <div class="mod-title">Tableau</div>
+              <div class="mod-tag" style="margin-top:8px;line-height:1.6">Tableau Public passo a passo · Dimensão/Medida · LOD expressions · Accelerators · Quando recomendar e quando não</div>
+            </div>
+          </div>
+          <div class="callout info" style="margin-top:14px"><span>🧭</span><div class="callout-body"><strong>Antes dos módulos:</strong> KPIs de AdOps e anatomia de um bom dashboard. <strong>Depois:</strong> BigQuery como central, outros canais, QA e governança, erros comuns, como apresentar ao cliente, guia de decisão, calculadora de ROI, mini-projeto e plano de 30-60-90 dias.</div></div>
+        </div>
+      </div>
+
+      <!-- S04 · COMPARATIVO -->
+      <div class="slide" id="s4"><div class="sl"><h2>Mapa das ferramentas (1/3)</h2><table class="tbl" style="margin:6px 0 4px">
+            <thead><tr><th>Ferramenta</th><th>Custo</th><th>Curva de entrada</th><th>Ponto forte</th><th>Limitação principal</th><th>Ideal para AdOps</th></tr></thead>
+            <tbody>
+              <tr><td><strong style="color:var(--blue)">Data Studio</strong></td><td><span class="bf">100% free</span></td><td>✅ Baixa</td><td>Integração nativa Google: GA4, CM360, BigQuery, Sheets</td><td>Lento com grandes volumes; modelagem limitada</td><td>Relatório de campanha para cliente Google</td></tr>
+              <tr><td><strong style="color:var(--green)">Google Sheets</strong></td><td><span class="bf">100% free</span></td><td>✅ Zero</td><td>Você já usa — QUERY, SPARKLINE, Apps Script</td><td>Performance cai com &gt;50k linhas</td><td>Dashboards internos com dados manuais</td></tr>
+              <tr><td><strong style="color:var(--orange)">Power BI</strong></td><td><span class="bp">Desktop grátis<br>Pro ~US$14/usuário/mês</span></td><td>⚠️ Média</td><td>DAX + Power Query + modelagem relacional robusta</td><td>Windows only (Desktop); Mac precisa VM</td><td>Relatório corporativo multi-fonte; cliente Office 365</td></tr>
+              
+              
+              
+            </tbody>
+          </table></div></div><div class="slide" id="s4_2"><div class="sl"><h2>Mapa das ferramentas (2/3)</h2><table class="tbl" style="margin:6px 0 4px"><thead><tr><th>Ferramenta</th><th>Custo</th><th>Curva de entrada</th><th>Ponto forte</th><th>Limitação principal</th><th>Ideal para AdOps</th></tr></thead><tbody><tr><td><strong style="color:var(--purple)">Tableau</strong></td><td><span class="bp">Public grátis<br>Cloud pago</span></td><td>⚠️ Média-alta</td><td>Visualização mais poderosa do mercado; LOD expressions</td><td>Public expõe dados; Cloud é pago por perfil de usuário</td><td>Portfolio pessoal; cliente com Analytics maduro</td></tr><tr><td><strong style="color:var(--blue)">GA4 Explorer</strong></td><td><span class="bf">100% free</span></td><td>✅ Baixa</td><td>Exploração ad-hoc nativa no GA4: funis, coortes, path, segmentos</td><td>Retenção de 2 ou 14 meses; só quem tem acesso à propriedade GA4 consegue ver</td><td>Análise de comportamento pós-clique sem ferramenta extra</td></tr><tr><td><strong style="color:var(--green)">Metabase</strong></td><td><span class="bp">Open-source grátis<br>Cloud pago</span></td><td>⚠️ Média</td><td>SQL + visual em cima de banco direto (BigQuery, Postgres, MySQL)</td><td>Requer banco — não conecta direto a CM360/GA4</td><td>Relatório interno com dados em BigQuery; equipe técnica presente</td></tr></tbody></table></div></div><div class="slide" id="s4_3"><div class="sl"><h2>Mapa das ferramentas (3/3)</h2><div class="three" style="margin-top:8px;gap:12px">
+            <div class="callout info" style="margin:0"><span>🎯</span><div class="callout-body">Para a maioria dos projetos AdOps: <strong>Data Studio primeiro, Power BI quando o cliente pede Office</strong>. Sheets sempre como apoio.</div></div>
+            <div class="callout tip" style="margin:0"><span>💡</span><div class="callout-body"><strong>Regra prática:</strong> se o cliente já usa Google Workspace → Data Studio. Se usa Microsoft 365 → Power BI. Se pede "algo bonito" → Tableau Public para demo.</div></div>
+            <div class="callout warn" style="margin:0"><span>⚠️</span><div class="callout-body"><strong>Não tente aprender tudo ao mesmo tempo.</strong> Domine uma ferramenta primeiro, depois expanda. o Data Studio é o ponto de partida natural para AdOps.</div></div>
+          </div></div></div>
+
+      <!-- NOVO · KPIs -->
+      <div class="slide" id="s4b"><div class="sl"><h2>KPIs de AdOps — o que cada métrica responde (1/2)</h2><table class="tbl" style="margin:4px 0">
+            <thead><tr><th>Métrica</th><th>Fórmula</th><th>O que responde</th><th>Cuidado</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CTR</strong></td><td><code>Cliques / Impressões</code></td><td>O criativo e o público chamam atenção?</td><td>Compare com o histórico do formato, não com um número genérico</td></tr>
+              <tr><td><strong>CPM</strong></td><td><code>Custo / Impressões × 1000</code></td><td>Quanto custa o alcance?</td><td>Varia por formato, veículo e público</td></tr>
+              <tr><td><strong>CPC</strong></td><td><code>Custo / Cliques</code></td><td>Quanto custa levar alguém ao site?</td><td>Clique não é visita: confira com sessões no GA4</td></tr>
+              <tr><td><strong>CPA</strong></td><td><code>Custo / Conversões</code></td><td>Quanto custa cada resultado?</td><td>Depende da janela de atribuição definida</td></tr>
+              
+              
+              
+              
+            </tbody>
+          </table></div></div><div class="slide" id="s4b_2"><div class="sl"><h2>KPIs de AdOps — o que cada métrica responde (2/2)</h2><table class="tbl" style="margin:4px 0"><thead><tr><th>Métrica</th><th>Fórmula</th><th>O que responde</th><th>Cuidado</th></tr></thead><tbody><tr><td><strong>VTR</strong></td><td><code>Views completas / Impressões</code></td><td>O vídeo está sendo assistido até o fim?</td><td>"View" muda de plataforma para plataforma — confirme a definição</td></tr><tr><td><strong>Viewability</strong></td><td><code>Imp. visíveis / Imp. mensuráveis</code></td><td>O anúncio teve chance real de ser visto?</td><td>Use mensuráveis no denominador, não o total de impressões</td></tr><tr><td><strong>Frequência</strong></td><td><code>Impressões / Alcance único</code></td><td>Quantas vezes cada pessoa viu?</td><td>Alcance único não soma entre plataformas nem entre períodos</td></tr><tr><td><strong>ROAS</strong></td><td><code>Receita / Custo</code></td><td>Cada R$ investido voltou quanto?</td><td>Receita precisa vir da mesma janela e atribuição do custo</td></tr></tbody></table><div class="callout info" style="margin-top:8px"><span>📐</span><div class="callout-body"><strong>Regra de ouro:</strong> defina cada métrica uma vez (campo calculado na fonte) e reutilize em todos os gráficos. Duas fórmulas diferentes para o mesmo CTR = dois números diferentes para o cliente.</div></div></div></div>
+
+      <!-- NOVO · DESIGN -->
+      <div class="slide" id="s4c">
+        <div class="sl">
+          <h2>Anatomia de um bom dashboard</h2>
+          <div style="display:grid;gap:8px;margin:2px 0 14px"><div style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:8px;background:rgba(79,142,247,.08);border-left:3px solid var(--blue)"><span style="font-weight:800;font-size:18px;letter-spacing:1px;color:var(--blue);min-width:130px">1 · KPIs</span><span style="font-size:19px;color:var(--muted)">4–6 scorecards: Impressões · Cliques · CTR · Custo · CPM</span></div><div style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:8px;background:rgba(52,211,153,.07);border-left:3px solid var(--green)"><span style="font-weight:800;font-size:18px;letter-spacing:1px;color:var(--green);min-width:130px">2 · TENDÊNCIA</span><span style="font-size:19px;color:var(--muted)">Linha por dia + comparativo com o período anterior</span></div><div style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:8px;background:rgba(167,139,250,.08);border-left:3px solid var(--purple)"><span style="font-weight:800;font-size:18px;letter-spacing:1px;color:var(--purple);min-width:130px">3 · DETALHE</span><span style="font-size:19px;color:var(--muted)">Tabela por campanha / formato / veículo + filtros</span></div></div>
+          <div class="two">
+            <div>
+              <h3>Estrutura</h3>
+              <ul>
+                <li><strong>Uma pergunta por página</strong> — "como está a campanha?" é uma página; "como está cada criativo?" é outra</li>
+                <li>Leitura de cima para baixo: resumo → tendência → detalhe</li>
+                <li>Todo número com contexto: meta, período anterior ou variação %</li>
+                <li>Data da última atualização sempre visível</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="g">Visual</h3>
+              <ul>
+                <li>Poucas cores, com significado fixo (verde = bom, vermelho = atenção)</li>
+                <li>Linha para tempo, barra para comparar categorias, tabela para detalhe</li>
+                <li>Evite pizza com mais de 5 fatias e gráficos 3D</li>
+                <li>Título que diz a conclusão: "CTR caiu 12% após dia 15" em vez de "CTR por dia"</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout tip"><span>👀</span><div class="callout-body"><strong>Teste dos 5 segundos:</strong> mostre a página a alguém por 5 segundos. Se a pessoa não souber dizer se a campanha vai bem ou mal, o dashboard ainda não está pronto.</div></div>
+        </div>
+      </div>
+
+      <!-- S05 · SEÇÃO LOOKER -->
+      <div class="slide" id="s5">
+        <div class="s-section" style="position:absolute;inset:0">
+          <div class="sec-num">01</div>
+          <div class="sec-label" style="color:var(--blue)">Módulo 1</div>
+          <div class="sl-h2">Data Studio</div>
+          <div class="sl-desc">Aprofundamento — Blends, campos calculados, parâmetros e as novidades de 2026 que mudam o jogo</div>
+        </div>
+      </div>
+
+      <!-- S06 · LOOKER BASE -->
+      <div class="slide" id="s6"><div class="sl"><h2>Data Studio — do básico ao avançado (1/3)</h2><h3>Base (você provavelmente já faz)</h3><ul>
+                <li>Conectar ao GA4, CM360 e Sheets</li>
+                <li>Gráficos de linha, barra, tabela, scorecard</li>
+                <li>Filtros e controles de data</li>
+                <li>Compartilhar link com visualizadores</li>
+                <li>Agendar envio de e-mail com snapshot do relatório</li>
+              </ul><h3 style="margin-top:16px">Arquitetura do dado</h3><ul>
+                <li><strong>Fonte de dados</strong> → conector → campos brutos</li>
+                <li><strong>Relatório</strong> → múltiplas páginas, múltiplas fontes</li>
+                <li><strong>Componente</strong> → gráfico, tabela, scorecard, filtro</li>
+                <li>Um campo calculado criado na fonte = disponível em qualquer visual daquela fonte</li>
+              </ul></div></div><div class="slide" id="s6_2"><div class="sl"><h2>Data Studio — do básico ao avançado (2/3)</h2><h3 style="margin-top:16px">Conectores mais usados em AdOps</h3><ul>
+                <li><strong>Google Analytics 4</strong> — comportamento de usuário pós-clique</li>
+                <li><strong>Campaign Manager 360</strong> — impressões, cliques, conversões via tag</li>
+                <li><strong>DV360</strong> — programático: inventário, CPM, viewability</li>
+                <li><strong>Google Sheets</strong> — dados manuais, metas, pacing</li>
+                <li><strong>BigQuery</strong> — grandes volumes, SQL personalizado</li>
+              </ul></div></div><div class="slide" id="s6_3"><div class="sl"><h2>Data Studio — do básico ao avançado (3/3)</h2><h3 class="g">Avançado — foco deste módulo</h3><ul>
+                <li><strong>Blends</strong> — cruzar duas fontes (LEFT JOIN ou UNION)</li>
+                <li><strong>Campos calculados</strong> com CASE, IF, REGEXP_MATCH, COALESCE</li>
+                <li><strong>Parâmetros</strong> — filtros dinâmicos configuráveis pelo viewer</li>
+                <li><strong>Viewer data refresh</strong> — atualizar sem ser editor</li>
+                <li><strong>Fullscreen charts</strong> — apresentação sem poluição visual</li>
+                <li><strong>Bulk Styling</strong> — formata todas as séries de uma vez</li>
+                <li><strong>Conversational Analytics</strong> — pergunta em linguagem natural</li>
+                <li><strong>Data Studio Pro</strong> — workspaces de equipe, e-mail agendado com PDF e suporte Google Cloud (assinatura paga)</li>
+              </ul><div class="callout info"><span>ℹ️</span><div class="callout-body"><strong>Acesso:</strong> datastudio.google.com · Login com Google · gratuito. Desde abril/2026 o Looker Studio se chama Data Studio — mesmo produto e mesmos relatórios; o endereço antigo redireciona.</div></div></div></div>
+
+      <!-- S07 · BLENDS -->
+      <div class="slide" id="s7"><div class="sl"><h2>Blends — cruzar fontes de dado (1/3)</h2><p>Une duas fontes por um campo em comum — como um JOIN de SQL. Sem precisar sair do Data Studio.</p><pre>Fonte A (CM360) ──┐  chave: Campaign Name
+                   ├──────────────────▶ Resultado
+Fonte B (GA4)   ──┘  chave: Campaign Name</pre><h3 style="margin-top:14px">Tipos de blend</h3><ul>
+                <li><strong>LEFT JOIN</strong> (padrão) — tudo da Fonte A, correspondências da B</li>
+                <li><strong>INNER JOIN</strong> — só linhas que existem nas duas fontes</li>
+                <li><strong>UNION</strong> (novo 2026) — empilha linhas de até 5 tabelas</li>
+              </ul><div class="callout warn"><span>⚠️</span><div class="callout-body"><strong>Gotcha:</strong> nomes precisam ser idênticos nas duas fontes. "Campanha A" ≠ "campanha a". Use UPPER() ou LOWER() nos campos calculados para normalizar.</div></div></div></div><div class="slide" id="s7_2"><div class="sl"><h2>Blends — cruzar fontes de dado (2/3)</h2><h3 class="g">Caso de uso AdOps</h3><ul>
+                <li>Custo e impressões do <strong>CM360</strong></li>
+                <li>+ Conversões e sessões do <strong>GA4</strong></li>
+                <li>= Dashboard único com CPA real por campanha</li>
+              </ul><h3 style="margin-top:16px">Passo a passo</h3><ul>
+                <li>Adicione as duas fontes ao relatório</li>
+                <li>No visual, clique em "Misturar/Mesclar dados" (em inglês: Blend / Merge)</li>
+                <li>Arraste o campo comum para "Chave de junção"</li>
+                <li>Configure dimensões e métricas de cada fonte</li>
+                <li>Visualize — campos da Fonte B aparecem com sufixo "(B)"</li>
+              </ul><div class="callout tip"><span>💡</span><div class="callout-body">O UNION resolve o caso clássico de <strong>múltiplos meses em abas separadas</strong> — empilha tudo automaticamente.</div></div></div></div><div class="slide" id="s7_3"><div class="sl"><h2>Blends — cruzar fontes de dado (3/3)</h2><h3 style="margin-top:14px">Limitações a conhecer</h3><ul>
+                <li>Máximo de <strong>5 fontes por blend</strong> — para mais, use BigQuery</li>
+                <li>Campos calculados no blend são limitados — prefira criar na fonte</li>
+                <li>Chaves duplicadas <strong>multiplicam linhas</strong> — agregue antes de mesclar</li>
+                <li>Performance cai com fontes muito grandes — filtre antes de blender</li>
+              </ul></div></div>
+
+      <!-- S08 · CAMPOS CALCULADOS pt.1 -->
+      <div class="slide" id="s8">
+        <div class="sl">
+          <h2>Campos calculados — métricas e classificações <span style="font-size:21px;color:var(--muted);font-weight:400">(1/2)</span></h2>
+          <div class="two">
+            <div>
+              <div class="pre-label">Métricas derivadas</div>
+              <pre>-- CPM
+(Custo / Impressões) * 1000
+
+-- CTR
+Cliques / Impressões
+
+-- VTR (Video Through Rate)
+Visualizações_completas / Impressões
+
+-- CPA
+Custo / Conversões</pre>
+              <div class="pre-label" style="margin-top:10px">Classificações com IF</div>
+              <pre>-- Viewability
+IF(Taxa_Viewability &gt; 0.70, "✅ OK", "⚠️ Baixo")
+
+-- Performance vs meta
+IF(CTR &gt;= Meta_CTR, "Acima", "Abaixo")</pre>
+            </div>
+            <div>
+              <div class="pre-label">Categorização com CASE</div>
+              <pre>CASE
+  WHEN Formato CONTAINS "Video"      THEN "🎬 Video"
+  WHEN Formato CONTAINS "Rich Media" THEN "✨ Rich"
+  WHEN Formato CONTAINS "Display"    THEN "🖼 Display"
+  ELSE "Outro"
+END</pre>
+              <h3 class="g" style="margin-top:14px">Quando usar cada um</h3>
+              <ul>
+                <li><strong>Operação simples</strong> (divisão, soma) → métrica derivada</li>
+                <li><strong>Duas saídas</strong> (ok / não ok) → <code>IF</code></li>
+                <li><strong>Três ou mais categorias</strong> → <code>CASE</code></li>
+                <li>Sempre trate divisão por zero: <code>Cliques / NULLIF(Impressões, 0)</code></li>
+              </ul>
+              <div class="callout tip"><span>💡</span><div class="callout-body">Crie na <strong>fonte de dados</strong>, não no visual — assim o campo fica disponível em <em>todos</em> os gráficos daquela fonte.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S08b · CAMPOS CALCULADOS pt.2 -->
+      <div class="slide" id="s8b">
+        <div class="sl" style="">
+          <h2>Campos calculados — texto e funções avançadas <span style="font-size:21px;color:var(--muted);font-weight:400">(2/2)</span></h2>
+          <div class="two">
+            <div>
+              <div class="pre-label">Limpeza de texto</div>
+              <pre>-- Normaliza nomes de campanha
+UPPER(TRIM(Nome_Campanha))
+
+-- Extrai canal da URL
+REGEXP_EXTRACT(URL, "utm_medium=([^&amp;]+)")
+
+-- Extrai parte final de URL
+REGEXP_EXTRACT(Pagina, "/([^/]+)$")</pre>
+              <h3 style="margin-top:14px">Por que normalizar?</h3>
+              <ul>
+                <li>Blends exigem chave idêntica nas duas fontes</li>
+                <li>"Campanha A " ≠ "CAMPANHA A" — espaço e caixa quebram o join</li>
+                <li>Taxonomia de nomenclatura (UTM, nome de campanha) vira dimensão utilizável</li>
+              </ul>
+            </div>
+            <div>
+              <div class="pre-label">Funções avançadas</div>
+              <pre>-- COALESCE: retorna o primeiro não-nulo
+COALESCE(Nome_Campanha, Placement, "sem nome")
+
+-- REGEXP_MATCH: identifica padrão
+REGEXP_MATCH(Formato, "(?i)video|reels|stories")
+
+-- Concatena campos
+CONCAT(Canal, " · ", Formato)</pre>
+              <div class="callout info"><span>🔎</span><div class="callout-body"><strong>Taxonomia AdOps:</strong> se o nome da campanha segue um padrão (ex: <code>CLIENTE_PRODUTO_CANAL_MÊS</code>), um <code>REGEXP_EXTRACT</code> separa cada parte em uma dimensão própria — sem retrabalho na planilha.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVO · PARÂMETROS -->
+      <div class="slide" id="s8c">
+        <div class="sl">
+          <h2>Parâmetros e métricas opcionais no Data Studio</h2>
+          <div class="two">
+            <div>
+              <p>O <strong>parâmetro</strong> é um valor que o visualizador escolhe e que você usa em fórmulas. Um relatório, várias visões — sem duplicar páginas.</p>
+              <h3 style="margin-top:6px">Como criar</h3>
+              <ul>
+                <li>No editor do relatório ou da fonte: <strong>Adicionar um parâmetro</strong></li>
+                <li>Defina nome, tipo (texto, número ou booleano) e valor padrão</li>
+                <li>Crie um <strong>controle</strong> (lista suspensa) ligado ao parâmetro</li>
+                <li>Use o parâmetro dentro de um <strong>campo calculado</strong></li>
+              </ul>
+              <div class="callout warn"><span>⚠️</span><div class="callout-body"><strong>Gotcha:</strong> o parâmetro sozinho não filtra nada. Ele só tem efeito quando alguma fórmula (ou consulta personalizada) o utiliza.</div></div>
+            </div>
+            <div>
+              <div class="pre-label">Seletor de métrica — escolhe o que o gráfico mostra</div>
+              <pre style="font-size:17px">-- parâmetro p_metrica: "CTR", "CPM" ou "Custo"
+CASE
+  WHEN p_metrica = "CTR"
+    THEN SUM(Cliques) / SUM(Impressões)
+  WHEN p_metrica = "CPM"
+    THEN SUM(Custo) / SUM(Impressões) * 1000
+  ELSE SUM(Custo)
+END</pre>
+              <div class="callout tip"><span>💡</span><div class="callout-body"><strong>Mais simples:</strong> nas configurações do gráfico, ative <strong>Métricas opcionais</strong>. O visualizador troca a métrica sem você criar parâmetro algum. Use parâmetro quando precisar de cálculo próprio.</div></div>
+              <h3 class="g" style="margin-top:6px">Outros usos</h3>
+              <ul>
+                <li>Meta de CTR digitada pelo cliente, para comparar com o realizado</li>
+                <li>Taxa de câmbio ou imposto aplicado ao custo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVO · PERFORMANCE -->
+      <div class="slide" id="perf">
+        <div class="sl" style="">
+          <h2>Dashboard lento? Desempenho e atualização no Data Studio</h2>
+          <div class="two">
+            <div>
+              <h3 class="o">Por que fica lento</h3>
+              <ul>
+                <li>Muitos gráficos na mesma página — cada um faz uma consulta</li>
+                <li>Blends com várias fontes grandes</li>
+                <li>Campos calculados pesados sobre milhões de linhas</li>
+                <li>Fonte sem filtro de data: o relatório busca o histórico inteiro</li>
+                <li>Planilha enorme usada direto como fonte</li>
+              </ul>
+              <div class="callout warn"><span>🐢</span><div class="callout-body"><strong>Sintoma clássico:</strong> o relatório abre bem no seu computador (cache quente) e demora para o cliente na primeira abertura do dia.</div></div>
+            </div>
+            <div>
+              <h3 class="g">Como acelerar</h3>
+              <ul>
+                <li><strong>Resuma antes</strong> — aba CALC no Sheets ou tabela/view no BigQuery, em vez de dado bruto</li>
+                <li><strong>Filtre na fonte</strong> — consulta personalizada com <code>WHERE</code> de data</li>
+                <li><strong>Extrair dados</strong> — o conector de extração guarda um recorte e atualiza em agenda</li>
+                <li><strong>Menos gráficos por página</strong> — divida em páginas por pergunta</li>
+                <li><strong>Atualização de dados</strong> — ajuste a frequência na fonte e, se quiser, libere o botão de atualizar para o visualizador</li>
+                <li><strong>BigQuery BI Engine</strong> — acelera consultas BigQuery usadas em dashboards</li>
+              </ul>
+              <div class="callout tip"><span>⚡</span><div class="callout-body"><strong>Regra:</strong> dashboard rápido é dado já resumido antes de chegar na ferramenta.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S09 · NOVIDADES 2026 -->
+      <div class="slide" id="s9"><div class="sl"><h2>Data Studio — Novidades 2026 (1/2)</h2><div class="callout info" style="margin:0 0 12px"><span>🏷️</span><div class="callout-body"><strong>Novo nome (16/04/2026):</strong> o Looker Studio voltou a se chamar <strong>Data Studio</strong>, e o Pro virou Data Studio Pro. Mesmo produto — o endereço agora é datastudio.google.com.</div></div><h3>Conversational Analytics</h3><p>Pergunte em linguagem natural: <em>"Qual campanha teve melhor CTR em outubro?"</em>. As respostas vêm de <strong>agentes de dados criados no BigQuery</strong>, usados dentro do Data Studio (liberado para todos em 2026). Bom para <strong>demo com cliente não-técnico</strong>.</p><h3 style="margin-top:14px">Bulk Styling</h3><p>Formata todas as séries de um gráfico de uma vez. Fim do "clica linha por linha para mudar cor". Atualiza paleta inteira em 2 cliques.</p><h3 style="margin-top:14px">Viewer Data Refresh</h3><p>O editor ativa a opção nas configurações do relatório, e o visualizador (sem permissão de editor) passa a atualizar os dados pelo menu do componente ou do relatório. Elimina o "me manda o relatório atualizado" — o cliente atualiza sozinho.</p></div></div><div class="slide" id="s9_2"><div class="sl"><h2>Data Studio — Novidades 2026 (2/2)</h2><h3 class="g">Fullscreen Charts</h3><p>Qualquer gráfico pode ser expandido para tela cheia direto no relatório. Perfeito para <strong>apresentações em reunião</strong> sem precisar de outro slide.</p><h3 class="g" style="margin-top:14px">UNION em Blends</h3><p>Novo operador (nov/2026) que empilha linhas de até 5 tabelas. Valide os totais depois de empilhar. Resolve o clássico "dados de cada mês em abas separadas".</p><h3 class="p" style="margin-top:14px">Data Studio Pro</h3><ul>
+                <li><strong>Workspaces de equipe</strong> — relatórios organizados e compartilhados por grupo</li>
+                <li><strong>Agendamento de e-mail com PDF</strong> — relatório automático toda segunda-feira</li>
+                <li><strong>Suporte Google Cloud</strong> e recursos extras de segurança</li>
+                <li>Custo: assinatura paga, ~US$9 por usuário/mês (por projeto Google Cloud); exige conta Google Workspace ou Cloud Identity</li>
+              </ul></div></div>
+
+      <!-- S10 · SEÇÃO SHEETS -->
+      <div class="slide" id="s10">
+        <div class="s-section" style="position:absolute;inset:0">
+          <div class="sec-num">02</div>
+          <div class="sec-label" style="color:var(--green)">Módulo 2</div>
+          <div class="sl-h2">Google Sheets</div>
+          <div class="sl-desc">Transformar o Sheets que você já usa em uma ferramenta de BI leve — sem software adicional</div>
+        </div>
+      </div>
+
+      <!-- S11 · SHEETS CAMADAS -->
+      <div class="slide" id="s11"><div class="sl"><h2>Google Sheets — Arquitetura de dashboard (1/3)</h2><p>O erro mais comum: misturar dado bruto com visual. Com camadas separadas, qualquer update de dado reflete no dashboard automaticamente.</p><pre>📂 Planilha_Dashboard_Cliente.xlsx
+│
+├── Aba "DADOS"       ← dados brutos (nunca edite aqui)
+│    Import do CM360, GA4, planilha de custo
+│    Proteja com senha ou permissão de leitura
+│
+├── Aba "CALC"        ← processamento
+│    QUERY, SUMIFS, AVERAGEIFS, tabelas dinâmicas
+│    Campos auxiliares, limpeza, categorização
+│
+└── Aba "DASHBOARD"   ← visual final
+     Gráficos ligados às abas de cálculo
+     Sem grades (Exibir → desmarcar Linhas de grade)
+     Fundo, fonte e cores configurados</pre></div></div><div class="slide" id="s11_2"><div class="sl"><h2>Google Sheets — Arquitetura de dashboard (2/3)</h2><h3 class="g">Fórmulas essenciais</h3><ul>
+                <li><strong>QUERY</strong> — SQL nativo do Sheets (próximo slide)</li>
+                <li><strong>SUMIFS</strong> — soma com múltiplos filtros dinâmicos</li>
+                <li><strong>AVERAGEIFS</strong> — média condicional (ex: CTR por formato)</li>
+                <li><strong>SPARKLINE</strong> — gráfico miniatura dentro de uma célula</li>
+                <li><strong>GETPIVOTDATA</strong> — puxa valor específico da tabela dinâmica</li>
+                <li><strong>IFERROR</strong> — evita erros visíveis no dashboard</li>
+                <li><strong>ARRAYFORMULA</strong> — aplica fórmula em coluna inteira</li>
+              </ul><div class="callout tip"><span>💡</span><div class="callout-body">Use <strong>intervalos nomeados</strong> (Dados → Intervalos nomeados) para facilitar fórmulas: <code>=SUMIFS(Impressoes, Campanha, A2)</code> em vez de <code>=SUMIFS($D:$D,$A:$A,A2)</code></div></div></div></div><div class="slide" id="s11_3"><div class="sl"><h2>Google Sheets — Arquitetura de dashboard (3/3)</h2><h3 class="g" style="margin-top:14px">IMPORTRANGE — conectar planilhas</h3><ul>
+                <li>Puxa dados de outra planilha Google automaticamente</li>
+                <li><code>=IMPORTRANGE("URL","Aba!A:H")</code> — atualiza automaticamente (autorize o acesso na primeira vez)</li>
+                <li>Use na aba DADOS para centralizar fontes de equipes diferentes</li>
+                <li>Proteja a aba DADOS com <strong>Dados → Proteger intervalos</strong> — só leitura para a equipe</li>
+              </ul></div></div>
+
+      <!-- S12 · QUERY + SQL -->
+      <div class="slide" id="s12"><div class="sl"><h2>QUERY no Sheets — SQL sem sair da planilha (1/3)</h2><div class="pre-label">Estrutura completa</div><pre>=QUERY(Dados!A:H,
+  "SELECT A, B,
+          SUM(C) AS Impressões,
+          SUM(D) AS Cliques,
+          SUM(E) AS Custo
+   WHERE  F = 'Display'
+     AND  G &gt;= date '2026-10-01'
+   GROUP  BY A, B
+   ORDER  BY SUM(E) DESC
+   LIMIT  20
+   LABEL  SUM(C) 'Impressões',
+          SUM(D) 'Cliques',
+          SUM(E) 'Custo (R$)'"
+, 1)</pre><div class="callout tip"><span>💡</span><div class="callout-body">O <code>1</code> no final = linha de cabeçalho do intervalo. Use <code>-1</code> se não houver cabeçalho.</div></div></div></div><div class="slide" id="s12_2"><div class="sl"><h2>QUERY no Sheets — SQL sem sair da planilha (2/3)</h2><div class="pre-label">Casos de uso frequentes em AdOps</div><pre>-- Top 10 campanhas por custo
+=QUERY(DADOS,"SELECT A,SUM(E)
+ GROUP BY A ORDER BY SUM(E) DESC LIMIT 10",1)
+
+-- Apenas campanhas ativas no mês
+=QUERY(DADOS,"SELECT A,B,SUM(C)
+ WHERE G CONTAINS 'OUT-26'
+ GROUP BY A,B",1)
+
+-- CTR por formato (coluna calculada)
+=QUERY(DADOS,"SELECT B,
+  SUM(D)/SUM(C)*100
+ GROUP BY B
+ LABEL SUM(D)/SUM(C)*100 'CTR%'",1)</pre></div></div><div class="slide" id="s12_3"><div class="sl"><h2>QUERY no Sheets — SQL sem sair da planilha (3/3)</h2><div class="pre-label" style="margin-top:10px">SPARKLINE inline</div><pre>=SPARKLINE(B2:B14,{"charttype","bar";"color1","#4285F4"})</pre><div class="callout info"><span>📊</span><div class="callout-body">SPARKLINE na coluna ao lado do QUERY = dashboard compacto sem gráfico separado.</div></div></div></div>
+
+      <!-- NOVO · PACING -->
+      <div class="slide" id="s12b"><div class="sl"><h2>Pacing de campanha no Sheets (1/2)</h2><p>Pacing responde: <strong>estou gastando no ritmo certo para fechar o orçamento no fim da campanha?</strong></p><div class="pre-label">Colunas (A–E são dados; F–K são fórmulas)</div><pre style="font-size:16px">A Campanha   B Início   C Fim
+D Orçamento  E Gasto até hoje
+
+F Dias decorridos
+  =MAX(0,MIN(TODAY()-B2+1, C2-B2+1))
+G % do período
+  =F2/(C2-B2+1)
+H % do orçamento gasto
+  =E2/D2
+I Pacing  (1,00 = no ritmo)
+  =IFERROR(H2/G2, 0)
+J Projeção de fechamento
+  =IFERROR(E2/F2*(C2-B2+1), 0)
+K Status
+  =IF(I2&gt;1.1,"🔴 Acima",IF(I2&lt;0.9,"🟡 Abaixo","🟢 No ritmo"))</pre></div></div><div class="slide" id="s12b_2"><div class="sl"><h2>Pacing de campanha no Sheets (2/2)</h2><h3>Como ler</h3><ul>
+                <li><strong>Pacing &gt; 1</strong> — gastando mais rápido que o previsto: risco de acabar a verba antes</li>
+                <li><strong>Pacing &lt; 1</strong> — gastando devagar: risco de não entregar o contratado</li>
+                <li><strong>Projeção</strong> — quanto você fecharia se mantivesse o ritmo atual</li>
+              </ul><h3 class="g">Para virar dashboard</h3><ul>
+                <li>Formatação condicional na coluna K (verde / amarelo / vermelho)</li>
+                <li><code>SPARKLINE</code> do gasto diário ao lado de cada campanha</li>
+                <li>Conecte a aba ao Data Studio e exiba como scorecard</li>
+              </ul><div class="callout info"><span>🇧🇷</span><div class="callout-body"><strong>Planilha em português?</strong> Troque TODAY→HOJE, IF→SE, IFERROR→SEERRO e use <code>;</code> no lugar de <code>,</code>. Os limites 0,9 e 1,1 são exemplo — ajuste à política do cliente.</div></div></div></div>
+
+      <!-- S13 · SQL CROSS-TOOL -->
+      <div class="slide" id="s13"><div class="sl"><h2>SQL em cada ferramenta — mesmo conceito, outro dialeto (1/3)</h2><div class="pre-label">Google Sheets · QUERY (SQL simplificado)</div><pre style="font-size:15px">=QUERY(DADOS!A:H,
+  "SELECT A, SUM(C), SUM(D)/SUM(C)*100
+   WHERE  F = 'Display'
+   GROUP  BY A
+   ORDER  BY SUM(C) DESC
+   LABEL  SUM(D)/SUM(C)*100 'CTR%'", 1)</pre><div class="pre-label" style="margin-top:7px">Data Studio · BigQuery connector + SQL</div><pre style="font-size:15px">-- Campo calculado via BigQuery como fonte
+SELECT
+  campaign_name,
+  SUM(impressions)                   AS impressoes,
+  SAFE_DIVIDE(SUM(clicks),
+              SUM(impressions))      AS ctr,
+  SAFE_DIVIDE(SUM(cost_micros),
+              1e6)                   AS custo_brl
+FROM `projeto.dataset.campanha`
+WHERE DATE(date) &gt;= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
+GROUP BY 1
+ORDER BY custo_brl DESC</pre></div></div><div class="slide" id="s13_2"><div class="sl"><h2>SQL em cada ferramenta — mesmo conceito, outro dialeto (2/3)</h2><div class="pre-label">Power BI · SQL nativo no DirectQuery</div><pre style="font-size:15px">-- Fonte: SQL Server / BigQuery / Redshift
+SELECT
+  campaign_name,
+  placement_name,
+  SUM(impressions)  AS impressoes,
+  SUM(clicks)       AS cliques,
+  SUM(cost)         AS custo
+FROM fato_campanha  f
+JOIN dim_placement  p ON f.placement_id = p.id
+WHERE month_key = FORMAT(GETDATE(),'yyyyMM')
+GROUP BY campaign_name, placement_name</pre></div></div><div class="slide" id="s13_3"><div class="sl"><h2>SQL em cada ferramenta — mesmo conceito, outro dialeto (3/3)</h2><div class="pre-label" style="margin-top:7px">Tableau · Custom SQL</div><pre style="font-size:15px">-- Em "Connect to Data" → Custom SQL
+SELECT
+  campaign_name,
+  ad_format,
+  SUM(impressions) AS impressoes,
+  SUM(cost)        AS custo
+FROM campanha_fato
+WHERE ad_format IN ('Video','Display')
+GROUP BY 1, 2</pre><div class="callout info" style="margin-top:7px;font-size:18px"><span>🔑</span><div class="callout-body"><strong>Regra universal:</strong> SELECT · FROM · WHERE · GROUP BY · ORDER BY — o dialeto muda (Sheets usa letras de coluna, BQ usa nomes), a estrutura é a mesma. Filtre e agregue no SQL antes de carregar: menos linhas = dashboard mais rápido.</div></div></div></div>
+
+      <!-- NOVO · APPS SCRIPT -->
+      <div class="slide" id="gas"><div class="sl"><h2>Apps Script — automatize o seu dashboard no Sheets (1/2)</h2><div class="pre-label">Carimbo de atualização + alerta de pacing por e-mail</div><pre style="font-size:15px">function carimbo() {
+  SpreadsheetApp.getActive()
+    .getSheetByName('DASHBOARD')
+    .getRange('B1').setValue(new Date());
+}
+
+function alertaPacing() {
+  const aba = SpreadsheetApp.getActive().getSheetByName('CALC');
+  const linhas = aba.getDataRange().getValues().slice(1);
+  const fora = linhas.filter(l =&gt;
+    l[0] &amp;&amp; (l[8] &gt; 1.1 || (l[8] &gt; 0 &amp;&amp; l[8] &lt; 0.9)));
+  if (fora.length === 0) return;
+  const msg = fora.map(l =&gt;
+    l[0] + ': pacing ' + Number(l[8]).toFixed(2)).join('\n');
+  MailApp.sendEmail('time@suaempresa.com',
+                    'Alerta de pacing', msg);
+}
+
+function criarGatilho() {
+  ScriptApp.newTrigger('alertaPacing')
+    .timeBased().everyDays(1).atHour(8).create();
+}</pre></div></div><div class="slide" id="gas_2"><div class="sl"><h2>Apps Script — automatize o seu dashboard no Sheets (2/2)</h2><h3>Passo a passo</h3><ul>
+                <li>No Sheets: <strong>Extensões → Apps Script</strong></li>
+                <li>Cole o código e salve</li>
+                <li>Rode <code>criarGatilho</code> uma vez e autorize o acesso</li>
+                <li>Confira em <strong>Acionadores</strong> (ícone de relógio) se o gatilho foi criado</li>
+              </ul><h3 class="g">Ideias que valem o esforço</h3><ul>
+                <li>Importar o CSV agendado do CM360 que chega por e-mail ou Drive</li>
+                <li>Limpar e reorganizar a aba DADOS antes do QUERY</li>
+                <li>Gerar o PDF do dashboard e enviar toda segunda</li>
+              </ul><div class="callout info"><span>⚙️</span><div class="callout-body">O exemplo supõe o Pacing na coluna I da aba CALC (slide de pacing). Há cotas diárias de e-mail e limite de tempo por execução — consulte a documentação do Apps Script.</div></div></div></div>
+
+      <!-- S14 · SEÇÃO POWER BI -->
+      <div class="slide" id="s14">
+        <div class="s-section" style="position:absolute;inset:0">
+          <div class="sec-num">03</div>
+          <div class="sec-label" style="color:var(--orange)">Módulo 3</div>
+          <div class="sl-h2">Power BI</div>
+          <div class="sl-desc">Do zero — instalação, Power Query, modelo de dados e DAX aplicado a campanhas</div>
+        </div>
+      </div>
+
+      <!-- S15 · POWER BI LÓGICA -->
+      <div class="slide" id="s15">
+        <div class="sl">
+          <h2>A lógica do Power BI — como os dados fluem</h2>
+          <pre style="font-size:17px">Fonte (CSV/Excel/API)  →  Power Query (ETL)  →  Modelo de Dados (relações)  →  Relatório (visuais + DAX)</pre>
+          <div class="two" style="margin-top:14px">
+            <div>
+              <h3>Power Query — transformação</h3>
+              <ul>
+                <li>ETL visual: cada ação vira um passo rastreável</li>
+                <li>Remove colunas desnecessárias (menos peso)</li>
+                <li>Renomeia, filtra, converte tipos</li>
+                <li>Mesclar tabelas (Merge = JOIN) e Acrescentar (Append = UNION)</li>
+                <li>Separa coluna por delimitador (ex: "Campanha_Display_OUT26")</li>
+                <li>Roda automaticamente toda vez que você atualiza</li>
+                <li><strong>Linguagem M</strong> gerada automaticamente — pode editar</li>
+              </ul>
+              <div class="callout tip"><span>💡</span><div class="callout-body">Nunca edite o dado bruto. Deixe o Power Query fazer a limpeza — assim é só re-importar o próximo mês.</div></div>
+            </div>
+            <div>
+              <h3 class="o">Modelo de Dados — relacionamentos</h3>
+              <ul>
+                <li>Liga tabelas por chave (como VLOOKUP, mas permanente)</li>
+                <li>Ex: <strong>Fato_Impressoes</strong> + <strong>Dim_Campanha</strong> pelo Campaign_ID</li>
+                <li>Qualquer visual usa os campos das duas tabelas</li>
+                <li>Elimina duplicação de dado nas tabelas</li>
+              </ul>
+              <h3 class="o" style="margin-top:14px">Tipos de tabela</h3>
+              <ul>
+                <li><strong>Fato</strong> — métricas (impressões, custo, cliques por dia/campanha)</li>
+                <li><strong>Dimensão</strong> — atributos (nome da campanha, formato, veículo)</li>
+                <li><strong>Calendário</strong> — tabela de datas para filtros de período</li>
+              </ul>
+              <div class="callout info"><span>📐</span><div class="callout-body">Um modelo bem feito = qualquer gráfico novo é criar um visual e arrastar campos. Sem fórmula nova.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S16 · DAX -->
+      <div class="slide" id="s16"><div class="sl"><h2>DAX — Medidas para AdOps (1/4)</h2><div class="pre-label">Métricas base AdOps</div><pre>Impressoes = SUM(Fato[Impressoes])
+Cliques    = SUM(Fato[Cliques])
+Custo      = SUM(Fato[Custo])
+CTR  = DIVIDE([Cliques], [Impressoes], 0)
+CPM  = DIVIDE([Custo], [Impressoes], 0) * 1000
+CPA  = DIVIDE([Custo], SUM(Fato[Conversoes]), 0)
+VTR  = DIVIDE(SUM(Fato[Views]),
+              [Impressoes], 0)</pre></div></div><div class="slide" id="s16_2"><div class="sl"><h2>DAX — Medidas para AdOps (2/4)</h2><div class="pre-label" style="margin-top:10px">Comparativo de período</div><pre>Imp_MesAnterior =
+  CALCULATE([Impressoes],
+    PREVIOUSMONTH(Calendario[Data]))
+
+Var_Imp% =
+  DIVIDE([Impressoes] - [Imp_MesAnterior],
+         [Imp_MesAnterior], 0)
+
+Custo_MTD =
+  CALCULATE([Custo],
+    DATESMTD(Calendario[Data]))</pre></div></div><div class="slide" id="s16_3"><div class="sl"><h2>DAX — Medidas para AdOps (3/4)</h2><div class="pre-label">Classificação de performance</div><pre>Performance_CTR =
+  SWITCH(TRUE(),
+    [CTR] &gt;= 0.005, "🟢 Acima benchmark",
+    [CTR] &gt;= 0.002, "🟡 Na média",
+                    "🔴 Abaixo"
+  )
+
+Top5_Campanha =
+  IF(RANKX(ALL(Dim_Camp[Nome]),
+     [Impressoes],,DESC) &lt;= 5,
+     "Top 5", "Demais")</pre></div></div><div class="slide" id="s16_4"><div class="sl"><h2>DAX — Medidas para AdOps (4/4)</h2><h3 class="o" style="margin-top:14px">Boas práticas DAX</h3><ul>
+                <li>Use <strong>DIVIDE()</strong> em vez de "/" — evita erro de divisão por zero</li>
+                <li>Sempre crie uma <strong>tabela Calendário</strong> com CALENDARAUTO()</li>
+                <li>Medidas ficam em tabela separada <code>_Medidas</code> — fácil de achar</li>
+                <li>Nomeie com padrão: <code>Custo_MTD</code>, <code>Var_CTR%</code></li>
+              </ul><div class="callout info" style="margin-top:8px"><span>💻</span><div class="callout-body"><strong>Download:</strong> powerbi.microsoft.com/pt-br/desktop · gratuito · Windows. Mac: use Power BI Service online.</div></div></div></div>
+
+      <!-- NOVO · POWER BI SERVICE -->
+      <div class="slide" id="pbis">
+        <div class="sl" style="">
+          <h2>Power BI Service — publicar, atualizar e proteger</h2>
+          <div class="two">
+            <div>
+              <h3 class="o">Do Desktop para a nuvem</h3>
+              <ul>
+                <li><strong>Publicar:</strong> Desktop → Página Inicial → Publicar → escolha o workspace</li>
+                <li><strong>Atualização agendada:</strong> nas configurações do conjunto de dados, defina horários e credenciais</li>
+                <li><strong>Gateway:</strong> necessário para fontes locais (arquivo em servidor, banco interno). Fontes em nuvem, como o BigQuery, normalmente dispensam</li>
+                <li><strong>Compartilhar:</strong> em geral, quem visualiza precisa de licença Pro (~US$14/usuário/mês), salvo workspace em capacidade dedicada</li>
+              </ul>
+              <div class="callout warn"><span>🌐</span><div class="callout-body"><strong>"Publicar na Web"</strong> deixa o relatório público para qualquer pessoa com o link. Nunca use com dado de cliente.</div></div>
+            </div>
+            <div>
+              <h3 class="o">Row-level security (RLS)</h3>
+              <p>Cada pessoa vê só as linhas que lhe cabem — ideal para a agência ver tudo e cada cliente ver só o seu.</p>
+              <div class="pre-label">Função criada em Modelagem → Gerenciar funções</div>
+              <pre style="font-size:17px">-- Dim_Cliente tem uma coluna Email
+[Email] = USERPRINCIPALNAME()</pre>
+              <ul>
+                <li>Crie uma função por perfil e filtre a tabela de dimensão</li>
+                <li>Teste com <strong>Exibir como</strong> antes de publicar</li>
+                <li>No Service, atribua os usuários a cada função</li>
+              </ul>
+              <div class="callout tip"><span>🍎</span><div class="callout-body">No Mac, o Desktop não roda: monte e ajuste o relatório no Service (app.powerbi.com), pelo navegador.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S17 · TRILHA 6 SEMANAS -->
+      <div class="slide" id="s17"><div class="sl"><h2>Trilha Power BI — 6 semanas do zero ao relatório real (1/2)</h2><table class="wk-tbl" style="margin-top:12px;font-size:18px">
+            <thead><tr><th style="width:80px">Semana</th><th>Foco</th><th>Entregável</th><th>Recurso gratuito</th></tr></thead>
+            <tbody>
+              <tr><td><span class="wk-lbl">Sem 1</span></td><td>Interface, importar CSV, primeiro gráfico</td><td>Linha + tabela + scorecard</td><td>MS Learn: Get started with Power BI</td></tr>
+              <tr><td><span class="wk-lbl">Sem 2</span></td><td>Power Query — limpeza e transformação</td><td>CSV de campanha limpo via PQ</td><td>DataCamp: Data Preparation in Power BI</td></tr>
+              <tr><td><span class="wk-lbl">Sem 3</span></td><td>Modelo de dados e relacionamentos</td><td>Fato + Dimensão + Calendário ligados</td><td>MS Learn: Model data in Power BI</td></tr>
+              <tr><td><span class="wk-lbl">Sem 4</span></td><td>DAX — medidas e cálculos para AdOps</td><td>CTR, CPM, CPA, Var Mês Anterior</td><td>DataCamp: Introduction to DAX</td></tr>
+              <tr><td><span class="wk-lbl">Sem 5</span></td><td>Visuais avançados + filtros + bookmarks</td><td>Dashboard 3 páginas: Overview / Canal / Criativo</td><td>YouTube: Guy in a Cube</td></tr>
+              <tr><td><span class="wk-lbl">Sem 6</span></td><td>Relatório completo com dados reais</td><td>Relatório de campanha real para apresentar</td><td>Seus dados CM360/DV360</td></tr>
+            </tbody>
+          </table></div></div><div class="slide" id="s17_2"><div class="sl"><h2>Trilha Power BI — 6 semanas do zero ao relatório real (2/2)</h2><div class="three" style="margin-top:14px;gap:14px">
+            <div class="callout info" style="margin:0"><span>💻</span><div class="callout-body"><strong>Download:</strong> powerbi.microsoft.com/pt-br/desktop · gratuito · Windows</div></div>
+            <div class="callout tip" style="margin:0"><span>⏱️</span><div class="callout-body"><strong>Ritmo:</strong> 1–2h/semana é suficiente. A Sem 6 é o seu portfólio.</div></div>
+            <div class="callout warn" style="margin:0"><span>🍎</span><div class="callout-body"><strong>Mac:</strong> Power BI Service no browser (app.powerbi.com) — gratuito com conta Microsoft.</div></div>
+          </div></div></div>
+
+      <!-- S18 · SEÇÃO TABLEAU -->
+      <div class="slide" id="s18">
+        <div class="s-section" style="position:absolute;inset:0">
+          <div class="sec-num">04</div>
+          <div class="sec-label" style="color:var(--purple)">Módulo 4</div>
+          <div class="sl-h2">Tableau</div>
+          <div class="sl-desc">Exploração e portfolio — Tableau Public gratuito, LOD expressions e Accelerators de marketing digital</div>
+        </div>
+      </div>
+
+      <!-- S19 · TABLEAU -->
+      <div class="slide" id="s19"><div class="sl"><h2>Tableau — Exploração visual de alto nível (1/3)</h2><div class="callout warn" style="margin:0 0 10px"><span>⚠️</span><div class="callout-body"><strong>Tableau Public:</strong> dados ficam públicos. Use apenas dados fictícios para aprender — nunca dados de cliente. Gratuito, sem limite de views — ideal para portfólio.</div></div><h3>Lógica de arraste</h3><ul>
+                <li><strong>Linhas</strong> = dimensão — quebra os dados (campanha, formato, dia)</li>
+                <li><strong>Colunas</strong> = medida — valores (impressões, custo, CTR)</li>
+                <li><strong>Cor / Tamanho</strong> = dimensão adicional sem novo visual</li>
+                <li>Mais intuitivo que Power BI para exploração rápida</li>
+              </ul><h3 class="p">Quando recomendar</h3><ul>
+                <li>Cliente com equipe de Analytics madura</li>
+                <li>Dados multi-canal: TV + Digital + OOH + PDV</li>
+                <li>Visualizações complexas: geo, Sankey, waterfall</li>
+                <li>Portfolio pessoal — Tableau Public é o "GitHub dos dados"</li>
+              </ul></div></div><div class="slide" id="s19_2"><div class="sl"><h2>Tableau — Exploração visual de alto nível (2/3)</h2><h3 class="o">Quando NÃO usar</h3><ul>
+                <li>Projeto cotidiano de AdOps — overkill</li>
+                <li>Cliente no ecossistema Google → Data Studio</li>
+                <li>Cliente com Office 365 → Power BI</li>
+                <li>Budget limitado — Cloud é pago por usuário (de ~US$15 a ~US$75/mês, conforme o perfil)</li>
+              </ul></div></div><div class="slide" id="s19_3"><div class="sl"><h2>Tableau — Exploração visual de alto nível (3/3)</h2><h3 class="g">LOD Expressions</h3><ul>
+                <li><strong>FIXED</strong> — agrega ignorando filtros de visualização</li>
+                <li><strong>INCLUDE / EXCLUDE</strong> — ajusta granularidade do contexto</li>
+              </ul><pre style="font-size:16px">-- FIXED: custo total por campanha (ignora filtros de data)
+{ FIXED [Campanha] : SUM([Custo]) }
+
+-- INCLUDE: viewability média incluindo Formato
+{ INCLUDE [Formato] : AVG([Viewability]) }
+
+-- EXCLUDE: impressões sem quebra por veículo
+{ EXCLUDE [Veiculo] : SUM([Impressoes]) }
+
+-- Share of voice por campanha
+SUM([Impressoes]) / { FIXED : SUM([Impressoes]) }</pre><div class="callout tip"><span>🎯</span><div class="callout-body"><strong>Accelerators:</strong> dashboards-modelo prontos, publicados no Tableau Exchange (exchange.tableau.com). Busque a categoria de marketing e adapte aos seus dados.</div></div></div></div>
+
+      <!-- NOVO · TABLEAU PUBLIC -->
+      <div class="slide" id="tabpub">
+        <div class="sl" style="">
+          <h2>Tableau Public — do zero ao portfólio</h2>
+          <div class="two">
+            <div>
+              <h3 class="p">Passo a passo</h3>
+              <ul>
+                <li><strong>1.</strong> Baixe o Tableau Public (gratuito) e crie sua conta</li>
+                <li><strong>2.</strong> Conecte um CSV, Excel ou Google Sheets com <strong>dados fictícios</strong> de mídia</li>
+                <li><strong>3.</strong> Arraste uma dimensão para Linhas e uma medida para Colunas; use <em>Show Me</em> para trocar o tipo de gráfico</li>
+                <li><strong>4.</strong> Crie 3 planilhas: tendência (linha), comparação (barra) e detalhe (tabela)</li>
+                <li><strong>5.</strong> Junte as planilhas em um <strong>Dashboard</strong> e ative <em>Use as Filter</em> para o clique filtrar o resto</li>
+                <li><strong>6.</strong> Publique e abra o link em janela anônima para testar</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="g">Boas práticas de portfólio</h3>
+              <ul>
+                <li>Conte uma história: título com a conclusão, não só o nome do gráfico</li>
+                <li>Dado público ou simulado, sempre com a fonte indicada</li>
+                <li>Um dashboard bom e completo vale mais que dez pela metade</li>
+                <li>Inclua uma descrição: pergunta, dado usado e o que descobriu</li>
+              </ul>
+              <div class="callout warn"><span>⚠️</span><div class="callout-body">Ao publicar, o workbook e os dados dele ficam visíveis para todos. Se tiver dúvida se o dado pode ser público, não publique.</div></div>
+              <div class="callout tip"><span>🎯</span><div class="callout-body">Mesma ideia do mini-projeto de 60 minutos: refaça o dashboard de campanha aqui e compare a experiência com o Data Studio.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVO · QA + GOVERNANÇA -->
+      <div class="slide" id="s19b">
+        <div class="sl" style="">
+          <h2>Qualidade e governança — antes de enviar ao cliente</h2>
+          <div class="two">
+            <div>
+              <h3>Checklist de QA</h3>
+              <ul>
+                <li>☐ Totais batem com a plataforma de origem (CM360, DV360, GA4)</li>
+                <li>☐ Fuso horário e intervalo de datas padrão corretos</li>
+                <li>☐ Mesma janela de atribuição para custo e conversão</li>
+                <li>☐ Métricas com a mesma definição em todas as páginas</li>
+                <li>☐ Filtros funcionam e voltam ao padrão ao abrir o relatório</li>
+                <li>☐ Sem erros, campos nulos ou divisão por zero visíveis</li>
+                <li>☐ Testado em tela cheia e no celular</li>
+                <li>☐ Link aberto em janela anônima para ver o que o cliente vê</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="o">Governança e acesso</h3>
+              <ul>
+                <li><strong>Credenciais da fonte:</strong> com credenciais do proprietário, quem abre o relatório vê os dados com o seu acesso. Para dado sensível, use as credenciais do visualizador</li>
+                <li><strong>Compartilhamento:</strong> prefira pessoas ou grupos específicos a "qualquer pessoa com o link"</li>
+                <li><strong>LGPD:</strong> dado pessoal (e-mail, ID de usuário) fica fora do dashboard</li>
+                <li><strong>Documentação:</strong> aba "LEIAME" com fontes, responsável, data de atualização e definição das métricas</li>
+                <li><strong>Antes de mexer:</strong> faça uma cópia do relatório e use o histórico de versões do Sheets</li>
+              </ul>
+              <div class="callout warn"><span>🔒</span><div class="callout-body">Tableau Public é aberto ao mundo. Nunca publique dado de cliente — nem "só para testar".</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVO · BIGQUERY HUB -->
+      <div class="slide" id="bqhub">
+        <div class="sl" style="">
+          <h2>BigQuery como central — uma fonte para todas as ferramentas</h2>
+          <div style="display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch;gap:0;margin:2px 0 12px">
+            <div style="background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.25);border-radius:10px;padding:12px 16px"><div style="font-weight:800;font-size:18px;color:var(--blue);letter-spacing:1px;margin-bottom:6px">FONTES</div><div style="font-size:18px;color:var(--muted);line-height:1.6">CM360 · DV360 · GA4<br>Google Ads · Sheets<br>CSVs de outros canais</div></div>
+            <div style="display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:30px">→</div>
+            <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:10px;padding:12px 16px"><div style="font-weight:800;font-size:18px;color:var(--green);letter-spacing:1px;margin-bottom:6px">BIGQUERY</div><div style="font-size:18px;color:var(--muted);line-height:1.6">Tabelas brutas<br>Views com as métricas padronizadas<br>Tabelas resumidas por dia</div></div>
+            <div style="display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:30px">→</div>
+            <div style="background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.25);border-radius:10px;padding:12px 16px"><div style="font-weight:800;font-size:18px;color:var(--purple);letter-spacing:1px;margin-bottom:6px">VISUAL</div><div style="font-size:18px;color:var(--muted);line-height:1.6">Data Studio<br>Power BI<br>Tableau</div></div>
+          </div>
+          <div class="two">
+            <div>
+              <h3>Por que centralizar</h3>
+              <ul>
+                <li><strong>Uma definição de CTR</strong> para todas as ferramentas — a view calcula uma vez</li>
+                <li>Suporta volume que o Sheets não aguenta</li>
+                <li>Exportações nativas: GA4 e transferências de dados dos produtos Google Marketing Platform enviam para o BigQuery</li>
+                <li>Troca de ferramenta visual sem refazer a lógica</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="o">Cuidado com o custo</h3>
+              <ul>
+                <li>A consulta é cobrada pelo volume de dados lido</li>
+                <li><strong>Selecione só as colunas</strong> de que precisa — evite <code>SELECT *</code></li>
+                <li><strong>Filtre por data</strong> em tabela particionada por data</li>
+                <li>Aponte o dashboard para a tabela resumida, não para a bruta</li>
+              </ul>
+              <div class="callout info"><span>💰</span><div class="callout-body">Antes de ligar o dashboard, estime o volume lido por consulta e configure alertas de orçamento no Google Cloud.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVO · OUTROS CANAIS -->
+      <div class="slide" id="canais">
+        <div class="sl" style="">
+          <h2>Meta, TikTok, LinkedIn… como trazer outros canais</h2>
+          <table class="tbl" style="margin:4px 0">
+            <thead><tr><th>Caminho</th><th>Como funciona</th><th>Quando usar</th><th>Custo e esforço</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Exportar CSV → Sheets</strong></td><td>Baixa o relatório da plataforma e cola na aba DADOS</td><td>Poucos canais, relatório mensal</td><td>Grátis, manual e sujeito a erro</td></tr>
+              <tr><td><strong>Conectores nativos</strong></td><td>Google Ads, GA4, DV360, SA360, YouTube e outros já vêm no Data Studio</td><td>Mídia dentro do ecossistema Google</td><td>Grátis, quase sem esforço</td></tr>
+              <tr><td><strong>Conectores de parceiros</strong></td><td>Serviços como Supermetrics, Funnel, Windsor.ai e Coupler.io puxam dados de várias plataformas</td><td>Vários canais, atualização automática</td><td>Mensalidade; configuração rápida</td></tr>
+              <tr><td><strong>Apps Script + API</strong></td><td>Você escreve a chamada à API da plataforma e grava no Sheets</td><td>Canal específico sem conector pronto</td><td>Grátis, exige manutenção</td></tr>
+              <tr><td><strong>Pipeline para BigQuery</strong></td><td>Ferramenta de ETL leva os dados de cada canal ao BigQuery</td><td>Volume alto, vários clientes</td><td>Maior investimento inicial, escala melhor</td></tr>
+            </tbody>
+          </table>
+          <div class="callout warn" style="margin-top:8px"><span>🔐</span><div class="callout-body"><strong>Atenção:</strong> com conector de parceiro, os dados do cliente passam por um terceiro. Confira contrato, LGPD e se o cliente autoriza antes de conectar.</div></div>
+        </div>
+      </div>
+
+      <!-- NOVO · TROUBLESHOOTING -->
+      <div class="slide" id="trouble"><div class="sl"><h2>Deu errado? Sintomas comuns e como resolver (1/2)</h2><table class="tbl" style="margin:4px 0;font-size:18px">
+            <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Como resolver</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Erro de configuração do conjunto de dados</strong></td><td>Credencial da fonte expirou ou perdeu acesso</td><td>Reautorize as credenciais da fonte de dados</td></tr>
+              <tr><td><strong>Número diferente da plataforma de origem</strong></td><td>Período, fuso, janela de atribuição ou definição da métrica</td><td>Igualar os quatro e comparar um único dia primeiro</td></tr>
+              <tr><td><strong>Blend com linhas vazias</strong></td><td>Chaves diferentes (caixa, espaço, acento)</td><td>Normalizar com <code>UPPER(TRIM())</code> nos dois lados</td></tr>
+              <tr><td><strong>QUERY ignora valores de uma coluna</strong></td><td>Tipos misturados (número e texto) na mesma coluna</td><td>Padronizar o tipo da coluna na aba DADOS</td></tr>
+              
+              
+              
+              
+            </tbody>
+          </table></div></div><div class="slide" id="trouble_2"><div class="sl"><h2>Deu errado? Sintomas comuns e como resolver (2/2)</h2><table class="tbl" style="margin:4px 0;font-size:18px"><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody><tr><td><strong>Medida do Power BI igual em todas as linhas</strong></td><td>Falta relacionamento ou o filtro não propaga</td><td>Revisar relações e direção do filtro no modelo</td></tr><tr><td><strong>CTR total errado no Power BI</strong></td><td>Somou razões em vez de dividir somas</td><td><code>DIVIDE(SUM(Cliques), SUM(Impressoes))</code></td></tr><tr><td><strong>FIXED no Tableau ignora o filtro</strong></td><td>FIXED roda antes dos filtros de dimensão comuns</td><td>Transformar o filtro em filtro de contexto</td></tr><tr><td><strong>Dashboard lento</strong></td><td>Dado bruto demais, muitos gráficos, blends pesados</td><td>Resumir antes e extrair dados (slide de desempenho)</td></tr></tbody></table></div></div>
+
+      <!-- NOVO · APRESENTAR AO CLIENTE -->
+      <div class="slide" id="apresentar">
+        <div class="sl" style="">
+          <h2>Como apresentar o dashboard ao cliente</h2>
+          <div class="two">
+            <div>
+              <h3>Roteiro de 5 passos</h3>
+              <ul>
+                <li><strong>1. Conclusão primeiro</strong> — diga em uma frase como a campanha está</li>
+                <li><strong>2. Evidência</strong> — mostre o número que sustenta (um, não dez)</li>
+                <li><strong>3. Causa</strong> — por que aconteceu</li>
+                <li><strong>4. Ação</strong> — o que você recomenda fazer</li>
+                <li><strong>5. Decisão</strong> — o que precisa ser aprovado e até quando</li>
+              </ul>
+              <div class="pre-label" style="margin-top:6px">Exemplo ilustrativo</div>
+              <pre style="font-size:16px;white-space:pre-wrap">"O Display está abaixo da meta. (1)
+O CTR caiu 12% na semana. (2)
+A frequência passou de 6 e o criativo cansou. (3)
+Proponho limitar a frequência e trocar o criativo. (4)
+Posso aprovar a troca até sexta? (5)"</pre>
+            </div>
+            <div>
+              <h3 class="o">O que evitar</h3>
+              <ul>
+                <li>Abrir o dashboard e ler número por número</li>
+                <li>Mostrar todas as páginas — escolha as 2 ou 3 que respondem à pergunta</li>
+                <li>Jargão sem tradução (viewability, pacing, VTR)</li>
+                <li>Chegar sem uma recomendação pronta</li>
+              </ul>
+              <h3 class="g">Antes da reunião</h3>
+              <ul>
+                <li>Passe o checklist de QA</li>
+                <li>Defina o filtro de data da reunião e deixe como padrão</li>
+                <li>Teste o link e a tela cheia no equipamento que vai usar</li>
+              </ul>
+              <div class="callout tip"><span>🎤</span><div class="callout-body">Dashboard não substitui a conversa: ele é a prova. Quem apresenta é você.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S20 · QUANDO USAR pt.1 -->
+      <div class="slide" id="s20">
+        <div class="sl" style="">
+          <h2>Quando usar o quê — guia de decisão <span style="font-size:22px;color:var(--muted);font-weight:400">(1/2)</span></h2>
+          <div class="when-grid" style="margin-top:10px;gap:7px;font-size:19px">
+            <div class="when-row"><span class="when-sit">Relatório de campanha Google (GA4, CM360, DV360) para cliente</span><span class="when-tool wt-blue">Data Studio</span></div>
+            <div class="when-row"><span class="when-sit">Dashboard interno com dados manuais ou exportação de planilha</span><span class="when-tool wt-green">Google Sheets</span></div>
+            <div class="when-row"><span class="when-sit">Cruzar duas fontes sem banco de dados (CM360 + GA4)</span><span class="when-tool wt-blue">Data Studio · Blend</span></div>
+            <div class="when-row"><span class="when-sit">Relatório corporativo multi-fonte (SQL + Excel + API)</span><span class="when-tool wt-orange">Power BI</span></div>
+            <div class="when-row"><span class="when-sit">Cliente usa Office 365 / Teams / SharePoint como stack principal</span><span class="when-tool wt-orange">Power BI</span></div>
+            <div class="when-row"><span class="when-sit">Row-level security — agência vê tudo, cliente vê só seus dados</span><span class="when-tool wt-orange">Power BI · RLS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S21 · QUANDO USAR pt.2 -->
+      <div class="slide" id="s21">
+        <div class="sl" style="">
+          <h2>Quando usar o quê — guia de decisão <span style="font-size:22px;color:var(--muted);font-weight:400">(2/2)</span></h2>
+          <div class="when-grid" style="margin-top:10px;gap:7px;font-size:19px">
+            <div class="when-row"><span class="when-sit">Volume alto (milhões de linhas) + SQL direto no banco</span><span class="when-tool wt-orange">Power BI + BigQuery</span></div>
+            <div class="when-row"><span class="when-sit">Visualização avançada: geo, Sankey, waterfall, dados multi-canal</span><span class="when-tool wt-purple">Tableau</span></div>
+            <div class="when-row"><span class="when-sit">Portfolio pessoal e aprendizado — sem custo, dados fictícios</span><span class="when-tool wt-purple">Tableau Public</span></div>
+            <div class="when-row"><span class="when-sit">SQL no Sheets sem banco de dados externo</span><span class="when-tool wt-green">Sheets · QUERY</span></div>
+            <div class="when-row"><span class="when-sit">Análise de comportamento pós-clique e funis sem ferramenta extra</span><span class="when-tool wt-blue">GA4 Explorer</span></div>
+            <div class="when-row"><span class="when-sit">Time interno com BigQuery ou banco SQL próprio e dados centralizados</span><span class="when-tool wt-green">Metabase</span></div>
+          </div>
+          <div class="callout tip" style="margin-top:16px"><span>🧭</span><div class="callout-body"><strong>Regra de ouro:</strong> Comece com Data Studio (gratuito, Google). Adicione Sheets para dados manuais. Power BI quando o cliente usa Microsoft. Tableau apenas para portfolio ou clientes com Analytics maduro. Metabase quando o time tem BigQuery e quer SQL direto.</div></div>
+        </div>
+      </div>
+
+      <!-- NOVO · CALCULADORA ROI -->
+      <div class="slide" id="roi">
+        <div class="sl" style="">
+          <h2>Calculadora — quanto tempo o dashboard devolve?</h2>
+          <div class="two">
+            <div>
+              <div class="roi-field"><label for="roiCamp">Campanhas ativas ao mesmo tempo</label><input type="number" id="roiCamp" value="4" min="0" oninput="roiCalc()"></div>
+              <div class="roi-field"><label for="roiHrs">Horas para montar cada relatório manual</label><input type="number" id="roiHrs" value="2" min="0" step="0.5" oninput="roiCalc()"></div>
+              <div class="roi-field"><label for="roiRel">Relatórios por campanha, por mês</label><input type="number" id="roiRel" value="4" min="0" oninput="roiCalc()"></div>
+              <div class="roi-field"><label for="roiMont">Horas para montar o dashboard (uma vez)</label><input type="number" id="roiMont" value="8" min="0" step="0.5" oninput="roiCalc()"></div>
+              <div class="roi-field"><label for="roiManu">Horas de manutenção do dashboard, por mês</label><input type="number" id="roiManu" value="3" min="0" step="0.5" oninput="roiCalc()"></div>
+              <div class="roi-field"><label for="roiCusto">Custo da sua hora em R$ (opcional)</label><input type="number" id="roiCusto" value="0" min="0" oninput="roiCalc()"></div>
+              <div style="font-size:17px;color:var(--dim);margin-top:6px">Os valores iniciais são hipóteses de exemplo: troque pelos seus. Esc sai do campo e volta a navegar.</div>
+            </div>
+            <div>
+              <div class="roi-out"><span>Horas por mês hoje</span><strong id="roiAntes">32 h</strong></div>
+              <div class="roi-out"><span>Horas por mês com dashboard</span><strong id="roiDepois">3 h</strong></div>
+              <div class="roi-out hi"><span>Horas liberadas por mês</span><strong id="roiLib">29 h</strong></div>
+              <div class="roi-out"><span>Montagem se paga em</span><strong id="roiPay">menos de 1 mês</strong></div>
+              <div class="roi-out"><span>Valor liberado por mês</span><strong id="roiVal">—</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVO · GLOSSÁRIO -->
+      <div class="slide" id="gloss">
+        <div class="sl" style="">
+          <h2>Glossário rápido de dados</h2>
+          <div class="two">
+            <div>
+              <ul style="margin-top:0">
+                <li><strong>Métrica</strong> — número que se soma ou calcula (impressões, custo)</li>
+                <li><strong>Dimensão</strong> — atributo que divide a métrica (campanha, formato, dia)</li>
+                <li><strong>Granularidade</strong> — nível de detalhe de cada linha (por dia? por criativo?)</li>
+                <li><strong>Tabela fato</strong> — onde ficam as métricas, uma linha por evento ou dia</li>
+                <li><strong>Tabela dimensão</strong> — descreve as entidades (campanhas, veículos, clientes)</li>
+                <li><strong>Chave</strong> — campo em comum que liga duas tabelas (ID da campanha)</li>
+                <li><strong>Campo calculado</strong> — métrica ou dimensão criada por fórmula</li>
+              </ul>
+            </div>
+            <div>
+              <ul style="margin-top:0">
+                <li><strong>Join / Blend / Merge</strong> — juntar tabelas lado a lado pela chave</li>
+                <li><strong>Union</strong> — empilhar tabelas de mesma estrutura, uma sobre a outra</li>
+                <li><strong>ETL</strong> — extrair, transformar e carregar o dado (Power Query faz isso)</li>
+                <li><strong>Conector</strong> — ponte entre a ferramenta e a fonte de dados</li>
+                <li><strong>Parâmetro</strong> — valor escolhido pelo usuário e usado em fórmulas</li>
+                <li><strong>LOD</strong> — expressão do Tableau que fixa o nível de agregação</li>
+                <li><strong>RLS</strong> — segurança por linha: cada pessoa vê só o que lhe cabe</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout info"><span>📖</span><div class="callout-body">Quando o cliente disser que "o número está errado", pergunte primeiro pela granularidade e pela definição da métrica. A maioria das divergências nasce aí.</div></div>
+        </div>
+      </div>
+
+      <!-- NOVO · ROADMAP 30-60-90 -->
+      <div class="slide" id="road">
+        <div class="sl" style="">
+          <h2>Plano de 30-60-90 dias</h2>
+          <div class="three" style="gap:20px">
+            <div style="background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.22);border-radius:12px;padding:18px 20px">
+              <div style="font-weight:800;font-size:18px;letter-spacing:1.5px;color:var(--blue);margin-bottom:10px">DIAS 1–30</div>
+              <h3 style="margin-bottom:6px">Data Studio sólido</h3>
+              <ul style="margin-left:16px">
+                <li>Um dashboard de campanha real, com cliente</li>
+                <li>KPIs padronizados em campos calculados</li>
+                <li>Blend CM360 + GA4</li>
+                <li>Checklist de QA em toda entrega</li>
+              </ul>
+            </div>
+            <div style="background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.22);border-radius:12px;padding:18px 20px">
+              <div style="font-weight:800;font-size:18px;letter-spacing:1.5px;color:var(--green);margin-bottom:10px">DIAS 31–60</div>
+              <h3 class="g" style="margin-bottom:6px">Camadas e automação</h3>
+              <ul style="margin-left:16px">
+                <li>Planilha com DADOS, CALC e DASHBOARD</li>
+                <li>Painel de pacing com alerta por e-mail</li>
+                <li>Primeiras consultas no BigQuery</li>
+                <li>Começar a trilha de Power BI</li>
+              </ul>
+            </div>
+            <div style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.22);border-radius:12px;padding:18px 20px">
+              <div style="font-weight:800;font-size:18px;letter-spacing:1.5px;color:var(--orange);margin-bottom:10px">DIAS 61–90</div>
+              <h3 class="o" style="margin-bottom:6px">Ampliar o repertório</h3>
+              <ul style="margin-left:16px">
+                <li>Relatório de campanha no Power BI</li>
+                <li>Tableau Public com dados fictícios</li>
+                <li>Mesma entrega nas 3 ferramentas, comparada</li>
+                <li>Documento interno: quando usar cada uma</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout tip" style="margin-top:18px"><span>🏁</span><div class="callout-body"><strong>Meta dos 90 dias:</strong> entregar relatórios sem montagem manual, escolher a ferramenta com critério e ensinar o processo para outra pessoa do time.</div></div>
+        </div>
+      </div>
+
+      <!-- NOVO · MINI-PROJETO -->
+      <div class="slide" id="s21b">
+        <div class="sl" style="">
+          <h2>Mini-projeto — seu primeiro dashboard em 60 minutos</h2>
+          <div class="when-grid" style="margin-top:6px;gap:8px">
+            <div class="when-row"><span class="when-sit"><strong>1.</strong> Exporte um relatório de campanha (dados fictícios ou anonimizados) para a aba DADOS do Sheets</span><span class="when-tool wt-green">10 min</span></div>
+            <div class="when-row"><span class="when-sit"><strong>2.</strong> Na aba CALC, resuma com QUERY: impressões, cliques e custo por campanha</span><span class="when-tool wt-green">10 min</span></div>
+            <div class="when-row"><span class="when-sit"><strong>3.</strong> No Data Studio, conecte a aba CALC como fonte de dados</span><span class="when-tool wt-blue">10 min</span></div>
+            <div class="when-row"><span class="when-sit"><strong>4.</strong> Monte 4 scorecards (Imp., Cliques, CTR, Custo), 1 gráfico de linha e 1 tabela</span><span class="when-tool wt-blue">15 min</span></div>
+            <div class="when-row"><span class="when-sit"><strong>5.</strong> Adicione controle de data e filtro por formato; crie CTR e CPM como campos calculados</span><span class="when-tool wt-blue">10 min</span></div>
+            <div class="when-row"><span class="when-sit"><strong>6.</strong> Passe o checklist de QA, compartilhe e abra o link em janela anônima</span><span class="when-tool wt-orange">5 min</span></div>
+          </div>
+          <div class="callout tip" style="margin-top:12px"><span>🚀</span><div class="callout-body"><strong>Depois:</strong> repita o mesmo dado no Power BI (módulo de 6 semanas) e no Tableau Public. Comparar a mesma entrega nas três ferramentas é a forma mais rápida de entender o que cada uma faz melhor.</div></div>
+        </div>
+      </div>
+
+      <!-- S22 · ENCERRAMENTO -->
+      <div class="slide s-capa" id="s22">
+        <div class="sl-inner">
+          <div class="kicker">Próximos passos</div>
+          <div class="sl-h1" style="font-size:54px">Comece pelo<br>que você já usa</div>
+          <div class="sl-sub" style="margin-bottom:24px">A progressão recomendada:</div>
+          <ul style="color:var(--muted);font-size:22px;line-height:2.0;margin-left:20px">
+            <li><strong style="color:var(--blue)">1.</strong> Aprofunde o Data Studio — base já existe, resultado rápido</li>
+            <li><strong style="color:var(--green)">2.</strong> Monte um dashboard de campanha no Sheets separando camadas</li>
+            <li><strong style="color:var(--orange)">3.</strong> Instale o Power BI Desktop e faça o módulo de 6 semanas</li>
+            <li><strong style="color:var(--purple)">4.</strong> Crie um Tableau Public com dados fictícios de mídia</li>
+          </ul>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+              <div style="color:var(--blue);font-weight:700;font-size:18px;margin-bottom:6px">📚 Aprenda</div>
+              <ul style="color:var(--muted);font-size:17px;line-height:1.9;padding-left:14px">
+                <li>MS Learn — Power BI (gratuito)</li>
+                <li>Google Skillshop — Data Studio</li>
+                <li>DataCamp — DAX &amp; Power Query</li>
+                <li>Tableau Public — galeria + tutoriais</li>
+              </ul>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+              <div style="color:var(--green);font-weight:700;font-size:18px;margin-bottom:6px">🛠 Ferramentas free</div>
+              <ul style="color:var(--muted);font-size:17px;line-height:1.9;padding-left:14px">
+                <li>datastudio.google.com</li>
+                <li>sheets.google.com</li>
+                <li>powerbi.microsoft.com (Desktop)</li>
+                <li>public.tableau.com</li>
+              </ul>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+              <div style="color:var(--orange);font-weight:700;font-size:18px;margin-bottom:6px">🎯 Datasets para praticar</div>
+              <ul style="color:var(--muted);font-size:17px;line-height:1.9;padding-left:14px">
+                <li>Google Merchandise Store (GA4)</li>
+                <li>BigQuery Public Datasets</li>
+                <li>Kaggle — Digital Marketing</li>
+                <li>Export CM360 Demo Account</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sl-meta" style="margin-top:18px">📋 Guia de referência completo disponível no repositório · StormX Data &amp; Tech · 2026</div>
+        </div>
+      </div>
+
+    
+    </div><!-- /scaler -->
+  </div><!-- /viewport -->
+
+  <!-- NAVBAR -->
+  <div id="navbar">
+    <span class="nav-brand">Dashboards para AdOps · v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 64</span>
+    <div id="progress-track"><div id="progress-fill" style="width:1.6%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)" disabled title="Anterior">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,2 4,7 9,12"/></svg>
+    </button>
+    <button class="nav-btn" id="btnNext" onclick="go(1)" title="Próximo">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,2 10,7 5,12"/></svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" onclick="toggleFS()" title="Tela cheia">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5V2h3M9 2h3v3M12 9v3H9M5 12H2V9"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+let cur = 0;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const TOTAL = slides.length;
+
+function fit() {
+  // Ajusta cada slide ao canvas 1280x720: amplia (até 1.3x) o que está vazio e reduz o que estoura.
+  const sc = document.getElementById('scaler');
+  const k = sc.getBoundingClientRect().width / 1280 || 1;
+  const hOf = el => el.getBoundingClientRect().height / k;
+  const MAX = 704, FILL = 640;
+  document.querySelectorAll('.sl').forEach(el => {
+    el.style.zoom = '';
+    let h = hOf(el);
+    if (h > MAX) {
+      let z = MAX / h;
+      el.style.zoom = z.toFixed(3);
+      for (let i = 0; i < 6 && hOf(el) > MAX + 2; i++) { z -= 0.03; el.style.zoom = z.toFixed(3); }
+    } else if (h < FILL) {
+      let z = Math.min(1.3, MAX / h);
+      el.style.zoom = z.toFixed(3);
+      for (let i = 0; i < 12 && hOf(el) > MAX && z > 1; i++) { z -= 0.02; el.style.zoom = z.toFixed(3); }
+      if (z <= 1.001) el.style.zoom = '';
+    }
+  });
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+window.addEventListener('load', fit);
+
+function scale() {
+  const sc = document.getElementById('scaler');
+  const vp = document.getElementById('viewport');
+  const sw = vp.clientWidth, sh = vp.clientHeight;
+  const r = Math.min(sw / 1280, sh / 720);
+  sc.style.transform = `translate(-50%,-50%) scale(${r})`;
+}
+
+const dotsEl = document.getElementById('dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.title = 'Slide ' + (i + 1);
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+});
+
+document.getElementById('viewport').addEventListener('click', e => {
+  if (e.target.closest('input,select,textarea,button,a,label')) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  if ((e.clientX - r.left) < r.width / 3) go(-1); else go(1);
+});
+
+function goTo(next) {
+  if (next < 0 || next >= TOTAL) return;
+  slides.forEach(s => { s.classList.remove('active', 'prev'); });
+  cur = next;
+  slides[cur].classList.add('active');
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + TOTAL;
+  document.getElementById('progress-fill').style.width = ((cur + 1) / TOTAL * 100).toFixed(1) + '%';
+  document.getElementById('btnPrev').disabled = cur === 0;
+  document.getElementById('btnNext').disabled = cur === TOTAL - 1;
+  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === cur));
+}
+function go(d) { goTo(cur + d); }
+
+function roiCalc() {
+  const n = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+  const camp = n('roiCamp'), hrs = n('roiHrs'), rel = n('roiRel');
+  const mont = n('roiMont'), manu = n('roiManu'), custo = n('roiCusto');
+  const antes = camp * hrs * rel, depois = manu, lib = antes - depois;
+  const f = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  document.getElementById('roiAntes').textContent = f(antes) + ' h';
+  document.getElementById('roiDepois').textContent = f(depois) + ' h';
+  document.getElementById('roiLib').textContent = f(lib) + ' h';
+  document.getElementById('roiPay').textContent = lib <= 0 ? 'não se paga' : (mont / lib < 1 ? 'menos de 1 mês' : f(mont / lib) + ' meses');
+  document.getElementById('roiVal').textContent = custo > 0 ? 'R$ ' + (lib * custo).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : '—';
+}
+roiCalc();
+
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+    if (e.key === 'Escape') e.target.blur();
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')  { e.preventDefault(); go(-1); }
+  if (e.key === 'Home') goTo(0);
+  if (e.key === 'End') goTo(TOTAL - 1);
+  if (e.key === 'f' || e.key === 'F') toggleFS();
+});
+
+let tx = 0;
+const vpEl = document.getElementById('viewport');
+vpEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+vpEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>
