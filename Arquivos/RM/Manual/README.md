@@ -2,9 +2,9 @@
 [Projeto-NC](../../../README.md) / [Arquivos](../../README.md) / [RM](../README.md) / **Manual** · [⬆ Voltar](../README.md)
 <!-- nav:end -->
 
-# Manual RM 2026 · Unilever BR
+# Manual RM StormX · Unilever BR
 
-Manual do RM (Rate Media) StormX 2026.
+Manual de preenchimento do RM StormX.
 
 ## Links
 
@@ -16,8 +16,8 @@ Manual do RM (Rate Media) StormX 2026.
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `manual_rm_stormx_2026.html` | Manual interativo (versão web) |
-| `manual_rm_stormx_2026.md` | Manual em Markdown (fonte) |
+| `manual_rm_stormx.html` | Manual interativo (versão web) |
+| `manual_rm_stormx.md` | Manual em Markdown (fonte) |
 
 <!-- links:start -->
 ---
@@ -26,8 +26,8 @@ Manual do RM (Rate Media) StormX 2026.
 ### Arquivos
 
 - [index.html](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/)
-- [manual_rm_stormx_2026.html](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/manual_rm_stormx_2026.html)
-- [manual_rm_stormx_2026.md](manual_rm_stormx_2026.md)
+- [manual_rm_stormx.html](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/manual_rm_stormx.html)
+- [manual_rm_stormx.md](manual_rm_stormx.md)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/Arquivos/RM/Manual/)
 <!-- links:end -->

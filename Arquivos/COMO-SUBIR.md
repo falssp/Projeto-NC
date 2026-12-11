@@ -20,7 +20,9 @@ Os arquivos ficam **só no branch `main`** — não são publicados no GitHub Pa
 ### 1. Acesse a pasta do ano correspondente
 
 - ADP 2026 → [`Arquivos/ADP/2026/`](https://github.com/falssp/Projeto-NC/tree/main/Arquivos/ADP/2026)
+- ADP 2027 → [`Arquivos/ADP/2027/`](https://github.com/falssp/Projeto-NC/tree/main/Arquivos/ADP/2027)
 - RM 2026 → [`Arquivos/RM/2026/`](https://github.com/falssp/Projeto-NC/tree/main/Arquivos/RM/2026)
+- RM 2027 → [`Arquivos/RM/2027/`](https://github.com/falssp/Projeto-NC/tree/main/Arquivos/RM/2027)
 
 > Para 2027 em diante: crie a pasta do novo ano via "Add file" no GitHub — a automação detecta automaticamente.
 

@@ -40,7 +40,7 @@ RM/
 - [📁 2025](2025/README.md) — RM 2025
 - [📁 2026](2026/README.md) — RM 2026
 - [📁 2027](2027/README.md) — RM 2027
-- [📁 Manual](Manual/README.md) — Manual RM 2026 · Unilever BR
+- [📁 Manual](Manual/README.md) — Manual RM StormX · Unilever BR
 
 ### Arquivos
 

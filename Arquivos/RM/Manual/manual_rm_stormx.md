@@ -1,6 +1,6 @@
-# Manual do Usuário — RM StormX 2026 v5.8
+# Manual do Usuário — RM StormX
 
-> Versão 5.8 · Atualizado em 09/03/2026
+> A versão e a data de atualização aparecem na versão web do manual (lidas do `latest.json`).
 
 ---
 
@@ -11,7 +11,7 @@ Cada cor de célula indica quem preenche e como. Entender isso é o passo mais i
 | Cor | Nome | Quem preenche | Instrução |
 |-----|------|---------------|-----------|
 | 🔵 Azul Escuro (`#1A4775`) | Agência | Usuário | Status, Solicitado por, Datas — **obrigatório** |
-| 🟢 Verde (`#93C47D`) | Plano Camphouse | Automático | Puxado via número da linha (col. G) |
+| 🟢 Verde (`#93C47D`) | Plano Camphouse | Automático | Puxado via número da linha (col. H) |
 | 🔷 Azul Claro (`#CFE2F3`) | Auto Camphouse | Automático | Preenchido automaticamente — **não editar** |
 | 🟣 Roxo (`#B482DA`) | Dropdown obrigatório | Usuário | Selecionar via lista suspensa — não digitar |
 | 🟡 Amarelo (`#FFE599`) | Preenchimento manual | Usuário | Inserir manualmente — **sem caracteres especiais** |
@@ -35,8 +35,8 @@ Copie todos os dados do arquivo exportado e cole **a partir da célula C3** usan
 ### Etapa 3 — Selecionar a aba do veículo
 Abra a aba correspondente à plataforma da campanha: **Google, Programmatic, YouTube, Meta e TikTok, Pinterest/Snapchat/X** ou **Flashtalking**.
 
-### Etapa 4 — Informar o número da linha (col. G)
-Na coluna **G (Linha plano)**, insira o número da linha correspondente no Plano - Camphouse. Isso aciona o preenchimento automático dos campos verdes e azuis.
+### Etapa 4 — Informar o número da linha (col. H)
+Na coluna **H (Linha plano)**, insira o número da linha correspondente no Plano - Camphouse. Isso aciona o preenchimento automático dos campos verdes e azuis.
 
 ### Etapa 5 — Preencher os dropdowns roxos
 Selecione as opções via lista suspensa. Não digite manualmente — use apenas as opções disponíveis.
@@ -47,7 +47,7 @@ Insira os dados nos campos amarelos: link e nome do asset, format size, pilar da
 > ⚠ Não use caracteres especiais: acentos, ç, / \ & ( ) ! ? @ # $ % *
 
 ### Etapa 7 — Informar os dados administrativos (cabeçalho azul escuro)
-Preencha: **Status**, **Solicitado por** e **Data de Solicitação**. Esses três campos são obrigatórios.
+Preencha: **Status**, **Solicitado por**, **ID Jira** e **Data de Solicitação**. Status, Solicitado por e Data são obrigatórios.
 
 ### Etapa 8 — Aguardar o retorno da StormX
 Os campos lilás (IDs, contadores, nomenclaturas finais, URL parametrizada e QA) são preenchidos exclusivamente pela StormX.
@@ -65,9 +65,9 @@ Página de identificação do arquivo.
 
 | Campo | Célula | Instrução |
 |-------|--------|-----------|
-| Marca | D10 | Nome da marca/produto. Ex: `Rexona` |
-| Campanha Global | D11 | Nome da campanha. Ex: `BR_2026_PC_Rexona_Hulk` |
-| CN Code | D12 | Código de identificação interna da campanha |
+| Marca | E10 | Nome da marca/produto da campanha |
+| Campanha Global | E11 | Nome da campanha conforme o naming global |
+| CN Code | E12 | Código de identificação interna da campanha |
 
 ---
 
@@ -91,74 +91,41 @@ Recebe os dados exportados do Camphouse. Funciona como fonte de dados central.
 
 ---
 
-### Google
-Campanhas Google Ads (Search, Display, Video).
-
-Campos exclusivos: **Publisher** (🟣 Roxo, dropdown), **Keyword Type** e **Keyword Match** (🟩 Verde Claro — apenas para Search).
+### Colunas comuns a todas as abas de veículos
 
 | Campo | Cor | Instrução |
 |-------|-----|-----------|
-| STATUS | 🔵 Azul Escuro | Obrigatório |
-| Solicitado por | 🔵 Azul Escuro | Nome do responsável |
-| Data da Solicitação | 🔵 Azul Escuro | Data de envio |
-| Linha plano (G) | 🟢 Verde | Número da linha — aciona automação |
-| Publisher | 🟣 Roxo | Dropdown |
-| Audience Name | 🟣 Roxo | Dropdown obrigatório |
-| Objetivo de Otimização | 🟣 Roxo | Dropdown obrigatório |
-| Link do Asset | 🟡 Amarelo | URL do criativo, sem espaços |
-| Nome do Asset | 🟡 Amarelo | Sem caracteres especiais |
-| Format Size | 🟡 Amarelo | Ex: `300x250`, `15s` |
-| Keyword Type | 🟩 Verde Claro | Apenas para Search |
-| Pilar da Campanha | 🟡 Amarelo | Fase criativa |
-| Campaign / Ad Group / Ad Name (livres) | 🟡 Amarelo | Composição da nomenclatura |
-| URL do anúncio | 🟡 Amarelo | Landing page |
-| ID de terceiros | 🟡 Amarelo | Quando aplicável |
+| STATUS, Solicitado por | 🔵 Azul Escuro | Obrigatórios |
+| ID Jira (col. C) | 🔵 Azul Escuro | Código do ticket Jira da solicitação |
+| Data da Solicitação / Data de Entrega | 🔵 Azul Escuro | Data de envio pela agência e prazo da StormX |
+| Linha plano (col. H) | 🟢 Verde | Número da linha no Plano - Camphouse — aciona a automação |
+| Market L5 PCat / Campanha Local | 🟢 Verde | Puxados do plano |
+| Plataforma de Compra, Objective, Audience Party, Gênero, Idades, Página Destino, Retailer, Location, Brandlift | 🔷 Azul Claro | Automáticos — não editar |
+| Audience Name, Objetivo de Otimização, Position, Audience Type | 🟣 Roxo | Dropdown |
+| Link do Asset, Nome do Asset | 🟡 Amarelo | URL sem espaços; nome sem caracteres especiais |
+| Format Size | 🟡 Amarelo | Duração do vídeo em segundos ou `novideo` para peças sem vídeo |
+| Pilar da Campanha, campos livres, URL do anúncio, ID de terceiros | 🟡 Amarelo | Composição da nomenclatura e destino |
+| ID Flashtalking / Stormx, Tracking Impression, Tracking Click, nomenclaturas finais, URL Parametrizada, QA | 🟪 Lilás | Gerados pela StormX — não editar |
 
----
+### Google
+Search, Display, Video e demais campanhas Google Ads.
+Exclusivos: **Publisher**, **Buy Type**, **Format Type (GL)** (🟣 dropdown); **Keyword Type** e **Keyword Match** (apenas Search). StormX gera Campaign Name, Ad Set/Placement Name, Ad name e Campaign - Reduzido (deals do YouTube).
 
 ### Programmatic
-DSP e mídia programática (DV360, TTD etc.).
-
-Campos exclusivos: **Buy Model**, **Buying Type**, **Format Group**, **Tipo de Tag**, **Tag ou Contador?** (azul claro — automáticos), **IO - Campo Livre** e **Line Item - Campo Livre** (amarelos).
-
----
+DSPs e mídia programática (DV360, Amazon DSP, Meli Ads etc.).
+Exclusivos: **Buy Model**, **Format Type (GL)**, **Amazon Product**, **Buying Type**, **Format Group**, **Tipo de Tag** (🟣 dropdown); **Tag ou Contador?** (🔷 automático); **IO - Campo Livre** e **Line Item - Campo Livre** (🟡). StormX gera Campaign, Insertion Order, Line Item, Creative/Ad e os reduzidos de Amazon e Meli Ads.
 
 ### YouTube
-Campanhas de vídeo no YouTube. Estrutura similar ao Google, sem campos de Keyword.
-
-Campo exclusivo: **IO Reduzido** (🟪 Lilás — gerado automaticamente pela StormX).
-
----
+Estrutura similar ao Google, sem campos de Keyword. StormX gera Campaign, Insertion Order, Line Item, Ad Group, Creative/Ad, IO Reduzido (deals do YouTube) e as colunas de compra direta de Masthead CPH.
 
 ### Meta e TikTok
-Facebook, Instagram e TikTok.
-
-Campos exclusivos (🟣 Roxo, dropdown):
-- **Collaborative Account Type** — para campanhas collaborative (Meta)
-- **Collaborative Ads** — indicar se é collab ad
-- **Add-on (TikTok)** — extensões TikTok; deixar em branco se Meta
-- **Influencer-Post-Type** — tipo de post do influencer
-- **Creative-Exchange** — indicar se usa Creative Exchange
-- **Influ Brand** — Brand, Influencer ou UGC
-
----
+Exclusivos (🟣 dropdown): **Collaborative Account Type**, **Collaborative Ads**, **Add-on (TikTok)**, **Format Type - TiktokShop**, **Influencer-Post-Type**, **Creative-Exchange**, **Influ Brand**. StormX gera Campaign Name, Ad Set/Placement Name, Ad Name, as colunas de Branded Mission e Buzz (compra direta) e Campaign Tiktokshop.
 
 ### Pinterest, Snapchat e X
-Estrutura similar ao Meta e TikTok.
-
-Campos exclusivos: **Tipo de Tag** (🟣 Roxo), **Tag ou Contador?** (🔷 Azul Claro — automático). Possui campos de Faturamento, Impressão e Custo Unitário puxados automaticamente do plano.
-
----
+Similar ao Meta e TikTok. Exclusivos: **Publisher** e **Tipo de Tag** (🟣 dropdown), **Tag ou Contador?** (🔷 automático). Faturamento, Impressão e Custo Unitário vêm do plano. StormX gera também as versões Pinterest - Compra Direta.
 
 ### Flashtalking
-Ad server. Configuração e tags de terceiros.
-
-Campos exclusivos:
-- **Format Type** — 🟣 Roxo, dropdown obrigatório
-- **Tipo de Tag** — 🟣 Roxo, dropdown
-- **Tag ou Contador?** — 🔷 Azul Claro, automático
-- **Título Globo** — 🟪 Lilás, gerado pela StormX
-- **ID Flashtalking/StormX** — 🟪 Lilás, gerado pela StormX
+Ad server. Exclusivos: **Format Type** e **Tipo de Tag** (🟣 dropdown), **Tag ou Contador?** (🔷 automático), **Título Globo** (🟪 StormX). StormX gera também Campaign Reduzido - Meli Ads e Kwai e Ad Name Reduzido - Kwai.
 
 ---
 
@@ -167,9 +134,9 @@ Campos exclusivos:
 ### ✅ Fazer
 - Usar sempre **Colar Especial → Valores** ao colar dados do Camphouse
 - Colar na célula **C3** da aba Plano - Camphouse
-- Informar a **Linha do Plano (col. G)** antes de qualquer outro campo nos veículos
+- Informar a **Linha do Plano (col. H)** antes de qualquer outro campo nos veículos
 - Usar **somente as opções de dropdown** nos campos roxos
-- Preencher **Status, Solicitado por e Data** em toda solicitação
+- Preencher **Status, Solicitado por, ID Jira e Data** em toda solicitação
 - Para novas linhas do Camphouse: colar **abaixo da última linha** existente
 
 ### ❌ Não Fazer
@@ -190,5 +157,11 @@ Não devem ser editadas. São a infraestrutura da planilha.
 |-----|--------|
 | `Dados` | Base central com listas de valores válidos para todos os dropdowns e preenchimentos automáticos |
 | `Taxonomy_FT_CampaignLocal` | Regras de composição de nomenclaturas (taxonomia) — define como Campaign, IO, Line Item e Ad Name são gerados automaticamente pela StormX |
+| `Plataforma x Format Group x For…` | Plataforma, Format Group, Format Type abreviado e tipo de Format Size |
+| `Plataforma x Format Type GL` | Plataforma e Format Type (GL) com abreviação e tipo de Format Size |
+| `Publisher x Buy Model` | Buy Model de cada Publisher |
+| `Influencer Post Type x Influenc…` | Regra entre Influencer-Post-Type e tipo de handle |
+| `Market Name x Brand Name` | Division, Brand Name e Market Name (PCAT) |
+| `Position x Placement` | Veículo, Position, Placement Local/Global, skip do vídeo e Format Type |
 
 > Se um dropdown aparecer vazio ou uma fórmula retornar erro, verifique se as abas ocultas estão presentes. Reabrir uma cópia limpa do arquivo resolve na maioria dos casos.
