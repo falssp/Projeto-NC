@@ -140,19 +140,10 @@ for tipo in ["ADP", "RM"]:
             check=True,
         )
     else:
-        assets_out = subprocess.run(
-            ["gh", "release", "view", tag, "--json", "assets", "-q", ".assets[].name"],
-            capture_output=True,
-            text=True,
-        ).stdout.strip().split("\n")
-        if filename not in assets_out:
-            print(f"[{tipo}] Fazendo upload do asset {filename}...")
-            subprocess.run(
-                ["gh", "release", "upload", tag, str(best), "--clobber"],
-                check=True,
-            )
-        else:
-            print(f"[{tipo}] Asset já existe no release {tag}")
+        # ADP reinicia a numeração a cada ano: o mesmo nome de arquivo pode já
+        # existir no release, então sempre substitui pelo arquivo atual.
+        print(f"[{tipo}] Atualizando asset {filename}...")
+        subprocess.run(["gh", "release", "upload", tag, str(best), "--clobber"], check=True)
 
     # Escreve latest.json com download_url
     latest = {

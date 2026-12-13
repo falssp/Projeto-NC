@@ -6,7 +6,7 @@
 
 Versões da planilha RM StormX geradas em 2027.
 
-> Pasta criada em dezembro de 2026 — ainda sem versões. Suba o `.xlsx` aqui (ex: `RM_STORMX_2027_v1.0.xlsx`) e o GitHub Actions atualiza `latest.json` e o índice.
+> Pasta criada em dezembro de 2026. Suba o `.xlsx` aqui (a numeração do RM continua do ano anterior, ex: `RM_STORMX_2027_v6.1.xlsx`) e o GitHub Actions atualiza `latest.json` e o índice.
 
 <!-- links:start -->
 ---
