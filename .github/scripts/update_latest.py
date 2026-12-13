@@ -10,6 +10,7 @@ import re
 import subprocess
 from pathlib import Path
 from datetime import date
+from urllib.parse import quote
 
 REPO = os.environ["GITHUB_REPOSITORY"]
 
@@ -22,8 +23,8 @@ def parse_adp(name):
 
 def parse_rm(name):
     """RM_STORMX_2026_v6.1.xlsx  →  (6, 1)"""
-    m = re.search(r"v(\d+)\.(\d+)\.xlsx$", name, re.IGNORECASE)
-    return (int(m.group(1)), int(m.group(2))) if m else None
+    m = re.search(r"v(\d+)(?:\.(\d+))?\.xlsx$", name, re.IGNORECASE)
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else None
 
 
 PARSERS = {"ADP": parse_adp, "RM": parse_rm}
@@ -42,7 +43,7 @@ def gen_index_html(year_dir, tipo_label, parse_ver):
         v = parse_ver(f.name)
         rows += (
             f'<li>'
-            f'<a href="{f.name}" download>{f.name}</a>'
+            f'<a href="https://github.com/{REPO}/raw/main/{quote(f.as_posix())}" download>{f.name}</a>'
             f'<span class="ver">v{v[0]}.{v[1]}</span>'
             f"</li>\n"
         )
