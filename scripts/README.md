@@ -9,6 +9,7 @@ Scripts de manutenção: verificam se o F2 Gerador está alinhado com o Apps Scr
 - `sync-audit.py`: usado pelo workflow `sync-audit.yml`.
 - `sync-audit.js` e `package.json`: versão em Node, que lê a planilha pela API do Google.
 - `sync-baseline.json`: base de comparação da auditoria.
+- `check-js.js`: procura erro de sintaxe no JavaScript das páginas (usado pelo workflow `check-js.yml`).
 
 <!-- links:start -->
 ---
@@ -16,6 +17,7 @@ Scripts de manutenção: verificam se o F2 Gerador está alinhado com o Apps Scr
 
 ### Arquivos
 
+- [check-js.js](check-js.js)
 - [package.json](package.json)
 - [sync-audit.js](sync-audit.js)
 - [sync-audit.py](sync-audit.py)
