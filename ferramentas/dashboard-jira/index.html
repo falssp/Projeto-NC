@@ -478,11 +478,11 @@ tr:hover td{background:#191d2e;}
         </div>
         <div class="filter-group">
           <div class="filter-label">De</div>
-          <input type="date" id="dateDe" onchange="renderizar()">
+          <input type="date" id="dateDe" onchange="renderizar()" autocomplete="off">
         </div>
         <div class="filter-group">
           <div class="filter-label">Até</div>
-          <input type="date" id="dateAte" onchange="renderizar()">
+          <input type="date" id="dateAte" onchange="renderizar()" autocomplete="off">
         </div>
         <span class="date-hint">Filtra nos dados já carregados</span>
       </div>
@@ -497,14 +497,14 @@ tr:hover td{background:#191d2e;}
         </div>
         <div class="filter-group">
           <div class="filter-label">De</div>
-          <input type="date" id="jiraDe" onchange="limparHint()">
+          <input type="date" id="jiraDe" onchange="limparHint()" autocomplete="off">
         </div>
         <div class="filter-group">
           <div class="filter-label">Até</div>
-          <input type="date" id="jiraAte" onchange="limparHint()">
+          <input type="date" id="jiraAte" onchange="limparHint()" autocomplete="off">
         </div>
         <button class="btn-rebuscar" onclick="rebuscarJira()">🔍 Buscar no Jira</button>
-        <span class="date-hint" id="jiraHint">Recarrega a página com dados do período</span>
+        <span class="date-hint" id="jiraHint">Busca o período no Jira (ao recarregar, volta sem data)</span>
       </div>
     </div>
   </div>
@@ -570,7 +570,7 @@ function setDateMode(m) {
 }
 function limparHint() {
   var hint = document.getElementById('jiraHint');
-  if (hint) { hint.textContent = 'Recarrega a página com dados do período'; hint.style.color = ''; }
+  if (hint) { hint.textContent = 'Busca o período no Jira (ao recarregar, volta sem data)'; hint.style.color = ''; }
 }
 function rebuscarJira() {
   var campo = document.getElementById('jiraCampo').value;
@@ -579,11 +579,16 @@ function rebuscarJira() {
   var hint  = document.getElementById('jiraHint');
   if (!de && !ate) { hint.textContent = '⚠️ Informe pelo menos uma data.'; hint.style.color = 'var(--org)'; return; }
   hint.textContent = 'Buscando no Jira...';
-  window.location.href = window.location.pathname
-    + '?acao=periodo&campo=' + encodeURIComponent(campo)
-    + '&de=' + encodeURIComponent(de)
-    + '&ate=' + encodeURIComponent(ate);
+  try { sessionStorage.setItem('djira-periodo', JSON.stringify({campo:campo, de:de, ate:ate})); }
+  catch(e) { hint.textContent = '⚠️ Este navegador bloqueou a busca por período.'; hint.style.color = 'var(--org)'; return; }
+  window.location.href = window.location.pathname;
 }
+
+// As datas sempre começam vazias, inclusive ao voltar para a página pelo histórico
+function limparDatas() {
+  ['dateDe','dateAte','jiraDe','jiraAte'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+}
+window.addEventListener('pageshow', function(e){ limparDatas(); if (e.persisted && dados.rows) renderizar(); });
 
 // ── HELPERS ───────────────────────────────────────────────────
 function gS(r) {
@@ -1531,13 +1536,15 @@ window.addEventListener('DOMContentLoaded', function(){
   if (syncDot) syncDot.classList.add('syncing');
   if (syncLabel) syncLabel.textContent = 'Carregando...';
 
-  var params = new URLSearchParams(window.location.search);
+  limparDatas();
   var fetchUrl = WEBAPP_URL + '?fmt=json';
-  if (params.get('acao') === 'periodo') {
+  var pedido = null;
+  try { pedido = JSON.parse(sessionStorage.getItem('djira-periodo')); sessionStorage.removeItem('djira-periodo'); } catch(e) {}
+  if (pedido) {
     fetchUrl += '&acao=periodo'
-      + '&campo=' + encodeURIComponent(params.get('campo') || 'updated')
-      + '&de='    + encodeURIComponent(params.get('de')    || '')
-      + '&ate='   + encodeURIComponent(params.get('ate')   || '');
+      + '&campo=' + encodeURIComponent(pedido.campo || 'updated')
+      + '&de='    + encodeURIComponent(pedido.de    || '')
+      + '&ate='   + encodeURIComponent(pedido.ate   || '');
   }
 
   var cbName = 'cb_' + Date.now();
@@ -1695,17 +1702,12 @@ function sincronizarURL() {
   _urlSyncTimer = setTimeout(function(){
     try {
       var p = new URLSearchParams();
-      var atual = new URLSearchParams(window.location.search);
-      if (atual.get('acao') === 'periodo') ['acao','campo','de','ate'].forEach(function(k){ if(atual.get(k)) p.set(k,atual.get(k)); });
       var busca=(document.getElementById('filtBusca')||{}).value; if(busca) p.set('q',busca);
       var inc=document.getElementById('filtIncompletos'); if(inc&&inc.checked) p.set('inc','1');
       var filho=(document.getElementById('filtFilhoVal')||{}).value;
       if(filho) { p.set('filtFilhoVal',filho); p.set('filtFilhoTxt',document.getElementById('filtFilhoSearch').value); }
       var ids = ['filtBU','filtAgencia','filtMarca','filtVeiculo','filtStatusAdp','filtPlataforma','filtStatus'];
       ids.forEach(function(id){ var el=document.getElementById(id); if(el&&el.value) p.set(id,el.value); });
-      var de=document.getElementById('dateDe'), ate=document.getElementById('dateAte');
-      if(de&&de.value) p.set('dateDe',de.value);
-      if(ate&&ate.value) p.set('dateAte',ate.value);
       var camp=(document.getElementById('filtCampanhaVal')||{}).value;
       var campTxt=(document.getElementById('filtCampanhaSearch')||{}).value;
       if(camp) { p.set('filtCampanhaVal',camp); if(campTxt) p.set('filtCampanhaTxt',campTxt); }
@@ -1720,9 +1722,6 @@ function restaurarFiltrosURL() {
     var p = new URLSearchParams(window.location.search);
     var ids = ['filtBU','filtAgencia','filtMarca','filtVeiculo','filtStatusAdp','filtPlataforma','filtStatus'];
     ids.forEach(function(id){ var v=p.get(id); if(v){ var el=document.getElementById(id); if(el) el.value=v; } });
-    var de=p.get('dateDe'), ate=p.get('dateAte');
-    if(de){ var eld=document.getElementById('dateDe'); if(eld) eld.value=de; }
-    if(ate){ var ela=document.getElementById('dateAte'); if(ela) ela.value=ate; }
     var camp=p.get('filtCampanhaVal'), campTxt=p.get('filtCampanhaTxt');
     if(camp){ var cv=document.getElementById('filtCampanhaVal'); if(cv) cv.value=camp; var cs=document.getElementById('filtCampanhaSearch'); if(cs&&campTxt) cs.value=campTxt; }
     if(p.get('q')) document.getElementById('filtBusca').value=p.get('q');
@@ -1773,9 +1772,6 @@ function _coletarFiltrosAtivos() {
   var ids = ['filtBU','filtAgencia','filtMarca','filtVeiculo','filtStatusAdp','filtPlataforma','filtStatus'];
   var obj = {};
   ids.forEach(function(id){ var el=document.getElementById(id); if(el&&el.value) obj[id]=el.value; });
-  var de=document.getElementById('dateDe'), ate=document.getElementById('dateAte');
-  if(de&&de.value) obj.dateDe=de.value;
-  if(ate&&ate.value) obj.dateAte=ate.value;
   var busca=(document.getElementById('filtBusca')||{}).value;
   if(busca) obj.filtBusca=busca;
   var inc=document.getElementById('filtIncompletos');
@@ -1805,8 +1801,6 @@ function carregarPreset(nome) {
     ['filtBU','filtAgencia','filtMarca','filtVeiculo','filtStatusAdp','filtPlataforma','filtStatus'].forEach(function(id){
       if(f[id]) { var el=document.getElementById(id); if(el) el.value=f[id]; }
     });
-    if(f.dateDe){ var el=document.getElementById('dateDe'); if(el) el.value=f.dateDe; }
-    if(f.dateAte){ var el=document.getElementById('dateAte'); if(el) el.value=f.dateAte; }
     if(f.filtBusca){ var el=document.getElementById('filtBusca'); if(el) el.value=f.filtBusca; }
     if(f.filtIncompletos){ var el=document.getElementById('filtIncompletos'); if(el) el.checked=true; }
     renderizar();
