@@ -134,6 +134,7 @@ function sincronizarCompleto() {
   props.setProperty(PROP_ACUMULADO, '0');
   _bufferCriar(ss);
   _setProgresso('buscando', 'Conectando ao Jira...');
+  props.setProperty('SYNC_INICIO', new Date().toISOString());
   Logger.log('Sync completo — iniciando busca paginada encadeada...');
   _executarPaginaBusca(ss, '', null, 0, 0);
 }
@@ -148,16 +149,24 @@ function sincronizarJira() {
   if (!PropertiesService.getScriptProperties().getProperty(PROP_ULTIMA_SYNC)) {
     sincronizarCompleto(); return;
   }
+  // Uma vez por dia busca tudo de novo: tira tickets excluídos ou movidos e corrige divergências
+  const completoEm = Date.parse(PropertiesService.getScriptProperties().getProperty('SYNC_COMPLETO_EM') || '');
+  if (!completoEm || Date.now() - completoEm > 24 * 3600 * 1000) {
+    sincronizarCompleto(); return;
+  }
   const raw = ss.getSheetByName('RAW_FILHO');
   if (!raw || raw.getLastRow() < 2) { sincronizarCompleto(); return; }
 
-  const jqlExtra = 'updated >= "-1h"';
+  // Busca desde o último sync (com folga): um acionador atrasado não deixa buraco
+  const desde = Date.parse(PropertiesService.getScriptProperties().getProperty(PROP_ULTIMA_SYNC));
+  const jqlExtra = 'updated >= "-' + (Math.ceil((Date.now() - desde) / 60000) + 15) + 'm"';
   const props = PropertiesService.getScriptProperties();
   props.setProperty(PROP_JQL_EXTRA, jqlExtra);
   props.setProperty(PROP_PAGINA, '0');
   props.setProperty(PROP_ACUMULADO, '0');
   _bufferCriar(ss);
   _setProgresso('buscando', 'Sync incremental — conectando...');
+  props.setProperty('SYNC_INICIO', new Date().toISOString());
   Logger.log('Sync incremental (1h) — iniciando busca...');
   _executarPaginaBusca(ss, jqlExtra, null, 0, 0);
 }
@@ -227,6 +236,7 @@ function _executarPaginaBusca(ss, jqlExtra, nextToken, paginaBase, acumuladoBase
 
   if (isLast) {
     if (acumulado === 0) {
+      _marcarSync(false);
       Logger.log('Sync incremental: 0 issues novas — dados já atualizados.');
       _setProgresso('concluido', '0 issues novas — dados já atualizados.');
       _bufferDeletar(ss);
@@ -240,6 +250,15 @@ function _executarPaginaBusca(ss, jqlExtra, nextToken, paginaBase, acumuladoBase
     Logger.log('Agendando próxima página a partir da ' + (pagina + 1) + '...');
     ScriptApp.newTrigger('_buscarProximaPagina').timeBased().after(2000).create();
   }
+}
+
+// Guarda o início da busca: o próximo incremental parte daí e o painel mostra a idade real dos dados
+function _marcarSync(completo) {
+  const props = PropertiesService.getScriptProperties();
+  const inicio = props.getProperty('SYNC_INICIO') || new Date().toISOString();
+  props.setProperty(PROP_ULTIMA_SYNC, inicio);
+  props.setProperty('SYNC_DADOS', inicio);
+  if (completo) props.setProperty('SYNC_COMPLETO_EM', inicio);
 }
 
 // ── CONTINUAÇÃO DA BUSCA ──────────────────────────────────────
@@ -301,7 +320,7 @@ function _gravarRAWDoBusfer() {
   _setProgresso('gravando', nIncorretos > 0 ? 'Gravando ' + nIncorretos + ' issues com tipo incorreto...' : 'Sem issues com tipo incorreto.');
   _gravarIncorretos(ss, incorretos);
 
-  PropertiesService.getScriptProperties().setProperty(PROP_ULTIMA_SYNC, new Date().toISOString());
+  _marcarSync(!incremental);
   _bufferDeletar(ss);
   Logger.log('RAW gravado. Agendando cálculo do PAINEL...');
   _setProgresso('calculando', 'Calculando PAINEL...');
@@ -448,6 +467,8 @@ function _separar(issues, incremental) {
   });
 
   if (incremental) {
+    // O que veio agora do Jira vale mais que a linha antiga, mesmo se o ticket mudou de tipo
+    const novas = new Set(issues.map(i => i.key));
     const rawP = ss.getSheetByName('RAW_PAI'), rawF = ss.getSheetByName('RAW_FILHO');
     const paisKeys       = new Set(Object.keys(pais));
     const filhosKeys     = new Set(filhos.map(f => f.key));
@@ -455,7 +476,7 @@ function _separar(issues, incremental) {
 
     if (rawP && rawP.getLastRow() > 1) {
       rawP.getDataRange().getValues().slice(1).forEach(r => {
-        if (r[0] && !paisKeys.has(r[0])) {
+        if (r[0] && !novas.has(r[0]) && !paisKeys.has(r[0])) {
           pais[r[0]] = _rowParaIssuePai(r);
           paisKeys.add(r[0]);
         }
@@ -465,7 +486,7 @@ function _separar(issues, incremental) {
       const hdr = rawF.getRange(1, 1, 1, rawF.getLastColumn()).getValues()[0];
       const ki  = hdr.indexOf('KEY');
       rawF.getDataRange().getValues().slice(1).forEach(r => {
-        if (r[ki] && !filhosKeys.has(r[ki])) {
+        if (r[ki] && !novas.has(r[ki]) && !filhosKeys.has(r[ki])) {
           filhos.push(_rowParaIssueFilho(r, hdr));
           filhosKeys.add(r[ki]);
         }
@@ -476,7 +497,7 @@ function _separar(issues, incremental) {
       const hdrI = rawI.getRange(1, 1, 1, rawI.getLastColumn()).getValues()[0];
       const kiI  = hdrI.indexOf('KEY');
       rawI.getDataRange().getValues().slice(1).forEach(r => {
-        if (r[kiI] && !incorretosKeys.has(r[kiI])) {
+        if (r[kiI] && !novas.has(r[kiI]) && !incorretosKeys.has(r[kiI])) {
           incorretos.push({ key: r[kiI], fields: {
             issuetype: { name: r[hdrI.indexOf('TIPO')] || '' },
             summary:   r[hdrI.indexOf('SUMMARY')] || '',
@@ -520,7 +541,7 @@ function _rowParaIssuePai(r) {
     issuetype: { name: 'Tarefa' }, summary: r[2] || '', parent: null,
     status: { name: r[3] || '' }, assignee: r[4] ? { displayName: r[4] } : null,
     created: r[5], updated: r[6], reporter: { displayName: r[7] || '' },
-    duedate: r[8] || '', customfield_10184: r[9] || '',
+    duedate: r[8] || '', customfield_10184: r[9] === 0 ? 0 : r[9] || '',
     customfield_10185: r[10] ? { value: r[10] } : null,
     customfield_10186: r[11] ? { value: r[11] } : null,
     customfield_10444: r[12] ? { value: r[12] } : null,
@@ -536,10 +557,10 @@ function _rowParaIssueFilho(r, hdr) {
     issuetype: { name: 'Subtarefa' }, summary: g('SUMMARY') || '',
     parent: { key: g('PARENT_KEY'), fields: { summary: g('PARENT_SUMMARY') || '' } },
     status: { name: g('STATUS') || '' },
-    assignee: g('RESPONSÁVEL') ? { displayName: g('RESPONSÁVEL') } : null,
+    assignee: g('ASSIGNEE') ? { displayName: g('ASSIGNEE') } : null,
     created: g('CRIADO'), updated: g('ATUALIZADO'),
     reporter: { displayName: g('RELATOR') || '' },
-    duedate: g('DATA LIMITE') || '', customfield_10184: g('QTD TAXONOMIA') || '',
+    duedate: g('DATA LIMITE') || '', customfield_10184: g('QTD TAXONOMIA') === 0 ? 0 : g('QTD TAXONOMIA') || '',
     customfield_10185: g('STATUS ADP')    ? { value: g('STATUS ADP') }    : null,
     customfield_10186: g('BU')            ? { value: g('BU') }            : null,
     customfield_10444: g('MARCA (JIRA)')  ? { value: g('MARCA (JIRA)') }  : null,

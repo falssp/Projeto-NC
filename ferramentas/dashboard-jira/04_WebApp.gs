@@ -36,7 +36,7 @@ function getDados() {
   const totalJira = nP2 + nF2 + nI2 || null;
 
   return {
-    sync: new Date().toISOString(),
+    sync: PropertiesService.getScriptProperties().getProperty('SYNC_DADOS') || '',
     total: rows.length,
     totalJira: totalJira,
     totalIncorretos: nIncorretos,
