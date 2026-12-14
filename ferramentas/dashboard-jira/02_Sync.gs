@@ -566,6 +566,11 @@ function _fmt(d) {
 }
 
 // ── Exportar dados para planilha externa ──────────────────────
+// Texto que começa com = + - @ viraria fórmula na planilha; o apóstrofo mantém como texto
+function _celulaSegura(v) {
+  return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
 function exportarDados(params) {
   try {
     const { url, nomeAba, colunas, linhas } = params;
@@ -580,20 +585,21 @@ function exportarDados(params) {
         ss = null;
       }
     }
-    const nomeFinal = nomeAba || ('Export UL ' + Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm'));
-    if (!ss) ss = SpreadsheetApp.create(nomeFinal);
-    const existing = ss.getSheetByName(nomeFinal);
-    if (existing) ss.deleteSheet(existing);
+    const nomeBase = String(nomeAba || '').replace(/[\[\]*?\/\\:]/g, ' ').trim().slice(0, 80) || ('Export UL ' + Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm'));
+    if (!ss) ss = SpreadsheetApp.create(nomeBase);
+    // Nunca apaga aba existente: se o nome já existe, cria "nome (2)", "nome (3)"...
+    let nomeFinal = nomeBase;
+    for (let n = 2; ss.getSheetByName(nomeFinal); n++) nomeFinal = nomeBase + ' (' + n + ')';
     const sh = ss.insertSheet(nomeFinal);
     const todasCols = ['PAI_KEY','PAI_SUMMARY','BU','AGÊNCIA','MARCA (JIRA)','CAMP. MÍDIA',
                        'STATUS ADP (PAI)','FILHO_KEY','SUMMARY (FILHO)','VEÍCULO','STATUS',
                        'RESPONSÁVEL','RELATOR','QTD TAX.','PLATAFORMA','DATA LIMITE','ÚLT. ATU.'];
     const colsSel = (colunas && colunas.length) ? colunas : todasCols;
-    sh.getRange(1, 1, 1, colsSel.length).setValues([colsSel])
+    sh.getRange(1, 1, 1, colsSel.length).setValues([colsSel.map(_celulaSegura)])
       .setBackground('#1a1a2e').setFontColor('#fff').setFontWeight('bold').setFontSize(10);
     sh.setFrozenRows(1);
     if (linhas && linhas.length) {
-      const rows = linhas.map(r => colsSel.map(c => r[c] !== undefined ? r[c] : ''));
+      const rows = linhas.map(r => colsSel.map(c => _celulaSegura(r[c] !== undefined ? r[c] : '')));
       sh.getRange(2, 1, rows.length, colsSel.length).setValues(rows).setFontSize(10);
       for (let i = 0; i < rows.length; i++) {
         sh.getRange(i+2, 1, 1, colsSel.length).setBackground(i%2===0 ? '#eef2ff' : '#fff');

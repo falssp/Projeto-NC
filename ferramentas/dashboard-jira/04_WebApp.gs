@@ -58,6 +58,11 @@ function getIncorretos() {
 }
 
 function getDadosPeriodo(de, ate, campo) {
+  // Os valores vêm da URL e entram no JQL: só aceita campo conhecido e data AAAA-MM-DD
+  if (['updated','created','duedate'].indexOf(campo) === -1) campo = 'updated';
+  const ehData = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  if (!ehData(de))  de  = '';
+  if (!ehData(ate)) ate = '';
   const jqlParts = [];
   if (de)  jqlParts.push(campo + ' >= "' + de + '"');
   if (ate) jqlParts.push(campo + ' <= "' + ate + '"');
@@ -74,7 +79,7 @@ function getDadosPeriodo(de, ate, campo) {
   });
   const dv=_carregarDePara('VEICULO');
   const H=['PAI_KEY','PAI_SUMMARY','BU','AGÊNCIA','MARCA (JIRA)','CAMP. MÍDIA','STATUS ADP (PAI)',
-           'FILHO_KEY','SUMMARY (FILHO)','VEÍCULO','STATUS','RESPONSÁVEL','RELATOR',
+           'FILHO_KEY','SUMMARY (FILHO)','VEÍCULO','STATUS','RESPONSÁVEL','RESP_PAI','RELATOR',
            'QTD TAX.','PLATAFORMA','DATA LIMITE','ÚLT. ATU.'];
   const rows=[];
   const mapaPai={};
@@ -93,7 +98,7 @@ function getDadosPeriodo(de, ate, campo) {
     if(!fd.length){
       const o={};H.forEach((h,i)=>o[h]=[pai.key,pai.summary,pai.bu||'⚠️ vazio',pai.agencia||'⚠️ vazio',
         pai.marcaJira||'⚠️ vazio',pai.campMidia||'',pai.statusAdp||'⚠️ vazio',
-        '','(sem subtarefas)','',pai.status,pai.assignee,pai.relator,
+        '','(sem subtarefas)','',pai.status,pai.assignee,pai.assignee,pai.relator,
         pai.qtdTax||'',pai.plataforma||'',pai.duedate||'',pai.updated||''][i]);
       rows.push(o);
     } else {
@@ -107,7 +112,7 @@ function getDadosPeriodo(de, ate, campo) {
           const qt=cf.qtdTax!==''?cf.qtdTax:pai.qtdTax||'',dd=cf.duedate||pai.duedate||'';
           const o={};
           H.forEach((h,i)=>o[h]=[pai.key,pai.summary,bu,ag,mk,cm,sa,f.key,sum,vei,
-            (ff.status||{}).name||'',(ff.assignee||{}).displayName||'',cf.relator||'',
+            (ff.status||{}).name||'',(ff.assignee||{}).displayName||'',pai.assignee,cf.relator||'',
             qt,pl,dd,_fmt(ff.updated)][i]);
           rows.push(o);
         });
@@ -185,7 +190,7 @@ function doGet(e) {
     payload  = { dados: getDados(), periodo: null, incorretos: getIncorretos() };
   }
   const json = JSON.stringify(payload);
-  if (p.callback) {
+  if (p.callback && /^[A-Za-z_$][\w$]{0,60}$/.test(p.callback)) {
     return ContentService.createTextOutput(p.callback + '(' + json + ')')
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }

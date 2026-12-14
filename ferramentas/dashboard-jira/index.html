@@ -1443,6 +1443,26 @@ function abrirExportador() {
 function fecharExportador() {
   document.getElementById('modalExportador').classList.remove('show');
 }
+// Gera o arquivo no próprio navegador: funciona para qualquer pessoa com o link
+function baixarCSV() {
+  var checks = document.querySelectorAll('#colsGrid input:checked');
+  var cols = checks.length ? Array.from(checks).map(function(c){ return c.value; }) : TODAS_COLUNAS.slice();
+  var cel = function(v){
+    var t = String(v === undefined || v === null ? '' : v);
+    if (/^[=+\-@]/.test(t)) t = "'" + t;
+    return '"' + t.replace(/"/g,'""') + '"';
+  };
+  var linhas = [cols.concat(['CAMPOS_VAZIOS']).map(cel).join(';')];
+  filtrado().forEach(function(r){
+    linhas.push(cols.map(function(c){ return cel(r[c]); }).concat([cel(_camposVazios(r))]).join(';'));
+  });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + linhas.join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = 'taxonomias_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+
 function executarExporte() {
   var url_plan = document.getElementById('expUrl').value.trim();
   var nome     = document.getElementById('expNome').value.trim();
@@ -1992,7 +2012,7 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
     <div class="modal-field">
       <div class="modal-label">Link da planilha (opcional)</div>
       <input class="modal-input" id="expUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/...">
-      <div class="modal-hint">Se vazio, cria uma planilha nova no Drive</div>
+      <div class="modal-hint">Se vazio, cria uma planilha no Drive da conta do painel. Para ter o arquivo no seu computador, use <b>Baixar CSV</b>.</div>
     </div>
     <div class="modal-field">
       <div class="modal-label">Nome da aba</div>
@@ -2004,6 +2024,7 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="fecharExportador()">Cancelar</button>
+      <button class="btn-ghost" onclick="baixarCSV()">📄 Baixar CSV</button>
       <button class="btn-export" id="btnExportar" onclick="executarExporte()">Exportar</button>
     </div>
     <div class="export-result" id="exportResult">
