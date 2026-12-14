@@ -168,7 +168,7 @@ body.compact .mk-header{padding:4px 14px 4px 40px !important;}
 .camp-sep-name{font-size:12px;font-weight:600;color:var(--txt2);}
 .solo-badge{background:#2d1a3a;color:#c89bff;font-size:10px;padding:1px 6px;border-radius:3px;}
 table{width:100%;border-collapse:collapse;font-size:12px;}
-th{background:#0e1220;color:var(--mut);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.4px;padding:7px 10px;text-align:left;border-bottom:1px solid var(--brd);white-space:nowrap;position:sticky;top:52px;z-index:10;}
+th{background:#0e1220;color:var(--mut);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.4px;padding:7px 10px;text-align:left;border-bottom:1px solid var(--brd);white-space:nowrap;}
 td{padding:7px 10px;border-bottom:1px solid #1e2333;vertical-align:middle;}
 tr:last-child td{border-bottom:none;}
 tr:hover td{background:#191d2e;}
@@ -331,6 +331,18 @@ tr:hover td{background:#191d2e;}
 .help-tip{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:10px 14px;font-size:12px;color:#1E40AF;line-height:1.55;margin-top:4px}
 .btn-qa{background:transparent;border:1.5px solid currentColor;color:inherit;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;cursor:pointer;letter-spacing:.04em;transition:all .15s;opacity:.8}
 .btn-qa:hover{opacity:1}
+/* cabeçalho fixo: só em telas largas, logo abaixo da barra do topo */
+.tbl-wrap{overflow-x:auto;}
+@media (min-width:1200px){.bu-block{overflow:clip;}.tbl-wrap{overflow:visible;}th{position:sticky;top:var(--topo,62px);z-index:10;}}
+.topbar{flex-wrap:wrap;}
+.topbar-right{flex-wrap:wrap;justify-content:flex-end;}
+.topbar-right button,.topbar-logo,.sync-info{white-space:nowrap;}
+.nav-tabs{flex-shrink:0;}
+/* a página já é escura; o botão de tema não muda nada aqui */
+#theme-btn{display:none;}
+.filters select,.cfg-overlay select{color-scheme:dark;}
+.faq-q-tag{filter:brightness(1.9) saturate(.85);}
+.btn-cfg-open{background:var(--surf2);border-color:var(--brd);color:var(--txt2);}
 </style>
 </head>
 <body>
@@ -731,7 +743,7 @@ function _ehIncompleto(r) {
     !ve || ve.startsWith('⚠️') ||
     qtd === null || qtd === undefined || qtd === '' ||
     !resp ||
-    !rpai ||
+    ('RESP_PAI' in r && !rpai) ||
     !pl || pl === ''
   );
 }
@@ -1076,6 +1088,7 @@ function renderKPIs(rows) {
   });
   var nJira = todosPais.size + todosFilhos.size + todosSolos || null;
   var nInc  = incorretos ? incorretos.length : 0;
+  if (nJira) nJira += nInc;
 
   var sep = '<div style="display:flex;align-items:center;justify-content:center;"><div style="width:1px;height:20px;background:var(--brd);opacity:.4;"></div></div>';
 
@@ -1167,12 +1180,12 @@ function renderizar() {
     Object.keys(arvore[bu]).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }).forEach(function(ag){
       var totAg=ticketsUnicos(Object.values(arvore[bu][ag]).flatMap(function(m){ return Object.values(m); }).flat()).length;
       var agId=esc(bu+'_'+ag);
-      html+='<div class="ag-block"><div class="ag-header" onclick="toggleSec(\'ag_'+agId+'\',\'agA_'+agId+'\')"><span style="color:'+cor+';font-size:9px;">▶</span><span class="ag-name">🏢 '+ag+'</span><span class="ag-count">'+tickets(totAg)+'</span><span id="agA_'+agId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="ag_'+agId+'" style="display:none">';
+      html+='<div class="ag-block"><div class="ag-header" onclick="toggleSec(\'ag_'+agId+'\',\'agA_'+agId+'\')"><span class="mk-dot" style="background:'+cor+'"></span><span class="ag-name">🏢 '+ag+'</span><span class="ag-count">'+tickets(totAg)+'</span><span id="agA_'+agId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="ag_'+agId+'" style="display:none">';
       Object.keys(arvore[bu][ag]).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }).forEach(function(mk){
         var totMk=ticketsUnicos(Object.values(arvore[bu][ag][mk]).flat()).length;
         var mkId=esc(bu+'_'+ag+'_'+mk);
         html+='<div class="mk-block"><div class="mk-header" onclick="toggleSec(\'mk_'+mkId+'\',\'mkA_'+mkId+'\')"><div class="mk-dot" style="background:'+cor+'"></div><span class="mk-name">'+mk+'</span><span class="mk-count">'+tickets(totMk)+'</span><span id="mkA_'+mkId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="mk_'+mkId+'" style="display:none">';
-        html+='<div style="overflow-x:auto;"><table><thead><tr>'
+        html+='<div class="tbl-wrap"><table><thead><tr>'
           +_thSort('SUMMARY (FILHO)','Ticket filho')
           +_thSort('VEÍCULO','Veículo')
           +_thSort('QTD TAX.','Qtd Tax')
@@ -1193,7 +1206,7 @@ function renderizar() {
             var pct100 = Math.round((completosCamp / totalCamp) * 100);
             var fillColor = completosCamp === totalCamp ? 'var(--grn)' : completosCamp === 0 ? 'var(--red)' : 'var(--ylw)';
             var txtColor  = completosCamp === totalCamp ? 'var(--grn)' : completosCamp === 0 ? 'var(--red)' : 'var(--ylw)';
-            badgeCompletude = '<span class="camp-progress" title="'+completosCamp+'/'+totalCamp+' concluídos">'
+            badgeCompletude = '<span class="camp-progress" title="'+completosCamp+'/'+totalCamp+' tickets com todos os dados preenchidos">'
               +'<span class="camp-progress-bar"><span class="camp-progress-fill" style="width:'+pct100+'%;background:'+fillColor+';"></span></span>'
               +'<span style="font-size:10px;color:'+txtColor+';font-weight:700;">'+completosCamp+'/'+totalCamp+'</span>'
               +'</span>';
@@ -1875,7 +1888,7 @@ function djiraTabSwitch(name){
   if(name==='ia')djiraUpdateIAState();
 }
 // ── FAQ (djira) ──────────────────────────────────────────────────
-var DJIRA_FAQ=[{tag:"Jira",q:"Como conecto ao Jira?",a:"Vá em Configurações (ícone ⚙) e insira o domínio Atlassian, e-mail e token de API. O token pode ser gerado em id.atlassian.com/manage-profile/security/api-tokens."},{tag:"Jira",q:"O que fazer quando o token expirou?",a:"Um banner vermelho aparece no topo quando o token está expirando. Clique em \"Renovar token ↗\" para ir direto à página de renovação no Atlassian."},{tag:"Dados",q:"Como os dados são filtrados?",a:"Use os chips de status e o seletor de período no topbar. Os filtros se combinam — por exemplo: \"Em andamento\" + \"Última semana\" mostra apenas tickets recentes em progresso."},{tag:"Export",q:"Como exporto para o Sheets?",a:"Clique em \"⬇️ Exportar\" no topbar, configure o destino (planilha existente ou nova) e as colunas desejadas, depois clique em \"Exportar\"."},{tag:"Taxonomias",q:"O que são as taxonomias de campanha?",a:"São as convenções de nomenclatura NC (Naming Convention) que validam se os tickets seguem o padrão Unilever BR × Grasp. Tickets fora do padrão aparecem destacados."}];
+var DJIRA_FAQ=[{tag:"Jira",q:"Como conecto ao Jira?",a:"A conexão é feita na planilha, não neste painel: menu 📋 Dashboard UL → Configurar credenciais, com o e-mail Atlassian, o token de API e a validade. O token é gerado em id.atlassian.com/manage-profile/security/api-tokens."},{tag:"Jira",q:"O que fazer quando o token expirou?",a:"Gere um novo token em id.atlassian.com (botão \"Renovar token ↗\" no aviso do topo) e atualize na planilha, em 📋 Dashboard UL → Configurar credenciais."},{tag:"Dados",q:"Como os dados são filtrados?",a:"Use os filtros no alto da página (BU, marca, campanha, status e outros), a busca rápida e o filtro de data. Os indicadores Concluídos, Em QA e Pendentes também filtram ao clicar. Todos se combinam."},{tag:"Export",q:"Como exporto para o Sheets?",a:"Clique em \"⬇️ Exportar\" no topbar, configure o destino (planilha existente ou nova) e as colunas desejadas, depois clique em \"Exportar\"."},{tag:"Taxonomias",q:"O que são as taxonomias de campanha?",a:"São as convenções de nomenclatura NC (Naming Convention) que validam se os tickets seguem o padrão Unilever BR × Grasp. Tickets fora do padrão aparecem destacados."}];
 var djiraFaqDone=false,djiraFaqChip='Todas';
 function djiraInitFAQ(){
   if(djiraFaqDone){djiraFilterFAQ();return;}djiraFaqDone=true;
@@ -2017,11 +2030,6 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
       <div style="background:#1e2333;border-radius:8px;padding:18px 20px;border-left:3px solid #7c5ff5;">
         <div style="font-size:12px;font-weight:700;color:#7c5ff5;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">🔢 Por que o total difere do Jira?</div>
         <div style="font-size:13px;color:#a0aabf;line-height:1.6;">
-          O Jira conta <strong style="color:#e8ecf4;">todas as issues</strong> (pais + filhos + inválidos). O dashboard conta só o <strong style="color:#e8ecf4;">trabalho executável</strong>:<br><br>
-          <span style="color:#4f7ef8;">■</span> <strong style="color:#e8ecf4;">Tickets de trabalho</strong> — subtarefas + tickets solo (sem filhos).<br>
-          <span style="color:#e67e22;">■</span> <strong style="color:#e8ecf4;">Campanhas</strong> — tarefas pai que têm subtarefas. São agrupadores.<br>
-          <span style="color:#e74c3c;">■</span> <strong style="color:#e8ecf4;">Incorretos</strong> — issues com tipo inválido. Visíveis no banner ⚠️.<br><br>
-          <div style="font-size:13px;color:#a0aabf;line-height:1.6;">
           O Jira conta <strong style="color:#e8ecf4;">todas as issues</strong> independente de tipo ou relação. O dashboard conta só o <strong style="color:#e8ecf4;">trabalho executável</strong>:<br><br>
           <span style="color:#4f7ef8;">■</span> <strong style="color:#e8ecf4;">Subtarefas</strong> — tickets com pai (trabalho real).<br>
           <span style="color:#2ecc71;">■</span> <strong style="color:#e8ecf4;">Solos</strong> — tarefas sem subtarefas (também são trabalho).<br>
@@ -2031,7 +2039,6 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
           <code style="background:#141828;padding:2px 7px;border-radius:3px;color:#2ecc71;font-size:11px;margin-top:4px;display:inline-block;">Dashboard = Subtarefas + Solos</code><br>
           <span style="font-size:11px;color:#6b7a9e;margin-top:6px;display:block;">Tickets com múltiplos veículos aparecem em mais de uma linha mas são contados uma vez só nos KPIs.</span>
           </div>
-        </div>
       </div>
       <div style="background:#1e2333;border-radius:8px;padding:18px 20px;border-left:3px solid #a0aabf;">
         <div style="font-size:12px;font-weight:700;color:#a0aabf;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">🔗 Links de ticket</div>
@@ -2103,6 +2110,13 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
       });
     }
   }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.topbar');
+  function topo(){document.documentElement.style.setProperty('--topo',bar.offsetHeight+'px');}
+  if(bar){topo();if(window.ResizeObserver)new ResizeObserver(topo).observe(bar);}
 })();
 </script>
 </body>
