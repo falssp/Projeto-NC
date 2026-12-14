@@ -164,8 +164,9 @@ function _carregarDePara(tipo) {
 // ── PAINEL ────────────────────────────────────────────────────
 function _gravarPainel(ss, pais, filhos) {
   ss = SpreadsheetApp.getActiveSpreadsheet();
-  const old = ss.getSheetByName('PAINEL'); if (old) ss.deleteSheet(old);
-  const sh = ss.insertSheet('PAINEL');
+  // Monta numa aba temporária: o painel continua lendo a anterior até a nova ficar pronta
+  const sobra = ss.getSheetByName('PAINEL_NOVO'); if (sobra) ss.deleteSheet(sobra);
+  const sh = ss.insertSheet('PAINEL_NOVO');
   const dv = _carregarDePara('VEICULO');
 
   // Sem filtro de data — PAINEL contém histórico completo (igual ao Jira)
@@ -232,6 +233,9 @@ function _gravarPainel(ss, pais, filhos) {
   sh.getRange(rows.length+2,1).setValue('⏱ Sync: '+new Date().toLocaleString('pt-BR')).setFontColor('#888').setFontStyle('italic');
   _protegerCabecalho(sh);
   _trim(sh, rows.length+2, H.length);
+  const old = ss.getSheetByName('PAINEL'); if (old) ss.deleteSheet(old);
+  sh.setName('PAINEL');
+  SpreadsheetApp.flush();
 }
 
 // ── TABELA — atualização manual ───────────────────────────────
@@ -371,11 +375,8 @@ function _gravarTabela(ss) {
   const rows=data.slice(1).filter(r=>r[0]!==undefined&&r[0]!==''&&!String(r[0]).startsWith('⏱'));
   if(!rows.length) return;
   sh.getRange(2,1,rows.length,hdr.length).setValues(rows).setFontSize(10);
-  for(let i=0;i<rows.length;i++){
-    sh.getRange(i+2,1,1,hdr.length)
-      .setBackground(i%2===0?'#f0f4ff':'#fff')
-      .setVerticalAlignment('middle');
-  }
+  sh.getRange(2,1,rows.length,hdr.length).setVerticalAlignment('middle')
+    .setBackgrounds(rows.map((r,i)=>new Array(hdr.length).fill(i%2===0?'#f0f4ff':'#fff')));
   _alinharColunas(sh, hdr, rows.length+1);
   _wrapColunas(sh, hdr, rows.length+1);
   [80,340,115,115,120,115,115,80,320,115,115,155,155,55,100,90,90].forEach((w,i)=>sh.setColumnWidth(i+1,w));
@@ -417,12 +418,12 @@ function _estilizarSheet(sh, nRows, nCols, isNova) {
     .setBackground('#1a1a2e').setFontColor('#fff').setFontWeight('bold')
     .setHorizontalAlignment('center').setVerticalAlignment('middle').setFontSize(10);
   sh.setRowHeight(1,30);
-  for(let i=2;i<=nRows;i++){
-    sh.getRange(i,1,1,nCols)
-      .setVerticalAlignment('middle').setFontSize(10)
-      .setBackground(i%2===0?'#f0f4ff':'#fff');
-    if(isNova) sh.setRowHeight(i,24);
-  }
+  // Formata tudo em bloco: linha a linha estoura o limite de 6 minutos do Apps Script
+  if(nRows<2) return;
+  const fundos=[];
+  for(let i=2;i<=nRows;i++) fundos.push(new Array(nCols).fill(i%2===0?'#f0f4ff':'#fff'));
+  sh.getRange(2,1,nRows-1,nCols).setVerticalAlignment('middle').setFontSize(10).setBackgrounds(fundos);
+  if(isNova) sh.setRowHeights(2,nRows-1,24);
 }
 
 function _sinalizar(sh, nRows, hdr, colNames) {
