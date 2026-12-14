@@ -595,6 +595,8 @@ function gS(r) {
   return '';
 }
 function norm(v) { return (!v || String(v).startsWith('⚠️')) ? 'Não Identificado' : String(v); }
+// Texto vindo do Jira/servidor nunca entra como HTML
+function h(v) { return String(v===undefined||v===null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function tickets(n) { return n + (n===1?' ticket':' tickets'); }
 
 function ticketsUnicos(rows) {
@@ -608,6 +610,7 @@ function ticketsUnicos(rows) {
   });
 }
 
+function _chaveCamp(r) { return gS(r,'PAI_KEY') || gS(r,'PAI_SUMMARY') || '—'; }
 function esc(s) { return s.replace(/[^a-zA-Z0-9]/g,'_'); }
 
 var CORES_BU = ['#4f7ef8','#7c5ff5','#2ecc71','#e67e22','#e74c3c','#1abc9c','#f39c12','#9b59b6'];
@@ -834,9 +837,9 @@ function filtrarCampanhas() {
   var curVal = document.getElementById('filtCampanhaVal').value;
   var html = '';
   filtradas.forEach(function(c){
-    html += '<div class="filter-dropdown-item'+(c.key===curVal?' active':'')+' camp-opt" data-key="'+c.key+'">'
-      +'<span style="color:var(--acc);font-size:10px;font-weight:700;margin-right:6px;flex-shrink:0;">'+c.key+'</span>'
-      +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+c.summary+'</span>'
+    html += '<div class="filter-dropdown-item'+(c.key===curVal?' active':'')+' camp-opt" data-key="'+h(c.key)+'">'
+      +'<span style="color:var(--acc);font-size:10px;font-weight:700;margin-right:6px;flex-shrink:0;">'+h(c.key)+'</span>'
+      +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+h(c.summary)+'</span>'
       +'</div>';
   });
   dd.innerHTML = html;
@@ -903,10 +906,10 @@ function filtrarFilhos() {
   }
   var html = '';
   filtrados.forEach(function(f){
-    var paiLabel = !paiKey ? '<span style="font-size:9px;color:var(--mut);margin-left:6px;">'+f.paiKey+'</span>' : '';
-    html += '<div class="filter-dropdown-item'+(f.key===curVal?' active':'')+' filho-opt" data-key="'+f.key+'">'
-      +'<span style="color:var(--acc);font-size:10px;font-weight:700;margin-right:6px;flex-shrink:0;">'+f.key+'</span>'
-      +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+f.summary+'</span>'
+    var paiLabel = !paiKey ? '<span style="font-size:9px;color:var(--mut);margin-left:6px;">'+h(f.paiKey)+'</span>' : '';
+    html += '<div class="filter-dropdown-item'+(f.key===curVal?' active':'')+' filho-opt" data-key="'+h(f.key)+'">'
+      +'<span style="color:var(--acc);font-size:10px;font-weight:700;margin-right:6px;flex-shrink:0;">'+h(f.key)+'</span>'
+      +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+h(f.summary)+'</span>'
       +paiLabel
       +'</div>';
   });
@@ -1051,7 +1054,7 @@ function renderKPIs(rows) {
   var pend = unicos.filter(function(r){ var s=String(gS(r,'STATUS')).toLowerCase(); return s.includes('aguard')||s==='backlog'||s==='em andamento'; }).length;
   var pct  = tot>0 ? Math.round(conc/tot*100) : 0;
   var bus  = new Set(rows.map(function(r){ return norm(gS(r,'BU')); }).filter(Boolean)).size;
-  var camp = new Set(rows.map(function(r){ return gS(r,'PAI_SUMMARY'); }).filter(Boolean)).size;
+  var camp = new Set(rows.map(_chaveCamp)).size;
 
   // Estrutura do PAINEL:
   // Linha com FILHO_KEY preenchido = subtarefa (filho)
@@ -1170,7 +1173,7 @@ function renderizar() {
     var bu=norm(gS(r,'BU'))||'Não Identificado';
     var ag=norm(gS(r,'AGÊNCIA'))||'Não Identificado';
     var mk=norm(gS(r,'MARCA (JIRA)'))||'Não Identificado';
-    var camp=gS(r,'PAI_SUMMARY')||'—';
+    var camp=_chaveCamp(r);
     if(!arvore[bu]) arvore[bu]={};
     if(!arvore[bu][ag]) arvore[bu][ag]={};
     if(!arvore[bu][ag][mk]) arvore[bu][ag][mk]={};
@@ -1182,15 +1185,15 @@ function renderizar() {
     var cor=corBU(bu);
     var totBU=ticketsUnicos(Object.values(arvore[bu]).flatMap(function(a){ return Object.values(a); }).flatMap(function(m){ return Object.values(m); }).flat()).length;
     var buId=esc(bu);
-    html+='<div class="bu-block collapsed" id="bu_'+buId+'"><div class="bu-header" onclick="toggleBU(\''+buId+'\')"><div class="bu-dot" style="background:'+cor+'"></div><span class="bu-name">'+bu+'</span><span class="bu-badge">'+tickets(totBU)+'</span><span class="bu-collapse">▼</span></div><div class="bu-content">';
+    html+='<div class="bu-block collapsed" id="bu_'+buId+'"><div class="bu-header" onclick="toggleBU(\''+buId+'\')"><div class="bu-dot" style="background:'+cor+'"></div><span class="bu-name">'+h(bu)+'</span><span class="bu-badge">'+tickets(totBU)+'</span><span class="bu-collapse">▼</span></div><div class="bu-content">';
     Object.keys(arvore[bu]).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }).forEach(function(ag){
       var totAg=ticketsUnicos(Object.values(arvore[bu][ag]).flatMap(function(m){ return Object.values(m); }).flat()).length;
       var agId=esc(bu+'_'+ag);
-      html+='<div class="ag-block"><div class="ag-header" onclick="toggleSec(\'ag_'+agId+'\',\'agA_'+agId+'\')"><span class="mk-dot" style="background:'+cor+'"></span><span class="ag-name">🏢 '+ag+'</span><span class="ag-count">'+tickets(totAg)+'</span><span id="agA_'+agId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="ag_'+agId+'" style="display:none">';
+      html+='<div class="ag-block"><div class="ag-header" onclick="toggleSec(\'ag_'+agId+'\',\'agA_'+agId+'\')"><span class="mk-dot" style="background:'+cor+'"></span><span class="ag-name">🏢 '+h(ag)+'</span><span class="ag-count">'+tickets(totAg)+'</span><span id="agA_'+agId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="ag_'+agId+'" style="display:none">';
       Object.keys(arvore[bu][ag]).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }).forEach(function(mk){
         var totMk=ticketsUnicos(Object.values(arvore[bu][ag][mk]).flat()).length;
         var mkId=esc(bu+'_'+ag+'_'+mk);
-        html+='<div class="mk-block"><div class="mk-header" onclick="toggleSec(\'mk_'+mkId+'\',\'mkA_'+mkId+'\')"><div class="mk-dot" style="background:'+cor+'"></div><span class="mk-name">'+mk+'</span><span class="mk-count">'+tickets(totMk)+'</span><span id="mkA_'+mkId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="mk_'+mkId+'" style="display:none">';
+        html+='<div class="mk-block"><div class="mk-header" onclick="toggleSec(\'mk_'+mkId+'\',\'mkA_'+mkId+'\')"><div class="mk-dot" style="background:'+cor+'"></div><span class="mk-name">'+h(mk)+'</span><span class="mk-count">'+tickets(totMk)+'</span><span id="mkA_'+mkId+'" style="color:var(--mut);font-size:11px;transition:transform .2s;margin-left:6px;transform:rotate(-90deg)">▼</span></div><div id="mk_'+mkId+'" style="display:none">';
         html+='<div class="tbl-wrap"><table><thead><tr>'
           +_thSort('SUMMARY (FILHO)','Ticket filho')
           +_thSort('VEÍCULO','Veículo')
@@ -1201,8 +1204,10 @@ function renderizar() {
           +_thSort('RESPONSÁVEL','Responsável')
           +_thSort('ÚLT. ATU.','Última atu.')
           +'</tr></thead><tbody>';
-        Object.keys(arvore[bu][ag][mk]).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }).forEach(function(camp){
+        var nomeDe=function(k){ return gS(arvore[bu][ag][mk][k][0],'PAI_SUMMARY')||'—'; };
+        Object.keys(arvore[bu][ag][mk]).sort(function(a,b){ return nomeDe(a).localeCompare(nomeDe(b),'pt-BR') || a.localeCompare(b); }).forEach(function(camp){
           var campRows=arvore[bu][ag][mk][camp];
+          var campNome=nomeDe(camp);
           // Badge de completude
           var unicosCamp = ticketsUnicos(campRows);
           var totalCamp  = unicosCamp.length;
@@ -1236,7 +1241,7 @@ function renderizar() {
             ? '<span style="margin-left:8px;font-size:10px;padding:1px 7px;border-radius:3px;background:#1a2a3a;color:#7ab8f5;border:1px solid #2a4a6a;font-weight:700;">Σ ' + somaTax + ' tax.</span>'
             : '';
           var paiKeyLabel = paiKey
-            ? '<a href="https://storm-x.atlassian.net/browse/'+paiKey+'" target="_blank" class="ticket-link" style="margin-right:6px;">'+paiKey+'</a>'
+            ? '<a href="https://storm-x.atlassian.net/browse/'+h(paiKey)+'" target="_blank" class="ticket-link" style="margin-right:6px;">'+h(paiKey)+'</a>'
             : '';
           var campSafeId = esc(bu+'_'+ag+'_'+mk+'_'+camp);
           html+='<tr class="camp-sep-row" style="cursor:pointer;" onclick="toggleCamp(\''+campSafeId+'\')">'
@@ -1244,11 +1249,11 @@ function renderizar() {
             +'<span id="camp-toggle-'+campSafeId+'" style="color:var(--mut);font-size:10px;margin-right:5px;user-select:none;">▾</span>'
             +paiKeyLabel
             +'<span style="color:'+cor+';font-size:9px;margin-right:5px;">◆</span>'
-            +'<span class="camp-sep-name">'+camp+(isSolo?'<span class="solo-badge" style="margin-left:6px;">solo</span>':'')+'</span>'
+            +'<span class="camp-sep-name">'+h(campNome)+(isSolo?'<span class="solo-badge" style="margin-left:6px;">solo</span>':'')+'</span>'
             +badgeCompletude
             +taxLabel
-            +(campMidia?'<span class="camp-tag" style="margin-left:6px;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);">📺 '+campMidia+'</span>':'')
-            +(statusAdp&&statusAdp!=='Não Identificado'?'<span class="camp-tag" style="margin-left:4px;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);">'+statusAdp+'</span>':'')
+            +(campMidia?'<span class="camp-tag" style="margin-left:6px;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);">📺 '+h(campMidia)+'</span>':'')
+            +(statusAdp&&statusAdp!=='Não Identificado'?'<span class="camp-tag" style="margin-left:4px;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);">'+h(statusAdp)+'</span>':'')
             +'<span style="float:right;color:var(--mut);font-size:10px;">'+tickets(totCamp)+'</span>'
             +'</td></tr>';
           _sortRows(campRows).forEach(function(r){
@@ -1261,25 +1266,25 @@ function renderizar() {
             var adp=norm(gS(r,'STATUS ADP (PAI)')), plt=gS(r,'PLATAFORMA');
             var qtd=r['QTD TAX.'];
             var wv=vei.startsWith('⚠️');
-            var adpHtml=adp&&adp!=='Não Identificado'?'<span class="tag-adp">'+adp+'</span>':'<span class="tag-vazio">⚠️</span>';
-            var pltHtml=plt?'<span class="tag-plat">'+plt+'</span>':'<span style="color:var(--mut)">—</span>';
-            var qtdHtml=(qtd!==null&&qtd!==undefined&&qtd!=='')?'<span class="qtd-tax">'+qtd+'</span>':'<span class="qtd-tax empty">—</span>';
+            var adpHtml=adp&&adp!=='Não Identificado'?'<span class="tag-adp">'+h(adp)+'</span>':'<span class="tag-vazio">⚠️</span>';
+            var pltHtml=plt?'<span class="tag-plat">'+h(plt)+'</span>':'<span style="color:var(--mut)">—</span>';
+            var qtdHtml=(qtd!==null&&qtd!==undefined&&qtd!=='')?'<span class="qtd-tax">'+h(qtd)+'</span>':'<span class="qtd-tax empty">—</span>';
             var isSoloRow=fsum==='(sem subtarefas)';
-            var filhoLink=filhoKey?'<a href="https://storm-x.atlassian.net/browse/'+filhoKey+'" target="_blank" class="ticket-link">'+filhoKey+'</a>':'';
+            var filhoLink=filhoKey?'<a href="https://storm-x.atlassian.net/browse/'+h(filhoKey)+'" target="_blank" class="ticket-link">'+h(filhoKey)+'</a>':'';
             var badgeNovo=ehNovo(ultRaw)?'<span class="badge-novo">🆕</span>':'';
             var tempoAtu=tempoRelativo(ultRaw);
             var badgeAtu=(!ehNovo(ultRaw)&&tempoAtu)?'<span class="badge-atu">🔄 '+tempoAtu+'</span>':'';
             html+='<tr class="camp-rows-'+campSafeId+'">'
-              +'<td style="min-width:180px;padding-left:20px;" title="'+fsum+'">'
+              +'<td style="min-width:180px;padding-left:20px;" title="'+h(fsum)+'">'
               +filhoLink+' '
-              +(isSoloRow?'<span style="color:var(--mut);font-style:italic;font-size:11px;">Ticket solo</span>':'<span style="font-size:11px;color:var(--txt2);">'+fsum+'</span>')
+              +(isSoloRow?'<span style="color:var(--mut);font-style:italic;font-size:11px;">Ticket solo</span>':'<span style="font-size:11px;color:var(--txt2);">'+h(fsum)+'</span>')
               +' '+badgeNovo+badgeAtu+'</td>'
-              +'<td'+(wv?' style="background:rgba(230,126,34,.08);border-left:2px solid var(--org);"':'')+'>'+(wv?'<span class="warn">'+vei+'</span>':'<strong>'+vei+'</strong>')+'</td>'
+              +'<td'+(wv?' style="background:rgba(230,126,34,.08);border-left:2px solid var(--org);"':'')+'>'+(wv?'<span class="warn">'+h(vei)+'</span>':'<strong>'+h(vei)+'</strong>')+'</td>'
               +'<td style="text-align:center;">'+qtdHtml+'</td>'
               +'<td>'+adpHtml+'</td>'
               +'<td>'+pltHtml+'</td>'
-              +'<td><span class="tag-sts '+stsClass(sts)+'">'+sts+'</span></td>'
-              +'<td style="font-size:11px;color:var(--txt2);">'+ass+'</td>'
+              +'<td><span class="tag-sts '+stsClass(sts)+'">'+h(sts)+'</span></td>'
+              +'<td style="font-size:11px;color:var(--txt2);">'+h(ass)+'</td>'
               +'<td style="font-size:11px;color:var(--mut);white-space:nowrap;">'+ultFmt+'</td>'
               +'</tr>';
           });
@@ -1387,8 +1392,8 @@ function renderIncorretos() {
     var instrucao = instrucaoTipo(tipo, rows.some(function(r){ return r['LINK JIRA'] && r['LINK JIRA'].includes('UL-'); }));
 
     html += '<div class="inc-bloco">'
-      + '<div class="inc-bloco-header" onclick="toggleGrupoInc(\'' + tipo.replace(/'/g,"\\'") + '\')">'
-      + '<span class="inc-tipo-badge">' + tipo + '</span>'
+      + '<div class="inc-bloco-header" onclick="toggleGrupoInc(\'' + eid + '\')">'
+      + '<span class="inc-tipo-badge">' + h(tipo) + '</span>'
       + '<span class="inc-bloco-instrucao">→ ' + instrucao + '</span>'
       + '<span class="inc-bloco-count">' + rows.length + ' issue' + (rows.length===1?'':'s') + '</span>'
       + '<span class="inc-bloco-arr" id="inc-arr-' + eid + '">▼</span>'
@@ -1396,10 +1401,10 @@ function renderIncorretos() {
       + '<div class="inc-bloco-body" id="inc-body-' + eid + '">';
 
     rows.forEach(function(r) {
-      var key  = r['KEY']  || '';
-      var sum  = r['SUMMARY'] || '';
-      var sts  = r['STATUS']  || '';
-      var resp = r['RESPONSÁVEL'] || '';
+      var key  = h(r['KEY']  || '');
+      var sum  = h(r['SUMMARY'] || '');
+      var sts  = h(r['STATUS']  || '');
+      var resp = h(r['RESPONSÁVEL'] || '');
       var atu  = fmtData(r['ATUALIZADO']);
       html += '<div class="inc-row">'
         + '<a class="inc-key" href="' + jiraBase + key + '" target="_blank">' + key + '</a>'
@@ -1575,7 +1580,7 @@ window.addEventListener('DOMContentLoaded', function(){
 
 function _init(){
   if (dados.erro) {
-    document.getElementById('mainContent').innerHTML='<div class="state-msg"><div class="icon">⚠️</div><h3>'+dados.erro+'</h3><p>Execute a sincronização pela planilha.</p></div>';
+    document.getElementById('mainContent').innerHTML='<div class="state-msg"><div class="icon">⚠️</div><h3>'+h(dados.erro)+'</h3><p>Execute a sincronização pela planilha.</p></div>';
     document.getElementById('syncLabel').textContent='Erro';
     document.getElementById('syncDot').classList.add('syncing');
     return;
@@ -1602,7 +1607,7 @@ function _init(){
   if (periodo && (periodo.de || periodo.ate)) {
     var b=document.getElementById('periodoBanner');
     b.style.display='flex';
-    b.innerHTML='📅 Período: campo <strong>'+periodo.campo+'</strong>'+(periodo.de?' de <strong>'+periodo.de+'</strong>':'')+(periodo.ate?' até <strong>'+periodo.ate+'</strong>':'')+'&nbsp;&nbsp;<a href="'+window.location.pathname+'">Ver tudo</a>';
+    b.innerHTML='📅 Período: campo <strong>'+h(periodo.campo)+'</strong>'+(periodo.de?' de <strong>'+h(periodo.de)+'</strong>':'')+(periodo.ate?' até <strong>'+h(periodo.ate)+'</strong>':'')+'&nbsp;&nbsp;<a href="'+window.location.pathname+'">Ver tudo</a>';
   }
 
   // Banner de token expirando
@@ -1649,13 +1654,12 @@ document.addEventListener('DOMContentLoaded', function(){
     if (e.key === 'g' || e.key === 'G') { abrirFAQ(); }
     if (e.key === 'c' || e.key === 'C') { toggleCompacto(); }
     if (e.key === 'Escape') {
-      fecharFAQ();
       var exp = document.getElementById('modalExportador');
-      if (exp) exp.style.display = 'none';
-      var cfg = document.getElementById('cfgOverlay');
-      if (cfg) cfg.classList.remove('show');
+      var cfg = document.getElementById('djira-cfg-overlay');
+      var faq = document.getElementById('faqOverlay');
+      var algumAberto = exp.classList.contains('show') || cfg.classList.contains('open') || faq.style.display === 'flex';
+      fecharFAQ(); fecharExportador(); djiraCloseCfg();
       // Se nenhum modal aberto, Esc limpa filtros
-      var algumAberto = (exp&&exp.style.display!=='none')||(cfg&&cfg.classList.contains('show'));
       if (!algumAberto) limparFiltros();
     }
     // Atalho / ou F abre busca rápida
@@ -1691,6 +1695,12 @@ function sincronizarURL() {
   _urlSyncTimer = setTimeout(function(){
     try {
       var p = new URLSearchParams();
+      var atual = new URLSearchParams(window.location.search);
+      if (atual.get('acao') === 'periodo') ['acao','campo','de','ate'].forEach(function(k){ if(atual.get(k)) p.set(k,atual.get(k)); });
+      var busca=(document.getElementById('filtBusca')||{}).value; if(busca) p.set('q',busca);
+      var inc=document.getElementById('filtIncompletos'); if(inc&&inc.checked) p.set('inc','1');
+      var filho=(document.getElementById('filtFilhoVal')||{}).value;
+      if(filho) { p.set('filtFilhoVal',filho); p.set('filtFilhoTxt',document.getElementById('filtFilhoSearch').value); }
       var ids = ['filtBU','filtAgencia','filtMarca','filtVeiculo','filtStatusAdp','filtPlataforma','filtStatus'];
       ids.forEach(function(id){ var el=document.getElementById(id); if(el&&el.value) p.set(id,el.value); });
       var de=document.getElementById('dateDe'), ate=document.getElementById('dateAte');
@@ -1715,6 +1725,9 @@ function restaurarFiltrosURL() {
     if(ate){ var ela=document.getElementById('dateAte'); if(ela) ela.value=ate; }
     var camp=p.get('filtCampanhaVal'), campTxt=p.get('filtCampanhaTxt');
     if(camp){ var cv=document.getElementById('filtCampanhaVal'); if(cv) cv.value=camp; var cs=document.getElementById('filtCampanhaSearch'); if(cs&&campTxt) cs.value=campTxt; }
+    if(p.get('q')) document.getElementById('filtBusca').value=p.get('q');
+    if(p.get('inc')) document.getElementById('filtIncompletos').checked=true;
+    if(p.get('filtFilhoVal')) { document.getElementById('filtFilhoVal').value=p.get('filtFilhoVal'); document.getElementById('filtFilhoSearch').value=p.get('filtFilhoTxt')||p.get('filtFilhoVal'); }
     var kpi=p.get('kpi'); if(kpi) { kpiFiltroAtivo=kpi; atualizarBannerKpi(); }
   } catch(e){}
 }
@@ -1724,8 +1737,6 @@ function pedirNotificacaoToken(avisoToken) {
   if (!avisoToken || !('Notification' in window)) return;
   if (Notification.permission === 'granted') {
     _mostrarNotifToken(avisoToken);
-  } else if (Notification.permission !== 'denied') {
-    Notification.requestPermission().then(function(p){ if(p==='granted') _mostrarNotifToken(avisoToken); });
   }
 }
 function _mostrarNotifToken(av) {
@@ -1753,7 +1764,7 @@ function _sortRows(rows) {
   return rows.slice().sort(function(a, b){
     var av = String(gS(a,_sortCol)||'').toLowerCase();
     var bv = String(gS(b,_sortCol)||'').toLowerCase();
-    return av < bv ? -_sortDir : av > bv ? _sortDir : 0;
+    return av.localeCompare(bv,'pt-BR',{numeric:true}) * _sortDir;
   });
 }
 
@@ -1863,7 +1874,7 @@ function atualizarContador(rows) {
   if (!el) return;
   if (!rows || rows.length === 0) { el.textContent = ''; return; }
   var unicos = ticketsUnicos ? ticketsUnicos(rows).length : rows.length;
-  var camps = new Set(rows.map(function(r){ return gS(r,'PAI_KEY')||gS(r,'SUMMARY (FILHO)'); })).size;
+  var camps = new Set(rows.map(_chaveCamp)).size;
   el.textContent = unicos + ' tickets · ' + camps + ' campanhas';
 }
 
@@ -1955,24 +1966,33 @@ function djiraOpenCfg(){document.getElementById('djira-cfg-overlay').classList.a
 function djiraCloseCfg(){document.getElementById('djira-cfg-overlay').classList.remove('open');djiraUpdateIAState();}
 function djiraSetCfgTab(pid){Object.keys(DJIRA_IA).forEach(function(q){document.getElementById('djira-ctab-'+q).classList.toggle('on',q===pid);document.getElementById('djira-cpanel-'+q).classList.toggle('on',q===pid);});}
 function djiraSaveCfgKey(pid){var v=(document.getElementById('djira-key-'+pid).value||'').trim();try{if(v)localStorage.setItem(DJIRA_IA[pid].ls,v);else localStorage.removeItem(DJIRA_IA[pid].ls);}catch(e){}djiraCloseCfg();}
+// Só totais: sem títulos, chaves de ticket, nomes de pessoas ou marcas
+function _resumoIA(){
+  var rows=ticketsUnicos(filtrado());
+  var conta=function(fn){ var m={}; rows.forEach(function(r){ [].concat(fn(r)).forEach(function(k){ m[k]=(m[k]||0)+1; }); }); return Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }).slice(0,15).map(function(k){ return k+': '+m[k]; }).join('; '); };
+  return 'Tickets: '+rows.length
+    +'\nIssues com tipo inválido (fora do painel): '+incorretos.length
+    +'\nPor status: '+conta(function(r){ return gS(r,'STATUS')||'sem status'; })
+    +'\nPor BU: '+conta(function(r){ return norm(gS(r,'BU')); })
+    +'\nPor veículo: '+conta(function(r){ return norm(gS(r,'VEÍCULO')); })
+    +'\nCampos vazios (um ticket pode ter vários): '+conta(function(r){ var v=_camposVazios(r); return v.indexOf('✅')===0?'nenhum (completo)':v.replace('⚠️ ','').split(', '); });
+}
 async function djiraAnalisarIA(){
   var pid=djiraActiveProv();if(!pid){djiraOpenCfg();return;}
   var res=document.getElementById('djira-ia-result');if(!res)return;
   res.innerHTML='<span style="color:var(--g400,#adb5bd)">⏳ Analisando...</span>';
-  var promptText='Especialista em mídia digital no Brasil. Analise o Dashboard de Taxonomias do Jira: status dos tickets, distribuição por categoria, tickets fora do padrão NC, tendências. Dê recomendações de ação. Use ## títulos. Seja objetivo.';
+  var promptText='Especialista em mídia digital no Brasil. Analise o resumo abaixo do Dashboard de Taxonomias do Jira (dados com os filtros atuais): status dos tickets, distribuição por BU e veículo e preenchimento dos campos. Use apenas os números informados. Dê recomendações de ação. Use ## títulos. Seja objetivo.\n\n'+_resumoIA();
   var key=djiraGetKey(pid);
   try{
     var resp,text,d;
     if(pid==='gemini'){resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:promptText}]}]})});d=await resp.json();if(!resp.ok)throw new Error(d.error?.message||'Erro Gemini');text=d.candidates?.[0]?.content?.parts?.[0]?.text||'';}
     else if(pid==='claude'){resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':key,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:1024,messages:[{role:'user',content:promptText}]})}); d=await resp.json();if(!resp.ok)throw new Error(d.error?.message||'Erro Claude');text=d.content?.[0]?.text||'';}
     else{resp=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'user',content:promptText}]})});d=await resp.json();if(!resp.ok)throw new Error(d.error?.message||'Erro OpenAI');text=d.choices?.[0]?.message?.content||'';}
-    res.innerHTML=text.replace(/^## (.+)$/gm,'<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^[*-] (.+)$/gm,'<li>$1</li>').replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');
-  }catch(e){res.innerHTML='<span style="color:red">❌ '+e.message+'</span>';}
+    res.innerHTML=h(text).replace(/^## (.+)$/gm,'<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^[*-] (.+)$/gm,'<li>$1</li>').replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');
+  }catch(e){res.innerHTML='<span style="color:red">❌ '+h(e.message)+'</span>';}
 }
 
 
-function abrirAjuda(){document.getElementById('qa-overlay').classList.add('open')}
-function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))document.getElementById('qa-overlay').classList.remove('open')}
 
 </script>
   </div><!-- /djira-pane-main -->
@@ -1987,7 +2007,7 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
   <div class="nav-pane" id="djira-pane-ia">
     <div class="ia-head"><h2>🤖 Análise IA</h2><button class="btn-cfg-open" id="djira-btn-cfg" onclick="djiraOpenCfg()"><span class="cfg-dot" id="djira-cfg-dot"></span><span id="djira-cfg-lbl">Configurar IA</span></button></div>
     <div id="djira-ia-nokey"><div class="ia-no-key"><div style="font-size:32px;margin-bottom:8px">🔑</div><p>Configure uma chave de API para analisar resultados com IA.</p><button class="btn-cfg-cta" onclick="djiraOpenCfg()">⚙️ Configurar IA gratuita</button></div></div>
-    <div class="ia-ready" id="djira-ia-ready"><div class="ia-actions"><button style="background:var(--ul,#1F36C7);color:#fff;border:none;border-radius:7px;padding:9px 18px;font:600 13px 'DM Sans',system-ui,sans-serif;cursor:pointer" onclick="djiraAnalisarIA()">🤖 Analisar resultado atual</button></div><div class="ia-result" id="djira-ia-result" style="color:var(--g400,#adb5bd);font-style:italic">Conclua uma operação e clique em "Analisar".</div></div>
+    <div class="ia-ready" id="djira-ia-ready"><div class="ia-actions"><button style="background:var(--ul,#1F36C7);color:#fff;border:none;border-radius:7px;padding:9px 18px;font:600 13px 'DM Sans',system-ui,sans-serif;cursor:pointer" onclick="djiraAnalisarIA()">🤖 Analisar resultado atual</button></div><div class="ia-result" id="djira-ia-result" style="color:var(--g400,#adb5bd);font-style:italic">Clique em "Analisar". São enviados à IA escolhida apenas os totais do que está filtrado.</div></div>
   </div>
 
 <div class="cfg-overlay" id="djira-cfg-overlay" onclick="if(event.target===this)djiraCloseCfg()">
@@ -2080,44 +2100,6 @@ function fecharAjuda(e){if(!e||e.target===document.getElementById('qa-overlay'))
 </div>
 <div id="djira-toast"></div>
 <button id="djira-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">↑</button>
-
-<!-- ── Como usar modal ─────────────────────────────── -->
-<div class="qa-overlay" id="qa-overlay" onclick="fecharAjuda(event)">
-  <div class="qa-modal">
-    <div class="qa-header">
-      <h2>📋 Como usar · [UL] Dashboard_Taxonomias</h2>
-      <button class="qa-close" onclick="fecharAjuda()">✕</button>
-    </div>
-    <div class="qa-body">
-      <div class="help-section">
-        <h3>Visão geral</h3>
-        <p>Use o <b>[UL] Dashboard_Taxonomias</b> para consolidar e visualizar dados de campanha.</p>
-      </div>
-      <div class="help-section">
-        <h3>Passo a passo</h3>
-      <div class="help-step">
-        <div class="help-num">1</div>
-        <div class="help-txt"><b>Insira os dados</b><br>Cole ou preencha os dados da campanha nos campos disponíveis.</div>
-      </div>
-      <div class="help-step">
-        <div class="help-num">2</div>
-        <div class="help-txt"><b>Revise o relatório</b><br>O relatório é gerado automaticamente com os dados inseridos.</div>
-      </div>
-      <div class="help-step">
-        <div class="help-num">3</div>
-        <div class="help-txt"><b>Ajuste a visualização</b><br>Use os filtros e opções para personalizar a exibição.</div>
-      </div>
-      <div class="help-step">
-        <div class="help-num">4</div>
-        <div class="help-txt"><b>Exporte o resultado</b><br>Imprima ou exporte o relatório em PDF ou texto.</div>
-      </div>
-      </div>
-      <div class="help-tip">
-        💡 <b>Dica:</b> Todos os cálculos e gerações acontecem localmente no seu browser — nenhum dado é enviado para servidores externos.
-      </div>
-    </div>
-  </div>
-</div>
 
 <button id="theme-btn" onclick="toggleTheme()" title="Alternar tema">🌙 Dark</button>
 <script>
