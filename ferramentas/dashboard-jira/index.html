@@ -343,6 +343,14 @@ tr:hover td{background:#191d2e;}
 .filters select,.cfg-overlay select{color-scheme:dark;}
 .faq-q-tag{filter:brightness(1.9) saturate(.85);}
 .btn-cfg-open{background:var(--surf2);border-color:var(--brd);color:var(--txt2);}
+.busca-linha{margin-top:8px;}
+.busca-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
+.busca-inc{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:var(--txt2);}
+.busca-inc input{accent-color:var(--org);width:14px;height:14px;}
+#filtBusca{display:block;width:100%;box-sizing:border-box;background:var(--surf2);border:1px solid var(--brd);border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;color:var(--txt);outline:none;}
+#filtBusca:focus{border-color:var(--acc);}
+#btnLimparAtivo{margin-top:0 !important;}
+.filter-group:has(#btnLimparAtivo:not([style*="none"])) .btn-limpar:not(#btnLimparAtivo){display:none;}
 </style>
 </head>
 <body>
@@ -444,16 +452,13 @@ tr:hover td{background:#191d2e;}
       <div class="filter-label">Status Jira</div>
       <select id="filtStatus" onchange="renderizar()"><option value="">Todos</option></select>
     </div>
-    <div class="filter-group" style="align-self:flex-end;">
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:var(--txt2);padding:6px 0;">
-        <input type="checkbox" id="filtIncompletos" onchange="renderizar()" style="accent-color:var(--org);width:14px;height:14px;">
-        Só incompletos
-      </label>
+  </div>
+  <div class="busca-linha">
+    <div class="busca-topo">
+      <label class="filter-label" for="filtBusca">🔍 Busca rápida</label>
+      <label class="busca-inc"><input type="checkbox" id="filtIncompletos" onchange="renderizar()"> Só incompletos</label>
     </div>
-    <div class="filter-group" style="min-width:160px;">
-      <div class="filter-label">🔍 Busca rápida</div>
-      <input type="text" id="filtBusca" placeholder="campanha, veículo…" oninput="renderizar()" autocomplete="off" style="width:100%;background:var(--surf2);border:1px solid var(--brd);border-radius:5px;padding:5px 8px;font-size:12px;color:var(--txt);outline:none;">
-    </div>
+    <input type="text" id="filtBusca" placeholder="Campanha, ticket, marca, veículo, responsável, status…  (atalho: /)" oninput="renderizar()" autocomplete="off">
   </div>
   <div class="date-sep">
     <div class="date-row">
@@ -979,6 +984,8 @@ function atualizarBtnLimpar() {
   }
 }
 
+function semAcento(t){ return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+
 function filtrado() {
   if (!dados.rows) return [];
   var bu  = document.getElementById('filtBU').value;
@@ -1028,9 +1035,8 @@ function filtrado() {
     if (soIncompletos && !_ehIncompleto(r)) return false;
     var busca = (document.getElementById('filtBusca')||{}).value;
     if (busca) {
-      var q = busca.toLowerCase();
-      var haystack = [gS(r,'SUMMARY (FILHO)'),gS(r,'PAI_SUMMARY'),gS(r,'CAMP. MÍDIA'),gS(r,'VEÍCULO'),gS(r,'PLATAFORMA'),gS(r,'RESPONSÁVEL'),gS(r,'PAI_KEY'),gS(r,'FILHO_KEY')].join(' ').toLowerCase();
-      if (haystack.indexOf(q) === -1) return false;
+      var haystack = semAcento(['SUMMARY (FILHO)','PAI_SUMMARY','CAMP. MÍDIA','VEÍCULO','PLATAFORMA','RESPONSÁVEL','PAI_KEY','FILHO_KEY','BU','AGÊNCIA','MARCA (JIRA)','STATUS','STATUS ADP (PAI)'].map(function(c){ return gS(r,c); }).join(' '));
+      if (!semAcento(busca).split(/\s+/).every(function(t){ return haystack.indexOf(t) !== -1; })) return false;
     }
     return true;
   });
@@ -1618,6 +1624,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   // Atalhos de teclado: G = Guia, C = Compacto, Esc = fechar modais
   document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
     if (e.key === 'g' || e.key === 'G') { abrirFAQ(); }
     if (e.key === 'c' || e.key === 'C') { toggleCompacto(); }
