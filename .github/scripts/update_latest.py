@@ -9,10 +9,12 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote
 
 REPO = os.environ["GITHUB_REPOSITORY"]
+# Ano corrente no horário de Brasília: pastas de anos futuros só entram na virada.
+ANO_ATUAL = datetime.now(timezone(timedelta(hours=-3))).year
 
 
 def parse_adp(name):
@@ -88,7 +90,7 @@ for tipo in ["ADP", "RM"]:
         key=lambda d: int(d.name),
         reverse=True,
     )
-    years = [d.name for d in year_dirs]
+    years = [d.name for d in year_dirs if int(d.name) <= ANO_ATUAL]
 
     # Atualiza years.json
     (base / "years.json").write_text(json.dumps(years) + "\n", encoding="utf-8")
@@ -99,6 +101,8 @@ for tipo in ["ADP", "RM"]:
     best_year = -1
 
     for year_dir in year_dirs:
+        if int(year_dir.name) > ANO_ATUAL:
+            continue
         for f in sorted(year_dir.glob("*.xlsx")):
             ver = parse_ver(f.name)
             if ver is None:
