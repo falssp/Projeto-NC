@@ -1,14 +1,14 @@
 <!-- nav:start -->
-[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **specs-publishers** · [⬆ Voltar](../README.md)
+[Projeto-NC](../../README.md) / [ferramentas](../README.md) / **specs-innovid** · [⬆ Voltar](../README.md)
 <!-- nav:end -->
 
-# Specs Publishers
+# Specs Innovid
 
 Base de formatos e tags por veículo, alimentada por planilhas cadastradas por link. As planilhas são **somente lidas**.
 
 ## Acesso
 
-🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/specs-publishers/)**
+🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/specs-innovid/)**
 
 ## O que faz
 
@@ -47,6 +47,6 @@ Ferramenta · GAS · AdOps
 
 ### Arquivos
 
-- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/specs-publishers/)
+- [index.html](https://falssp.github.io/Projeto-NC/ferramentas/specs-innovid/)
 - [gas/Codigo.gs](gas/Codigo.gs)
 <!-- links:end -->

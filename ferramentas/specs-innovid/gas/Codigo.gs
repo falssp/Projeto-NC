@@ -1,10 +1,10 @@
 /**
- * Specs Publishers - serviço do app (Google Apps Script, App da Web).
+ * Specs Innovid - serviço do app (Google Apps Script, App da Web).
  * As planilhas cadastradas são SOMENTE LIDAS. A base, as fontes e o histórico
  * ficam num arquivo JSON próprio do app no Drive de quem publica.
  * Nenhum link ou dado fica no código.
  */
-const ARQUIVO = 'specs-publishers-app.json';
+const ARQUIVO = 'specs-innovid-app.json';
 const CAMPOS = ['Veículo', 'Formato', 'Dimensão', 'TAGs/Tracking', 'Quartis', 'VAST/VPAID'];
 
 /** Rode uma vez no editor: cria a chave de acesso e mostra no registro. */
@@ -238,7 +238,7 @@ function montar_(chaves) {
   let linhas = abrir_().base;
   if (chaves) { const quer = new Set(chaves); linhas = linhas.filter(function (l) { return quer.has(chave_(l)); }); }
   if (!linhas.length) throw new Error('Nada para exportar.');
-  const ss = SpreadsheetApp.create('Specs Publishers ' + hora_());
+  const ss = SpreadsheetApp.create('Specs Innovid ' + hora_());
   const aba = ss.getSheets()[0].setName('Specs');
   const tudo = [CAMPOS].concat(linhas);
   const faixa = aba.getRange(1, 1, tudo.length, CAMPOS.length);
@@ -263,7 +263,7 @@ function arquivo_(ss, tipo) {
   let url = 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?format=' + tipo;
   if (tipo === 'pdf') url += '&size=A4&portrait=false&fitw=true&gridlines=false&sheetnames=false&printtitle=false';
   return UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } })
-    .getBlob().setName('Specs Publishers.' + tipo);
+    .getBlob().setName('Specs Innovid.' + tipo);
 }
 function descartar_(ss) { DriveApp.getFileById(ss.getId()).setTrashed(true); }
 function exportar_(q) {
@@ -280,7 +280,7 @@ function enviar_(q) {
   if (!q.tipos || !q.tipos.length) throw new Error('Escolha XLSX, PDF ou os dois.');
   const ss = montar_(q.chaves);
   try {
-    MailApp.sendEmail({ to: para, subject: q.assunto || 'Specs Publishers', body: q.mensagem || 'Segue em anexo.',
+    MailApp.sendEmail({ to: para, subject: q.assunto || 'Specs Innovid', body: q.mensagem || 'Segue em anexo.',
                         attachments: q.tipos.map(function (t) { return arquivo_(ss, t); }) });
   } finally { descartar_(ss); }
   return 'E-mail enviado para ' + para;
@@ -299,7 +299,7 @@ function avisoDiario() {
   salvar_(d);
   const erros = d.fontes.filter(function (f) { return f.ativa && f.situacao.indexOf('ERRO') === 0; });
   if (!r.novos.length && !r.alterados.length && !erros.length) return;
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Specs Publishers: há mudanças nas fontes',
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Specs Innovid: há mudanças nas fontes',
     r.novos.length + ' novos, ' + r.alterados.length + ' alterados.\n' +
     d.fontes.map(function (f) { return f.nome + ': ' + f.situacao; }).join('\n') +
     '\n\nAbra o app para revisar e aplicar.');
