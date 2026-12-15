@@ -5,6 +5,7 @@
  * Nenhum link ou dado fica no código.
  */
 const ARQUIVO = 'specs-innovid-app.json';
+const VERSAO = 2;   // a tela avisa quando o serviço publicado é mais antigo
 const CAMPOS = ['Veículo', 'Formato', 'Dimensão', 'TAGs/Tracking', 'Quartis', 'VAST/VPAID'];
 
 /** Rode uma vez no editor: cria a chave de acesso e mostra no registro. */
@@ -23,7 +24,7 @@ function doPost(e) {
     const chave = PropertiesService.getScriptProperties().getProperty('CHAVE');
     if (!chave || q.chave !== chave) throw new Error('Chave de acesso inválida.');
     const acoes = { estado: estado_, verificar: verificar_, aplicar: aplicar_, desfazer: desfazer_,
-      fonte: salvarFonte_, ativar: ativarFonte_, remover: removerFonte_, exportar: exportar_, enviar: enviar_, aviso: ligarAviso_ };
+      fonte: salvarFonte_, ativar: ativarFonte_, remover: removerFonte_, visoes: salvarVisoes_, backup: backup_, restaurar: restaurar_, exportar: exportar_, enviar: enviar_, aviso: ligarAviso_ };
     if (!Object.prototype.hasOwnProperty.call(acoes, q.acao)) throw new Error('Ação desconhecida.');
     const trava = LockService.getScriptLock();
     trava.waitLock(30000);
@@ -45,11 +46,12 @@ function extrair_(valores) {
     const h = valores[i].map(norm_);
     const acha = function (f) { return h.findIndex(f); };
     const idx = [
-      acha(function (x) { return x === 'veiculo'; }),
-      acha(function (x) { return x === 'formato'; }),
-      acha(function (x) { return x.indexOf('dimens') === 0; }),
-      acha(function (x) { return x.indexOf('tag') >= 0 && x.indexOf('vast') < 0; }),
-      acha(function (x) { return x.indexOf('quartis') >= 0; }),
+      // nomes alternativos, para o parceiro poder renomear a coluna sem quebrar a leitura
+      acha(function (x) { return /^(veiculos?|publishers?|vehicle)$/.test(x); }),
+      acha(function (x) { return /^(formatos?|formats?)$/.test(x); }),
+      acha(function (x) { return /^(dimens|tamanho|size)/.test(x); }),
+      acha(function (x) { return /tag|tracking/.test(x) && !/vast|quarti/.test(x); }),
+      acha(function (x) { return /quarti/.test(x); }),
       acha(function (x) { return x.indexOf('vast') >= 0; })
     ];
     if (idx[0] < 0 || idx[1] < 0) continue;
@@ -118,7 +120,7 @@ function ordenar_(base) {
   return base.sort(function (a, b) { return a[0].localeCompare(b[0], 'pt-BR') || a[1].localeCompare(b[1], 'pt-BR'); });
 }
 function visao_(d) {
-  return { campos: CAMPOS, linhas: d.base, fontes: d.fontes, historico: d.historico.slice(-100).reverse(),
+  return { versao: VERSAO, visoes: d.visoes || [], atualizado: d.atualizado || '', campos: CAMPOS, linhas: d.base, fontes: d.fontes, historico: d.historico.slice(-100).reverse(),
            podeDesfazer: !!d.anterior, email: Session.getEffectiveUser().getEmail() };
 }
 function estado_() { return visao_(abrir_()); }
@@ -167,6 +169,7 @@ function varrer_(d) {
     } catch (e) { f.situacao = 'ERRO: ' + e.message; falhou = true; }
     f.quando = hora_();
   });
+  if (listas.length) d.atualizado = hora_();
   const r = listas.length ? comparar_(d.base, juntar_(listas)) : { novos: [], alterados: [], ausentes: [] };
   if (falhou) r.ausentes = [];   // com fonte fora do ar não dá para afirmar que sumiu
   return r;
@@ -181,7 +184,10 @@ function verificar_() {
 function aplicar_(q) {
   const d = abrir_(), r = varrer_(d), quer = new Set(q.ids);
   const escolha = r.alterados.concat(r.novos).filter(function (x) { return quer.has(x.k); });
-  if (escolha.length) {
+  // linha que sumiu da fonte só sai da base se for marcada
+  const pedidas = new Set(q.remover || []);
+  const saem = r.ausentes.filter(function (x) { return pedidas.has(x.k); });
+  if (escolha.length || saem.length) {
     d.anterior = d.base.map(function (l) { return l.slice(); });
     const onde = new Map();
     d.base.forEach(function (l, i) { if (!onde.has(chave_(l))) onde.set(chave_(l), i); });
@@ -189,10 +195,15 @@ function aplicar_(q) {
       if (x.tipo === 'novo') d.base.push(x.depois); else d.base[onde.get(x.k)] = x.depois;
       d.historico.push({ quando: hora_(), tipo: x.tipo, antes: (x.antes || []).join(' | '), depois: x.depois.join(' | '), fonte: x.fonte });
     });
+    if (saem.length) {
+      const fora = new Set(saem.map(function (x) { return x.k; }));
+      d.base = d.base.filter(function (l) { return !fora.has(chave_(l)); });
+      saem.forEach(function (x) { d.historico.push({ quando: hora_(), tipo: 'removido', antes: x.antes.join(' | '), depois: '', fonte: '' }); });
+    }
     ordenar_(d.base);
   }
   salvar_(d);
-  return { aplicados: escolha.length, estado: visao_(d) };
+  return { aplicados: escolha.length, removidos: saem.length, estado: visao_(d) };
 }
 function desfazer_() {
   const d = abrir_();
@@ -226,6 +237,40 @@ function ativarFonte_(q) {
 function removerFonte_(q) {
   const d = abrir_();
   d.fontes = d.fontes.filter(function (f) { return f.id !== q.id; });   // a base não muda
+  salvar_(d);
+  return visao_(d);
+}
+
+/* ---------- visões salvas e backup ---------- */
+function limparVisoes_(lista) {
+  return (Array.isArray(lista) ? lista : []).filter(function (x) { return x && limpar_(x.nome) && x.visao; })
+    .slice(-30).map(function (x) { return { nome: limpar_(x.nome), busca: String(x.busca || ''), visao: x.visao }; });
+}
+function salvarVisoes_(q) {
+  const d = abrir_();
+  d.visoes = limparVisoes_(q.visoes);
+  salvar_(d);
+  return visao_(d);
+}
+function backup_() {
+  const d = abrir_();
+  return { app: 'specs-innovid', quando: hora_(), base: d.base, fontes: d.fontes, visoes: d.visoes || [], historico: d.historico };
+}
+/** Troca base, fontes e visões pelas do arquivo. A base atual fica no "desfazer". */
+function restaurar_(q) {
+  const b = q.dados || {};
+  const linhaOk = function (l) { return Array.isArray(l) && l.length === CAMPOS.length; };
+  if (b.app !== 'specs-innovid' || !Array.isArray(b.base) || !b.base.every(linhaOk) || !Array.isArray(b.fontes))
+    throw new Error('Este arquivo não é um backup do Specs Innovid.');
+  const d = abrir_();
+  d.anterior = d.base;
+  d.base = b.base.map(function (l) { return l.map(limpar_); });
+  d.fontes = b.fontes.filter(function (f) { return f && f.nome && f.link; }).map(function (f) {
+    return { id: f.id || Utilities.getUuid(), nome: limpar_(f.nome), link: limpar_(f.link), ativa: !!f.ativa, quando: '', situacao: '', assinatura: '' };
+  });
+  d.visoes = limparVisoes_(b.visoes);
+  if (Array.isArray(b.historico)) d.historico = b.historico;
+  d.historico.push({ quando: hora_(), tipo: 'restaurado', antes: '', depois: 'backup de ' + limpar_(b.quando), fonte: '' });
   salvar_(d);
   return visao_(d);
 }
