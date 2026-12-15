@@ -21,6 +21,7 @@ main{padding:12px 16px}section{display:none}section.on{display:block}
 .painel label{display:flex;gap:8px;align-items:center;padding:4px 2px;cursor:pointer}.painel input[type=text]{width:100%;margin-bottom:6px}.painel .barra{margin-bottom:4px}
 .ficha{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #c5cbd6;border-radius:16px;padding:3px 8px;cursor:grab}
 .ficha button{border:0;padding:0 3px;background:none}
+#exportar .painel{left:auto;right:0;min-width:210px}#exportar>summary{background:#0040CE;border-color:#0040CE;color:#fff}
 #soNovas.on{background:#0040CE;border-color:#0040CE;color:#fff}
 .painel .linha{display:flex;gap:6px;margin-bottom:4px}.painel .linha button:first-child{flex:1;text-align:left}
 .tag.mudou{background:#fff1b8}
@@ -57,7 +58,7 @@ dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog inp
     <button id="soNovas" hidden>Só novidades</button>
     <button id="limpar" hidden>Limpar filtros</button>
     <span id="conta" style="margin-right:auto"></span>
-    <button id="copiar">Copiar</button><button data-exp="copia">Criar cópia</button><button data-exp="xlsx">Baixar XLSX</button><button data-exp="pdf">Baixar PDF</button><button id="abrirEmail">Enviar por e-mail</button>
+    <details class="multi" id="exportar"><summary>Exportar</summary><div class="painel"><div class="linha"><button id="copiar">Copiar tabela</button></div><div class="linha"><button data-exp="copia">Criar cópia no Sheets</button></div><div class="linha"><button data-exp="xlsx">Baixar XLSX</button></div><div class="linha"><button data-exp="pdf">Baixar PDF</button></div><div class="linha"><button id="abrirEmail">Enviar por e-mail</button></div></div></details>
   </div>
   <div id="ordem" class="barra" hidden></div>
   <div id="novidades" hidden>
@@ -174,8 +175,8 @@ async function copiar(){
   const porChave = new Map(D.linhas.map(l => [chave(l), l])), cols = colunas();
   const tabela = [cols.map(i => D.campos[i]), ...paraExportar().map(k => porChave.get(k)).filter(Boolean).map(l => cols.map(i => l[i]))];
   if (tabela.length < 2) return msg('Nada para copiar.');
-  const texto = tabela.map(l => l.join('\t')).join('\n');
-  const html = '<table border="1" style="border-collapse:collapse;text-align:center">' + tabela.map(l => '<tr>' + l.map(x => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</table>';
+  const texto = tabela.map(l => l.map(x => String(x).replace(/\s*[\r\n\t]+\s*/g, ' ')).join('\t')).join('\n');
+  const html = '<table border="1" style="border-collapse:collapse;text-align:center">' + tabela.map(l => '<tr>' + l.map(x => '<td>' + esc(x).replace(/\r?\n/g, '<br>') + '</td>').join('') + '</tr>').join('') + '</table>';
   try {
     await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([texto], {type:'text/plain'}), 'text/html': new Blob([html], {type:'text/html'}) })]);
     msg((tabela.length - 1) + ' formatos copiados.');
@@ -329,6 +330,7 @@ $('#desfazer').onclick = () => { if (confirm('Voltar a base para antes da últim
 $('#aviso').onclick = () => chamar('aviso').then(t => msg(esc(t)));
 $('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); irPara('formatos'); return atualizar(); }).catch(()=>{});
 const escolhidos = () => D.linhas.length ? paraExportar() : null;
+$$('#exportar button').forEach(b => b.addEventListener('click', () => $('#exportar').open = false));
 $$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), colunas: colunas(), tipo: b.dataset.exp}).then(r => {
   if (r.url) return msg('Cópia criada: <a target="_blank" rel="noopener" href="'+esc(r.url)+'">abrir</a>', true);
   const bytes = Uint8Array.from(atob(r.base64), c => c.charCodeAt(0));
