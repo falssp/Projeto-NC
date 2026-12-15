@@ -18,6 +18,7 @@ Base de formatos e tags por veículo, alimentada por planilhas cadastradas por l
 - Linha sumida da fonte continua na base; campo vazio não apaga dado; dá para desfazer a última aplicação
 - Filtro por vários veículos, TAG e VAST; ordem dos veículos arrastando e ordenação por coluna
 - Cópia, XLSX, PDF e e-mail do que está marcado, filtrado ou de tudo, na ordem da tela
+- Visões salvas, escolha de colunas, destaque das novidades e botão para copiar a tabela
 - Aviso diário por e-mail quando algo mudar
 
 ## Publicar o serviço (uma vez)

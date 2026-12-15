@@ -248,7 +248,10 @@ function cores_(coluna, valor) {
   return ['#ffffff', '#000000'];
 }
 /** Planilha nova e formatada com o selecionado (chaves) ou tudo (null). */
-function montar_(chaves) {
+function montar_(chaves, colunas) {
+  let cols = CAMPOS.map(function (c, i) { return i; });
+  if (colunas && colunas.length) cols = cols.filter(function (i) { return colunas.indexOf(i) >= 0; });
+  const so = function (l) { return cols.map(function (i) { return l[i]; }); };
   let linhas = abrir_().base;
   if (chaves) {   // respeita a ordem escolhida na tela
     const porChave = new Map();
@@ -258,20 +261,21 @@ function montar_(chaves) {
   if (!linhas.length) throw new Error('Nada para exportar.');
   const ss = SpreadsheetApp.create('Specs Innovid ' + hora_());
   const aba = ss.getSheets()[0].setName('Specs');
-  const tudo = [CAMPOS].concat(linhas);
-  const faixa = aba.getRange(1, 1, tudo.length, CAMPOS.length);
+  const tudo = [so(CAMPOS)].concat(linhas.map(so));
+  const faixa = aba.getRange(1, 1, tudo.length, cols.length);
   faixa.setNumberFormat('@').setValues(tudo)
     .setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true)
     .setBorder(true, true, true, true, true, true, '#d0d4dc', SpreadsheetApp.BorderStyle.SOLID);
   const fundo = [], letra = [];
   linhas.forEach(function (l) {
-    const par = l.map(function (v, i) { return cores_(i, v); });
+    const par = cols.map(function (i) { return cores_(i, l[i]); });
     fundo.push(par.map(function (c) { return c[0]; }));
     letra.push(par.map(function (c) { return c[1]; }));
   });
-  aba.getRange(2, 1, linhas.length, CAMPOS.length).setBackgrounds(fundo).setFontColors(letra);
-  aba.getRange(1, 1, 1, CAMPOS.length).setBackground('#0D2137').setFontColor('#ffffff').setFontWeight('bold');
-  [160, 260, 220, 210, 100, 130].forEach(function (w, i) { aba.setColumnWidth(i + 1, w); });
+  aba.getRange(2, 1, linhas.length, cols.length).setBackgrounds(fundo).setFontColors(letra);
+  aba.getRange(1, 1, 1, cols.length).setBackground('#0D2137').setFontColor('#ffffff').setFontWeight('bold');
+  const larguras = [160, 260, 220, 210, 100, 130];
+  cols.forEach(function (i, n) { aba.setColumnWidth(n + 1, larguras[i]); });
   aba.setFrozenRows(1);
   SpreadsheetApp.flush();
   return ss;
@@ -285,7 +289,7 @@ function arquivo_(ss, tipo) {
 }
 function descartar_(ss) { DriveApp.getFileById(ss.getId()).setTrashed(true); }
 function exportar_(q) {
-  const ss = montar_(q.chaves);
+  const ss = montar_(q.chaves, q.colunas);
   if (q.tipo === 'copia') return { url: ss.getUrl() };
   try {
     const blob = arquivo_(ss, q.tipo);
@@ -296,7 +300,7 @@ function enviar_(q) {
   const para = limpar_(q.para).replace(/;/g, ',');
   if (!/^[^@\s,]+@[^@\s,]+\.[^@\s,]+(\s*,\s*[^@\s,]+@[^@\s,]+\.[^@\s,]+)*$/.test(para)) throw new Error('E-mail inválido.');
   if (!q.tipos || !q.tipos.length) throw new Error('Escolha XLSX, PDF ou os dois.');
-  const ss = montar_(q.chaves);
+  const ss = montar_(q.chaves, q.colunas);
   try {
     MailApp.sendEmail({ to: para, subject: q.assunto || 'Specs Innovid', body: q.mensagem || 'Segue em anexo.',
                         attachments: q.tipos.map(function (t) { return arquivo_(ss, t); }) });
