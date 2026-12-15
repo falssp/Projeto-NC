@@ -38,6 +38,7 @@ del{color:#9aa1ad}ins{text-decoration:none;background:#fff1b8;padding:0 3px}
 #msg{position:fixed;right:16px;bottom:16px;max-width:460px;background:#1c2330;color:#fff;padding:12px 16px;border-radius:8px;display:none}
 #msg a{color:#9dc1ff}
 #lista a{display:inline-block;max-width:640px;overflow-wrap:anywhere;text-align:left}
+#antigo{background:#fff1b8;border-radius:6px;padding:8px 12px;margin-bottom:10px}
 td.alerta{background:#fff1b8;font-weight:700}
 dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog input,dialog textarea{width:100%;margin:4px 0 10px}
 </style>
@@ -60,6 +61,7 @@ dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog inp
     <span id="conta" style="margin-right:auto"></span>
     <details class="multi" id="exportar"><summary>Exportar</summary><div class="painel"><div class="linha"><button id="copiar">Copiar tabela</button></div><div class="linha"><button data-exp="copia">Criar cópia no Sheets</button></div><div class="linha"><button data-exp="xlsx">Baixar XLSX</button></div><div class="linha"><button data-exp="pdf">Baixar PDF</button></div><div class="linha"><button id="abrirEmail">Enviar por e-mail</button></div></div></details>
   </div>
+  <div id="antigo" hidden>⚠ O serviço publicado é antigo: atualize o Apps Script (<a target="_blank" rel="noopener" href="https://github.com/falssp/Projeto-NC/tree/main/ferramentas/specs-innovid">como fazer</a>).</div>
   <div id="ordem" class="barra" hidden></div>
   <div id="novidades" hidden>
     <div class="barra"><span id="resumo" style="margin-right:auto"></span><button id="fechar">Agora não</button><button class="p" id="aplicar">Aplicar selecionados</button></div>
@@ -73,6 +75,7 @@ dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog inp
   <div class="tab"><table id="lista"></table></div>
   <p>As planilhas são somente lidas. A ordem da lista é a prioridade quando duas têm o mesmo formato.</p>
   <div class="barra"><button id="aviso">Ligar aviso diário por e-mail</button><button id="desfazer" disabled>Desfazer última atualização</button></div>
+  <div class="barra"><button id="baixarBackup">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="arquivo" accept=".json" hidden></div>
   <details><summary>Histórico</summary><div class="tab" style="max-height:50vh"><table id="log"></table></div></details>
   <details id="dConexao"><summary>Conexão</summary>
     <p>Endereço do App da Web e chave de acesso. Ficam salvos só neste navegador. <a target="_blank" rel="noopener" href="https://github.com/falssp/Projeto-NC/tree/main/ferramentas/specs-innovid">Como publicar</a></p>
@@ -152,7 +155,14 @@ function montarColunas(){
     if (!colunas().length) visao.ocultas = visao.ocultas.filter(x => x !== i);   // sobra sempre uma
     salvarVisao(); montarColunas(); desenhar(); });
 }
-const lerVisoes = () => { try { return JSON.parse(guarda.ler('specs_visoes') || '[]'); } catch { return []; } };
+const atual = () => D.versao >= 2;
+const lerLocal = () => { try { return JSON.parse(guarda.ler('specs_visoes') || '[]'); } catch { return []; } };
+const lerVisoes = () => atual() ? D.visoes : lerLocal();
+function gravarVisoes(lista){
+  guarda.gravar('specs_visoes', JSON.stringify(lista));
+  if (!atual()) { montarVisoes(); return Promise.resolve(); }
+  return chamar('visoes', {visoes: lista}).then(r => { D.visoes = r.visoes; montarVisoes(); });
+}
 function montarVisoes(){
   const lista = lerVisoes(), painel = $('#visoes .painel');
   painel.innerHTML = lista.map((x, i) => '<div class="linha"><button data-usar="' + i + '">' + esc(x.nome) + '</button><button data-apagar="' + i + '" title="Apagar">✕</button></div>').join('') +
@@ -162,13 +172,12 @@ function montarVisoes(){
     visao = JSON.parse(JSON.stringify(x.visao)); $('#busca').value = x.busca; sel.clear(); soNovas = false;
     $('#visoes').open = false; mudou(); montarColunas(); });
   painel.querySelectorAll('[data-apagar]').forEach(b => b.onclick = e => { e.stopPropagation();
-    lista.splice(b.dataset.apagar, 1); guarda.gravar('specs_visoes', JSON.stringify(lista)); montarVisoes(); });
+    if (confirm('Apagar a visão ' + lista[b.dataset.apagar].nome + '?')) gravarVisoes(lista.filter((_, i) => i !== +b.dataset.apagar)); });
   painel.querySelector('[data-salvar]').onclick = () => {
     const nome = (prompt('Nome da visão (filtros, ordem e colunas)') || '').trim();
     if (!nome) return;
     const nova = { nome, busca: $('#busca').value, visao };
-    guarda.gravar('specs_visoes', JSON.stringify([...lista.filter(x => x.nome !== nome), nova]));
-    montarVisoes(); msg('Visão "' + esc(nome) + '" salva.'); };
+    gravarVisoes([...lista.filter(x => x.nome !== nome), JSON.parse(JSON.stringify(nova))]).then(() => msg('Visão "' + esc(nome) + '" salva.')); };
 }
 /** Copia o que seria exportado, pronto para colar no Sheets ou no corpo de um e-mail. */
 async function copiar(){
@@ -260,7 +269,7 @@ function desenhar(){
     (vis.length ? vis.map(l => '<tr><td><input type="checkbox" data-k="'+esc(chave(l))+'"'+(sel.has(chave(l))?' checked':'')+'></td>' + cols.map((i,n)=>'<td>'+chip(i,l[i])+(n===Math.min(1,cols.length-1)?selo(l):'')+'</td>').join('') + '</tr>').join('')
       : '<tr><td colspan="'+(cols.length+1)+'">' + (D.linhas.length ? 'Nada com esses filtros.' : 'Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.') + '</td></tr>');
   $('#limpar').hidden = !filtrando();
-  $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' marcados' : filtrando() ? vis.length + ' filtrados' : 'tudo');
+  $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' marcados' : filtrando() ? vis.length + ' filtrados' : 'tudo') + (D.atualizado ? ' | atualizado em ' + D.atualizado : '');
   $('#todos').checked = vis.length > 0 && vis.every(l => sel.has(chave(l)));
   $('#todos').onchange = e => { vis.forEach(l => e.target.checked ? sel.add(chave(l)) : sel.delete(chave(l))); desenhar(); };
   $$('#tabela [data-k]').forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); desenhar(); });
@@ -270,6 +279,11 @@ function desenhar(){
 }
 function receber(r){
   D = r;
+  $('#antigo').hidden = atual();
+  // visões que estavam só neste navegador sobem uma vez para o serviço
+  if (atual() && !D.visoes.length && lerLocal().length && !guarda.ler('specs_migrado')) {
+    guarda.gravar('specs_migrado', '1'); const locais = lerLocal(); setTimeout(() => gravarVisoes(locais).catch(()=>{}));
+  }
   const existentes = new Set(r.linhas.map(chave)); sel = new Set([...sel].filter(k => existentes.has(k)));
   $('#para').value = $('#para').value || r.email;
   $('#desfazer').disabled = !r.podeDesfazer;
@@ -289,18 +303,19 @@ function fontes(){
     if (confirm('Remover a fonte ' + x.nome + '? A base não muda.')) chamar('remover', {id: x.id}).then(receber); });
 }
 function mostrarDiff(d){
-  $('#resumo').innerHTML = '<b>' + d.novos.length + ' novos, ' + d.alterados.length + ' alterados, ' + d.ausentes.length + ' sumiram das planilhas (mantidos)</b>';
+  $('#resumo').innerHTML = '<b>' + d.novos.length + ' novos, ' + d.alterados.length + ' alterados, ' + d.ausentes.length + ' sumiram das planilhas</b>' + (d.ausentes.length ? (atual() ? ' · os sumidos só saem se você marcar' : ' (mantidos)') : '');
   $('#novidades').hidden = false;
-  const linha = x => '<tr><td>' + (x.tipo==='ausente' ? '' : '<input type="checkbox" checked data-id="'+esc(x.k)+'">') + '</td><td><span class="tag '+x.tipo+'">'+x.tipo+'</span></td>' +
+  const linha = x => '<tr><td>' + (x.tipo!=='ausente' ? '<input type="checkbox" checked data-id="'+esc(x.k)+'">' : atual() ? '<input type="checkbox" title="Remover da base" data-sai="'+esc(x.k)+'">' : '') + '</td><td><span class="tag '+x.tipo+'">'+x.tipo+'</span></td>' +
     D.campos.map((c,i) => { const a = x.antes ? x.antes[i] : '', n = x.depois ? x.depois[i] : a;
       return '<td>' + (x.tipo==='alterado' && a!==n ? '<del>'+esc(a)+'</del> <ins>'+esc(n)+'</ins>' : esc(n)) + '</td>'; }).join('') + '<td>'+esc(x.fonte||'')+'</td></tr>';
   const todos = d.alterados.concat(d.novos, d.ausentes);
   $('#diff').innerHTML = todos.length ? '<tr><th></th><th>Tipo</th>' + D.campos.map(c=>'<th>'+esc(c)+'</th>').join('') + '<th>Fonte</th></tr>' + todos.map(linha).join('') : '<tr><td>Base em dia.</td></tr>';
-  $('#aplicar').disabled = !(d.novos.length + d.alterados.length);
+  $('#aplicar').disabled = !(d.novos.length + d.alterados.length + (atual() ? d.ausentes.length : 0));
 }
 const fecharNovidades = () => { $('#novidades').hidden = true; $('#diff').innerHTML = ''; };
-function aplicar(ids){
-  return chamar('aplicar', {ids}).then(r => { fecharNovidades(); receber(r.estado); msg(r.aplicados + ' formatos atualizados.'); });
+function aplicar(ids, remover = []){
+  return chamar('aplicar', {ids, remover}).then(r => { fecharNovidades(); receber(r.estado);
+    msg(r.aplicados + ' formatos atualizados' + (r.removidos ? ', ' + r.removidos + ' removidos' : '') + '.'); });
 }
 // Base vazia entra direto (não há o que perder); depois disso, mostra o que mudou para você confirmar.
 async function atualizar(){
@@ -308,7 +323,7 @@ async function atualizar(){
   const erros = d.estado.fontes.filter(f => f.ativa && /^ERRO/.test(f.situacao));
   const ids = d.novos.concat(d.alterados).map(x => x.k);
   if (!d.estado.linhas.length && ids.length) await aplicar(ids);
-  else if (ids.length) mostrarDiff(d);
+  else if (ids.length || (atual() && d.ausentes.length)) mostrarDiff(d);
   else { fecharNovidades(); msg('Nada novo nas planilhas.'); }
   const fora = d.estado.fontes.filter(f => f.ativa && f.situacao.includes('⚠'));
   const avisos = erros.map(f => 'Não abriu ' + f.nome + ': ' + f.situacao.replace('ERRO: ', ''))
@@ -325,7 +340,20 @@ $('#copiar').onclick = copiar;
 document.addEventListener('click', e => { if (e.target.isConnected) $$('.multi[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
 $('#verificar').onclick = () => atualizar().catch(()=>{});
 $('#fechar').onclick = fecharNovidades;
-$('#aplicar').onclick = () => { const ids = $$('[data-id]:checked').map(c => c.dataset.id); if (ids.length) aplicar(ids); };
+$('#aplicar').onclick = () => { const ids = $$('[data-id]:checked').map(c => c.dataset.id), sai = $$('[data-sai]:checked').map(c => c.dataset.sai);
+  if (!ids.length && !sai.length) return msg('Marque o que aplicar.');
+  if (!sai.length || confirm('Remover ' + sai.length + ' formatos da base? Dá para desfazer.')) aplicar(ids, sai); };
+function baixar(blob, nome){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove(); }
+$('#baixarBackup').onclick = () => atual() ? chamar('backup').then(b => baixar(new Blob([JSON.stringify(b)], {type:'application/json'}), 'specs-innovid-backup.json'))
+  : msg('Atualize o Apps Script para usar o backup.');
+$('#restaurar').onclick = () => atual() ? $('#arquivo').click() : msg('Atualize o Apps Script para usar o backup.');
+$('#arquivo').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let dados; try { dados = JSON.parse(await f.text()); } catch { return msg('Arquivo inválido.'); }
+  if (confirm('Trocar a base, as planilhas e as visões pelas do arquivo?')) chamar('restaurar', {dados}).then(r => { receber(r); msg('Backup restaurado.'); });
+};
 $('#desfazer').onclick = () => { if (confirm('Voltar a base para antes da última aplicação?')) chamar('desfazer').then(r => { receber(r); msg('Desfeito.'); }); };
 $('#aviso').onclick = () => chamar('aviso').then(t => msg(esc(t)));
 $('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); irPara('formatos'); return atualizar(); }).catch(()=>{});
@@ -334,8 +362,7 @@ $$('#exportar button').forEach(b => b.addEventListener('click', () => $('#export
 $$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), colunas: colunas(), tipo: b.dataset.exp}).then(r => {
   if (r.url) return msg('Cópia criada: <a target="_blank" rel="noopener" href="'+esc(r.url)+'">abrir</a>', true);
   const bytes = Uint8Array.from(atob(r.base64), c => c.charCodeAt(0));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], {type:r.mime})); a.download = r.nome;
-  document.body.appendChild(a); a.click(); a.remove(); }));
+  baixar(new Blob([bytes], {type:r.mime}), r.nome); }));
 $('#abrirEmail').onclick = () => { $('#dTit').textContent = 'Enviar ' + paraExportar().length + ' formatos'; $('#dlg').showModal(); };
 $('#cancelar').onclick = () => $('#dlg').close();
 $('#mandar').onclick = () => { const tipos = []; if ($('#aX').checked) tipos.push('xlsx'); if ($('#aP').checked) tipos.push('pdf');
