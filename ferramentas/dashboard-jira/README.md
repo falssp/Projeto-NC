@@ -18,7 +18,7 @@ Sincroniza tickets do Jira (projeto UL) automaticamente e os organiza em um pain
 Jira (projeto UL)
       ↓  busca paginada encadeada (sem timeout)
 Google Sheets (planilha pessoal)
-      ↓  sync completo na primeira vez, incremental a cada 1h
+      ↓  incremental a cada 4h, completo uma vez por dia
 Apps Script Web App (API de dados)
       ↓  responde requisições JSONP com os dados do PAINEL
 GitHub Pages — index.html
@@ -96,8 +96,8 @@ A diferença entre os dois números é sempre `Pais + Incorretos` — e muda con
 
 ## Sync
 
-- **Completo:** roda na primeira configuração ou quando forçado pelo menu (Menu → 3. Sincronizar). Busca todas as issues do projeto UL. Encadeado em 4 triggers independentes para evitar timeout.
-- **Incremental:** roda automaticamente a cada 1h. Busca só issues atualizadas na última hora e faz merge com os dados existentes.
+- **Completo:** roda na primeira configuração, uma vez por dia ou quando forçado pelo menu (Menu → 3. Sincronizar). Busca todas as issues do projeto UL. Encadeado em 4 triggers independentes para evitar timeout.
+- **Incremental:** roda automaticamente a cada 4h (intervalo definido no acionador `sincronizarJira` do Apps Script). Busca as issues atualizadas desde o último sync e faz merge com os dados existentes.
 
 ---
 
