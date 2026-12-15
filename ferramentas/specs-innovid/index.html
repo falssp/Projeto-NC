@@ -14,6 +14,14 @@ button{font:inherit;border:1px solid #c5cbd6;background:#fff;color:#1c2330;borde
 button.p{background:#0040CE;border-color:#0040CE;color:#fff}button:disabled{opacity:.5;cursor:default}
 nav button.on{background:#0040CE;border-color:#0040CE;color:#fff}
 main{padding:12px 16px}section{display:none}section.on{display:block}
+.multi{position:relative;margin:0}.multi summary{list-style:none;cursor:pointer;background:#fff;border:1px solid #c5cbd6;border-radius:6px;padding:7px 12px;margin:0;font-weight:400}
+.multi summary::after{content:' ▾'}.multi.ativo summary{border-color:#0040CE;color:#0040CE;font-weight:700}
+.painel{position:absolute;z-index:20;top:calc(100% + 4px);left:0;width:270px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #c5cbd6;border-radius:8px;box-shadow:0 8px 24px #0002;padding:8px}
+.painel label{display:flex;gap:8px;align-items:center;padding:4px 2px;cursor:pointer}.painel input[type=text]{width:100%;margin-bottom:6px}.painel .barra{margin-bottom:4px}
+.ficha{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #c5cbd6;border-radius:16px;padding:3px 8px;cursor:grab}
+.ficha button{border:0;padding:0 3px;background:none}
+#tabela th[data-col]{cursor:pointer;user-select:none;white-space:nowrap}
+#tabela td:nth-child(4){max-width:420px}
 details{margin-top:14px}summary{cursor:pointer;font-weight:700;margin-bottom:8px}h3{margin:4px 0 10px}
 .barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #c5cbd6;border-radius:6px}
@@ -35,10 +43,15 @@ dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog inp
 <section id="formatos" class="on">
   <div class="barra">
     <button class="p" id="verificar">Atualizar dados</button>
-    <input id="busca" placeholder="Buscar..."><select id="veic"></select>
+    <input id="busca" placeholder="Buscar...">
+    <details class="multi" data-f="v"><summary>Veículos</summary><div class="painel"></div></details>
+    <details class="multi" data-f="t"><summary>TAGs/Tracking</summary><div class="painel"></div></details>
+    <details class="multi" data-f="vast"><summary>VAST/VPAID</summary><div class="painel"></div></details>
+    <button id="limpar" hidden>Limpar filtros</button>
     <span id="conta" style="margin-right:auto"></span>
     <button data-exp="copia">Criar cópia</button><button data-exp="xlsx">Baixar XLSX</button><button data-exp="pdf">Baixar PDF</button><button id="abrirEmail">Enviar por e-mail</button>
   </div>
+  <div id="ordem" class="barra" hidden></div>
   <div id="novidades" hidden>
     <div class="barra"><span id="resumo" style="margin-right:auto"></span><button id="fechar">Agora não</button><button class="p" id="aplicar">Aplicar selecionados</button></div>
     <div class="tab" style="max-height:45vh;margin-bottom:14px"><table id="diff"></table></div>
@@ -100,26 +113,104 @@ function chip(i, v){
   if (i === 5) c = n.includes('vpaid') ? ['#bfe1f6','#0a53a8'] : n === 'vast2.0' ? c : ['#753800','#fff'];
   return '<span class="tag" style="background:'+c[0]+';color:'+c[1]+'">'+esc(v)+'</span>';
 }
-function visiveis(){ const q=norm($('#busca').value), v=$('#veic').value;
-  return D.linhas.filter(l => (!v || l[0]===v) && (!q || norm(l.join(' ')).includes(q))); }
-function desenhar(){
+const SEM = '(vazio)';
+let visao = { v: [], t: [], vast: [], ordem: [[0,1],[1,1]] };
+try { Object.assign(visao, JSON.parse(guarda.ler('specs_visao') || '{}')); } catch {}
+const salvarVisao = () => guarda.gravar('specs_visao', JSON.stringify(visao));
+let nomes = new Map();   // chave do veículo -> grafia mais usada (junta "365 Scores" e "365Scores")
+const valor = { v: l => norm(l[0]), t: l => l[3] || SEM, vast: l => l[5] || SEM };
+const rotulo = (f, x) => f === 'v' ? nomes.get(x) || x : x;
+const compara = (a, b) => a.localeCompare(b, 'pt-BR', { numeric: true, sensitivity: 'base' });
+const filtrando = () => !!($('#busca').value.trim() || visao.v.length || visao.t.length || visao.vast.length);
+
+function visiveis(){
+  const termos = $('#busca').value.split(' ').map(norm).filter(Boolean);
+  return D.linhas.filter(l => ['v','t','vast'].every(f => !visao[f].length || visao[f].includes(valor[f](l)))
+      && termos.every(t => norm(l.join(' ')).includes(t)))
+    .sort((a, b) => {
+      const g = visao.v.indexOf(valor.v(a)) - visao.v.indexOf(valor.v(b));   // ordem das fichas
+      if (g) return g;
+      for (const [c, dir] of visao.ordem) {
+        const r = c === 0 ? compara(rotulo('v', valor.v(a)), rotulo('v', valor.v(b))) : compara(a[c], b[c]);
+        if (r) return r * dir;
+      }
+      return 0;
+    });
+}
+/** O que sai na exportação: os marcados; sem marcação, o que está na tela. Sempre na ordem exibida. */
+function paraExportar(){
   const vis = visiveis();
-  $('#tabela').innerHTML = '<tr><th><input type="checkbox" id="todos"></th>' + D.campos.map(c=>'<th>'+esc(c)+'</th>').join('') + '</tr>' +
+  if (!sel.size) return vis.map(chave);
+  const marcados = vis.filter(l => sel.has(chave(l))).map(chave);
+  return marcados.concat([...sel].filter(k => !marcados.includes(k)));
+}
+function mudou(){ salvarVisao(); montarFiltros(); desenhar(); }
+function montarFiltros(){
+  const contagem = {};
+  D.linhas.forEach(l => { const n = norm(l[0]); (contagem[n] ||= {})[l[0]] = (contagem[n][l[0]] || 0) + 1; });
+  nomes = new Map(Object.entries(contagem).map(([k, g]) => [k, Object.entries(g).sort((a, b) => b[1] - a[1])[0][0]]));
+  $$('.multi').forEach(m => {
+    const f = m.dataset.f, painel = m.querySelector('.painel');
+    const opcoes = [...new Set(D.linhas.map(valor[f]))].sort((a, b) => compara(rotulo(f, a), rotulo(f, b)));
+    visao[f] = visao[f].filter(x => !D.linhas.length || opcoes.includes(x));
+    m.classList.toggle('ativo', visao[f].length > 0);
+    m.querySelector('summary').textContent = { v: 'Veículos', t: 'TAGs/Tracking', vast: 'VAST/VPAID' }[f] + (visao[f].length ? ' (' + visao[f].length + ')' : '');
+    const antes = painel.querySelector('input[type=text]')?.value || '', rolagem = painel.scrollTop;
+    painel.innerHTML = '<input type="text" placeholder="Procurar..." value="' + esc(antes) + '"><div class="barra"><button data-todos>Marcar todos</button><button data-nenhum>Limpar</button></div>' +
+      opcoes.map(o => '<label><input type="checkbox" value="' + esc(o) + '"' + (visao[f].includes(o) ? ' checked' : '') + '>' + esc(rotulo(f, o)) + '</label>').join('');
+    const procura = painel.querySelector('input[type=text]');
+    const filtra = () => painel.querySelectorAll('label').forEach(x => x.hidden = !norm(x.textContent).includes(norm(procura.value)));
+    procura.oninput = filtra; filtra(); painel.scrollTop = rolagem;
+    painel.querySelector('[data-todos]').onclick = () => { painel.querySelectorAll('label:not([hidden]) input').forEach(c => { if (!visao[f].includes(c.value)) visao[f].push(c.value); }); mudou(); };
+    painel.querySelector('[data-nenhum]').onclick = () => { visao[f] = []; mudou(); };
+    painel.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => {
+      c.checked ? visao[f].push(c.value) : visao[f] = visao[f].filter(x => x !== c.value); mudou(); });
+  });
+  montarFichas();
+}
+function mover(de, para){
+  if (para < 0 || para >= visao.v.length || de === para) return;
+  visao.v.splice(para, 0, visao.v.splice(de, 1)[0]); mudou();
+}
+function montarFichas(){
+  const caixa = $('#ordem');
+  caixa.hidden = visao.v.length < 2;
+  caixa.innerHTML = '<span>Ordem dos veículos (arraste):</span>' + visao.v.map((k, i) =>
+    '<span class="ficha" draggable="true" data-i="' + i + '"><button data-esq title="Mover para antes">‹</button>' + esc(rotulo('v', k)) +
+    '<button data-dir title="Mover para depois">›</button><button data-x title="Tirar do filtro">✕</button></span>').join('') +
+    '<button data-az>A→Z</button>';
+  caixa.querySelectorAll('.ficha').forEach(el => {
+    const i = +el.dataset.i;
+    el.ondragstart = e => e.dataTransfer.setData('text/plain', i);
+    el.ondragover = e => e.preventDefault();
+    el.ondrop = e => { e.preventDefault(); mover(+e.dataTransfer.getData('text/plain'), i); };
+    el.querySelector('[data-esq]').onclick = () => mover(i, i - 1);
+    el.querySelector('[data-dir]').onclick = () => mover(i, i + 1);
+    el.querySelector('[data-x]').onclick = () => { visao.v.splice(i, 1); mudou(); };
+  });
+  const az = caixa.querySelector('[data-az]');
+  az.onclick = () => { visao.v.sort((a, b) => compara(rotulo('v', a), rotulo('v', b))); mudou(); };
+}
+function desenhar(){
+  const vis = visiveis(), [col, dir] = visao.ordem[0];
+  $('#tabela').innerHTML = '<tr><th><input type="checkbox" id="todos"></th>' + D.campos.map((c,i)=>'<th data-col="'+i+'" title="Clique para ordenar">'+esc(c)+(i===col?(dir>0?' ▲':' ▼'):'')+'</th>').join('') + '</tr>' +
     (vis.length ? vis.map(l => '<tr><td><input type="checkbox" data-k="'+esc(chave(l))+'"'+(sel.has(chave(l))?' checked':'')+'></td>' + l.map((x,i)=>'<td>'+chip(i,x)+'</td>').join('') + '</tr>').join('')
-      : '<tr><td colspan="7">Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.</td></tr>');
-  $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' selecionados' : 'tudo');
+      : '<tr><td colspan="7">' + (D.linhas.length ? 'Nada com esses filtros.' : 'Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.') + '</td></tr>');
+  $('#limpar').hidden = !filtrando();
+  $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' marcados' : filtrando() ? vis.length + ' filtrados' : 'tudo');
   $('#todos').checked = vis.length > 0 && vis.every(l => sel.has(chave(l)));
   $('#todos').onchange = e => { vis.forEach(l => e.target.checked ? sel.add(chave(l)) : sel.delete(chave(l))); desenhar(); };
   $$('#tabela [data-k]').forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); desenhar(); });
+  // o último clique manda; as colunas clicadas antes viram desempate
+  $$('#tabela th[data-col]').forEach(th => th.onclick = () => { const c = +th.dataset.col;
+    visao.ordem = [[c, c === col ? -dir : 1], ...visao.ordem.filter(o => o[0] !== c)].slice(0, 3); salvarVisao(); desenhar(); });
 }
 function receber(r){
   D = r;
-  const atual = $('#veic').value, v = [...new Set(r.linhas.map(l=>l[0]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-  $('#veic').innerHTML = '<option value="">Todos os veículos</option>' + v.map(x=>'<option'+(x===atual?' selected':'')+'>'+esc(x)+'</option>').join('');
   const existentes = new Set(r.linhas.map(chave)); sel = new Set([...sel].filter(k => existentes.has(k)));
   $('#para').value = $('#para').value || r.email;
   $('#desfazer').disabled = !r.podeDesfazer;
-  desenhar(); fontes();
+  montarFiltros(); desenhar(); fontes();
   $('#log').innerHTML = '<tr><th>Quando</th><th>Ação</th><th>Antes</th><th>Depois</th><th>Fonte</th></tr>' +
     r.historico.map(h => '<tr>'+[h.quando,h.tipo,h.antes,h.depois,h.fonte].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
 }
@@ -161,20 +252,22 @@ async function atualizar(){
 function irPara(aba){ $$('nav button').forEach(x=>x.classList.toggle('on', x.dataset.aba===aba));
   $$('section').forEach(s => s.classList.toggle('on', s.id===aba)); }
 $$('nav button').forEach(b => b.onclick = () => irPara(b.dataset.aba));
-$('#busca').oninput = desenhar; $('#veic').onchange = desenhar;
+$('#busca').oninput = desenhar;
+$('#limpar').onclick = () => { $('#busca').value = ''; visao.v = []; visao.t = []; visao.vast = []; mudou(); };
+document.addEventListener('click', e => { if (e.target.isConnected) $$('.multi[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
 $('#verificar').onclick = () => atualizar().catch(()=>{});
 $('#fechar').onclick = fecharNovidades;
 $('#aplicar').onclick = () => { const ids = $$('[data-id]:checked').map(c => c.dataset.id); if (ids.length) aplicar(ids); };
 $('#desfazer').onclick = () => { if (confirm('Voltar a base para antes da última aplicação?')) chamar('desfazer').then(r => { receber(r); msg('Desfeito.'); }); };
 $('#aviso').onclick = () => chamar('aviso').then(t => msg(esc(t)));
 $('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); irPara('formatos'); return atualizar(); }).catch(()=>{});
-const escolhidos = () => sel.size ? [...sel] : null;
+const escolhidos = () => D.linhas.length ? paraExportar() : null;
 $$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), tipo: b.dataset.exp}).then(r => {
   if (r.url) return msg('Cópia criada: <a target="_blank" rel="noopener" href="'+esc(r.url)+'">abrir</a>', true);
   const bytes = Uint8Array.from(atob(r.base64), c => c.charCodeAt(0));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], {type:r.mime})); a.download = r.nome;
   document.body.appendChild(a); a.click(); a.remove(); }));
-$('#abrirEmail').onclick = () => { $('#dTit').textContent = 'Enviar ' + (sel.size ? sel.size + ' selecionados' : 'tudo'); $('#dlg').showModal(); };
+$('#abrirEmail').onclick = () => { $('#dTit').textContent = 'Enviar ' + paraExportar().length + ' formatos'; $('#dlg').showModal(); };
 $('#cancelar').onclick = () => $('#dlg').close();
 $('#mandar').onclick = () => { const tipos = []; if ($('#aX').checked) tipos.push('xlsx'); if ($('#aP').checked) tipos.push('pdf');
   const dados = {chaves: escolhidos(), tipos, para: $('#para').value, assunto: $('#assunto').value, mensagem: $('#texto').value};

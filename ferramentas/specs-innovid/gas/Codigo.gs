@@ -236,7 +236,11 @@ function cores_(coluna, valor) {
 /** Planilha nova e formatada com o selecionado (chaves) ou tudo (null). */
 function montar_(chaves) {
   let linhas = abrir_().base;
-  if (chaves) { const quer = new Set(chaves); linhas = linhas.filter(function (l) { return quer.has(chave_(l)); }); }
+  if (chaves) {   // respeita a ordem escolhida na tela
+    const porChave = new Map();
+    linhas.forEach(function (l) { porChave.set(chave_(l), l); });
+    linhas = chaves.map(function (k) { return porChave.get(k); }).filter(Boolean);
+  }
   if (!linhas.length) throw new Error('Nada para exportar.');
   const ss = SpreadsheetApp.create('Specs Innovid ' + hora_());
   const aba = ss.getSheets()[0].setName('Specs');
