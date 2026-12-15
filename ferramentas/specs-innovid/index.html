@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Specs Innovid · NC Tools</title>
 <style>
+[hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;color:#1c2330;background:#f4f5f8}
 header{background:#0D2137;color:#fff;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 header b{font-size:17px;margin-right:auto}
@@ -20,6 +21,9 @@ main{padding:12px 16px}section{display:none}section.on{display:block}
 .painel label{display:flex;gap:8px;align-items:center;padding:4px 2px;cursor:pointer}.painel input[type=text]{width:100%;margin-bottom:6px}.painel .barra{margin-bottom:4px}
 .ficha{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #c5cbd6;border-radius:16px;padding:3px 8px;cursor:grab}
 .ficha button{border:0;padding:0 3px;background:none}
+#soNovas.on{background:#0040CE;border-color:#0040CE;color:#fff}
+.painel .linha{display:flex;gap:6px;margin-bottom:4px}.painel .linha button:first-child{flex:1;text-align:left}
+.tag.mudou{background:#fff1b8}
 #tabela th[data-col]{cursor:pointer;user-select:none;white-space:nowrap}
 #tabela td:nth-child(4){max-width:420px}
 details{margin-top:14px}summary{cursor:pointer;font-weight:700;margin-bottom:8px}h3{margin:4px 0 10px}
@@ -48,9 +52,12 @@ dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog inp
     <details class="multi" data-f="v"><summary>Veículos</summary><div class="painel"></div></details>
     <details class="multi" data-f="t"><summary>TAGs/Tracking</summary><div class="painel"></div></details>
     <details class="multi" data-f="vast"><summary>VAST/VPAID</summary><div class="painel"></div></details>
+    <details class="multi" id="colunas"><summary>Colunas</summary><div class="painel"></div></details>
+    <details class="multi" id="visoes"><summary>Visões salvas</summary><div class="painel"></div></details>
+    <button id="soNovas" hidden>Só novidades</button>
     <button id="limpar" hidden>Limpar filtros</button>
     <span id="conta" style="margin-right:auto"></span>
-    <button data-exp="copia">Criar cópia</button><button data-exp="xlsx">Baixar XLSX</button><button data-exp="pdf">Baixar PDF</button><button id="abrirEmail">Enviar por e-mail</button>
+    <button id="copiar">Copiar</button><button data-exp="copia">Criar cópia</button><button data-exp="xlsx">Baixar XLSX</button><button data-exp="pdf">Baixar PDF</button><button id="abrirEmail">Enviar por e-mail</button>
   </div>
   <div id="ordem" class="barra" hidden></div>
   <div id="novidades" hidden>
@@ -115,19 +122,70 @@ function chip(i, v){
   return '<span class="tag" style="background:'+c[0]+';color:'+c[1]+'">'+esc(v)+'</span>';
 }
 const SEM = '(vazio)';
-let visao = { v: [], t: [], vast: [], ordem: [[0,1],[1,1]] };
+let visao = { v: [], t: [], vast: [], ordem: [[0,1],[1,1]], ocultas: [] };
 try { Object.assign(visao, JSON.parse(guarda.ler('specs_visao') || '{}')); } catch {}
 const salvarVisao = () => guarda.gravar('specs_visao', JSON.stringify(visao));
 let nomes = new Map();   // chave do veículo -> grafia mais usada (junta "365 Scores" e "365Scores")
 const valor = { v: l => norm(l[0]), t: l => l[3] || SEM, vast: l => l[5] || SEM };
 const rotulo = (f, x) => f === 'v' ? nomes.get(x) || x : x;
 const compara = (a, b) => a.localeCompare(b, 'pt-BR', { numeric: true, sensitivity: 'base' });
-const filtrando = () => !!($('#busca').value.trim() || visao.v.length || visao.t.length || visao.vast.length);
+let soNovas = false, novidades = new Map();   // linha (texto inteiro) -> 'novo' | 'mudou'
+const assinar = l => l.join(' | ');
+const colunas = () => D.campos.map((c, i) => i).filter(i => !visao.ocultas.includes(i));
+const filtrando = () => !!(soNovas || $('#busca').value.trim() || visao.v.length || visao.t.length || visao.vast.length);
+/** Itens da última atualização. Uma carga muito grande (a primeira) não é marcada. */
+function acharNovidades(){
+  const itens = D.historico.filter(h => h.tipo === 'novo' || h.tipo === 'alterado');
+  const lote = itens.filter(h => h.quando === itens[0]?.quando);
+  novidades = new Map(lote.length < 100 ? lote.map(h => [h.depois, h.tipo === 'novo' ? 'novo' : 'mudou']) : []);
+  if (!novidades.size) soNovas = false;
+  $('#soNovas').hidden = !novidades.size;
+}
+function montarColunas(){
+  const painel = $('#colunas .painel');
+  painel.innerHTML = D.campos.map((c, i) => '<label><input type="checkbox" value="' + i + '"' + (visao.ocultas.includes(i) ? '' : ' checked') + '>' + esc(c) + '</label>').join('');
+  $('#colunas').classList.toggle('ativo', visao.ocultas.length > 0);
+  painel.querySelectorAll('input').forEach(c => c.onchange = () => {
+    const i = +c.value;
+    visao.ocultas = c.checked ? visao.ocultas.filter(x => x !== i) : [...visao.ocultas, i];
+    if (!colunas().length) visao.ocultas = visao.ocultas.filter(x => x !== i);   // sobra sempre uma
+    salvarVisao(); montarColunas(); desenhar(); });
+}
+const lerVisoes = () => { try { return JSON.parse(guarda.ler('specs_visoes') || '[]'); } catch { return []; } };
+function montarVisoes(){
+  const lista = lerVisoes(), painel = $('#visoes .painel');
+  painel.innerHTML = lista.map((x, i) => '<div class="linha"><button data-usar="' + i + '">' + esc(x.nome) + '</button><button data-apagar="' + i + '" title="Apagar">✕</button></div>').join('') +
+    '<div class="linha"><button data-salvar>+ Salvar a visão atual</button></div>';
+  painel.querySelectorAll('[data-usar]').forEach(b => b.onclick = () => {
+    const x = lista[b.dataset.usar];
+    visao = JSON.parse(JSON.stringify(x.visao)); $('#busca').value = x.busca; sel.clear(); soNovas = false;
+    $('#visoes').open = false; mudou(); montarColunas(); });
+  painel.querySelectorAll('[data-apagar]').forEach(b => b.onclick = e => { e.stopPropagation();
+    lista.splice(b.dataset.apagar, 1); guarda.gravar('specs_visoes', JSON.stringify(lista)); montarVisoes(); });
+  painel.querySelector('[data-salvar]').onclick = () => {
+    const nome = (prompt('Nome da visão (filtros, ordem e colunas)') || '').trim();
+    if (!nome) return;
+    const nova = { nome, busca: $('#busca').value, visao };
+    guarda.gravar('specs_visoes', JSON.stringify([...lista.filter(x => x.nome !== nome), nova]));
+    montarVisoes(); msg('Visão "' + esc(nome) + '" salva.'); };
+}
+/** Copia o que seria exportado, pronto para colar no Sheets ou no corpo de um e-mail. */
+async function copiar(){
+  const porChave = new Map(D.linhas.map(l => [chave(l), l])), cols = colunas();
+  const tabela = [cols.map(i => D.campos[i]), ...paraExportar().map(k => porChave.get(k)).filter(Boolean).map(l => cols.map(i => l[i]))];
+  if (tabela.length < 2) return msg('Nada para copiar.');
+  const texto = tabela.map(l => l.join('\t')).join('\n');
+  const html = '<table border="1" style="border-collapse:collapse;text-align:center">' + tabela.map(l => '<tr>' + l.map(x => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</table>';
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([texto], {type:'text/plain'}), 'text/html': new Blob([html], {type:'text/html'}) })]);
+    msg((tabela.length - 1) + ' formatos copiados.');
+  } catch { msg('O navegador não deixou copiar.'); }
+}
 
 function visiveis(){
   const termos = $('#busca').value.split(' ').map(norm).filter(Boolean);
   return D.linhas.filter(l => ['v','t','vast'].every(f => !visao[f].length || visao[f].includes(valor[f](l)))
-      && termos.every(t => norm(l.join(' ')).includes(t)))
+      && (!soNovas || novidades.has(assinar(l))) && termos.every(t => norm(l.join(' ')).includes(t)))
     .sort((a, b) => {
       const g = visao.v.indexOf(valor.v(a)) - visao.v.indexOf(valor.v(b));   // ordem das fichas
       if (g) return g;
@@ -150,7 +208,7 @@ function montarFiltros(){
   const contagem = {};
   D.linhas.forEach(l => { const n = norm(l[0]); (contagem[n] ||= {})[l[0]] = (contagem[n][l[0]] || 0) + 1; });
   nomes = new Map(Object.entries(contagem).map(([k, g]) => [k, Object.entries(g).sort((a, b) => b[1] - a[1])[0][0]]));
-  $$('.multi').forEach(m => {
+  $$('.multi[data-f]').forEach(m => {
     const f = m.dataset.f, painel = m.querySelector('.painel');
     const opcoes = [...new Set(D.linhas.map(valor[f]))].sort((a, b) => compara(rotulo(f, a), rotulo(f, b)));
     visao[f] = visao[f].filter(x => !D.linhas.length || opcoes.includes(x));
@@ -194,9 +252,12 @@ function montarFichas(){
 }
 function desenhar(){
   const vis = visiveis(), [col, dir] = visao.ordem[0];
-  $('#tabela').innerHTML = '<tr><th><input type="checkbox" id="todos"></th>' + D.campos.map((c,i)=>'<th data-col="'+i+'" title="Clique para ordenar">'+esc(c)+(i===col?(dir>0?' ▲':' ▼'):'')+'</th>').join('') + '</tr>' +
-    (vis.length ? vis.map(l => '<tr><td><input type="checkbox" data-k="'+esc(chave(l))+'"'+(sel.has(chave(l))?' checked':'')+'></td>' + l.map((x,i)=>'<td>'+chip(i,x)+'</td>').join('') + '</tr>').join('')
-      : '<tr><td colspan="7">' + (D.linhas.length ? 'Nada com esses filtros.' : 'Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.') + '</td></tr>');
+  const cols = colunas();
+  const selo = l => novidades.has(assinar(l)) ? ' <span class="tag '+(novidades.get(assinar(l))==='novo'?'novo':'mudou')+'">'+novidades.get(assinar(l))+'</span>' : '';
+  $('#soNovas').classList.toggle('on', soNovas);
+  $('#tabela').innerHTML = '<tr><th><input type="checkbox" id="todos"></th>' + cols.map(i=>'<th data-col="'+i+'" title="Clique para ordenar">'+esc(D.campos[i])+(i===col?(dir>0?' ▲':' ▼'):'')+'</th>').join('') + '</tr>' +
+    (vis.length ? vis.map(l => '<tr><td><input type="checkbox" data-k="'+esc(chave(l))+'"'+(sel.has(chave(l))?' checked':'')+'></td>' + cols.map((i,n)=>'<td>'+chip(i,l[i])+(n===Math.min(1,cols.length-1)?selo(l):'')+'</td>').join('') + '</tr>').join('')
+      : '<tr><td colspan="'+(cols.length+1)+'">' + (D.linhas.length ? 'Nada com esses filtros.' : 'Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.') + '</td></tr>');
   $('#limpar').hidden = !filtrando();
   $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' marcados' : filtrando() ? vis.length + ' filtrados' : 'tudo');
   $('#todos').checked = vis.length > 0 && vis.every(l => sel.has(chave(l)));
@@ -211,7 +272,7 @@ function receber(r){
   const existentes = new Set(r.linhas.map(chave)); sel = new Set([...sel].filter(k => existentes.has(k)));
   $('#para').value = $('#para').value || r.email;
   $('#desfazer').disabled = !r.podeDesfazer;
-  montarFiltros(); desenhar(); fontes();
+  acharNovidades(); montarColunas(); montarVisoes(); montarFiltros(); desenhar(); fontes();
   $('#log').innerHTML = '<tr><th>Quando</th><th>Ação</th><th>Antes</th><th>Depois</th><th>Fonte</th></tr>' +
     r.historico.map(h => '<tr>'+[h.quando,h.tipo,h.antes,h.depois,h.fonte].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
 }
@@ -257,7 +318,9 @@ function irPara(aba){ $$('nav button').forEach(x=>x.classList.toggle('on', x.dat
   $$('section').forEach(s => s.classList.toggle('on', s.id===aba)); }
 $$('nav button').forEach(b => b.onclick = () => irPara(b.dataset.aba));
 $('#busca').oninput = desenhar;
-$('#limpar').onclick = () => { $('#busca').value = ''; visao.v = []; visao.t = []; visao.vast = []; mudou(); };
+$('#limpar').onclick = () => { $('#busca').value = ''; visao.v = []; visao.t = []; visao.vast = []; soNovas = false; mudou(); };
+$('#soNovas').onclick = () => { soNovas = !soNovas; desenhar(); };
+$('#copiar').onclick = copiar;
 document.addEventListener('click', e => { if (e.target.isConnected) $$('.multi[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
 $('#verificar').onclick = () => atualizar().catch(()=>{});
 $('#fechar').onclick = fecharNovidades;
@@ -266,7 +329,7 @@ $('#desfazer').onclick = () => { if (confirm('Voltar a base para antes da últim
 $('#aviso').onclick = () => chamar('aviso').then(t => msg(esc(t)));
 $('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); irPara('formatos'); return atualizar(); }).catch(()=>{});
 const escolhidos = () => D.linhas.length ? paraExportar() : null;
-$$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), tipo: b.dataset.exp}).then(r => {
+$$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), colunas: colunas(), tipo: b.dataset.exp}).then(r => {
   if (r.url) return msg('Cópia criada: <a target="_blank" rel="noopener" href="'+esc(r.url)+'">abrir</a>', true);
   const bytes = Uint8Array.from(atob(r.base64), c => c.charCodeAt(0));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], {type:r.mime})); a.download = r.nome;
@@ -274,7 +337,7 @@ $$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: esco
 $('#abrirEmail').onclick = () => { $('#dTit').textContent = 'Enviar ' + paraExportar().length + ' formatos'; $('#dlg').showModal(); };
 $('#cancelar').onclick = () => $('#dlg').close();
 $('#mandar').onclick = () => { const tipos = []; if ($('#aX').checked) tipos.push('xlsx'); if ($('#aP').checked) tipos.push('pdf');
-  const dados = {chaves: escolhidos(), tipos, para: $('#para').value, assunto: $('#assunto').value, mensagem: $('#texto').value};
+  const dados = {chaves: escolhidos(), colunas: colunas(), tipos, para: $('#para').value, assunto: $('#assunto').value, mensagem: $('#texto').value};
   $('#dlg').close(); chamar('enviar', dados).then(r => msg(esc(r))); };
 $('#conectar').onclick = () => { conexao = { url: $('#url').value.trim(), chave: $('#chv').value.trim() };
   chamar('estado').then(r => { guarda.gravar('specs_url', conexao.url); guarda.gravar('specs_chave', conexao.chave); receber(r); irPara(r.fontes.length ? 'formatos' : 'config'); msg('Conectado.'); }); };
