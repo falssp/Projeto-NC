@@ -14,6 +14,7 @@ button{font:inherit;border:1px solid #c5cbd6;background:#fff;color:#1c2330;borde
 button.p{background:#0040CE;border-color:#0040CE;color:#fff}button:disabled{opacity:.5;cursor:default}
 nav button.on{background:#0040CE;border-color:#0040CE;color:#fff}
 main{padding:12px 16px}section{display:none}section.on{display:block}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;margin-bottom:8px}h3{margin:4px 0 10px}
 .barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #c5cbd6;border-radius:6px}
 .tab{overflow:auto;background:#fff;border:1px solid #dde1e8;border-radius:8px}
@@ -29,31 +30,32 @@ dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog inp
 </head>
 <body>
 <header><a href="../" style="color:#38BDF8;text-decoration:none">← Ferramentas</a><b>Specs Innovid</b>
-<nav><button data-aba="formatos" class="on">Formatos</button> <button data-aba="atual">Atualizações</button> <button data-aba="fontes">Fontes</button> <button data-aba="hist">Histórico</button> <button data-aba="config">Conexão</button></nav></header>
+<nav><button data-aba="formatos" class="on">Formatos</button> <button data-aba="config">Configurar</button></nav></header>
 <main>
 <section id="formatos" class="on">
   <div class="barra">
+    <button class="p" id="verificar">Atualizar dados</button>
     <input id="busca" placeholder="Buscar..."><select id="veic"></select>
     <span id="conta" style="margin-right:auto"></span>
-    <button data-exp="copia">Criar cópia</button><button data-exp="xlsx">Baixar XLSX</button><button data-exp="pdf">Baixar PDF</button><button class="p" id="abrirEmail">Enviar por e-mail</button>
+    <button data-exp="copia">Criar cópia</button><button data-exp="xlsx">Baixar XLSX</button><button data-exp="pdf">Baixar PDF</button><button id="abrirEmail">Enviar por e-mail</button>
+  </div>
+  <div id="novidades" hidden>
+    <div class="barra"><span id="resumo" style="margin-right:auto"></span><button id="fechar">Agora não</button><button class="p" id="aplicar">Aplicar selecionados</button></div>
+    <div class="tab" style="max-height:45vh;margin-bottom:14px"><table id="diff"></table></div>
   </div>
   <div class="tab" style="max-height:calc(100vh - 160px)"><table id="tabela"></table></div>
 </section>
-<section id="atual">
-  <div class="barra"><button class="p" id="verificar">Verificar fontes</button><button id="aplicar" disabled>Aplicar selecionados</button><button id="aviso">Ligar aviso diário</button><button id="desfazer" disabled>Desfazer última aplicação</button></div>
-  <div id="resumo" class="barra"></div>
-  <div class="tab"><table id="diff"></table></div>
-</section>
-<section id="fontes">
-  <div class="barra"><input id="nNome" placeholder="Nome do parceiro"><input id="nLink" placeholder="Link da planilha" style="flex:1;min-width:260px"><button class="p" id="add">Adicionar fonte</button></div>
-  <div class="tab"><table id="lista"></table></div>
-  <p>As planilhas são somente lidas. A ordem da lista é a prioridade quando duas fontes têm o mesmo formato.</p>
-</section>
-<section id="hist"><div class="tab"><table id="log"></table></div></section>
 <section id="config">
-  <p>Cole o endereço do App da Web e a chave de acesso. Ficam salvos só neste navegador.</p>
-  <div class="barra"><input id="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:260px"><input id="chv" type="password" placeholder="Chave de acesso" style="min-width:260px"><button class="p" id="conectar">Conectar</button></div>
-  <p>Passo a passo de publicação: <a href="https://github.com/falssp/Projeto-NC/tree/main/ferramentas/specs-innovid">README da ferramenta</a>.</p>
+  <h3>Planilhas</h3>
+  <div class="barra"><input id="nNome" placeholder="Nome do parceiro"><input id="nLink" placeholder="Link da planilha" style="flex:1;min-width:260px"><button class="p" id="add">Adicionar</button></div>
+  <div class="tab"><table id="lista"></table></div>
+  <p>As planilhas são somente lidas. A ordem da lista é a prioridade quando duas têm o mesmo formato.</p>
+  <div class="barra"><button id="aviso">Ligar aviso diário por e-mail</button><button id="desfazer" disabled>Desfazer última atualização</button></div>
+  <details><summary>Histórico</summary><div class="tab" style="max-height:50vh"><table id="log"></table></div></details>
+  <details id="dConexao"><summary>Conexão</summary>
+    <p>Endereço do App da Web e chave de acesso. Ficam salvos só neste navegador. <a target="_blank" rel="noopener" href="https://github.com/falssp/Projeto-NC/tree/main/ferramentas/specs-innovid">Como publicar</a></p>
+    <div class="barra"><input id="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:260px"><input id="chv" type="password" placeholder="Chave de acesso" style="min-width:260px"><button class="p" id="conectar">Conectar</button></div>
+  </details>
 </section>
 </main>
 <dialog id="dlg">
@@ -77,7 +79,7 @@ let conexao = { url: guarda.ler('specs_url'), chave: guarda.ler('specs_chave') }
 
 function msg(h, fica){ const m=$('#msg'); m.innerHTML=h; m.style.display='block'; clearTimeout(tempo); if(!fica) tempo=setTimeout(()=>m.style.display='none',9000); }
 async function chamar(acao, dados = {}){
-  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(conexao.url)) { irPara('config'); msg('Configure a conexão primeiro.'); throw new Error('sem conexão'); }
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(conexao.url)) { irPara('config'); $('#dConexao').open = true; msg('Configure a conexão primeiro.'); throw new Error('sem conexão'); }
   msg('Processando...', true);
   const antes = $$('button').map(b => [b, b.disabled]); antes.forEach(([b]) => b.disabled = true);
   try {
@@ -104,7 +106,7 @@ function desenhar(){
   const vis = visiveis();
   $('#tabela').innerHTML = '<tr><th><input type="checkbox" id="todos"></th>' + D.campos.map(c=>'<th>'+esc(c)+'</th>').join('') + '</tr>' +
     (vis.length ? vis.map(l => '<tr><td><input type="checkbox" data-k="'+esc(chave(l))+'"'+(sel.has(chave(l))?' checked':'')+'></td>' + l.map((x,i)=>'<td>'+chip(i,x)+'</td>').join('') + '</tr>').join('')
-      : '<tr><td colspan="7">Base vazia: cadastre as fontes e use "Verificar fontes" na aba Atualizações.</td></tr>');
+      : '<tr><td colspan="7">Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.</td></tr>');
   $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' selecionados' : 'tudo');
   $('#todos').checked = vis.length > 0 && vis.every(l => sel.has(chave(l)));
   $('#todos').onchange = e => { vis.forEach(l => e.target.checked ? sel.add(chave(l)) : sel.delete(chave(l))); desenhar(); };
@@ -128,13 +130,13 @@ function fontes(){
   $$('[data-on]').forEach(c => c.onchange = () => chamar('ativar', {id: D.fontes[c.dataset.on].id, ativa: c.checked}).then(receber));
   $$('[data-troca]').forEach(b => b.onclick = () => { const x = D.fontes[b.dataset.troca];
     const novo = prompt('Novo link de ' + x.nome, x.link);
-    if (novo && novo !== x.link) chamar('fonte', {id: x.id, nome: x.nome, link: novo}).then(r => { receber(r); msg('Link trocado. Rode "Verificar fontes".'); }); });
+    if (novo && novo !== x.link) chamar('fonte', {id: x.id, nome: x.nome, link: novo}).then(r => { receber(r); irPara('formatos'); atualizar(); }); });
   $$('[data-tira]').forEach(b => b.onclick = () => { const x = D.fontes[b.dataset.tira];
     if (confirm('Remover a fonte ' + x.nome + '? A base não muda.')) chamar('remover', {id: x.id}).then(receber); });
 }
 function mostrarDiff(d){
-  $('#resumo').innerHTML = D.fontes.filter(f=>f.ativa).map(f => '<span class="tag">'+esc(f.nome)+': '+esc(f.situacao)+'</span>').join('') +
-    '<b>' + d.novos.length + ' novos, ' + d.alterados.length + ' alterados, ' + d.ausentes.length + ' sumiram das fontes (mantidos)</b>';
+  $('#resumo').innerHTML = '<b>' + d.novos.length + ' novos, ' + d.alterados.length + ' alterados, ' + d.ausentes.length + ' sumiram das planilhas (mantidos)</b>';
+  $('#novidades').hidden = false;
   const linha = x => '<tr><td>' + (x.tipo==='ausente' ? '' : '<input type="checkbox" checked data-id="'+esc(x.k)+'">') + '</td><td><span class="tag '+x.tipo+'">'+x.tipo+'</span></td>' +
     D.campos.map((c,i) => { const a = x.antes ? x.antes[i] : '', n = x.depois ? x.depois[i] : a;
       return '<td>' + (x.tipo==='alterado' && a!==n ? '<del>'+esc(a)+'</del> <ins>'+esc(n)+'</ins>' : esc(n)) + '</td>'; }).join('') + '<td>'+esc(x.fonte||'')+'</td></tr>';
@@ -142,17 +144,30 @@ function mostrarDiff(d){
   $('#diff').innerHTML = todos.length ? '<tr><th></th><th>Tipo</th>' + D.campos.map(c=>'<th>'+esc(c)+'</th>').join('') + '<th>Fonte</th></tr>' + todos.map(linha).join('') : '<tr><td>Base em dia.</td></tr>';
   $('#aplicar').disabled = !(d.novos.length + d.alterados.length);
 }
+const fecharNovidades = () => { $('#novidades').hidden = true; $('#diff').innerHTML = ''; };
+function aplicar(ids){
+  return chamar('aplicar', {ids}).then(r => { fecharNovidades(); receber(r.estado); msg(r.aplicados + ' formatos atualizados.'); });
+}
+// Base vazia entra direto (não há o que perder); depois disso, mostra o que mudou para você confirmar.
+async function atualizar(){
+  const d = await chamar('verificar'); receber(d.estado);
+  const erros = d.estado.fontes.filter(f => f.ativa && /^ERRO/.test(f.situacao));
+  const ids = d.novos.concat(d.alterados).map(x => x.k);
+  if (!d.estado.linhas.length && ids.length) await aplicar(ids);
+  else if (ids.length) mostrarDiff(d);
+  else { fecharNovidades(); msg('Nada novo nas planilhas.'); }
+  if (erros.length) msg('Não abriu: ' + erros.map(f => esc(f.nome + ' (' + f.situacao + ')')).join(', '), true);
+}
 function irPara(aba){ $$('nav button').forEach(x=>x.classList.toggle('on', x.dataset.aba===aba));
   $$('section').forEach(s => s.classList.toggle('on', s.id===aba)); }
 $$('nav button').forEach(b => b.onclick = () => irPara(b.dataset.aba));
 $('#busca').oninput = desenhar; $('#veic').onchange = desenhar;
-$('#verificar').onclick = () => chamar('verificar').then(d => { receber(d.estado); mostrarDiff(d); });
-$('#aplicar').onclick = () => { const ids = $$('[data-id]:checked').map(c => c.dataset.id);
-  if (!ids.length || !confirm('Aplicar ' + ids.length + ' mudanças na base do app?')) return;
-  chamar('aplicar', {ids}).then(r => { $('#diff').innerHTML=''; $('#resumo').innerHTML=''; $('#aplicar').disabled = true; receber(r.estado); msg(r.aplicados + ' aplicados.'); }); };
+$('#verificar').onclick = () => atualizar().catch(()=>{});
+$('#fechar').onclick = fecharNovidades;
+$('#aplicar').onclick = () => { const ids = $$('[data-id]:checked').map(c => c.dataset.id); if (ids.length) aplicar(ids); };
 $('#desfazer').onclick = () => { if (confirm('Voltar a base para antes da última aplicação?')) chamar('desfazer').then(r => { receber(r); msg('Desfeito.'); }); };
 $('#aviso').onclick = () => chamar('aviso').then(t => msg(esc(t)));
-$('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); });
+$('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); irPara('formatos'); return atualizar(); }).catch(()=>{});
 const escolhidos = () => sel.size ? [...sel] : null;
 $$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), tipo: b.dataset.exp}).then(r => {
   if (r.url) return msg('Cópia criada: <a target="_blank" rel="noopener" href="'+esc(r.url)+'">abrir</a>', true);
@@ -165,9 +180,9 @@ $('#mandar').onclick = () => { const tipos = []; if ($('#aX').checked) tipos.pus
   const dados = {chaves: escolhidos(), tipos, para: $('#para').value, assunto: $('#assunto').value, mensagem: $('#texto').value};
   $('#dlg').close(); chamar('enviar', dados).then(r => msg(esc(r))); };
 $('#conectar').onclick = () => { conexao = { url: $('#url').value.trim(), chave: $('#chv').value.trim() };
-  chamar('estado').then(r => { guarda.gravar('specs_url', conexao.url); guarda.gravar('specs_chave', conexao.chave); receber(r); irPara(r.fontes.length ? 'formatos' : 'fontes'); msg('Conectado.'); }); };
+  chamar('estado').then(r => { guarda.gravar('specs_url', conexao.url); guarda.gravar('specs_chave', conexao.chave); receber(r); irPara(r.fontes.length ? 'formatos' : 'config'); msg('Conectado.'); }); };
 $('#url').value = conexao.url; $('#chv').value = conexao.chave;
-if (conexao.url) chamar('estado').then(receber).catch(()=>{}); else irPara('config');
+if (conexao.url) chamar('estado').then(receber).catch(()=>{}); else { irPara('config'); $('#dConexao').open = true; }
 </script>
 </body>
 </html>

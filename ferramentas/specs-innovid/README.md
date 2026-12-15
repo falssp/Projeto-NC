@@ -25,7 +25,7 @@ Base de formatos e tags por veículo, alimentada por planilhas cadastradas por l
 3. No seletor de funções escolha `configurar`, clique em **Executar**, autorize e copie a chave do registro de execução.
 4. **Implantar → Nova implantação → App da Web**. Executar como: **Eu**. Quem pode acessar: **Qualquer pessoa**.
 5. Copie o endereço que termina em `/exec`.
-6. Abra a ferramenta, aba **Conexão**, cole o endereço e a chave.
+6. Abra a ferramenta, **Configurar → Conexão**, cole o endereço e a chave.
 
 A chave é o que protege os dados e o envio de e-mail: não coloque no repositório nem em mensagens abertas.
 Ao mudar o código: **Implantar → Gerenciar implantações → ✏️ → Nova versão** (o endereço não muda).
