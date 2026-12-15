@@ -77,6 +77,7 @@ Dependem de Web App Google Apps Script. Endpoints configurados no topo de cada `
 | [**Extrator de Campaign Local**](extrator-campanha/) | Extrai dados de Campaign Local das planilhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/extrator-campanha/) |
 | [**Extrator de Influs**](extrator-influs/) | Extrai influencers do RM/ADP e valida duplicatas no dicionário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/extrator-influs/) |
 | [**Gerador de IDs UL**](gerador-ids-ul/) | Gera e registra IDs SX/AMZ nas planilhas em uma operação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/gerador-ids-ul/) |
+| [**Specs Publishers**](specs-publishers/) | Formatos e tags por veículo a partir de planilhas cadastradas por link, com exportação e e-mail | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/specs-publishers/) |
 
 ---
 
@@ -328,6 +329,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 simulador-viewability](simulador-viewability/README.md) — Simulador de Viewability
 - [📁 spec-finder](spec-finder/README.md) — Spec Finder
 - [📁 specs-criativos](specs-criativos/README.md) — Specs de Criativos
+- [📁 specs-publishers](specs-publishers/README.md) — Specs Publishers
 - [📁 tag-generator](tag-generator/README.md) — Gerador de Tag Tracker
 - [📁 tag-inspector](tag-inspector/README.md) — 🔬 Tag Inspector
 - [📁 taxonomy-builder](taxonomy-builder/README.md) — Taxonomy Builder
