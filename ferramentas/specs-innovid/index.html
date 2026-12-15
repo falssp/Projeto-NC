@@ -33,6 +33,7 @@ del{color:#9aa1ad}ins{text-decoration:none;background:#fff1b8;padding:0 3px}
 #msg{position:fixed;right:16px;bottom:16px;max-width:460px;background:#1c2330;color:#fff;padding:12px 16px;border-radius:8px;display:none}
 #msg a{color:#9dc1ff}
 #lista a{display:inline-block;max-width:640px;overflow-wrap:anywhere;text-align:left}
+td.alerta{background:#fff1b8;font-weight:700}
 dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog input,dialog textarea{width:100%;margin:4px 0 10px}
 </style>
 </head>
@@ -217,7 +218,7 @@ function receber(r){
 function fontes(){
   const f = D.fontes;
   $('#lista').innerHTML = '<tr><th>Ativa</th><th>Nome</th><th>Link</th><th>Última verificação</th><th>Situação</th><th></th></tr>' +
-    f.map((x,i) => '<tr><td><input type="checkbox" data-on="'+i+'"'+(x.ativa?' checked':'')+'></td><td>'+esc(x.nome)+'</td><td><a target="_blank" rel="noopener" href="'+esc(/^https:\/\/docs\.google\.com\//.test(x.link)?x.link:'#')+'">'+esc(x.link)+'</a></td><td>'+esc(x.quando)+'</td><td>'+esc(x.situacao)+'</td><td><button data-troca="'+i+'">Trocar link</button> <button data-tira="'+i+'">Remover</button></td></tr>').join('');
+    f.map((x,i) => '<tr><td><input type="checkbox" data-on="'+i+'"'+(x.ativa?' checked':'')+'></td><td>'+esc(x.nome)+'</td><td><a target="_blank" rel="noopener" href="'+esc(/^https:\/\/docs\.google\.com\//.test(x.link)?x.link:'#')+'">'+esc(x.link)+'</a></td><td>'+esc(x.quando)+'</td><td'+(/⚠|^ERRO/.test(x.situacao)?' class="alerta"':'')+'>'+esc(x.situacao)+'</td><td><button data-troca="'+i+'">Trocar link</button> <button data-tira="'+i+'">Remover</button></td></tr>').join('');
   $$('[data-on]').forEach(c => c.onchange = () => chamar('ativar', {id: D.fontes[c.dataset.on].id, ativa: c.checked}).then(receber));
   $$('[data-troca]').forEach(b => b.onclick = () => { const x = D.fontes[b.dataset.troca];
     const novo = prompt('Novo link de ' + x.nome, x.link);
@@ -247,7 +248,10 @@ async function atualizar(){
   if (!d.estado.linhas.length && ids.length) await aplicar(ids);
   else if (ids.length) mostrarDiff(d);
   else { fecharNovidades(); msg('Nada novo nas planilhas.'); }
-  if (erros.length) msg('Não abriu: ' + erros.map(f => esc(f.nome + ' (' + f.situacao + ')')).join(', '), true);
+  const fora = d.estado.fontes.filter(f => f.ativa && f.situacao.includes('⚠'));
+  const avisos = erros.map(f => 'Não abriu ' + f.nome + ': ' + f.situacao.replace('ERRO: ', ''))
+    .concat(fora.map(f => f.nome + ': há aba ' + f.situacao.slice(f.situacao.indexOf('⚠') + 2)));
+  if (avisos.length) msg(avisos.map(esc).join('<br>'), true);
 }
 function irPara(aba){ $$('nav button').forEach(x=>x.classList.toggle('on', x.dataset.aba===aba));
   $$('section').forEach(s => s.classList.toggle('on', s.id===aba)); }

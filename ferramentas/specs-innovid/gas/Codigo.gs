@@ -124,17 +124,31 @@ function visao_(d) {
 function estado_() { return visao_(abrir_()); }
 
 /* ---------- leitura das fontes (somente leitura) ---------- */
+/** A aba tem as colunas de specs? Olha só o começo dela. */
+function temSpecs_(aba) {
+  const linhas = Math.min(30, aba.getLastRow()), colunas = aba.getLastColumn();
+  return linhas > 0 && colunas > 0 && extrair_(aba.getRange(1, 1, linhas, colunas).getDisplayValues()) !== null;
+}
+/** Devolve as linhas e um resumo de quais abas foram lidas. */
 function lerFonte_(link) {
   const id = (String(link).match(/\/d\/([\w-]+)/) || [])[1];
   if (!id) throw new Error('link inválido');
   const gid = (String(link).match(/gid=(\d+)/) || [])[1];
   const abas = SpreadsheetApp.openById(id).getSheets();
-  let usar = abas.filter(function (s) { return String(s.getSheetId()) === gid; });
-  if (!usar.length) usar = abas;
+  const escolhidas = gid === undefined ? abas : abas.filter(function (s) { return String(s.getSheetId()) === gid; });
+  // Aba apagada ou recriada: melhor avisar do que ler todas sem ninguém pedir.
+  if (!escolhidas.length) throw new Error('a aba do link não existe mais (a planilha tem ' + abas.length + '). Copie o link da aba certa.');
   let linhas = [];
-  usar.forEach(function (s) { linhas = linhas.concat(extrair_(s.getDataRange().getDisplayValues()) || []); });
+  const lidas = [], foraComSpecs = [];
+  escolhidas.forEach(function (s) {
+    const achadas = extrair_(s.getDataRange().getDisplayValues());
+    if (achadas && achadas.length) { linhas = linhas.concat(achadas); lidas.push(s.getName()); }
+  });
   if (!linhas.length) throw new Error('não achei as colunas Veículo e Formato');
-  return linhas;
+  abas.forEach(function (s) { if (escolhidas.indexOf(s) < 0 && temSpecs_(s)) foraComSpecs.push(s.getName()); });
+  let resumo = 'lendo ' + lidas.length + ' de ' + abas.length + (abas.length > 1 ? ' abas: ' : ' aba: ') + lidas.join(', ');
+  if (foraComSpecs.length) resumo += ' ⚠ com specs e fora da leitura: ' + foraComSpecs.join(', ');
+  return { linhas: linhas, resumo: resumo };
 }
 function assinatura_(linhas) {
   return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(linhas), Utilities.Charset.UTF_8));
@@ -146,8 +160,8 @@ function varrer_(d) {
   d.fontes.forEach(function (f) {
     if (!f.ativa) return;
     try {
-      const linhas = lerFonte_(f.link), nova = assinatura_(linhas);
-      f.situacao = (!f.assinatura ? 'primeira leitura' : nova === f.assinatura ? 'sem mudança' : 'MUDOU') + ' (' + linhas.length + ' linhas)';
+      const lido = lerFonte_(f.link), linhas = lido.linhas, nova = assinatura_(linhas);
+      f.situacao = (!f.assinatura ? 'primeira leitura' : nova === f.assinatura ? 'sem mudança' : 'MUDOU') + ' (' + linhas.length + ' linhas) · ' + lido.resumo;
       f.assinatura = nova;
       listas.push({ nome: f.nome, linhas: linhas });
     } catch (e) { f.situacao = 'ERRO: ' + e.message; falhou = true; }

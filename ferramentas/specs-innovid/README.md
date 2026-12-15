@@ -12,7 +12,8 @@ Base de formatos e tags por veículo, alimentada por planilhas cadastradas por l
 
 ## O que faz
 
-- Cadastro das planilhas-fonte, uma por parceiro, com troca de link
+- Cadastro das planilhas-fonte, uma por parceiro (ou uma por aba, usando o link com `gid`), com troca de link
+- Mostra quantas abas está lendo e avisa quando há aba com specs de fora
 - Verificação de mudanças: novos, alterados e sumidos, com aplicação escolhida por você
 - Linha sumida da fonte continua na base; campo vazio não apaga dado; dá para desfazer a última aplicação
 - Filtro por vários veículos, TAG e VAST; ordem dos veículos arrastando e ordenação por coluna
