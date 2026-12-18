@@ -97,7 +97,8 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
 .fl-x:hover{color:var(--err)}
 .dup-file{margin-bottom:14px}
 .dup-file-hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:var(--ul-b);color:var(--ul-t);border:1px solid var(--g200);border-radius:7px 7px 0 0;font-size:12px;font-weight:600}
-.dup-file-hdr .fh-name{font-family:var(--mo)}
+.dup-file-hdr .fh-name{font-family:var(--mo);word-break:break-all}
+.fh-dim{color:var(--g400);font-weight:400}
 .dup-file-hdr small{font-weight:500;color:var(--g500)}
 .dup-file-body{border:1px solid var(--g200);border-top:none;border-radius:0 0 7px 7px;background:var(--card);overflow-x:auto;max-height:220px;overflow-y:auto}
 .dup-file-body table{width:100%;border-collapse:collapse;font-size:12px}
@@ -149,7 +150,7 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
 .result-table td{padding:7px 12px;border-bottom:1px solid var(--g100);color:var(--g800)}
 .result-table tr.file-hdr td{background:var(--ul-b);color:var(--ul-t);font-size:12px;font-weight:600;padding:9px 12px;border-bottom:1px solid var(--g200);border-top:1px solid var(--g200)}
 .result-table tr.file-hdr td small{font-weight:500;color:var(--g500);margin-left:8px}
-.result-table tr.file-hdr .fh-name{font-family:var(--mo);font-size:12px}
+.result-table tr.file-hdr .fh-name{font-family:var(--mo);font-size:12px;word-break:break-all}
 
 /* Dup section */
 .dup-result{margin-top:14px}
@@ -554,6 +555,27 @@ function _clEsc(s){
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
+// Prefixo comum a todos os nomes (recuado até o último separador), p/ esmaecer o que se repete
+function _clCommonPrefix(names){
+  if(!names||names.length<2)return '';
+  var pref=names[0];
+  for(var i=1;i<names.length;i++){
+    var a=pref,b=names[i],j=0;
+    while(j<a.length&&j<b.length&&a[j]===b[j])j++;
+    pref=a.slice(0,j);
+    if(!pref)break;
+  }
+  var m=pref.match(/^.*[ _\-]/);
+  return m?m[0]:'';
+}
+
+// Nome com o prefixo comum esmaecido e o trecho distintivo em destaque
+function _clFileName(name,pref){
+  if(pref&&name.indexOf(pref)===0&&pref.length<name.length)
+    return '<span class="fh-dim">'+_clEsc(pref)+'</span>'+_clEsc(name.slice(pref.length));
+  return _clEsc(name);
+}
+
 function _clShowSt(id,type,msg){
   var el=document.getElementById(id);if(!el)return;
   el.className='ans-sbar '+type;el.textContent=msg;
@@ -653,12 +675,13 @@ function clFilesRefresh(){
   var semAg=clFiles.filter(function(f){return !f.agencia;});
   var html='<div class="fl-head">📂 '+clFiles.length+' arquivo(s) carregado(s)'+
     '<button onclick="clClearFiles()">Limpar tudo</button></div>';
+  var prefL=_clCommonPrefix(clFiles.map(function(f){return f.name;}));
   clFiles.forEach(function(f,i){
     var ag=f.agencia||clAgencia;
     var warn=!ag;
     html+='<div class="fl-item'+(warn?' warn':'')+'">'+
       '<span class="fl-icon">'+(warn?'⚠':'✅')+'</span>'+
-      '<div class="fl-body"><div class="fl-name">'+_clEsc(f.name)+'</div>'+
+      '<div class="fl-body"><div class="fl-name" title="'+_clEsc(f.name)+'">'+_clFileName(f.name,prefL)+'</div>'+
       '<div class="fl-meta">'+f.abas.length+' aba(s) detectada(s)'+(f.abas.length?': '+_clEsc(f.abas.join(', ')):'')+
       ' · '+(ag?'Agência: '+_clEsc(ag):'sem agência')+'</div></div>'+
       '<button class="fl-x" title="Remover" onclick="clRemoveFile('+i+')">✕</button></div>';
@@ -829,8 +852,9 @@ function clGoStep2(){
 
   // Tabela agrupada: um cabeçalho com o nome do arquivo antes das linhas dele
   var html='';
+  var prefR=_clCommonPrefix(clGroups.map(function(g){return g.file;}));
   clGroups.forEach(function(grp){
-    html+='<tr class="file-hdr"><td colspan="8">📄 <span class="fh-name">'+_clEsc(grp.file)+'</span>'+
+    html+='<tr class="file-hdr"><td colspan="8">📄 <span class="fh-name" title="'+_clEsc(grp.file)+'">'+_clFileName(grp.file,prefR)+'</span>'+
       '<small>'+(grp.rows.length?grp.rows.length+' linha(s)':'nenhuma linha extraída')+
       (grp.ign?' · '+grp.ign+' repetida(s) ignorada(s)':'')+'</small></td></tr>';
     grp.rows.forEach(function(r){
@@ -918,10 +942,11 @@ function clIrDuplicatas(){
         html+='<div class="stat-box" style="background:var(--ok-b);border-color:var(--ok)"><div class="stat-num" style="color:var(--ok)">'+nNovas+'</div><div class="stat-label" style="color:var(--ok)">Serão inseridas</div></div>';
         html+='</div>';
         // Um bloco por arquivo, com o nome como cabeçalho
+        var prefD=_clCommonPrefix(clGroups.map(function(g){return g.file;}));
         clGroups.forEach(function(grp){
           var dups=grp.rows.filter(isDup);
           var novas=grp.rows.length-dups.length;
-          html+='<div class="dup-file"><div class="dup-file-hdr">📄 <span class="fh-name">'+_clEsc(grp.file)+'</span>'+
+          html+='<div class="dup-file"><div class="dup-file-hdr">📄 <span class="fh-name" title="'+_clEsc(grp.file)+'">'+_clFileName(grp.file,prefD)+'</span>'+
             '<small>'+grp.rows.length+' linha(s) · '+dups.length+' já existem · '+novas+' nova(s)</small></div>';
           if(dups.length){
             html+='<div class="dup-file-body"><table><thead><tr><th>D — Extra</th><th>G — Campaign</th><th>Linha</th></tr></thead><tbody>'+
