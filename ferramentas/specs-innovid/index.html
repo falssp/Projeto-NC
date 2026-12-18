@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com;">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specs Innovid · NC Tools</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;color:#1c2330;background:#f4f5f8}
+header{background:#0D2137;color:#fff;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}
+button{font:inherit;border:1px solid #c5cbd6;background:#fff;color:#1c2330;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.p{background:#0040CE;border-color:#0040CE;color:#fff}button:disabled{opacity:.5;cursor:default}
+nav button.on{background:#0040CE;border-color:#0040CE;color:#fff}
+main{padding:12px 16px}section{display:none}section.on{display:block}
+.multi{position:relative;margin:0}.multi summary{list-style:none;cursor:pointer;background:#fff;border:1px solid #c5cbd6;border-radius:6px;padding:7px 12px;margin:0;font-weight:400}
+.multi summary::after{content:' ▾'}.multi.ativo summary{border-color:#0040CE;color:#0040CE;font-weight:700}
+.painel{position:absolute;z-index:20;top:calc(100% + 4px);left:0;width:270px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #c5cbd6;border-radius:8px;box-shadow:0 8px 24px #0002;padding:8px}
+.painel label{display:flex;gap:8px;align-items:center;padding:4px 2px;cursor:pointer}.painel input[type=text]{width:100%;margin-bottom:6px}.painel .barra{margin-bottom:4px}
+.ficha{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #c5cbd6;border-radius:16px;padding:3px 8px;cursor:grab}
+.ficha button{border:0;padding:0 3px;background:none}
+#exportar .painel{left:auto;right:0;min-width:210px}#exportar>summary{background:#0040CE;border-color:#0040CE;color:#fff}
+#soNovas.on{background:#0040CE;border-color:#0040CE;color:#fff}
+.painel .linha{display:flex;gap:6px;margin-bottom:4px}.painel .linha button:first-child{flex:1;text-align:left}
+.tag.mudou{background:#fff1b8}
+#tabela th[data-col]{cursor:pointer;user-select:none;white-space:nowrap}
+#tabela td:nth-child(4){max-width:420px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;margin-bottom:8px}h3{margin:4px 0 10px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #c5cbd6;border-radius:6px}
+.tab{overflow:auto;background:#fff;border:1px solid #dde1e8;border-radius:8px}
+table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid #eceef3;text-align:center;vertical-align:middle}
+th{background:#eef0f5;position:sticky;top:0}
+del{color:#9aa1ad}ins{text-decoration:none;background:#fff1b8;padding:0 3px}
+.tag{display:inline-block;border-radius:10px;padding:2px 9px;font-size:12px;background:#e6e9f0}.novo{background:#d5f0dd}.alterado{background:#fff1b8}.ausente{background:#f6d5d5}
+#msg{position:fixed;right:16px;bottom:16px;max-width:460px;background:#1c2330;color:#fff;padding:12px 16px;border-radius:8px;display:none}
+#msg a{color:#9dc1ff}
+#lista a{display:inline-block;max-width:640px;overflow-wrap:anywhere;text-align:left}
+#antigo{background:#fff1b8;border-radius:6px;padding:8px 12px;margin-bottom:10px}
+td.alerta{background:#fff1b8;font-weight:700}
+dialog{border:0;border-radius:10px;padding:18px;width:min(460px,94vw)}dialog input,dialog textarea{width:100%;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<header><a href="../" style="color:#38BDF8;text-decoration:none">← Ferramentas</a><b>Specs Innovid</b>
+<nav><button data-aba="formatos" class="on">Formatos</button> <button data-aba="config">Configurar</button></nav></header>
+<main>
+<section id="formatos" class="on">
+  <div class="barra">
+    <button class="p" id="verificar">Atualizar dados</button>
+    <input id="busca" placeholder="Buscar...">
+    <details class="multi" data-f="v"><summary>Veículos</summary><div class="painel"></div></details>
+    <details class="multi" data-f="t"><summary>TAGs/Tracking</summary><div class="painel"></div></details>
+    <details class="multi" data-f="vast"><summary>VAST/VPAID</summary><div class="painel"></div></details>
+    <details class="multi" id="colunas"><summary>Colunas</summary><div class="painel"></div></details>
+    <details class="multi" id="visoes"><summary>Visões salvas</summary><div class="painel"></div></details>
+    <button id="soNovas" hidden>Só novidades</button>
+    <button id="limpar" hidden>Limpar filtros</button>
+    <span id="conta" style="margin-right:auto"></span>
+    <details class="multi" id="exportar"><summary>Exportar</summary><div class="painel"><div class="linha"><button id="copiar">Copiar tabela</button></div><div class="linha"><button data-exp="copia">Criar cópia no Sheets</button></div><div class="linha"><button data-exp="xlsx">Baixar XLSX</button></div><div class="linha"><button data-exp="pdf">Baixar PDF</button></div><div class="linha"><button id="abrirEmail">Enviar por e-mail</button></div></div></details>
+  </div>
+  <div id="antigo" hidden>⚠ O serviço publicado é antigo: atualize o Apps Script (<a target="_blank" rel="noopener" href="https://github.com/falssp/Projeto-NC/tree/main/ferramentas/specs-innovid">como fazer</a>).</div>
+  <div id="ordem" class="barra" hidden></div>
+  <div id="novidades" hidden>
+    <div class="barra"><span id="resumo" style="margin-right:auto"></span><button id="fechar">Agora não</button><button class="p" id="aplicar">Aplicar selecionados</button></div>
+    <div class="tab" style="max-height:45vh;margin-bottom:14px"><table id="diff"></table></div>
+  </div>
+  <div class="tab" style="max-height:calc(100vh - 160px)"><table id="tabela"></table></div>
+</section>
+<section id="config">
+  <h3>Planilhas</h3>
+  <div class="barra"><input id="nNome" placeholder="Nome do parceiro"><input id="nLink" placeholder="Link da planilha" style="flex:1;min-width:260px"><button class="p" id="add">Adicionar</button></div>
+  <div class="tab"><table id="lista"></table></div>
+  <p>As planilhas são somente lidas. A ordem da lista é a prioridade quando duas têm o mesmo formato.</p>
+  <div class="barra"><button id="aviso">Ligar aviso diário por e-mail</button><button id="desfazer" disabled>Desfazer última atualização</button></div>
+  <div class="barra"><button id="baixarBackup">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="arquivo" accept=".json" hidden></div>
+  <details><summary>Histórico</summary><div class="tab" style="max-height:50vh"><table id="log"></table></div></details>
+  <details id="dConexao"><summary>Conexão</summary>
+    <p>Endereço do App da Web e chave de acesso. Ficam salvos só neste navegador. <a target="_blank" rel="noopener" href="https://github.com/falssp/Projeto-NC/tree/main/ferramentas/specs-innovid">Como publicar</a></p>
+    <div class="barra"><input id="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:260px"><input id="chv" type="password" placeholder="Chave de acesso" style="min-width:260px"><button class="p" id="conectar">Conectar</button></div>
+  </details>
+</section>
+</main>
+<dialog id="dlg">
+  <h3 id="dTit" style="margin-top:0"></h3>
+  Para (separe por vírgula)<input id="para" type="text">
+  Assunto<input id="assunto" value="Specs Innovid">
+  Mensagem<textarea id="texto" rows="3">Segue em anexo.</textarea>
+  <label><input type="checkbox" id="aX" checked style="width:auto"> XLSX</label> <label><input type="checkbox" id="aP" checked style="width:auto"> PDF</label>
+  <div class="barra" style="justify-content:flex-end;margin:12px 0 0"><button id="cancelar">Cancelar</button><button class="p" id="mandar">Enviar</button></div>
+</dialog>
+<div id="msg"></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const norm = v => String(v).replace(/\s+/g,' ').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/px|\s/g,'');
+const chave = l => [0,1,2].map(i => norm(l[i])).join('|');
+let D = {campos:[], linhas:[], fontes:[], historico:[]}, sel = new Set(), tempo;
+const guarda = { ler: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
+                 gravar: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let conexao = { url: guarda.ler('specs_url'), chave: guarda.ler('specs_chave') };
+
+function msg(h, fica){ const m=$('#msg'); m.innerHTML=h; m.style.display='block'; clearTimeout(tempo); if(!fica) tempo=setTimeout(()=>m.style.display='none',9000); }
+async function chamar(acao, dados = {}){
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(conexao.url)) { irPara('config'); $('#dConexao').open = true; msg('Configure a conexão primeiro.'); throw new Error('sem conexão'); }
+  msg('Processando...', true);
+  const antes = $$('button').map(b => [b, b.disabled]); antes.forEach(([b]) => b.disabled = true);
+  try {
+    // text/plain evita a checagem prévia (CORS) que o Apps Script não responde
+    const r = await (await fetch(conexao.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ ...dados, acao, chave: conexao.chave }) })).json();
+    if (!r.ok) throw new Error(r.erro);
+    $('#msg').style.display='none';
+    return r.dados;
+  } catch (e) { msg('Erro: ' + esc(e.message)); throw e; }
+  finally { antes.forEach(([b, d]) => b.disabled = d); }
+}
+function chip(i, v){
+  const n = norm(v); if (!n || i < 3) return esc(v);
+  let c = ['#ffe5a0','#473821'];
+  if (i === 3) c = n.startsWith('naoaceita') ? ['#8b0000','#fff'] : n.startsWith('tag') ? ['#d4edbc','#11734b'] : c;
+  if (i === 4) c = ['#e6e6e6','#000'];
+  if (i === 5) c = n.includes('vpaid') ? ['#bfe1f6','#0a53a8'] : n === 'vast2.0' ? c : ['#753800','#fff'];
+  return '<span class="tag" style="background:'+c[0]+';color:'+c[1]+'">'+esc(v)+'</span>';
+}
+const SEM = '(vazio)';
+let visao = { v: [], t: [], vast: [], ordem: [[0,1],[1,1]], ocultas: [] };
+try { Object.assign(visao, JSON.parse(guarda.ler('specs_visao') || '{}')); } catch {}
+const salvarVisao = () => guarda.gravar('specs_visao', JSON.stringify(visao));
+let nomes = new Map();   // chave do veículo -> grafia mais usada (junta "365 Scores" e "365Scores")
+const valor = { v: l => norm(l[0]), t: l => l[3] || SEM, vast: l => l[5] || SEM };
+const rotulo = (f, x) => f === 'v' ? nomes.get(x) || x : x;
+const compara = (a, b) => a.localeCompare(b, 'pt-BR', { numeric: true, sensitivity: 'base' });
+let soNovas = false, novidades = new Map();   // linha (texto inteiro) -> 'novo' | 'mudou'
+const assinar = l => l.join(' | ');
+const colunas = () => D.campos.map((c, i) => i).filter(i => !visao.ocultas.includes(i));
+const filtrando = () => !!(soNovas || $('#busca').value.trim() || visao.v.length || visao.t.length || visao.vast.length);
+/** Itens da última atualização. Uma carga muito grande (a primeira) não é marcada. */
+function acharNovidades(){
+  const itens = D.historico.filter(h => h.tipo === 'novo' || h.tipo === 'alterado');
+  const lote = itens.filter(h => h.quando === itens[0]?.quando);
+  // o serviço manda só os 100 últimos registros: se o lote chega ao mais antigo deles, veio cortado (carga grande)
+  const cortado = D.historico.length >= 100 && D.historico.at(-1).quando === lote[0]?.quando;
+  novidades = new Map(!cortado && lote.length < 100 ? lote.map(h => [h.depois, h.tipo === 'novo' ? 'novo' : 'mudou']) : []);
+  if (!novidades.size) soNovas = false;
+  $('#soNovas').hidden = !novidades.size;
+}
+function montarColunas(){
+  const painel = $('#colunas .painel');
+  painel.innerHTML = D.campos.map((c, i) => '<label><input type="checkbox" value="' + i + '"' + (visao.ocultas.includes(i) ? '' : ' checked') + '>' + esc(c) + '</label>').join('');
+  $('#colunas').classList.toggle('ativo', visao.ocultas.length > 0);
+  painel.querySelectorAll('input').forEach(c => c.onchange = () => {
+    const i = +c.value;
+    visao.ocultas = c.checked ? visao.ocultas.filter(x => x !== i) : [...visao.ocultas, i];
+    if (!colunas().length) visao.ocultas = visao.ocultas.filter(x => x !== i);   // sobra sempre uma
+    salvarVisao(); montarColunas(); desenhar(); });
+}
+const atual = () => D.versao >= 2;
+const lerLocal = () => { try { return JSON.parse(guarda.ler('specs_visoes') || '[]'); } catch { return []; } };
+const lerVisoes = () => atual() ? D.visoes : lerLocal();
+function gravarVisoes(lista){
+  guarda.gravar('specs_visoes', JSON.stringify(lista));
+  if (!atual()) { montarVisoes(); return Promise.resolve(); }
+  return chamar('visoes', {visoes: lista}).then(r => { D.visoes = r.visoes; montarVisoes(); });
+}
+function montarVisoes(){
+  const lista = lerVisoes(), painel = $('#visoes .painel');
+  painel.innerHTML = lista.map((x, i) => '<div class="linha"><button data-usar="' + i + '">' + esc(x.nome) + '</button><button data-apagar="' + i + '" title="Apagar">✕</button></div>').join('') +
+    '<div class="linha"><button data-salvar>+ Salvar a visão atual</button></div>';
+  painel.querySelectorAll('[data-usar]').forEach(b => b.onclick = () => {
+    const x = lista[b.dataset.usar];
+    visao = JSON.parse(JSON.stringify(x.visao)); $('#busca').value = x.busca; sel.clear(); soNovas = false;
+    $('#visoes').open = false; mudou(); montarColunas(); });
+  painel.querySelectorAll('[data-apagar]').forEach(b => b.onclick = e => { e.stopPropagation();
+    if (confirm('Apagar a visão ' + lista[b.dataset.apagar].nome + '?')) gravarVisoes(lista.filter((_, i) => i !== +b.dataset.apagar)); });
+  painel.querySelector('[data-salvar]').onclick = () => {
+    const nome = (prompt('Nome da visão (filtros, ordem e colunas)') || '').trim();
+    if (!nome) return;
+    const nova = { nome, busca: $('#busca').value, visao };
+    gravarVisoes([...lista.filter(x => x.nome !== nome), JSON.parse(JSON.stringify(nova))]).then(() => msg('Visão "' + esc(nome) + '" salva.')); };
+}
+/** Copia o que seria exportado, pronto para colar no Sheets ou no corpo de um e-mail. */
+async function copiar(){
+  const porChave = new Map(D.linhas.map(l => [chave(l), l])), cols = colunas();
+  const tabela = [cols.map(i => D.campos[i]), ...paraExportar().map(k => porChave.get(k)).filter(Boolean).map(l => cols.map(i => l[i]))];
+  if (tabela.length < 2) return msg('Nada para copiar.');
+  const texto = tabela.map(l => l.map(x => String(x).replace(/\s*[\r\n\t]+\s*/g, ' ')).join('\t')).join('\n');
+  const html = '<table border="1" style="border-collapse:collapse;text-align:center">' + tabela.map(l => '<tr>' + l.map(x => '<td>' + esc(x).replace(/\r?\n/g, '<br>') + '</td>').join('') + '</tr>').join('') + '</table>';
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([texto], {type:'text/plain'}), 'text/html': new Blob([html], {type:'text/html'}) })]);
+    msg((tabela.length - 1) + ' formatos copiados.');
+  } catch { msg('O navegador não deixou copiar.'); }
+}
+
+function visiveis(){
+  const termos = $('#busca').value.split(' ').map(norm).filter(Boolean);
+  return D.linhas.filter(l => ['v','t','vast'].every(f => !visao[f].length || visao[f].includes(valor[f](l)))
+      && (!soNovas || novidades.has(assinar(l))) && termos.every(t => norm(l.join(' ')).includes(t)))
+    .sort((a, b) => {
+      const g = visao.v.indexOf(valor.v(a)) - visao.v.indexOf(valor.v(b));   // ordem das fichas
+      if (g) return g;
+      for (const [c, dir] of visao.ordem) {
+        const r = c === 0 ? compara(rotulo('v', valor.v(a)), rotulo('v', valor.v(b))) : compara(a[c], b[c]);
+        if (r) return r * dir;
+      }
+      return 0;
+    });
+}
+/** O que sai na exportação: os marcados; sem marcação, o que está na tela. Sempre na ordem exibida. */
+function paraExportar(){
+  const vis = visiveis();
+  if (!sel.size) return vis.map(chave);
+  const marcados = vis.filter(l => sel.has(chave(l))).map(chave);
+  return marcados.concat([...sel].filter(k => !marcados.includes(k)));
+}
+function mudou(){ salvarVisao(); montarFiltros(); desenhar(); }
+function montarFiltros(){
+  const contagem = {};
+  D.linhas.forEach(l => { const n = norm(l[0]); (contagem[n] ||= {})[l[0]] = (contagem[n][l[0]] || 0) + 1; });
+  nomes = new Map(Object.entries(contagem).map(([k, g]) => [k, Object.entries(g).sort((a, b) => b[1] - a[1])[0][0]]));
+  $$('.multi[data-f]').forEach(m => {
+    const f = m.dataset.f, painel = m.querySelector('.painel');
+    const opcoes = [...new Set(D.linhas.map(valor[f]))].sort((a, b) => compara(rotulo(f, a), rotulo(f, b)));
+    visao[f] = visao[f].filter(x => !D.linhas.length || opcoes.includes(x));
+    m.classList.toggle('ativo', visao[f].length > 0);
+    m.querySelector('summary').textContent = { v: 'Veículos', t: 'TAGs/Tracking', vast: 'VAST/VPAID' }[f] + (visao[f].length ? ' (' + visao[f].length + ')' : '');
+    const antes = painel.querySelector('input[type=text]')?.value || '', rolagem = painel.scrollTop;
+    painel.innerHTML = '<input type="text" placeholder="Procurar..." value="' + esc(antes) + '"><div class="barra"><button data-todos>Marcar todos</button><button data-nenhum>Limpar</button></div>' +
+      opcoes.map(o => '<label><input type="checkbox" value="' + esc(o) + '"' + (visao[f].includes(o) ? ' checked' : '') + '>' + esc(rotulo(f, o)) + '</label>').join('');
+    const procura = painel.querySelector('input[type=text]');
+    const filtra = () => painel.querySelectorAll('label').forEach(x => x.hidden = !norm(x.textContent).includes(norm(procura.value)));
+    procura.oninput = filtra; filtra(); painel.scrollTop = rolagem;
+    painel.querySelector('[data-todos]').onclick = () => { painel.querySelectorAll('label:not([hidden]) input').forEach(c => { if (!visao[f].includes(c.value)) visao[f].push(c.value); }); mudou(); };
+    painel.querySelector('[data-nenhum]').onclick = () => { visao[f] = []; mudou(); };
+    painel.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => {
+      c.checked ? visao[f].push(c.value) : visao[f] = visao[f].filter(x => x !== c.value); mudou(); });
+  });
+  montarFichas();
+}
+function mover(de, para){
+  if (para < 0 || para >= visao.v.length || de === para) return;
+  visao.v.splice(para, 0, visao.v.splice(de, 1)[0]); mudou();
+}
+function montarFichas(){
+  const caixa = $('#ordem');
+  caixa.hidden = visao.v.length < 2;
+  caixa.innerHTML = '<span>Ordem dos veículos (arraste):</span>' + visao.v.map((k, i) =>
+    '<span class="ficha" draggable="true" data-i="' + i + '"><button data-esq title="Mover para antes">‹</button>' + esc(rotulo('v', k)) +
+    '<button data-dir title="Mover para depois">›</button><button data-x title="Tirar do filtro">✕</button></span>').join('') +
+    '<button data-az>A→Z</button>';
+  caixa.querySelectorAll('.ficha').forEach(el => {
+    const i = +el.dataset.i;
+    el.ondragstart = e => e.dataTransfer.setData('text/plain', i);
+    el.ondragover = e => e.preventDefault();
+    el.ondrop = e => { e.preventDefault(); mover(+e.dataTransfer.getData('text/plain'), i); };
+    el.querySelector('[data-esq]').onclick = () => mover(i, i - 1);
+    el.querySelector('[data-dir]').onclick = () => mover(i, i + 1);
+    el.querySelector('[data-x]').onclick = () => { visao.v.splice(i, 1); mudou(); };
+  });
+  const az = caixa.querySelector('[data-az]');
+  az.onclick = () => { visao.v.sort((a, b) => compara(rotulo('v', a), rotulo('v', b))); mudou(); };
+}
+function desenhar(){
+  const vis = visiveis(), [col, dir] = visao.ordem[0];
+  const cols = colunas();
+  const selo = l => novidades.has(assinar(l)) ? ' <span class="tag '+(novidades.get(assinar(l))==='novo'?'novo':'mudou')+'">'+novidades.get(assinar(l))+'</span>' : '';
+  $('#soNovas').classList.toggle('on', soNovas);
+  $('#tabela').innerHTML = '<tr><th><input type="checkbox" id="todos"></th>' + cols.map(i=>'<th data-col="'+i+'" title="Clique para ordenar">'+esc(D.campos[i])+(i===col?(dir>0?' ▲':' ▼'):'')+'</th>').join('') + '</tr>' +
+    (vis.length ? vis.map(l => '<tr><td><input type="checkbox" data-k="'+esc(chave(l))+'"'+(sel.has(chave(l))?' checked':'')+'></td>' + cols.map((i,n)=>'<td>'+chip(i,l[i])+(n===Math.min(1,cols.length-1)?selo(l):'')+'</td>').join('') + '</tr>').join('')
+      : '<tr><td colspan="'+(cols.length+1)+'">' + (D.linhas.length ? 'Nada com esses filtros.' : 'Sem dados ainda: cadastre a planilha em Configurar ou clique em Atualizar dados.') + '</td></tr>');
+  $('#limpar').hidden = !filtrando();
+  $('#conta').textContent = vis.length + ' de ' + D.linhas.length + ' | exportar: ' + (sel.size ? sel.size + ' marcados' : filtrando() ? vis.length + ' filtrados' : 'tudo') + (D.atualizado ? ' | atualizado em ' + D.atualizado : '');
+  $('#todos').checked = vis.length > 0 && vis.every(l => sel.has(chave(l)));
+  $('#todos').onchange = e => { vis.forEach(l => e.target.checked ? sel.add(chave(l)) : sel.delete(chave(l))); desenhar(); };
+  $$('#tabela [data-k]').forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); desenhar(); });
+  // o último clique manda; as colunas clicadas antes viram desempate
+  $$('#tabela th[data-col]').forEach(th => th.onclick = () => { const c = +th.dataset.col;
+    visao.ordem = [[c, c === col ? -dir : 1], ...visao.ordem.filter(o => o[0] !== c)].slice(0, 3); salvarVisao(); desenhar(); });
+}
+function receber(r){
+  D = r;
+  $('#antigo').hidden = atual();
+  // visões que estavam só neste navegador sobem uma vez para o serviço
+  if (atual() && !D.visoes.length && lerLocal().length && !guarda.ler('specs_migrado')) {
+    guarda.gravar('specs_migrado', '1'); const locais = lerLocal(); setTimeout(() => gravarVisoes(locais).catch(()=>{}));
+  }
+  const existentes = new Set(r.linhas.map(chave)); sel = new Set([...sel].filter(k => existentes.has(k)));
+  $('#para').value = $('#para').value || r.email;
+  $('#desfazer').disabled = !r.podeDesfazer;
+  acharNovidades(); montarColunas(); montarVisoes(); montarFiltros(); desenhar(); fontes();
+  $('#log').innerHTML = '<tr><th>Quando</th><th>Ação</th><th>Antes</th><th>Depois</th><th>Fonte</th></tr>' +
+    r.historico.map(h => '<tr>'+[h.quando,h.tipo,h.antes,h.depois,h.fonte].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
+}
+function fontes(){
+  const f = D.fontes;
+  $('#lista').innerHTML = '<tr><th>Ativa</th><th>Nome</th><th>Link</th><th>Última verificação</th><th>Situação</th><th></th></tr>' +
+    f.map((x,i) => '<tr><td><input type="checkbox" data-on="'+i+'"'+(x.ativa?' checked':'')+'></td><td>'+esc(x.nome)+'</td><td><a target="_blank" rel="noopener" href="'+esc(/^https:\/\/docs\.google\.com\//.test(x.link)?x.link:'#')+'">'+esc(x.link)+'</a></td><td>'+esc(x.quando)+'</td><td'+(/⚠|^ERRO/.test(x.situacao)?' class="alerta"':'')+'>'+esc(x.situacao)+'</td><td><button data-troca="'+i+'">Trocar link</button> <button data-tira="'+i+'">Remover</button></td></tr>').join('');
+  $$('[data-on]').forEach(c => c.onchange = () => chamar('ativar', {id: D.fontes[c.dataset.on].id, ativa: c.checked}).then(receber));
+  $$('[data-troca]').forEach(b => b.onclick = () => { const x = D.fontes[b.dataset.troca];
+    const novo = prompt('Novo link de ' + x.nome, x.link);
+    if (novo && novo !== x.link) chamar('fonte', {id: x.id, nome: x.nome, link: novo}).then(r => { receber(r); irPara('formatos'); atualizar(); }); });
+  $$('[data-tira]').forEach(b => b.onclick = () => { const x = D.fontes[b.dataset.tira];
+    if (confirm('Remover a fonte ' + x.nome + '? A base não muda.')) chamar('remover', {id: x.id}).then(receber); });
+}
+function mostrarDiff(d){
+  $('#resumo').innerHTML = '<b>' + d.novos.length + ' novos, ' + d.alterados.length + ' alterados, ' + d.ausentes.length + ' sumiram das planilhas</b>' + (d.ausentes.length ? (atual() ? ' · os sumidos só saem se você marcar' : ' (mantidos)') : '');
+  $('#novidades').hidden = false;
+  const linha = x => '<tr><td>' + (x.tipo!=='ausente' ? '<input type="checkbox" checked data-id="'+esc(x.k)+'">' : atual() ? '<input type="checkbox" title="Remover da base" data-sai="'+esc(x.k)+'">' : '') + '</td><td><span class="tag '+x.tipo+'">'+x.tipo+'</span></td>' +
+    D.campos.map((c,i) => { const a = x.antes ? x.antes[i] : '', n = x.depois ? x.depois[i] : a;
+      return '<td>' + (x.tipo==='alterado' && a!==n ? '<del>'+esc(a)+'</del> <ins>'+esc(n)+'</ins>' : esc(n)) + '</td>'; }).join('') + '<td>'+esc(x.fonte||'')+'</td></tr>';
+  const todos = d.alterados.concat(d.novos, d.ausentes);
+  $('#diff').innerHTML = todos.length ? '<tr><th></th><th>Tipo</th>' + D.campos.map(c=>'<th>'+esc(c)+'</th>').join('') + '<th>Fonte</th></tr>' + todos.map(linha).join('') : '<tr><td>Base em dia.</td></tr>';
+  $('#aplicar').disabled = !(d.novos.length + d.alterados.length + (atual() ? d.ausentes.length : 0));
+}
+const fecharNovidades = () => { $('#novidades').hidden = true; $('#diff').innerHTML = ''; };
+function aplicar(ids, remover = []){
+  return chamar('aplicar', {ids, remover}).then(r => { fecharNovidades(); receber(r.estado);
+    msg(r.aplicados + ' formatos atualizados' + (r.removidos ? ', ' + r.removidos + ' removidos' : '') + '.'); });
+}
+// Base vazia entra direto (não há o que perder); depois disso, mostra o que mudou para você confirmar.
+async function atualizar(){
+  const d = await chamar('verificar'); receber(d.estado);
+  const erros = d.estado.fontes.filter(f => f.ativa && /^ERRO/.test(f.situacao));
+  const ids = d.novos.concat(d.alterados).map(x => x.k);
+  if (!d.estado.linhas.length && ids.length) await aplicar(ids);
+  else if (ids.length || (atual() && d.ausentes.length)) mostrarDiff(d);
+  else { fecharNovidades(); msg('Nada novo nas planilhas.'); }
+  const fora = d.estado.fontes.filter(f => f.ativa && f.situacao.includes('⚠'));
+  const avisos = erros.map(f => 'Não abriu ' + f.nome + ': ' + f.situacao.replace('ERRO: ', ''))
+    .concat(fora.map(f => f.nome + ': há aba ' + f.situacao.slice(f.situacao.indexOf('⚠') + 2)));
+  if (avisos.length) msg(avisos.map(esc).join('<br>'), true);
+}
+function irPara(aba){ $$('nav button').forEach(x=>x.classList.toggle('on', x.dataset.aba===aba));
+  $$('section').forEach(s => s.classList.toggle('on', s.id===aba)); }
+$$('nav button').forEach(b => b.onclick = () => irPara(b.dataset.aba));
+$('#busca').oninput = desenhar;
+$('#limpar').onclick = () => { $('#busca').value = ''; visao.v = []; visao.t = []; visao.vast = []; soNovas = false; mudou(); };
+$('#soNovas').onclick = () => { soNovas = !soNovas; desenhar(); };
+$('#copiar').onclick = copiar;
+document.addEventListener('click', e => { if (e.target.isConnected) $$('.multi[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
+$('#verificar').onclick = () => atualizar().catch(()=>{});
+$('#fechar').onclick = fecharNovidades;
+$('#aplicar').onclick = () => { const ids = $$('[data-id]:checked').map(c => c.dataset.id), sai = $$('[data-sai]:checked').map(c => c.dataset.sai);
+  if (!ids.length && !sai.length) return msg('Marque o que aplicar.');
+  if (!sai.length || confirm('Remover ' + sai.length + ' formatos da base? Dá para desfazer.')) aplicar(ids, sai); };
+function baixar(blob, nome){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove(); }
+$('#baixarBackup').onclick = () => atual() ? chamar('backup').then(b => baixar(new Blob([JSON.stringify(b)], {type:'application/json'}), 'specs-innovid-backup.json'))
+  : msg('Atualize o Apps Script para usar o backup.');
+$('#restaurar').onclick = () => atual() ? $('#arquivo').click() : msg('Atualize o Apps Script para usar o backup.');
+$('#arquivo').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let dados; try { dados = JSON.parse(await f.text()); } catch { return msg('Arquivo inválido.'); }
+  if (confirm('Trocar a base, as planilhas e as visões pelas do arquivo?')) chamar('restaurar', {dados}).then(r => { receber(r); msg('Backup restaurado.'); });
+};
+$('#desfazer').onclick = () => { if (confirm('Voltar a base para antes da última aplicação?')) chamar('desfazer').then(r => { receber(r); msg('Desfeito.'); }); };
+$('#aviso').onclick = () => chamar('aviso').then(t => msg(esc(t)));
+$('#add').onclick = () => chamar('fonte', {nome: $('#nNome').value, link: $('#nLink').value}).then(r => { $('#nNome').value = $('#nLink').value = ''; receber(r); irPara('formatos'); return atualizar(); }).catch(()=>{});
+const escolhidos = () => D.linhas.length ? paraExportar() : null;
+$$('#exportar button').forEach(b => b.addEventListener('click', () => $('#exportar').open = false));
+$$('[data-exp]').forEach(b => b.onclick = () => chamar('exportar', {chaves: escolhidos(), colunas: colunas(), tipo: b.dataset.exp}).then(r => {
+  if (r.url) return msg('Cópia criada: <a target="_blank" rel="noopener" href="'+esc(r.url)+'">abrir</a>', true);
+  const bytes = Uint8Array.from(atob(r.base64), c => c.charCodeAt(0));
+  baixar(new Blob([bytes], {type:r.mime}), r.nome); }));
+$('#abrirEmail').onclick = () => { $('#dTit').textContent = 'Enviar ' + paraExportar().length + ' formatos'; $('#dlg').showModal(); };
+$('#cancelar').onclick = () => $('#dlg').close();
+$('#mandar').onclick = () => { const tipos = []; if ($('#aX').checked) tipos.push('xlsx'); if ($('#aP').checked) tipos.push('pdf');
+  const dados = {chaves: escolhidos(), colunas: colunas(), tipos, para: $('#para').value, assunto: $('#assunto').value, mensagem: $('#texto').value};
+  $('#dlg').close(); chamar('enviar', dados).then(r => msg(esc(r))); };
+$('#conectar').onclick = () => { conexao = { url: $('#url').value.trim(), chave: $('#chv').value.trim() };
+  chamar('estado').then(r => { guarda.gravar('specs_url', conexao.url); guarda.gravar('specs_chave', conexao.chave); receber(r); irPara(r.fontes.length ? 'formatos' : 'config'); msg('Conectado.'); }); };
+$('#url').value = conexao.url; $('#chv').value = conexao.chave;
+if (conexao.url) chamar('estado').then(receber).catch(()=>{}); else { irPara('config'); $('#dConexao').open = true; }
+</script>
+</body>
+</html>

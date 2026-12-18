@@ -1,0 +1,85 @@
+<!-- nav:start -->
+[Projeto-NC](../README.md) / **Treinamentos** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
+# Treinamentos | NC Tool — Unilever BR × Grasp
+
+Materiais de treinamento organizados por tema. Cada pasta contém o HTML interativo, o roteiro de apresentação e, quando disponível, o PPTX e DOCX de suporte.
+
+## Estrutura
+
+```
+Treinamentos/
+├── index.html                    ← portal de acesso
+├── AdServer/                     ← Ad Server (PPTX v01–v16; HTML em 2026/v16)
+├── Audience_Type_Party/          ← Audience Type × Audience Party
+├── Brand_Safety_Viewability/     ← Brand Safety, Viewability, IVT e Geo
+├── CM360xFTIN/                   ← CM360 × Flashtalking/Innovid (atual: 2026/v2)
+├── Camphouse/                    ← Camphouse: visão geral e operação
+├── Custo_Produtos_Pacote/        ← Custo de produtos em pacote
+├── Dashboards/                   ← Dashboards para AdOps (Dez/26)
+├── Flashtalking_Especificacoes/  ← Specs de criativo Flashtalking
+├── Influencer_Dicionario/        ← Dicionário Influencer
+├── Jira_Unidades_Dashboard/      ← Jira → Dashboard: unidades pai/filho
+├── Programatico_Video/           ← Programático de vídeo
+├── RM_STORMX_ADP/                ← RM → ADP (edição mais recente: 2026/24-11-26)
+├── UL_Agencia/                   ← Agência × StormX (V1, V2, V3)
+├── UL_Operacao/                  ← Operação Unilever
+├── VAST_VPAID/                   ← VAST vs VPAID
+├── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
+└── Mapa_Plataformas_Tracking/    ← Mapa de plataformas e formatos × tracking de terceiros (A–Z)
+```
+
+## Treinamentos disponíveis
+
+| Treinamento | Edição | Tipo | Link |
+|---|---|---|---|
+| UL Operação 2026 | Out/2026 | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/UL_Operacao/2026/index.html) |
+| UL Agência × StormX × Flashtalking | Out/2026 | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/UL_Agencia/2026/index.html) |
+| Custo de Produtos em Pacote | Out/2026 | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Custo_Produtos_Pacote/index.html) |
+| Ad Server | v16 — atual | Apresentação interativa | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/AdServer/2026/v16/) |
+| RM StormX ADP | Nov/2026 | Treinamento completo | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/RM_STORMX_ADP/2026/24-11-26/v4/RM_STORMX_ADP_Treinamento_Completo_v4.html) |
+| VAST vs VPAID | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/VAST_VPAID/index.html) |
+| Playbook tag rejeitada em DSP | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/index.html) |
+| Playbook tag em DSP — Deck | Dez/2026 | Apresentação (8 slides) | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Playbook_Tag_DSP_v1.html) |
+| Playbook tag em DSP — Checklist | Dez/2026 | Checklist pré-trafficking | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Checklist_Pre_Trafficking_DSP.html) |
+| Playbook tag em DSP — Roteiro | Dez/2026 | Roteiro do apresentador | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Playbook_Tag_DSP/Roteiro_Playbook_Tag_DSP.html) |
+| Mapa de plataformas e formatos × tracking (A–Z) | Dez/2026 | Referência interna | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Mapa_Plataformas_Tracking/index.html) |
+| Programático & Vídeo | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Programatico_Video/index.html) |
+| Brand Safety & Viewability | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Brand_Safety_Viewability/index.html) |
+| Flashtalking — Especificações | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Flashtalking_Especificacoes/index.html) |
+| Camphouse | Out/2026 | Guia operacional | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Camphouse/index.html) |
+| Influencer — Fórmulas e Cores | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Influencer_Dicionario/index.html) |
+| Jira → Dashboard: Unidades Pai/Filho | Out/2026 | Guia técnico | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Jira_Unidades_Dashboard/index.html) |
+| Audience Type × Audience Party | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audience_Type_Party/index.html) |
+| CM360 × Flashtalking/Innovid | Nov/2026 | Guia + Deck boardroom | [Pasta](CM360xFTIN/README.md) |
+| Dashboards para AdOps | Dez/2026 | Deck interno (só apresentar) | — |
+
+<!-- links:start -->
+---
+## Navegação
+
+### Subpastas
+
+- [📁 AdServer](AdServer/README.md) — Treinamentos · AdServer
+- [📁 Audience_Type_Party](Audience_Type_Party/README.md) — Audience Type × Audience Party | Guia de Referência
+- [📁 Brand_Safety_Viewability](Brand_Safety_Viewability/README.md) — Treinamentos · Brand Safety & Viewability
+- [📁 Camphouse](Camphouse/README.md) — Camphouse — Media Operations Platform
+- [📁 CM360xFTIN](CM360xFTIN/README.md) — Treinamento Interno · CM360 × Floodlight
+- [📁 Custo_Produtos_Pacote](Custo_Produtos_Pacote/README.md) — Custo de Produtos Vendidos em Pacote | ADP × BI
+- [📁 Dashboards](Dashboards/README.md) — Dashboards para AdOps
+- [📁 Flashtalking_Especificacoes](Flashtalking_Especificacoes/README.md) — Flashtalking — Especificações de Mídia · Treinamentos NC Tool
+- [📁 Influencer_Dicionario](Influencer_Dicionario/README.md) — Dicionário Influencer — Fórmulas e Cores por Rede
+- [📁 Jira_Unidades_Dashboard](Jira_Unidades_Dashboard/README.md) — Jira → Dashboard | Unidades Pai/Filho
+- [📁 Programatico_Video](Programatico_Video/README.md) — Treinamentos · Programático & Vídeo
+- [📁 RM_STORMX_ADP](RM_STORMX_ADP/README.md) — RM STORMX ADP | Treinamento
+- [📁 UL_Agencia](UL_Agencia/README.md)
+- [📁 UL_Operacao](UL_Operacao/README.md)
+- [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
+- [📁 Playbook_Tag_DSP](Playbook_Tag_DSP/README.md) — Playbook · tag rejeitada em DSP
+- [📁 Mapa_Plataformas_Tracking](Mapa_Plataformas_Tracking/README.md) — Mapa de plataformas e formatos × tracking (A–Z)
+
+### Arquivos
+
+- [index.html](https://falssp.github.io/Projeto-NC/Treinamentos/)
+<!-- links:end -->
