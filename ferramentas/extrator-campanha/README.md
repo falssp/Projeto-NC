@@ -38,7 +38,7 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 ## Como usar
 
 1. **Entrada** — carregue um ou mais arquivos ADP via drag-and-drop, ou use a entrada manual com seleção de plataforma e agência
-2. **Resultado** — revise os dados extraídos (Aba, Data, Campaign Local, Extra, Brand, Campaign Name, Responsável, Agência)
+2. **Resultado** — revise os dados extraídos, agrupados por arquivo (recolhíveis); filtre por texto, veja os totais por marca e, se quiser, baixe em CSV
 3. **Duplicatas** — a ferramenta verifica automaticamente quais entradas já existem na planilha
 4. **Salvar** — selecione a aba (ano) e confirme a gravação
 5. **Concluído** — resumo de linhas inseridas vs. já existentes
@@ -58,6 +58,10 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 | Deduplicação local | Evita linhas duplicadas dentro do arquivo e entre arquivos (chave: aba + Campaign Local + Extra); a linha fica no primeiro arquivo em que aparece |
 | Verificação de duplicatas | Consulta o GAS antes de salvar para identificar entradas já existentes |
 | Seleção de aba | Lista as abas disponíveis na planilha; pré-seleciona o ano corrente |
+| Totais por marca | Chips no topo do Resultado com a contagem de linhas por Brand |
+| Filtro de linhas | Busca por texto (Campaign Local, Extra, Brand, Campaign Name) escondendo grupos sem correspondência |
+| Recolher arquivo | Clique no cabeçalho de cada arquivo para recolher/expandir suas linhas |
+| Baixar CSV | Exporta o resultado em CSV (com o nome do arquivo em cada linha e BOM para abrir acentuado no Excel) |
 | Copiar resultado | Copia todas as linhas em formato TSV pronto para colar em Sheets |
 | Parsing 100% local | Leitura do ADP via SheetJS — nenhum arquivo sai do browser |
 

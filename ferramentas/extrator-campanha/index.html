@@ -99,6 +99,16 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
 .dup-file-hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:var(--ul-b);color:var(--ul-t);border:1px solid var(--g200);border-radius:7px 7px 0 0;font-size:12px;font-weight:600}
 .dup-file-hdr .fh-name{font-family:var(--mo);word-break:break-all}
 .fh-dim{color:var(--g400);font-weight:400}
+.fh-caret{display:inline-block;width:14px;color:var(--g500)}
+.result-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.brand-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bc-lbl{font-size:11px;font-weight:600;color:var(--g500)}
+.brand-chip{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--g100);color:var(--g700);border:1px solid var(--g200)}
+.brand-chip b{color:var(--ul-t)}
+.result-search-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.result-search{flex:1;max-width:340px;min-width:180px;background:var(--inp);color:var(--g800);border:1px solid var(--g300);border-radius:7px;padding:7px 12px;font:13px var(--sa);outline:none}
+.result-search:focus{border-color:var(--ul)}
+.result-count{font-size:11px;color:var(--g500);white-space:nowrap}
 .dup-file-hdr small{font-weight:500;color:var(--g500)}
 .dup-file-body{border:1px solid var(--g200);border-top:none;border-radius:0 0 7px 7px;background:var(--card);overflow-x:auto;max-height:220px;overflow-y:auto}
 .dup-file-body table{width:100%;border-collapse:collapse;font-size:12px}
@@ -398,6 +408,13 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
         📋 Resultado
         <button class="reset-btn" onclick="clReset()">Recomeçar</button>
       </div>
+      <div class="result-tools">
+        <div class="brand-chips" id="cl-brand-chips" style="display:none"></div>
+        <div class="result-search-wrap">
+          <input id="cl-result-search" class="result-search" placeholder="🔎 Filtrar linhas (campaign, extra, brand...)" oninput="clRenderResult()">
+          <span class="result-count" id="cl-result-count"></span>
+        </div>
+      </div>
       <div class="result-wrap">
         <table class="result-table">
           <thead>
@@ -421,6 +438,7 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
     <div class="btn-bar">
       <button class="btn btn-secondary" onclick="clGoStep(1)">← Voltar</button>
       <button class="btn btn-secondary btn-sm" onclick="clCopiar()">📋 Copiar</button>
+      <button class="btn btn-secondary btn-sm" onclick="clBaixarCSV()">⬇ CSV</button>
       <button class="btn btn-primary" onclick="clIrDuplicatas()">Verificar duplicatas →</button>
     </div>
   </div>
@@ -483,6 +501,7 @@ var clFiles=[];      // [{name,size,wb,agencia,abas:[]}]
 var clAgencia='';    // agência escolhida manualmente (vale p/ arquivos sem agência no nome)
 var clResultado=[];  // linhas no formato enviado ao GAS
 var clGroups=[];     // [{file,rows:[...],ign:n}] — mesmas linhas, agrupadas por arquivo
+var clCollapsed={};  // {indiceDoGrupo:true} — grupos recolhidos na tela de Resultado
 var clTabsCache=null;
 var clCurrentStep=1;
 
@@ -851,14 +870,50 @@ function clGoStep2(){
     return;
   }
 
-  // Tabela agrupada: um cabeçalho com o nome do arquivo antes das linhas dele
-  var html='';
-  var prefR=_clCommonPrefix(clGroups.map(function(g){return g.file;}));
-  clGroups.forEach(function(grp){
-    html+='<tr class="file-hdr"><td colspan="8">📄 <span class="fh-name" title="'+_clEsc(grp.file)+'">'+_clFileName(grp.file,prefR)+'</span>'+
+  clCollapsed={};
+  var si=document.getElementById('cl-result-search');if(si)si.value='';
+  clRenderBrands();
+  clRenderResult();
+
+  clGoStep(2);
+  var nArq=clGroups.length;
+  _clShowSt('cl-st2','ok','✅ '+clResultado.length+' linha(s) extraída(s)'+(nArq>1?' de '+nArq+' arquivos.':'.'));
+}
+
+// Chips de total por marca (sobre o resultado inteiro, não filtrado)
+function clRenderBrands(){
+  var box=document.getElementById('cl-brand-chips');if(!box)return;
+  var m={};
+  clResultado.forEach(function(r){var b=String(r[6]||'').trim()||'(sem brand)';m[b]=(m[b]||0)+1;});
+  var keys=Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b,'pt');});
+  if(keys.length<=1){box.innerHTML='';box.style.display='none';return;}
+  box.style.display='flex';
+  box.innerHTML='<span class="bc-lbl">Por marca:</span>'+keys.map(function(k){
+    return '<span class="brand-chip">'+_clEsc(k)+' <b>'+m[k]+'</b></span>';
+  }).join('');
+}
+
+function clToggleGroup(i){clCollapsed[i]=!clCollapsed[i];clRenderResult();}
+
+// Desenha a tabela de Resultado aplicando filtro de texto e grupos recolhidos
+function clRenderResult(){
+  var inp=document.getElementById('cl-result-search');
+  var q=inp?inp.value.trim().toLowerCase():'';
+  var pref=_clCommonPrefix(clGroups.map(function(g){return g.file;}));
+  var html='',shown=0;
+  clGroups.forEach(function(grp,gi){
+    var rows=q?grp.rows.filter(function(r){
+      return (String(r[0])+' '+r[2]+' '+r[4]+' '+r[6]+' '+r[7]).toLowerCase().indexOf(q)>=0;
+    }):grp.rows;
+    if(q&&!rows.length)return;
+    var col=!!clCollapsed[gi];
+    html+='<tr class="file-hdr"><td colspan="8" onclick="clToggleGroup('+gi+')" style="cursor:pointer">'+
+      '<span class="fh-caret">'+(col?'▸':'▾')+'</span>📄 <span class="fh-name" title="'+_clEsc(grp.file)+'">'+_clFileName(grp.file,pref)+'</span>'+
       '<small>'+(grp.rows.length?grp.rows.length+' linha(s)':'nenhuma linha extraída')+
-      (grp.ign?' · '+grp.ign+' repetida(s) ignorada(s)':'')+'</small></td></tr>';
-    grp.rows.forEach(function(r){
+      (grp.ign?' · '+grp.ign+' repetida(s) ignorada(s)':'')+
+      (q?' · '+rows.length+' no filtro':'')+'</small></td></tr>';
+    shown+=rows.length;
+    if(!col)rows.forEach(function(r){
       html+='<tr>'+
         '<td style="color:var(--g500);font-size:11px">'+_clEsc(r[0])+'</td>'+
         '<td>'+_clEsc(r[1])+'</td>'+
@@ -870,11 +925,31 @@ function clGoStep2(){
         '<td>'+_clEsc(r[10])+'</td></tr>';
     });
   });
+  if(!html)html='<tr><td colspan="8" style="padding:18px;text-align:center;color:var(--g500)">Nenhuma linha corresponde ao filtro.</td></tr>';
   document.getElementById('cl-result-body').innerHTML=html;
+  var cnt=document.getElementById('cl-result-count');
+  if(cnt)cnt.textContent=q?(shown+' de '+clResultado.length+' linha(s)'):(clResultado.length+' linha(s)');
+}
 
-  clGoStep(2);
-  var nArq=clGroups.length;
-  _clShowSt('cl-st2','ok','✅ '+clResultado.length+' linha(s) extraída(s)'+(nArq>1?' de '+nArq+' arquivos.':'.'));
+// Baixa o resultado como CSV (com o nome do arquivo em cada linha)
+function clBaixarCSV(){
+  if(!clResultado.length)return;
+  function c(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  var head=['Arquivo','Aba','Data','Campaign Local','Extra','Brand','Campaign Name','Responsável','Agência'];
+  var lines=[head.map(c).join(',')];
+  clGroups.forEach(function(grp){
+    grp.rows.forEach(function(r){
+      lines.push([grp.file,r[0],r[1],r[2],r[4],r[6],r[7],r[9],r[10]].map(c).join(','));
+    });
+  });
+  var csv='\ufeff'+lines.join('\r\n');
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='campaign-local-'+_clHoje().replace('/','-')+'.csv';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},120);
+  _clShowSt('cl-st2','ok','✅ CSV baixado ('+clResultado.length+' linha(s)).');
 }
 
 function clCopiar(){
@@ -1068,7 +1143,8 @@ function clAgenciaFallbackChange(){
 
 // ─── Reset ───
 function clReset(){
-  clFiles=[];clAgencia='';clResultado=[];clGroups=[];clTabsCache=null;
+  clFiles=[];clAgencia='';clResultado=[];clGroups=[];clCollapsed={};clTabsCache=null;
+  var si=document.getElementById('cl-result-search');if(si)si.value='';
   document.getElementById('cl-file-list').className='file-list';
   document.getElementById('cl-file-list').innerHTML='';
   document.getElementById('cl-agencia-fallback').style.display='none';
