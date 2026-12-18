@@ -110,6 +110,14 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
 .result-search:focus{border-color:var(--ul)}
 .result-count{font-size:11px;color:var(--g500);white-space:nowrap}
 .btn-toggle-all{margin-left:auto;background:none;border:none;color:var(--ul-t);font:500 12px var(--sa);cursor:pointer;text-decoration:underline;white-space:nowrap}
+.warn-chip{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--warn-b);color:var(--warn);border:1px solid var(--warn);white-space:nowrap}
+.edit-cell{cursor:text;outline:none}
+.edit-cell.mono{font-family:var(--mo);font-size:11px}
+.edit-cell:hover{background:var(--g50)}
+[data-theme="dark"] .edit-cell:hover{background:var(--g100)}
+.edit-cell:focus{background:var(--ul-b);box-shadow:inset 0 0 0 2px var(--ul)}
+.edit-cell.cell-empty{background:var(--err-b)}
+.edit-hint{font-size:11px;font-weight:500;color:var(--g500)}
 .dup-file-hdr small{font-weight:500;color:var(--g500)}
 .dup-file-body{border:1px solid var(--g200);border-top:none;border-radius:0 0 7px 7px;background:var(--card);overflow-x:auto;max-height:220px;overflow-y:auto}
 .dup-file-body table{width:100%;border-collapse:collapse;font-size:12px}
@@ -406,7 +414,7 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
   <div class="section" id="sec-2">
     <div class="card">
       <div class="card-title">
-        📋 Resultado
+        📋 Resultado <span class="edit-hint">— clique numa célula p/ editar</span>
         <button class="reset-btn" onclick="clReset()">Recomeçar</button>
       </div>
       <div class="result-tools">
@@ -414,6 +422,7 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
         <div class="result-search-wrap">
           <input id="cl-result-search" class="result-search" placeholder="🔎 Filtrar linhas (campaign, extra, brand...)" oninput="clRenderResult()">
           <span class="result-count" id="cl-result-count"></span>
+          <span class="warn-chip" id="cl-empty-warn" style="display:none"></span>
           <button id="cl-toggle-all" class="btn-toggle-all" onclick="clToggleAll()" style="display:none">Recolher todos</button>
         </div>
       </div>
@@ -450,6 +459,12 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
     <div class="card">
       <div class="card-title">🔍 Verificação de duplicatas <button class="reset-btn" onclick="clReset()">Recomeçar</button></div>
       <div class="ans-sbar" id="cl-st3"></div>
+      <div class="result-tools" id="cl-dup-tools" style="display:none">
+        <div class="brand-chips" id="cl-dup-brands" style="display:none"></div>
+        <div class="result-search-wrap">
+          <input id="cl-dup-search" class="result-search" placeholder="🔎 Filtrar duplicatas..." oninput="clRenderDup()">
+        </div>
+      </div>
       <div class="dup-result" id="cl-dup-result" style="display:none"></div>
     </div>
 
@@ -504,6 +519,7 @@ var clAgencia='';    // agência escolhida manualmente (vale p/ arquivos sem ag�
 var clResultado=[];  // linhas no formato enviado ao GAS
 var clGroups=[];     // [{file,rows:[...],ign:n}] — mesmas linhas, agrupadas por arquivo
 var clCollapsed={};  // {indiceDoGrupo:true} — grupos recolhidos na tela de Resultado
+var clDupInfo=null;  // mapa d(extra)->registro de duplicata vindo do servidor
 var clTabsCache=null;
 var clCurrentStep=1;
 
@@ -883,16 +899,44 @@ function clGoStep2(){
 }
 
 // Chips de total por marca (sobre o resultado inteiro, não filtrado)
-function clRenderBrands(){
-  var box=document.getElementById('cl-brand-chips');if(!box)return;
+function _clBrandChipsHTML(){
   var m={};
   clResultado.forEach(function(r){var b=String(r[6]||'').trim()||'(sem brand)';m[b]=(m[b]||0)+1;});
   var keys=Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b,'pt');});
-  if(keys.length<=1){box.innerHTML='';box.style.display='none';return;}
-  box.style.display='flex';
-  box.innerHTML='<span class="bc-lbl">Por marca:</span>'+keys.map(function(k){
+  if(keys.length<=1)return '';
+  return '<span class="bc-lbl">Por marca:</span>'+keys.map(function(k){
     return '<span class="brand-chip">'+_clEsc(k)+' <b>'+m[k]+'</b></span>';
   }).join('');
+}
+function clRenderBrands(){
+  var box=document.getElementById('cl-brand-chips');if(!box)return;
+  var h=_clBrandChipsHTML();
+  box.innerHTML=h;box.style.display=h?'flex':'none';
+}
+
+// Conta linhas sem Brand ou sem Campaign Name e atualiza o aviso
+function clUpdateWarnings(){
+  var w=document.getElementById('cl-empty-warn');if(!w)return;
+  var n=clResultado.filter(function(r){return !String(r[6]||'').trim()||!String(r[7]||'').trim();}).length;
+  if(n){w.style.display='';w.textContent='⚠ '+n+' sem Brand/Campaign';}
+  else{w.style.display='none';w.textContent='';}
+}
+
+// Célula editável: grava no modelo (clResultado) ao sair do campo
+function clEditCell(td){
+  var ri=+td.getAttribute('data-ri'),ci=+td.getAttribute('data-ci');
+  if(!clResultado[ri])return;
+  var v=td.textContent.replace(/\s+/g,' ').trim();
+  clResultado[ri][ci]=v;
+  td.textContent=v;
+  if(ci===6||ci===7)td.classList.toggle('cell-empty',!v);
+  clUpdateWarnings();
+  clRenderBrands();
+}
+function clCellKey(e){if(e.key==='Enter'){e.preventDefault();e.target.blur();}}
+function _clEditCell(ri,ci,val,mono){
+  var warnable=(ci===6||ci===7),empty=warnable&&!String(val||'').trim();
+  return '<td contenteditable="true" data-ri="'+ri+'" data-ci="'+ci+'" onblur="clEditCell(this)" onkeydown="clCellKey(event)" class="edit-cell'+(mono?' mono':'')+(empty?' cell-empty':'')+'">'+_clEsc(val)+'</td>';
 }
 
 function clToggleGroup(i){clCollapsed[i]=!clCollapsed[i];clRenderResult();}
@@ -922,13 +966,14 @@ function clRenderResult(){
       (q?' · '+rows.length+' no filtro':'')+'</small></td></tr>';
     shown+=rows.length;
     if(!col)rows.forEach(function(r){
+      var ri=clResultado.indexOf(r);
       html+='<tr>'+
         '<td style="color:var(--g500);font-size:11px">'+_clEsc(r[0])+'</td>'+
         '<td>'+_clEsc(r[1])+'</td>'+
-        '<td style="font-family:var(--mo);font-size:11px">'+_clEsc(r[2])+'</td>'+
-        '<td style="font-family:var(--mo);font-size:11px">'+_clEsc(r[4])+'</td>'+
-        '<td>'+_clEsc(r[6])+'</td>'+
-        '<td style="font-family:var(--mo);font-size:11px">'+_clEsc(r[7])+'</td>'+
+        _clEditCell(ri,2,r[2],true)+
+        _clEditCell(ri,4,r[4],true)+
+        _clEditCell(ri,6,r[6],false)+
+        _clEditCell(ri,7,r[7],true)+
         '<td>'+_clEsc(r[9])+'</td>'+
         '<td>'+_clEsc(r[10])+'</td></tr>';
     });
@@ -937,6 +982,7 @@ function clRenderResult(){
   document.getElementById('cl-result-body').innerHTML=html;
   var cnt=document.getElementById('cl-result-count');
   if(cnt)cnt.textContent=q?(shown+' de '+clResultado.length+' linha(s)'):(clResultado.length+' linha(s)');
+  clUpdateWarnings();
   var ta=document.getElementById('cl-toggle-all');
   if(ta){
     if(clGroups.length>1){
@@ -969,16 +1015,61 @@ function clBaixarCSV(){
 
 function clCopiar(){
   if(!clResultado.length)return;
-  var text=clResultado.map(function(r){return r.join('\t');}).join('\n');
+  var inp=document.getElementById('cl-result-search');
+  var q=inp?inp.value.trim().toLowerCase():'';
+  var rows=q?clResultado.filter(function(r){
+    return (String(r[0])+' '+r[2]+' '+r[4]+' '+r[6]+' '+r[7]).toLowerCase().indexOf(q)>=0;
+  }):clResultado;
+  if(!rows.length){_clShowSt('cl-st2','warn','⚠ Nada para copiar no filtro atual.');return;}
+  var text=rows.map(function(r){return r.join('\t');}).join('\n');
   navigator.clipboard.writeText(text).then(function(){
-    _clShowSt('cl-st2','ok','✅ Copiado para a área de transferência.');
+    _clShowSt('cl-st2','ok','✅ '+rows.length+' linha(s) copiada(s)'+(q?' (apenas o filtro)':'')+'.');
   }).catch(function(){
     _clShowSt('cl-st2','err','❌ Não foi possível copiar. Tente selecionar manualmente.');
   });
 }
 
+// Desenha o resultado das duplicatas (stats + blocos por arquivo), aplicando filtro
+function clRenderDup(){
+  if(!clDupInfo)return;
+  var inp=document.getElementById('cl-dup-search');
+  var q=inp?inp.value.trim().toLowerCase():'';
+  var isDup=function(r){return !!clDupInfo[String(r[4]||'').trim().toLowerCase()];};
+  var nTotal=clResultado.length,nDup=clResultado.filter(isDup).length,nNovas=nTotal-nDup;
+  var html='<div class="stats-row">';
+  html+='<div class="stat-box" style="background:var(--g50);border-color:var(--g200)"><div class="stat-num" style="color:var(--ul-t)">'+nTotal+'</div><div class="stat-label" style="color:var(--g500)">Linhas extraídas</div></div>';
+  html+='<div class="stat-box" style="background:var(--err-b);border-color:var(--err)"><div class="stat-num" style="color:var(--err)">'+nDup+'</div><div class="stat-label" style="color:var(--err)">Já existem</div></div>';
+  html+='<div class="stat-box" style="background:var(--ok-b);border-color:var(--ok)"><div class="stat-num" style="color:var(--ok)">'+nNovas+'</div><div class="stat-label" style="color:var(--ok)">Serão inseridas</div></div>';
+  html+='</div>';
+  var prefD=_clCommonPrefix(clGroups.map(function(g){return g.file;}));
+  var algum=false;
+  clGroups.forEach(function(grp){
+    var dups=grp.rows.filter(isDup);
+    var novas=grp.rows.length-dups.length;
+    var show=q?dups.filter(function(r){return (String(r[2])+' '+r[4]+' '+r[6]+' '+r[7]).toLowerCase().indexOf(q)>=0;}):dups;
+    if(q&&!show.length)return;
+    algum=true;
+    html+='<div class="dup-file"><div class="dup-file-hdr">📄 <span class="fh-name" title="'+_clEsc(grp.file)+'">'+_clFileName(grp.file,prefD)+'</span>'+
+      '<small>'+grp.rows.length+' linha(s) · '+dups.length+' já existem · '+novas+' nova(s)'+(q?' · '+show.length+' no filtro':'')+'</small></div>';
+    if(show.length){
+      html+='<div class="dup-file-body"><table><thead><tr><th>D — Extra</th><th>G — Campaign</th><th>Linha</th></tr></thead><tbody>'+
+        show.map(function(r){
+          var x=clDupInfo[String(r[4]||'').trim().toLowerCase()];
+          return '<tr><td style="font-family:var(--mo)">'+_clEsc(r[4])+'</td><td>'+_clEsc(r[7])+'</td><td style="color:var(--g500)">linha '+_clEsc(x&&x.linha)+'</td></tr>';
+        }).join('')+'</tbody></table></div>';
+    } else {
+      html+='<div class="dup-file-body"><div class="dup-file-none">Nenhuma duplicata neste arquivo.</div></div>';
+    }
+    html+='</div>';
+  });
+  if(q&&!algum)html+='<div class="dup-file-none" style="padding:14px">Nenhuma duplicata corresponde ao filtro.</div>';
+  document.getElementById('cl-dup-result').innerHTML=html;
+}
+
 // ─── Step 3: Duplicatas ───
 function clIrDuplicatas(){
+  clDupInfo=null;
+  document.getElementById('cl-dup-tools').style.display='none';
   clGoStep(3);
   document.getElementById('cl-dup-result').style.display='none';
   document.getElementById('cl-btn-salvar-step').disabled=true;
@@ -1022,36 +1113,17 @@ function clIrDuplicatas(){
       .then(function(d){
         document.getElementById('cl-st3').className='ans-sbar';
         if(!d.ok){_clShowSt('cl-st3','err','❌ '+(d.error||'Erro ao verificar duplicatas'));return;}
-        var dupInfo={};
-        (d.duplicatas||[]).forEach(function(x){dupInfo[String(x.d||'').trim().toLowerCase()]=x;});
-        var isDup=function(r){return !!dupInfo[String(r[4]||'').trim().toLowerCase()];};
-        var nDup=clResultado.filter(isDup).length;
-        var nNovas=nTotal-nDup;
-        var html='<div class="stats-row">';
-        html+='<div class="stat-box" style="background:var(--g50);border-color:var(--g200)"><div class="stat-num" style="color:var(--ul-t)">'+nTotal+'</div><div class="stat-label" style="color:var(--g500)">Linhas extraídas</div></div>';
-        html+='<div class="stat-box" style="background:var(--err-b);border-color:var(--err)"><div class="stat-num" style="color:var(--err)">'+nDup+'</div><div class="stat-label" style="color:var(--err)">Já existem</div></div>';
-        html+='<div class="stat-box" style="background:var(--ok-b);border-color:var(--ok)"><div class="stat-num" style="color:var(--ok)">'+nNovas+'</div><div class="stat-label" style="color:var(--ok)">Serão inseridas</div></div>';
-        html+='</div>';
-        // Um bloco por arquivo, com o nome como cabeçalho
-        var prefD=_clCommonPrefix(clGroups.map(function(g){return g.file;}));
-        clGroups.forEach(function(grp){
-          var dups=grp.rows.filter(isDup);
-          var novas=grp.rows.length-dups.length;
-          html+='<div class="dup-file"><div class="dup-file-hdr">📄 <span class="fh-name" title="'+_clEsc(grp.file)+'">'+_clFileName(grp.file,prefD)+'</span>'+
-            '<small>'+grp.rows.length+' linha(s) · '+dups.length+' já existem · '+novas+' nova(s)</small></div>';
-          if(dups.length){
-            html+='<div class="dup-file-body"><table><thead><tr><th>D — Extra</th><th>G — Campaign</th><th>Linha</th></tr></thead><tbody>'+
-              dups.map(function(r){
-                var x=dupInfo[String(r[4]||'').trim().toLowerCase()];
-                return '<tr><td style="font-family:var(--mo)">'+_clEsc(r[4])+'</td><td>'+_clEsc(r[7])+'</td><td style="color:var(--g500)">linha '+_clEsc(x.linha)+'</td></tr>';
-              }).join('')+'</tbody></table></div>';
-          } else {
-            html+='<div class="dup-file-body"><div class="dup-file-none">Nenhuma duplicata neste arquivo.</div></div>';
-          }
-          html+='</div>';
-        });
-        var el=document.getElementById('cl-dup-result');
-        el.innerHTML=html;el.style.display='block';
+        clDupInfo={};
+        (d.duplicatas||[]).forEach(function(x){clDupInfo[String(x.d||'').trim().toLowerCase()]=x;});
+        var bh=_clBrandChipsHTML();
+        var db=document.getElementById('cl-dup-brands');
+        db.innerHTML=bh;db.style.display=bh?'flex':'none';
+        var ds=document.getElementById('cl-dup-search');if(ds)ds.value='';
+        document.getElementById('cl-dup-tools').style.display='flex';
+        clRenderDup();
+        document.getElementById('cl-dup-result').style.display='block';
+        var isDup=function(r){return !!clDupInfo[String(r[4]||'').trim().toLowerCase()];};
+        var nNovas=clResultado.length-clResultado.filter(isDup).length;
         if(nNovas>0){
           document.getElementById('cl-btn-salvar-step').disabled=false;
           _clShowSt('cl-st3','ok','✅ Verificação concluída · '+nNovas+' linha(s) nova(s) para inserir.');
@@ -1158,8 +1230,10 @@ function clAgenciaFallbackChange(){
 
 // ─── Reset ───
 function clReset(){
-  clFiles=[];clAgencia='';clResultado=[];clGroups=[];clCollapsed={};clTabsCache=null;
+  clFiles=[];clAgencia='';clResultado=[];clGroups=[];clCollapsed={};clDupInfo=null;clTabsCache=null;
   var si=document.getElementById('cl-result-search');if(si)si.value='';
+  var ds=document.getElementById('cl-dup-search');if(ds)ds.value='';
+  var dt=document.getElementById('cl-dup-tools');if(dt)dt.style.display='none';
   document.getElementById('cl-file-list').className='file-list';
   document.getElementById('cl-file-list').innerHTML='';
   document.getElementById('cl-agencia-fallback').style.display='none';
@@ -1194,7 +1268,7 @@ function clTabSwitch(name){
   if(name==='ia')clUpdateIAState();
 }
 // ── FAQ ──────────────────────────────────────────────────────────────────────
-var CL_FAQ=[{tag:'Entrada',q:'Quais abas do ADP são lidas?',a:'A ferramenta busca abas com "Campaign Local" no nome ou usa a primeira. Você pode selecionar manualmente se o auto-detect falhar.'}, {tag:'Entrada',q:'Preciso do ADP completo ou de uma extração?',a:'Qualquer Excel exportado do ADP funciona. A ferramenta identifica colunas: Código Distribuição, Tipo Meio, Campaign Local, Status e outras.'}, {tag:'Resultado',q:'O que é mostrado no painel de Resultado?',a:'Todas as linhas extraídas em tabela editável: código de distribuição, Campaign Local, tipo de meio, agência e status. Você pode editar antes de salvar.'}, {tag:'Duplicatas',q:'O que a verificação de duplicatas checa?',a:'Cruza os Campaign Locals extraídos com os já salvos no GAS, mostrando conflitos e entradas duplicadas dentro do próprio arquivo.'}, {tag:'Salvamento',q:'Como os dados são salvos no Google Sheets?',a:'Via GAS (Google Apps Script). Dados enviados em lote para a planilha configurada. GAS e NC_TOKEN devem estar configurados.'}, {tag:'Técnico',q:'O que fazer quando o GAS retorna erro 401?',a:'O NC_TOKEN está incorreto ou expirado. Copie o token atualizado do Notion e cole na configuração.'}];
+var CL_FAQ=[{tag:'Entrada',q:'Quais abas do ADP são lidas?',a:'A ferramenta busca abas com "Campaign Local" no nome ou usa a primeira. Você pode selecionar manualmente se o auto-detect falhar.'}, {tag:'Entrada',q:'Preciso do ADP completo ou de uma extração?',a:'Qualquer Excel exportado do ADP funciona. A ferramenta identifica colunas: Código Distribuição, Tipo Meio, Campaign Local, Status e outras.'}, {tag:'Resultado',q:'O que é mostrado no painel de Resultado?',a:'As linhas extraídas aparecem agrupadas por arquivo. Campaign Local, Extra, Brand e Campaign Name são editáveis direto na tabela (clique na célula) antes de salvar; há filtro por texto, totais por marca e exportação em CSV.'}, {tag:'Duplicatas',q:'O que a verificação de duplicatas checa?',a:'Cruza os Campaign Locals extraídos com os já salvos no GAS, mostrando conflitos e entradas duplicadas dentro do próprio arquivo.'}, {tag:'Salvamento',q:'Como os dados são salvos no Google Sheets?',a:'Via GAS (Google Apps Script). Dados enviados em lote para a planilha configurada. GAS e NC_TOKEN devem estar configurados.'}, {tag:'Técnico',q:'O que fazer quando o GAS retorna erro 401?',a:'O NC_TOKEN está incorreto ou expirado. Copie o token atualizado do Notion e cole na configuração.'}];
 var clFaqDone=false,clFaqChip='Todas';
 function clInitFAQ(){
   if(clFaqDone){clFilterFAQ();return;}clFaqDone=true;

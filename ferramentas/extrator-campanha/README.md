@@ -62,6 +62,10 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 | Filtro de linhas | Busca por texto (Campaign Local, Extra, Brand, Campaign Name) escondendo grupos sem correspondência |
 | Recolher arquivo | Clique no cabeçalho de cada arquivo para recolher/expandir suas linhas |
 | Baixar CSV | Exporta o resultado em CSV (com o nome do arquivo em cada linha e BOM para abrir acentuado no Excel) |
+| Edição inline | Campaign Local, Extra, Brand e Campaign Name editáveis direto na tabela de Resultado; a correção vale para duplicatas, cópia, CSV e salvamento |
+| Aviso de campos vazios | Destaca linhas sem Brand ou Campaign Name e mostra a contagem |
+| Copiar respeita o filtro | Com um filtro ativo, "Copiar" leva só as linhas visíveis |
+| Marca/filtro nas Duplicatas | Chips por marca e filtro de texto também na etapa de verificação |
 | Copiar resultado | Copia todas as linhas em formato TSV pronto para colar em Sheets |
 | Parsing 100% local | Leitura do ADP via SheetJS — nenhum arquivo sai do browser |
 
