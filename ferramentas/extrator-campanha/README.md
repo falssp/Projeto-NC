@@ -49,11 +49,13 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 
 | Funcionalidade | Detalhe |
 |---|---|
-| Upload ADP | Drag-and-drop de múltiplos arquivos ADP simultaneamente |
+| Upload ADP | Vários arquivos ADP de uma vez ou aos poucos (lista com ✕ para remover e "Limpar tudo") |
+| Cabeçalho por arquivo | Nas etapas Resultado e Duplicatas, as linhas aparecem agrupadas sob o nome do arquivo de origem, com contagem de linhas, repetidas e já existentes |
+| Tema escuro | Cards, tabelas e modais legíveis no modo Dark |
 | Entrada manual | Formulário com placeholders dinâmicos por plataforma |
 | Detecção automática de abas | Reconhece Google, Programmatic, Youtube, Meta e Tiktok, Pinterest Snapchat e Twitter, Flashtalking |
-| Detecção de agência | Extrai agência do nome do arquivo (`_INI_` → Initiative · `_CAD_` → Cadastra) |
-| Deduplicação local | Evita linhas duplicadas dentro do mesmo arquivo (chave: aba + Campaign Local + Extra) |
+| Detecção de agência | Extrai agência do nome de cada arquivo (`_INI_` → Initiative · `_CAD_` → Cadastra · `_OMN_` → Omnicom); se algum não tiver, uma seleção manual vale para os que ficaram sem |
+| Deduplicação local | Evita linhas duplicadas dentro do arquivo e entre arquivos (chave: aba + Campaign Local + Extra); a linha fica no primeiro arquivo em que aparece |
 | Verificação de duplicatas | Consulta o GAS antes de salvar para identificar entradas já existentes |
 | Seleção de aba | Lista as abas disponíveis na planilha; pré-seleciona o ano corrente |
 | Copiar resultado | Copia todas as linhas em formato TSV pronto para colar em Sheets |
