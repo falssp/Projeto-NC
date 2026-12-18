@@ -54,7 +54,7 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 | Tema escuro | Cards, tabelas e modais legíveis no modo Dark |
 | Entrada manual | Formulário com placeholders dinâmicos por plataforma |
 | Detecção automática de abas | Reconhece Google, Programmatic, Youtube, Meta e Tiktok, Pinterest Snapchat e Twitter, Flashtalking |
-| Detecção de agência | Extrai agência do nome de cada arquivo (`_INI_` → Initiative · `_CAD_` → Cadastra); se algum não tiver, uma seleção manual vale para os que ficaram sem |
+| Detecção de agência | Extrai agência do nome de cada arquivo (`_INI_` → Initiative · `_CAD_` → Cadastra · `_OMN_` → Omnicom); se algum não tiver, uma seleção manual vale para os que ficaram sem |
 | Deduplicação local | Evita linhas duplicadas dentro do arquivo e entre arquivos (chave: aba + Campaign Local + Extra); a linha fica no primeiro arquivo em que aparece |
 | Verificação de duplicatas | Consulta o GAS antes de salvar para identificar entradas já existentes |
 | Seleção de aba | Lista as abas disponíveis na planilha; pré-seleciona o ano corrente |
