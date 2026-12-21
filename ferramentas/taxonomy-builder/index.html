@@ -169,6 +169,12 @@ body {
 }
 .tab:hover{color:rgba(255,255,255,.8);}
 .tab.active{color:#fff;border-bottom-color:var(--accent);}
+.nav-crumb{display:none;align-self:center;color:#fff;font-size:13px;font-weight:700;padding:0 12px 0 4px;white-space:nowrap}
+.nav-crumb:before{content:"›";color:rgba(255,255,255,.4);margin-right:10px;font-weight:400}
+body.in-client .nav-crumb{display:inline-block}
+body.in-client .tab[data-tab="clientes"]{color:rgba(255,255,255,.7)}
+body:not(.in-client) .tab-c{display:none}
+body:not(.in-client) #clientSelect{display:none}
 
 /* ==================== LAYOUT ==================== */
 .tab-content{display:none;}
@@ -1067,12 +1073,13 @@ body {
 <!-- TABS -->
 <nav class="tabs">
   <button class="tab active"  data-tab="clientes"    onclick="switchTab('clientes')">👥 Clientes</button>
-  <button class="tab"         data-tab="mapeamento"  onclick="switchTab('mapeamento')">🧭 Mapeamento</button>
-  <button class="tab"         data-tab="dicionario"  onclick="switchTab('dicionario')">📚 Dicionário</button>
-  <button class="tab"         data-tab="estruturas"  onclick="switchTab('estruturas')">🗂️ Estruturas</button>
-  <button class="tab"         data-tab="builder"     onclick="switchTab('builder')">🏗️ Builder</button>
-  <button class="tab"         data-tab="validador"   onclick="switchTab('validador')">✅ Validador</button>
-  <button class="tab"         data-tab="auditlog"    onclick="switchTab('auditlog')">🕵️ Audit Log</button>
+  <span class="nav-crumb tab-c" id="navCrumb"></span>
+  <button class="tab tab-c"   data-tab="mapeamento"  onclick="switchTab('mapeamento')">🧭 Mapeamento</button>
+  <button class="tab tab-c"   data-tab="dicionario"  onclick="switchTab('dicionario')">📚 Dicionário</button>
+  <button class="tab tab-c"   data-tab="estruturas"  onclick="switchTab('estruturas')">🗂️ Estruturas</button>
+  <button class="tab tab-c"   data-tab="builder"     onclick="switchTab('builder')">🏗️ Builder</button>
+  <button class="tab tab-c"   data-tab="validador"   onclick="switchTab('validador')">✅ Validador</button>
+  <button class="tab tab-c"   data-tab="auditlog"    onclick="switchTab('auditlog')">🕵️ Audit Log</button>
 </nav>
 
 <!-- TAB: CLIENTES -->
@@ -2038,12 +2045,32 @@ function applyTheme() {
    ============================================= */
 let currentTab = 'clientes';
 
+function applyNavMode() {
+  const c = active();
+  const inC = currentTab!=='clientes' && !!c;
+  document.body.classList.toggle('in-client', inC);
+  const b = document.querySelector('.tab[data-tab="clientes"]');
+  if(b) b.textContent = inC ? '← Clientes' : '👥 Clientes';
+  const cr = document.getElementById('navCrumb');
+  if(cr) cr.textContent = c ? c.name : '';
+}
+// abre um cliente (clique no card): entra no fluxo encadeado do cliente
+function openClient(id) {
+  activeId = id; activeSeg = null; builderVals = {}; _hiddenSegs = new Set();
+  saveData(); renderClientSelect();
+  const c = active();
+  const temTermos = c && Object.values(c.dictionary||{}).some(a=>a.length);
+  switchTab(temTermos ? 'dicionario' : 'mapeamento');
+}
 function switchTab(tab) {
+  if(tab!=='clientes' && !active()) { showToast('Abra um cliente primeiro'); tab='clientes'; }
+  if(tab==='auditlog' && active()) { const f=document.getElementById('auditClientFilter'); if(f){ if(![...f.options].some(o=>o.value===activeId)){const o=document.createElement('option');o.value=activeId;o.textContent=active().name;f.appendChild(o);} f.value=activeId; } }
   currentTab = tab;
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
   document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+  applyNavMode();
   renderCurrent();
 }
 
@@ -2077,6 +2104,7 @@ function switchClient(id) {
   builderVals = {};
   _hiddenSegs = new Set(); // BATCH 32: reset hidden segs on client switch
   saveData();
+  applyNavMode();
   renderCurrent();
 }
 
@@ -2229,7 +2257,8 @@ function renderClientes() {
     div.draggable = true;
     div.dataset.clientId = c.id;
     div.dataset.clientName = c.name.toLowerCase();
-    div.onclick = () => { activeId=c.id; activeSeg=null; builderVals={}; saveData(); renderClientSelect(); renderClientes(); };
+    div.onclick = () => openClient(c.id);
+    div.title = 'Abrir '+c.name;
     const colorBar = c.color ? `<div class="client-card-color-bar" style="background:${esc(c.color)}"></div>` : '';
     div.innerHTML = `
       ${colorBar}
@@ -6438,6 +6467,8 @@ const MP_PRESETS = {
   longo:{nome:'Tabela longa (aba | coluna | valor)', formato:'longo', valores:'manter', modo:'unir', colAba:'aba', colSeg:'coluna', colVal:'valor', colLab:'', colDesc:'', rows:[]},
   sheets:{nome:'Planilha simples (1 aba)', formato:'largo', valores:'slug', modo:'unir', colAba:'', colSeg:'', colVal:'', colLab:'', colDesc:'', rows:[]}
 };
+// Grasp e ADP existem só para a UL; os outros clientes usam fontes genéricas
+function mpIsUL(c){ return !!c && (c.id==='ul' || c.fonteGrasp===true || /unilever|(^|[^a-z])ul([^a-z]|$)/i.test(c.name||'')); }
 function mpNorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''); }
 function mpDelim(txt){
   const l=(txt.replace(/^\uFEFF/,'').split(/\r?\n/).find(x=>x.trim())||'');
@@ -6558,7 +6589,8 @@ function mpApply(){
 function mpNew(preset){
   const c=active(); if(!c){showToast('Selecione um cliente');return;}
   c.mappings=c.mappings||[];
-  const base=deepCopy(MP_PRESETS[preset]||MP_PRESETS.grasp);
+  if(preset==='grasp' && !mpIsUL(c)) preset='longo';
+  const base=deepCopy(MP_PRESETS[preset]||MP_PRESETS.longo);
   base.id='mp-'+genId(); c.mappings.push(base); mpSel=base.id; mpPrev=null; saveData(); renderMapeamento();
 }
 function mpDup(){ const c=active(),m=mpCur(); if(!m)return; const n=deepCopy(m); n.id='mp-'+genId(); n.nome=m.nome+' (cópia)'; c.mappings.push(n); mpSel=n.id; saveData(); renderMapeamento(); }
@@ -6605,13 +6637,14 @@ function renderMapeamento(){
   if(!c){ el.innerHTML='<div class="empty-state"><p>Selecione um cliente.</p></div>'; return; }
   const m=mpCur();
   document.getElementById('mpMeta').textContent=c.name+' · '+(c.mappings||[]).length+' mapeamento(s)';
-  const presetBtns='<button class="btn secondary btn-sm" onclick="mpNew(\'grasp\')">+ Grasp (colunas por aba)</button> <button class="btn secondary btn-sm" onclick="mpNew(\'longo\')">+ Tabela longa</button> <button class="btn secondary btn-sm" onclick="mpNew(\'sheets\')">+ Planilha simples</button>';
+  const ul=mpIsUL(c);
+  const presetBtns=(ul?'<button class="btn secondary btn-sm" onclick="mpNew(\'grasp\')">+ Grasp (colunas por aba)</button> ':'')+'<button class="btn secondary btn-sm" onclick="mpNew(\'longo\')">+ Tabela longa</button> <button class="btn secondary btn-sm" onclick="mpNew(\'sheets\')">+ Planilha simples</button>';
   let h='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">';
   if(m){ h+='<select onchange="mpPick(this.value)" style="'+MP_INP+';min-width:220px">'+c.mappings.map(x=>'<option value="'+x.id+'"'+(x.id===m.id?' selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select>'+
     '<button class="btn secondary btn-sm" onclick="mpDup()">Duplicar</button><button class="btn secondary btn-sm" onclick="mpExportMap()" title="Salvar este mapeamento para reaproveitar em outro cliente">⬇ Mapeamento</button>'+
     '<button class="btn danger btn-sm" onclick="mpDel()">Excluir</button>'; }
   h+=presetBtns+'<button class="btn secondary btn-sm" onclick="document.getElementById(\'mpImpMap\').click()">⬆ Mapeamento</button><input type="file" id="mpImpMap" accept=".json" style="display:none" onchange="mpImportMap(this)"></div>';
-  if(!m){ h+='<div class="empty-state"><div class="empty-icon">🧭</div><p>Este cliente ainda não tem mapeamento. Crie um acima (para a UL, use <b>Grasp</b>) e ajuste o de-para das colunas.</p></div>'; el.innerHTML=h; return; }
+  if(!m){ h+='<div class="empty-state"><div class="empty-icon">🧭</div><p>Este cliente ainda não tem mapeamento. Crie um acima'+(ul?' (para a UL, use <b>Grasp</b>)':'')+' e ajuste o de-para das colunas.</p></div>'; el.innerHTML=h; return; }
 
   const long=m.formato==='longo';
   h+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">'+
@@ -6658,8 +6691,10 @@ function renderMapeamento(){
   }
   h+='</div>';
   /* saída */
+  if(ul){
   h+='<div class="card"><div class="card-h"><div><h2 style="font-size:14px">Enviar ao ADP Builder</h2><p>Gera as colunas deste cliente com abas, escopo (🟡🟠🔴), grupo e valores únicos. No ADP Builder: Importar arquivo.</p></div>'+
     '<div class="action-bar"><button class="btn primary btn-sm" onclick="mpExportAdp()">⬇ Baixar JSON</button><button class="btn secondary btn-sm" onclick="mpCopyAdp()">Copiar JSON</button></div></div></div>';
+  }
   el.innerHTML=h;
 }
 function mpLoadFile(inp){
@@ -6678,6 +6713,7 @@ importFromURLHash();
 renderClientSelect();
 renderClientes();
 updateHeaderStats();
+applyNavMode();
 
 
 function abrirAjuda(){document.getElementById('qa-overlay').classList.add('open')}
@@ -6760,10 +6796,10 @@ function goToTerm(clientId, segId) {
 /* =============================================
    KEYBOARD SHORTCUTS
    ============================================= */
-const TAB_ORDER = ['clientes','dicionario','estruturas','builder','validador','auditlog'];
+const TAB_ORDER = ['clientes','mapeamento','dicionario','estruturas','builder','validador','auditlog'];
 document.addEventListener('keydown', e => {
   // Ctrl/Cmd + 1-5 → switch tabs
-  if((e.ctrlKey||e.metaKey) && e.key>='1' && e.key<='6') {
+  if((e.ctrlKey||e.metaKey) && e.key>='1' && e.key<='7') {
     const idx = +e.key - 1;
     if(idx < TAB_ORDER.length) { e.preventDefault(); switchTab(TAB_ORDER[idx]); }
     return;
