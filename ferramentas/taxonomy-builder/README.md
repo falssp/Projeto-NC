@@ -10,6 +10,10 @@ Builder de taxonomia para campanhas digitais — constrói hierarquias de catego
 
 🔗 **[Abrir ferramenta](https://falssp.github.io/Projeto-NC/ferramentas/taxonomy-builder/)**
 
+## Mapeamento por cliente
+
+A aba **🧭 Mapeamento** guarda, em cada cliente, perfis de importação (ex.: Grasp na UL): formato da fonte (colunas por aba ou tabela longa), de-para coluna → segmento, valores como vêm ou em slug, e grupo. Dá para exportar/importar o mapeamento para reaproveitar em outro cliente e enviar o resultado ao [ADP Builder](../adp-builder/README.md).
+
 ## Categoria
 
 Ferramenta · AdOps

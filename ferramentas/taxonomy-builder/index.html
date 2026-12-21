@@ -1067,6 +1067,7 @@ body {
 <!-- TABS -->
 <nav class="tabs">
   <button class="tab active"  data-tab="clientes"    onclick="switchTab('clientes')">👥 Clientes</button>
+  <button class="tab"         data-tab="mapeamento"  onclick="switchTab('mapeamento')">🧭 Mapeamento</button>
   <button class="tab"         data-tab="dicionario"  onclick="switchTab('dicionario')">📚 Dicionário</button>
   <button class="tab"         data-tab="estruturas"  onclick="switchTab('estruturas')">🗂️ Estruturas</button>
   <button class="tab"         data-tab="builder"     onclick="switchTab('builder')">🏗️ Builder</button>
@@ -1102,6 +1103,18 @@ body {
       </div>
       <div id="clientGrid" class="client-grid"></div>
       <div id="globalStatsBar" style="display:none;padding:8px 0 0"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: MAPEAMENTO -->
+<div id="tab-mapeamento" class="tab-content">
+  <div class="page">
+    <div class="card">
+      <div class="card-h" style="margin-bottom:12px">
+        <div><h2>Mapeamento de fonte</h2><p id="mpMeta" style="color:var(--faint);font-size:12px">Como a fonte de cada cliente (ex.: Grasp na UL) vira segmentos e termos</p></div>
+      </div>
+      <div id="mpBody"></div>
     </div>
   </div>
 </div>
@@ -2036,6 +2049,7 @@ function switchTab(tab) {
 
 function renderCurrent() {
   if(currentTab==='clientes')   renderClientes();
+  if(currentTab==='mapeamento') renderMapeamento();
   if(currentTab==='dicionario') renderDicionario();
   if(currentTab==='estruturas') renderEstruturas();
   if(currentTab==='builder')    renderBuilder();
@@ -6409,6 +6423,249 @@ function highlight(id){
 let toastTimer=null;
 function showToast(msg){
   showToastWithUndo(msg, null);
+}
+
+/* =============================================
+   TAB: MAPEAMENTO (fonte → segmentos, por cliente)
+   Cada cliente guarda seus perfis em c.mappings[]. Um perfil diz COMO ler uma fonte
+   (ex.: Grasp da UL, planilha de outro cliente) e para QUAL segmento cada coluna vai.
+   ============================================= */
+let mpSel = null, mpPaste = '', mpAba = '', mpPrev = null;
+const MP_GRUPOS = ['Galileo','Freetext','Plataforma','AdServer','StormX'];
+const MP_INP = 'height:30px;padding:0 8px;border:1px solid var(--border);border-radius:7px;background:var(--input-bg);color:var(--fg);font-size:12px';
+const MP_PRESETS = {
+  grasp:{nome:'Grasp (colunas por aba)', formato:'largo', valores:'manter', modo:'unir', colAba:'', colSeg:'', colVal:'', colLab:'', colDesc:'', rows:[]},
+  longo:{nome:'Tabela longa (aba | coluna | valor)', formato:'longo', valores:'manter', modo:'unir', colAba:'aba', colSeg:'coluna', colVal:'valor', colLab:'', colDesc:'', rows:[]},
+  sheets:{nome:'Planilha simples (1 aba)', formato:'largo', valores:'slug', modo:'unir', colAba:'', colSeg:'', colVal:'', colLab:'', colDesc:'', rows:[]}
+};
+function mpNorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''); }
+function mpDelim(txt){
+  const l=(txt.replace(/^\uFEFF/,'').split(/\r?\n/).find(x=>x.trim())||'');
+  const t=(l.match(/\t/g)||[]).length, v=(l.match(/,/g)||[]).length, p=(l.match(/;/g)||[]).length;
+  if(t>=1&&t>=v&&t>=p) return '\t'; return p>v?';':(v>0?',':'\t');
+}
+function mpParse(txt,d){
+  txt=txt.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<txt.length;i++){
+    const ch=txt[i];
+    if(q){ if(ch==='"'){ if(txt[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+    else if(ch==='"'&&cur==='') q=true;
+    else if(ch===d){ row.push(cur); cur=''; }
+    else if(ch==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+    else cur+=ch;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows.map(r=>r.map(s=>s.trim())).filter(r=>r.some(x=>x));
+}
+function mpCur(){
+  const c=active(); if(!c) return null;
+  c.mappings=c.mappings||[];
+  let m=c.mappings.find(x=>x.id===mpSel) || c.mappings[0] || null;
+  if(m) mpSel=m.id;
+  return m;
+}
+/* ---- extração: texto → [{aba, nome, itens:[{value,label,desc}]}] ---- */
+function mpExtract(txt,abaIn,m){
+  const out=[];
+  const add=(aba,nome,v,l,d)=>{
+    if(!nome||!v) return;
+    let o=out.find(x=>x.aba===aba&&x.nome===nome);
+    if(!o){o={aba,nome,itens:[]};out.push(o);}
+    if(!o.itens.some(i=>i.value===v)) o.itens.push({value:v,label:l||v,desc:d||''});
+  };
+  const bloco=(t,aba)=>{
+    if(!t.trim()) return;
+    const rows=mpParse(t,mpDelim(t)); if(!rows.length) return;
+    if(m.formato==='longo'){
+      const h=rows[0].map(mpNorm), ix=k=>k?h.indexOf(mpNorm(k)):-1;
+      const ia=ix(m.colAba), is=ix(m.colSeg), iv=ix(m.colVal), il=ix(m.colLab), id=ix(m.colDesc);
+      if(is<0||iv<0) throw new Error('Colunas "'+(m.colSeg||'?')+'" e/ou "'+(m.colVal||'?')+'" não encontradas no cabeçalho da fonte.');
+      rows.slice(1).forEach(r=>add(ia>=0?(r[ia]||'').trim():aba, (r[is]||'').trim(), (r[iv]||'').trim(), il>=0?r[il]:'', id>=0?r[id]:''));
+    } else {
+      const h=rows[0];
+      for(let i=1;i<rows.length;i++) rows[i].forEach((v,j)=>{ if(h[j]) add(aba,h[j],v,v,''); });
+      h.forEach(n=>{ if(n&&!out.some(x=>x.aba===aba&&x.nome===n)) out.push({aba,nome:n,itens:[]}); });
+    }
+  };
+  const linhas=txt.replace(/^\uFEFF/,'').split(/\r?\n/);
+  if(linhas.some(l=>/^#{1,3}\s*\S/.test(l))){
+    let aba=abaIn||'', buf=[];
+    linhas.forEach(l=>{const mm=l.match(/^#{1,3}\s*(.+?)\s*$/); if(mm){bloco(buf.join('\n'),aba);buf=[];aba=mm[1];} else buf.push(l);});
+    bloco(buf.join('\n'),aba);
+  } else bloco(txt,abaIn);
+  return out;
+}
+/* ---- de-para: cabeçalho da fonte → segmento do cliente ---- */
+function mpResolve(c,m,nome){
+  const row=(m.rows||[]).find(r=>mpNorm(r.src)===mpNorm(nome));
+  if(row) return {alvo:row.alvo, novoNome:row.novoNome||'', grupo:row.grupo||''};
+  const s=c.segments.find(x=>mpNorm(x.label)===mpNorm(nome));
+  return s?{alvo:s.id,novoNome:'',grupo:''}:{alvo:'__novo__',novoNome:'',grupo:''};
+}
+function mpPlan(c,m,ext){
+  const alvos={}, ign=[];
+  ext.forEach(e=>{
+    const r=mpResolve(c,m,e.nome);
+    if(r.alvo==='__ign__'){ if(!ign.includes(e.nome)) ign.push(e.nome); return; }
+    let seg=r.alvo==='__novo__'?null:c.segments.find(s=>s.id===r.alvo);
+    const label=seg?seg.label:(r.novoNome||e.nome);
+    const key=seg?seg.id:'new:'+mpNorm(label);
+    const a=alvos[key]=alvos[key]||{key,seg,label,grupo:r.grupo,abas:new Set(),itens:new Map(),fontes:new Set()};
+    if(r.grupo) a.grupo=r.grupo;
+    if(e.aba) a.abas.add(e.aba); a.fontes.add(e.nome);
+    e.itens.forEach(i=>{ const v=m.valores==='slug'?slug(i.value):i.value; if(v&&!a.itens.has(v)) a.itens.set(v,{value:v,label:i.label||i.value,desc:i.desc}); });
+  });
+  return {alvos:Object.values(alvos), ign};
+}
+function mpPreview(){
+  const c=active(), m=mpCur(); if(!c||!m) return;
+  try{
+    const ext=mpExtract(mpPaste,mpAba.trim(),m);
+    if(!ext.length){ mpPrev={erro:'Nada reconhecido na colagem.'}; renderMapeamento(); return; }
+    const plano=mpPlan(c,m,ext);
+    plano.alvos.forEach(a=>{
+      const ex=new Set(a.seg?(c.dictionary[a.seg.id]||[]).map(t=>t.value):[]);
+      a.novos=[...a.itens.keys()].filter(v=>!ex.has(v)).length; a.dups=a.itens.size-a.novos;
+    });
+    mpPrev={plano,ext};
+  }catch(err){ mpPrev={erro:err.message}; }
+  renderMapeamento();
+}
+function mpApply(){
+  const c=active(), m=mpCur(); if(!c||!m||!mpPrev||!mpPrev.plano) return;
+  let tn=0, ts=0;
+  mpPrev.plano.alvos.forEach(a=>{
+    let seg=a.seg;
+    if(!seg){
+      seg=c.segments.find(s=>mpNorm(s.label)===mpNorm(a.label));
+      if(!seg){ seg={id:slug(a.label)+'-'+genId(),label:a.label,required:false}; c.segments.push(seg); auditLog('add_seg',c.id,c.name,'Mapeamento "'+m.nome+'": segmento '+a.label); ts++; }
+    }
+    if(!c.dictionary[seg.id]) c.dictionary[seg.id]=[];
+    if(m.modo==='substituir') c.dictionary[seg.id]=[];
+    const ex=new Set(c.dictionary[seg.id].map(t=>t.value)); let n=0;
+    a.itens.forEach(i=>{ if(ex.has(i.value)) return; c.dictionary[seg.id].push({value:i.value,label:i.label,...(i.desc?{desc:i.desc}:{})}); ex.add(i.value); n++; });
+    seg.abas=[...new Set([...(seg.abas||[]),...a.abas])];
+    if(a.grupo) seg.grupo=a.grupo;
+    if(n) auditLog('add_term',c.id,c.name,'Mapeamento "'+m.nome+'": +'+n+' em '+seg.label);
+    tn+=n;
+  });
+  saveData(); mpPrev=null; mpPaste=''; renderClientSelect&&renderClientSelect();
+  showToast(tn+' termos aplicados'+(ts?(' · '+ts+' segmento(s) novo(s)'):''));
+  renderMapeamento();
+}
+/* ---- perfis ---- */
+function mpNew(preset){
+  const c=active(); if(!c){showToast('Selecione um cliente');return;}
+  c.mappings=c.mappings||[];
+  const base=deepCopy(MP_PRESETS[preset]||MP_PRESETS.grasp);
+  base.id='mp-'+genId(); c.mappings.push(base); mpSel=base.id; mpPrev=null; saveData(); renderMapeamento();
+}
+function mpDup(){ const c=active(),m=mpCur(); if(!m)return; const n=deepCopy(m); n.id='mp-'+genId(); n.nome=m.nome+' (cópia)'; c.mappings.push(n); mpSel=n.id; saveData(); renderMapeamento(); }
+function mpDel(){ const c=active(),m=mpCur(); if(!m||!confirm('Excluir o mapeamento "'+m.nome+'"?'))return; c.mappings=c.mappings.filter(x=>x.id!==m.id); mpSel=null; mpPrev=null; saveData(); renderMapeamento(); }
+function mpSet(k,v){ const m=mpCur(); if(!m)return; m[k]=v; mpPrev=null; saveData(); if(k==='formato'||k==='nome') renderMapeamento(); }
+function mpPick(id){ mpSel=id; mpPrev=null; renderMapeamento(); }
+function mpRow(i,k,v){ const m=mpCur(); if(!m)return; m.rows[i][k]=v; mpPrev=null; saveData(); if(k==='alvo') renderMapeamento(); }
+function mpRowDel(i){ const m=mpCur(); m.rows.splice(i,1); mpPrev=null; saveData(); renderMapeamento(); }
+function mpRowAdd(){ const m=mpCur(); if(!m)return; m.rows.push({src:'',alvo:'__novo__',novoNome:'',grupo:''}); saveData(); renderMapeamento(); }
+function mpDetect(){
+  const c=active(), m=mpCur(); if(!m) return;
+  if(!mpPaste.trim()){ showToast('Cole uma amostra da fonte primeiro'); return; }
+  try{
+    const ext=mpExtract(mpPaste,mpAba.trim(),m); let n=0;
+    ext.forEach(e=>{ if(m.rows.some(r=>mpNorm(r.src)===mpNorm(e.nome))) return;
+      const r=mpResolve(c,m,e.nome); m.rows.push({src:e.nome,alvo:r.alvo,novoNome:'',grupo:''}); n++; });
+    saveData(); mpPrev=null; showToast(n+' coluna(s) da fonte adicionada(s) ao de-para'); renderMapeamento();
+  }catch(err){ showToast(err.message); }
+}
+function mpExportMap(){ const m=mpCur(); if(!m)return; dlBlob(JSON.stringify({tipo:'taxo-mapeamento',mapeamento:m},null,2),'mapeamento-'+slug(m.nome)+'.json','application/json'); }
+function mpImportMap(inp){
+  const f=inp.files[0]; if(!f)return; const r=new FileReader();
+  r.onload=()=>{ try{ const o=JSON.parse(r.result); const mm=o.mapeamento||o; if(!mm.formato) throw 0;
+    const c=active(); c.mappings=c.mappings||[]; mm.id='mp-'+genId(); mm.rows=mm.rows||[]; c.mappings.push(mm); mpSel=mm.id; saveData(); renderMapeamento(); showToast('Mapeamento importado'); }
+    catch{ showToast('Arquivo de mapeamento inválido'); } };
+  r.readAsText(f); inp.value='';
+}
+/* ---- saída para o ADP Builder ---- */
+function mpAdpJson(){
+  const c=active(); if(!c) return null;
+  const todas=new Set(); c.segments.forEach(s=>(s.abas||[]).forEach(a=>todas.add(a)));
+  const total=todas.size||1;
+  return {fonte:'Taxonomy Builder',cliente:c.name,gerado:new Date().toISOString(),
+    segmentos:c.segments.map(s=>{ const n=(s.abas||[]).length; const vals=(c.dictionary[s.id]||[]).map(t=>t.value);
+      return {nome:s.label,escopo:n>=total?'todas':(n>1?'algumas':'unica'),abas:s.abas||[],grupo:s.grupo||'',tipo:vals.length?'dropdown':'livre',valores:vals}; })};
+}
+function mpExportAdp(){ const o=mpAdpJson(); if(!o)return; dlBlob(JSON.stringify(o,null,2),'adp-builder-'+slug(o.cliente)+'.json','application/json'); showToast('JSON p/ ADP Builder exportado'); }
+function mpCopyAdp(){ const o=mpAdpJson(); if(!o)return; navigator.clipboard.writeText(JSON.stringify(o,null,2)); showToast('JSON copiado'); }
+/* ---- UI ---- */
+function mpField(label,html){ return '<div style="min-width:150px"><label style="font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px">'+label+'</label>'+html+'</div>'; }
+function renderMapeamento(){
+  const el=document.getElementById('mpBody'); if(!el) return;
+  const c=active();
+  if(!c){ el.innerHTML='<div class="empty-state"><p>Selecione um cliente.</p></div>'; return; }
+  const m=mpCur();
+  document.getElementById('mpMeta').textContent=c.name+' · '+(c.mappings||[]).length+' mapeamento(s)';
+  const presetBtns='<button class="btn secondary btn-sm" onclick="mpNew(\'grasp\')">+ Grasp (colunas por aba)</button> <button class="btn secondary btn-sm" onclick="mpNew(\'longo\')">+ Tabela longa</button> <button class="btn secondary btn-sm" onclick="mpNew(\'sheets\')">+ Planilha simples</button>';
+  let h='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">';
+  if(m){ h+='<select onchange="mpPick(this.value)" style="'+MP_INP+';min-width:220px">'+c.mappings.map(x=>'<option value="'+x.id+'"'+(x.id===m.id?' selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select>'+
+    '<button class="btn secondary btn-sm" onclick="mpDup()">Duplicar</button><button class="btn secondary btn-sm" onclick="mpExportMap()" title="Salvar este mapeamento para reaproveitar em outro cliente">⬇ Mapeamento</button>'+
+    '<button class="btn danger btn-sm" onclick="mpDel()">Excluir</button>'; }
+  h+=presetBtns+'<button class="btn secondary btn-sm" onclick="document.getElementById(\'mpImpMap\').click()">⬆ Mapeamento</button><input type="file" id="mpImpMap" accept=".json" style="display:none" onchange="mpImportMap(this)"></div>';
+  if(!m){ h+='<div class="empty-state"><div class="empty-icon">🧭</div><p>Este cliente ainda não tem mapeamento. Crie um acima (para a UL, use <b>Grasp</b>) e ajuste o de-para das colunas.</p></div>'; el.innerHTML=h; return; }
+
+  const long=m.formato==='longo';
+  h+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">'+
+    mpField('Nome','<input value="'+esc(m.nome)+'" onchange="mpSet(\'nome\',this.value)" style="'+MP_INP+';width:240px">')+
+    mpField('Formato da fonte','<select onchange="mpSet(\'formato\',this.value)" style="'+MP_INP+'"><option value="largo"'+(!long?' selected':'')+'>Largo — cada coluna = um segmento</option><option value="longo"'+(long?' selected':'')+'>Longo — aba | coluna | valor</option></select>')+
+    mpField('Valores','<select onchange="mpSet(\'valores\',this.value)" style="'+MP_INP+'"><option value="manter"'+(m.valores==='manter'?' selected':'')+'>Manter como vem da fonte</option><option value="slug"'+(m.valores==='slug'?' selected':'')+'>Converter p/ slug (minúsculo-com-hífen)</option></select>')+
+    mpField('Ao aplicar','<select onchange="mpSet(\'modo\',this.value)" style="'+MP_INP+'"><option value="unir"'+(m.modo==='unir'?' selected':'')+'>Unir (só adiciona novos)</option><option value="substituir"'+(m.modo==='substituir'?' selected':'')+'>Substituir termos dos segmentos tocados</option></select>')+
+    '</div>';
+  if(long){
+    const ci=(k,l,ph)=>mpField(l,'<input value="'+esc(m[k]||'')+'" placeholder="'+ph+'" onchange="mpSet(\''+k+'\',this.value)" style="'+MP_INP+';width:150px">');
+    h+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">'+ci('colAba','Coluna da aba','ex.: aba')+ci('colSeg','Coluna do segmento','ex.: coluna')+ci('colVal','Coluna do valor','ex.: valor')+ci('colLab','Coluna do label (opc.)','ex.: label')+ci('colDesc','Coluna da descrição (opc.)','ex.: descricao')+'</div>';
+  }
+  /* de-para */
+  h+='<div class="card" style="margin-bottom:14px"><div class="card-h"><div><h2 style="font-size:14px">De-para: coluna da fonte → segmento do cliente</h2><p>Colunas sem linha aqui são ligadas ao segmento de mesmo nome; se não existir, um segmento novo é criado.</p></div>'+
+    '<div class="action-bar"><button class="btn secondary btn-sm" onclick="mpDetect()" title="Lê a amostra colada abaixo e lista as colunas da fonte">🔎 Detectar da colagem</button><button class="btn secondary btn-sm" onclick="mpRowAdd()">+ Linha</button></div></div>';
+  if(!m.rows.length) h+='<div style="font-size:12px;color:var(--faint);padding:6px 0">Sem regras — vale o casamento automático por nome.</div>';
+  else{
+    h+='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="text-align:left;color:var(--faint)"><th style="padding:4px">Coluna na fonte</th><th style="padding:4px">Vai para</th><th style="padding:4px">Nome do novo (opc.)</th><th style="padding:4px">Grupo (p/ ADP)</th><th></th></tr></thead><tbody>';
+    m.rows.forEach((r,i)=>{
+      h+='<tr><td style="padding:3px 4px"><input value="'+esc(r.src)+'" onchange="mpRow('+i+',\'src\',this.value)" style="'+MP_INP+';width:100%"></td>'+
+        '<td style="padding:3px 4px"><select onchange="mpRow('+i+',\'alvo\',this.value)" style="'+MP_INP+';width:100%"><option value="__novo__"'+(r.alvo==='__novo__'?' selected':'')+'>➕ criar segmento novo</option><option value="__ign__"'+(r.alvo==='__ign__'?' selected':'')+'>🚫 ignorar</option>'+c.segments.map(s=>'<option value="'+s.id+'"'+(r.alvo===s.id?' selected':'')+'>'+esc(s.label)+'</option>').join('')+'</select></td>'+
+        '<td style="padding:3px 4px"><input value="'+esc(r.novoNome||'')+'"'+(r.alvo==='__novo__'?'':' disabled')+' placeholder="(igual à fonte)" onchange="mpRow('+i+',\'novoNome\',this.value)" style="'+MP_INP+';width:100%"></td>'+
+        '<td style="padding:3px 4px"><select onchange="mpRow('+i+',\'grupo\',this.value)" style="'+MP_INP+'"><option value="">—</option>'+MP_GRUPOS.map(g=>'<option'+(r.grupo===g?' selected':'')+'>'+g+'</option>').join('')+'</select></td>'+
+        '<td style="padding:3px 4px"><button class="btn secondary btn-sm" onclick="mpRowDel('+i+')">✕</button></td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+  /* importar */
+  h+='<div class="card" style="margin-bottom:14px"><div class="card-h"><div><h2 style="font-size:14px">Importar usando este mapeamento</h2><p>'+(long?'Cole a tabela longa (cabeçalho na 1ª linha).':'Cole as colunas (cabeçalhos na 1ª linha). Várias abas: separe os blocos com <code>## NomeDaAba</code>.')+'</p></div></div>'+
+    '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><input id="mpAba" value="'+esc(mpAba)+'" placeholder="aba de origem (se a colagem não trouxer)" oninput="mpAba=this.value" style="'+MP_INP+';width:280px">'+
+    '<button class="btn secondary btn-sm" onclick="document.getElementById(\'mpFile\').click()">⬆ Arquivo (CSV/TSV/TXT)</button><input type="file" id="mpFile" accept=".csv,.tsv,.txt" style="display:none" onchange="mpLoadFile(this)"></div>'+
+    '<textarea id="mpPaste" rows="8" placeholder="## Meta&#10;Market-Name&#9;Objective&#10;hair-care&#9;awareness" oninput="mpPaste=this.value" style="width:100%;resize:vertical;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--input-bg);color:var(--fg);font-family:var(--mono);font-size:12px;line-height:1.6;outline:none">'+esc(mpPaste)+'</textarea>'+
+    '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn secondary btn-sm" onclick="mpPreview()">👁 Pré-visualizar</button>'+
+    '<button class="btn primary btn-sm" onclick="mpApply()"'+(mpPrev&&mpPrev.plano?'':' disabled')+'>✓ Aplicar ao dicionário</button></div>';
+  if(mpPrev){
+    if(mpPrev.erro) h+='<div style="margin-top:10px;color:var(--erro);font-size:12px">⚠ '+esc(mpPrev.erro)+'</div>';
+    else{
+      h+='<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:10px"><thead><tr style="text-align:left;color:var(--faint)"><th style="padding:4px">Segmento</th><th style="padding:4px">Veio de</th><th style="padding:4px">Abas</th><th style="padding:4px">Novos</th><th style="padding:4px">Já existiam</th></tr></thead><tbody>';
+      mpPrev.plano.alvos.forEach(a=>{ h+='<tr style="border-top:1px solid var(--divider)"><td style="padding:4px"><b>'+esc(a.label)+'</b>'+(a.seg?'':' <span style="color:var(--ok)">novo</span>')+'</td><td style="padding:4px;color:var(--faint)">'+esc([...a.fontes].join(', '))+'</td><td style="padding:4px;color:var(--faint)">'+esc([...a.abas].join(', ')||'—')+'</td><td style="padding:4px">'+a.novos+'</td><td style="padding:4px;color:var(--faint)">'+a.dups+'</td></tr>'; });
+      h+='</tbody></table>';
+      if(mpPrev.plano.ign.length) h+='<div style="margin-top:6px;font-size:11px;color:var(--faint)">Ignoradas: '+esc(mpPrev.plano.ign.join(', '))+'</div>';
+    }
+  }
+  h+='</div>';
+  /* saída */
+  h+='<div class="card"><div class="card-h"><div><h2 style="font-size:14px">Enviar ao ADP Builder</h2><p>Gera as colunas deste cliente com abas, escopo (🟡🟠🔴), grupo e valores únicos. No ADP Builder: Importar arquivo.</p></div>'+
+    '<div class="action-bar"><button class="btn primary btn-sm" onclick="mpExportAdp()">⬇ Baixar JSON</button><button class="btn secondary btn-sm" onclick="mpCopyAdp()">Copiar JSON</button></div></div></div>';
+  el.innerHTML=h;
+}
+function mpLoadFile(inp){
+  const f=inp.files[0]; if(!f)return; const r=new FileReader();
+  r.onload=()=>{ mpPaste=r.result; if(!mpAba) mpAba=f.name.replace(/\.[^.]+$/,''); mpPrev=null; renderMapeamento(); };
+  r.readAsText(f); inp.value='';
 }
 
 /* =============================================

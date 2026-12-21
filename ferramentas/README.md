@@ -98,6 +98,7 @@ Interface offline com atualização automática via GAS.
 | Ferramenta | Descrição | Link |
 |---|---|---|
 | [**Dicionário de Taxonomias UL**](ul-taxonomias/) | Dicionário interativo de todos os parâmetros Galileo e Freetext | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/taxonomias-ul.html) |
+| [**ADP Builder**](adp-builder/) | Fonte única das listas do ADP — importa colunas de todas as abas (Grasp/Taxonomy Builder), deduplica, calcula escopo e gera o JSON pro ADP | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adp-builder/) |
 | [**Location**](location/) | Gera o campo Location do naming (cidade, estado, região, nacional) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/location/) |
 
 ---
@@ -117,6 +118,7 @@ Ferramentas de consulta e aprendizado.
 ### Subpastas
 
 - [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
+- [📁 adp-builder](adp-builder/README.md) — ADP Builder
 - [📁 adops-mensuracao](adops-mensuracao/README.md) — AdOps Mensuração
 - [📁 adserver-map](adserver-map/README.md) — Mapa de Ad Servers
 - [📁 agenda-nc](agenda-nc/README.md) — Agenda de NC
