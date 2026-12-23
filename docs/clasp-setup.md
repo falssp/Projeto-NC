@@ -59,14 +59,14 @@ Todos já preenchidos nos `.clasp.json` de cada pasta.
 |-------|----------|----------|
 | F1-IDs-AdServer/corp | Corp | `12CfPaskswefOU7lFqSlY7ozOSvr5GIIbNiQORIzrtX1MOK7c9epXyiQX` |
 | F1-IDs-AdServer/pessoal | Pessoal | `1lyqAvHGXinovDnvgn1W53t0CxA-4PBfrJGmNLDkTO-zgZXoNmNweinI-` |
-| F2-Gerador/corp | Corp | `1ZgzaZej05txoNZ1-36NqpusrnRo4eFBgehWaN27MPfqmJbRA2nF3USA2` |
-| F2-Gerador/pessoal | Pessoal | `1b3ErH_OD3Gn1wElCuW-VPe0soE15PP_0dOvbZvbrEg-N6DpDgqVDyMMQ` |
-| F3-Validador/corp | Corp | `1cG5SBWdb4eOiRXb9JSmW-U8bS6EylmxMdIYEkyuk6luUQKrbWNfFTP_V` |
-| F3-Validador/pessoal | Pessoal | `1-QNQVSrbeqYL13XBNdEvEF2g3PSzcjaa5hRPbtAVQPhKDILWUHgT5oCO` |
-| F4-Acessorios/corp | Corp | `1WVX1VIV27HCVlVBoAhZczWClXGxGypbhYvEar4Y0CowGuXaJ2JEdJv06` |
-| F4-Acessorios/pessoal | Pessoal | `19VxJg3wD1-MBDOxW-8yBRfO9Jy6ZlHOU8P8Ofki5aYJmNBB4HGkZ_9oQ` |
-| F5-Flashtalking/corp | Corp | `1RqXZcBXgKWysusXmC1eH0Xo3PeHYBg2w_IzVSn5AdfQUrUfeJrxdmgVj` |
-| F5-Flashtalking/pessoal | Pessoal | `10E1Enkjj8xjJw2s2eRiBCmkr6v5S6VBAGOWOOaX4NQpamU95V7Fm78gq` |
+| F2-Gerador/ambientes/corp | Corp | `1ZgzaZej05txoNZ1-36NqpusrnRo4eFBgehWaN27MPfqmJbRA2nF3USA2` |
+| F2-Gerador/ambientes/pessoal | Pessoal | `1b3ErH_OD3Gn1wElCuW-VPe0soE15PP_0dOvbZvbrEg-N6DpDgqVDyMMQ` |
+| F3-Validador/ambientes/corp | Corp | `1cG5SBWdb4eOiRXb9JSmW-U8bS6EylmxMdIYEkyuk6luUQKrbWNfFTP_V` |
+| F3-Validador/ambientes/pessoal | Pessoal | `1-QNQVSrbeqYL13XBNdEvEF2g3PSzcjaa5hRPbtAVQPhKDILWUHgT5oCO` |
+| F4-Acessorios/ambientes/corp | Corp | `1WVX1VIV27HCVlVBoAhZczWClXGxGypbhYvEar4Y0CowGuXaJ2JEdJv06` |
+| F4-Acessorios/ambientes/pessoal | Pessoal | `19VxJg3wD1-MBDOxW-8yBRfO9Jy6ZlHOU8P8Ofki5aYJmNBB4HGkZ_9oQ` |
+| F5-Flashtalking/ambientes/corp | Corp | `1RqXZcBXgKWysusXmC1eH0Xo3PeHYBg2w_IzVSn5AdfQUrUfeJrxdmgVj` |
+| F5-Flashtalking/ambientes/pessoal | Pessoal | `10E1Enkjj8xjJw2s2eRiBCmkr6v5S6VBAGOWOOaX4NQpamU95V7Fm78gq` |
 | SuperApp/corp | Corp | `14NzeJYHlScHsDWa3ZqRaKZBJmQS29j0t_dOCJgXOIF3MOlcZz3sT24Bi` |
 | SuperApp/pessoal | Pessoal | `1MepXw1J98bOq74mfDOlhxHHWiRWiGxarMARQW1Tdi1ab2kbUHwSHfNyk` |
 
@@ -75,7 +75,7 @@ Todos já preenchidos nos `.clasp.json` de cada pasta.
 ## 5. Deploy manual (quando necessário)
 
 ```bash
-cd F4-Acessorios/corp
+cd F4-Acessorios/ambientes/corp
 clasp push --force
 ```
 

@@ -8,7 +8,7 @@
 
 Valida Ad Names e nomenclaturas contra o dicionário (colar tabela, link do Google Sheets ou upload de arquivo). Requer o Google Apps Script do F3.
 
-Versão standalone da `F3-Validador/corp/`. A pasta original continua no repositório como backup e é a referência do Apps Script (`.gs`) que atende esta página.
+Versão standalone da `F3-Validador/`. A pasta original continua no repositório como backup e é a referência do Apps Script (`.gs`) que atende esta página.
 
 ---
 

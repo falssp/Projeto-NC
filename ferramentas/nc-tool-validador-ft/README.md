@@ -8,7 +8,7 @@
 
 Valida specs de criativos Flashtalking (dimensões, formatos, pesos e requisitos por tipo). Requer o Google Apps Script do F5.
 
-Versão standalone da `F5-Flashtalking/corp/`. A pasta original continua no repositório como backup e é a referência do Apps Script (`.gs`) que atende esta página.
+Versão standalone da `F5-Flashtalking/`. A pasta original continua no repositório como backup e é a referência do Apps Script (`.gs`) que atende esta página.
 
 ---
 
