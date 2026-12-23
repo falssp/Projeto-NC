@@ -78,6 +78,9 @@ Dependem de Web App Google Apps Script. Endpoints configurados no topo de cada `
 | [**Extrator de Influs**](extrator-influs/) | Extrai influencers do RM/ADP e valida duplicatas no dicionário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/extrator-influs/) |
 | [**Gerador de IDs UL**](gerador-ids-ul/) | Gera e registra IDs SX/AMZ nas planilhas em uma operação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/gerador-ids-ul/) |
 | [**Specs Innovid**](specs-innovid/) | Formatos e tags por veículo a partir de planilhas cadastradas por link, com exportação e e-mail | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/specs-innovid/) |
+| [**Gerador NC**](nc-tool-gerador/) | Gera nomenclaturas para 14 plataformas (standalone do F2) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tool-gerador/) |
+| [**Validador NC**](nc-tool-validador/) | Valida Ad Names e nomenclaturas contra o dicionário (standalone do F3) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tool-validador/) |
+| [**Validador Flashtalking**](nc-tool-validador-ft/) | Valida specs de criativos Flashtalking (standalone do F5) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tool-validador-ft/) |
 
 ---
 
@@ -291,6 +294,9 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
 - [📁 nc-timeline](nc-timeline/README.md) — NC Timeline
 - [📁 nc-vocab-builder](nc-vocab-builder/README.md) — NC Vocab Builder
+- [📁 nc-tool-gerador](nc-tool-gerador/README.md) — Gerador NC · NC Tools
+- [📁 nc-tool-validador](nc-tool-validador/README.md) — Validador NC · NC Tools
+- [📁 nc-tool-validador-ft](nc-tool-validador-ft/README.md) — Validador Flashtalking · NC Tools
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing

@@ -6,6 +6,22 @@
 
 Suite de ferramentas de apoio ao processo de naming conventions.
 
+**Código único para os dois ambientes:** corp é o oficial (padrão) e pessoal é o backup. A mesma página e os mesmos `.gs` servem os dois; planilhas, URLs e token de cada ambiente ficam em tabelas de configuração (`AMB` em `0_Ambiente.gs` e `NC_CFG` em `index.html`). Os links antigos `/corp/` e `/pessoal/` redirecionam para a página única.
+
+## Como o ambiente é escolhido
+
+- **Página:** abre em corp; `?env=pessoal` abre o backup. Quando servida pelo próprio Apps Script, ele informa o ambiente sozinho.
+- **Apps Script:** detecta pelo e-mail do dono do script (`@stormx.com.br` = corp, outro = pessoal). Para forçar, crie a propriedade de script `AMBIENTE` com `corp` ou `pessoal` (recomendado nos dois projetos).
+
+## Publicar no Apps Script (clasp)
+
+```bash
+cd F4-Acessorios/ambientes/corp      # ou ambientes/pessoal
+clasp push
+```
+
+Depois: **Implantar → Gerenciar implantações → Editar → Nova versão**.
+
 ---
 
 ## Links por ambiente
@@ -14,7 +30,7 @@ Suite de ferramentas de apoio ao processo de naming conventions.
 
 | Recurso | URL |
 |---------|-----|
-| **GitHub Pages** | https://falssp.github.io/Projeto-NC/F4-Acessorios/corp/ |
+| **GitHub Pages** | https://falssp.github.io/Projeto-NC/F4-Acessorios/ |
 | **GAS Web App** | https://script.google.com/a/macros/stormx.com.br/s/AKfycbxiWW0zVuFdRJCvzwCBeH8OIqsFJyKkhqZotgHX8vrD0UARbU3SUtJ7IxZsg2BXc_QrPw/exec |
 | **Planilha principal** | https://docs.google.com/spreadsheets/d/1K3wO3b8BOOQldtHv7pBtOubmhoidoZBI0Y8yk4_UnmI |
 | **Planilha do chefe** | https://docs.google.com/spreadsheets/d/1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc |
@@ -25,7 +41,7 @@ Suite de ferramentas de apoio ao processo de naming conventions.
 
 | Recurso | URL |
 |---------|-----|
-| **GitHub Pages** | https://falssp.github.io/Projeto-NC/F4-Acessorios/pessoal/ |
+| **GitHub Pages** | https://falssp.github.io/Projeto-NC/F4-Acessorios/?env=pessoal |
 | **GAS Web App** | https://script.google.com/macros/s/AKfycby6h6qvXqacFrf2TmcXYaflRQp7rvhklpnR27VWhIueh9pLxWvUCRYkFToJPxYezUN7cw/exec |
 | **Planilha principal** | https://docs.google.com/spreadsheets/d/16OdPmc-SeqXn1VefT0xRsIQJ-LdICRfUZnahsARuw4w |
 | **Planilha do chefe** | https://docs.google.com/spreadsheets/d/17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s |
@@ -57,20 +73,16 @@ Suite de ferramentas de apoio ao processo de naming conventions.
 
 ```
 F4-Acessorios/
-├── corp/
-│   ├── Code.gs            # Backend GAS
-│   ├── index.html         # Frontend ON (sem DOCTYPE)
-│   ├── F4_acessorios.html # Frontend OFF (com DOCTYPE)
-│   ├── appsscript.json    # Manifest GAS
-│   ├── .clasp.json        # scriptId Corp
-│   └── .claspignore
-└── pessoal/
-    ├── Code.gs
-    ├── index.html
-    ├── F4_acessorios.html
-    ├── appsscript.json
-    ├── .clasp.json        # scriptId Pessoal
-    └── .claspignore
+├── 0_Ambiente.gs, Code.gs, DicionarioCondicional.gs, ExportadorDicionario.gs,
+│   Historico.gs, InfluencerNameTool.gs, Menu.gs, ValidadorLinks.gs   # backend GAS único
+├── index.html          # frontend único (ON)
+├── appsscript.json     # manifest GAS
+├── .claspignore        # só o código sobe no clasp push
+├── ambientes/          # .clasp.json de cada ambiente (corp e pessoal)
+├── offline/            # F4_acessorios.html — versão OFF
+├── docs/               # dicionário de dados, documentação técnica e manual
+├── corp/               # só redireciona para a página (link antigo)
+└── pessoal/            # só redireciona para a página com ?env=pessoal
 ```
 
 ---
@@ -100,10 +112,13 @@ Mantém o script aquecido para evitar timeout na primeira chamada.
 
 ### Subpastas
 
-- [📁 corp](corp/README.md) — F4 — Acessorios · Corp
-- [📁 pessoal](pessoal/README.md) — F4 — Acessorios · Pessoal
+- [📁 ambientes](ambientes/README.md) — Configuração do clasp por ambiente
+- [📁 offline](offline/README.md) — Versão offline
+- [📁 docs](docs/README.md) — Documentação
+- [📁 corp](corp/README.md) — Redirecionamento do link antigo (oficial)
+- [📁 pessoal](pessoal/README.md) — Redirecionamento do link antigo (backup)
 
 ### Arquivos
 
-- [F4_acessorios.html](https://falssp.github.io/Projeto-NC/F4-Acessorios/F4_acessorios.html)
+- [offline/F4_acessorios.html](https://falssp.github.io/Projeto-NC/F4-Acessorios/offline/F4_acessorios.html)
 <!-- links:end -->
