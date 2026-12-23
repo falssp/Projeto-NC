@@ -30,6 +30,8 @@ location/
 ├── index.html                  ← Interface web (URL canônica)
 ├── location.json               ← Base de dados (Nacional, Região, Estado, Cidade)
 ├── municipios.json             ← Base de municípios BR (IBGE 2024, 5.499 cidades)
+├── mapa-brasil.json            ← Geometria dos 27 estados para o mapa da página (svg-maps, CC BY 4.0)
+├── cidades-geo.json            ← Posição de cada município no mapa (coordenadas IBGE, já projetadas)
 ├── UL_Location_Taxonomy.xlsx   ← Referência de valores + fluxo de alterações
 │
 ├── UL_Location.gs              ← Apps Script principal
@@ -91,6 +93,8 @@ python reprocessar_location.py
 - [index.html](https://falssp.github.io/Projeto-NC/ferramentas/location/)
 - [location.json](location.json)
 - [municipios.json](municipios.json)
+- [mapa-brasil.json](mapa-brasil.json)
+- [cidades-geo.json](cidades-geo.json)
 - [reprocessar_location.py](reprocessar_location.py)
 - [UL_Location.gs](UL_Location.gs)
 - [UL_Location_Corp.gs](UL_Location_Corp.gs)
