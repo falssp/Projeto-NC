@@ -15,8 +15,8 @@ O mesmo código atende os dois ambientes: **corp é o oficial (padrão)** e **pe
 
 | Ambiente | Página | Planilha |
 |---|---|---|
-| Corp (oficial) | [F1-IDs-AdServer/](https://falssp.github.io/Projeto-NC/F1-IDs-AdServer/) (o link antigo `/corp/` redireciona) | [Abrir no Drive](https://docs.google.com/spreadsheets/d/1VBaExPGHOVYxpTyzJymrb8RuWWe34_9WBE0aC3slETU/edit) |
-| Pessoal (backup) | [F1-IDs-AdServer/?env=pessoal](https://falssp.github.io/Projeto-NC/F1-IDs-AdServer/?env=pessoal) (o link antigo `/pessoal/` redireciona) | [Abrir no Drive](https://docs.google.com/spreadsheets/d/1vGM_se-b1rechwv91WnSw-SW2XQFJ4DN4FPWqrEMkq8/edit) |
+| Link do CORP (oficial) | [F1-IDs-AdServer/](https://falssp.github.io/Projeto-NC/F1-IDs-AdServer/) (o link antigo `/corp/` redireciona) | [Abrir no Drive](https://docs.google.com/spreadsheets/d/1VBaExPGHOVYxpTyzJymrb8RuWWe34_9WBE0aC3slETU/edit) |
+| Backup — link do PES (não usado no dia a dia) | [F1-IDs-AdServer/?env=pessoal](https://falssp.github.io/Projeto-NC/F1-IDs-AdServer/?env=pessoal) (o link antigo `/pessoal/` redireciona) | [Abrir no Drive](https://docs.google.com/spreadsheets/d/1vGM_se-b1rechwv91WnSw-SW2XQFJ4DN4FPWqrEMkq8/edit) |
 
 - **Apps Script:** detecta o ambiente pela propriedade de script `AMBIENTE` (`corp` ou `pessoal`); sem ela, pela planilha vinculada e depois pelo dono (`@stormx.com.br` = corp). Os valores de cada ambiente ficam na tabela `AMB` de `0_Ambiente.gs`.
 - **Página:** abre em corp; `?env=pessoal` abre o backup (URLs em `NC_URLS` no `index.html`).

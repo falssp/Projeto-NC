@@ -15,8 +15,8 @@
 
 | Ambiente | GitHub Pages | GAS (API) |
 |---|---|---|
-| Corp (oficial) | `https://falssp.github.io/Projeto-NC/F3-Validador/` (o link antigo `/corp/` redireciona) | `https://script.google.com/macros/s/AKfycbzKKuKhr111DFtk5jAhx3ofQzZL78sQvliDKtxDj_FlBZmbPaLuufd6-oHxq7Tsr9sp_w/exec` |
-| Pessoal (backup) | `https://falssp.github.io/Projeto-NC/F3-Validador/?env=pessoal` (o link antigo `/pessoal/` redireciona) | `https://script.google.com/macros/s/AKfycby6uFxVBlvGx2bC93m1NK9ixTG8Oa61CA2qeKCEc8FR9JnGJCv5m1AlOgoq4kmzbpS3/exec` |
+| Link do CORP (oficial) | `https://falssp.github.io/Projeto-NC/F3-Validador/` (o link antigo `/corp/` redireciona) | `https://script.google.com/macros/s/AKfycbzKKuKhr111DFtk5jAhx3ofQzZL78sQvliDKtxDj_FlBZmbPaLuufd6-oHxq7Tsr9sp_w/exec` |
+| Backup — link do PES (não usado no dia a dia) | `https://falssp.github.io/Projeto-NC/F3-Validador/?env=pessoal` (o link antigo `/pessoal/` redireciona) | `https://script.google.com/macros/s/AKfycby6uFxVBlvGx2bC93m1NK9ixTG8Oa61CA2qeKCEc8FR9JnGJCv5m1AlOgoq4kmzbpS3/exec` |
 
 ---
 
