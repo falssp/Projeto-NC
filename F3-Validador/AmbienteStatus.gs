@@ -1,14 +1,14 @@
 // ============================================================
-// NC Tool | F3 — Validator  ·  AmbienteStatus.gs  (Corp)
+// NC Tool | F3 — Validator  ·  AmbienteStatus.gs  (código único)
 // Health check completo do ambiente — nunca referencia o backup
 // ============================================================
 
-var SD_SHEET_ID = '1fAQfNJ-UkDfhCHZ2GYcxDWpsAojg7z0VglQHeXtAfSo';
+var SD_SHEET_ID = AMB.logSheetId;
 
 // ── Função principal chamada pelo HTML via google.script.run ─
 function getStatusAmbiente() {
   var resultado = {
-    ambiente:    'Corp (Original)',
+    ambiente:    AMB.rotulo,
     timestamp:   new Date().toISOString(),
     jira:        _sdJira(),
     dicionario:  _sdDicionario(),

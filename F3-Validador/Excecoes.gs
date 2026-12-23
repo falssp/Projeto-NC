@@ -2,8 +2,8 @@
 // Excecoes.gs — Gestão de Exceções do F3 Validator
 // ============================================================
 
-var LOG_SHEET_ID = '1Dthsg7TWuYfQi-QU1yCkRJEhFdXKQ3I1wNO5Y90CCEQ';
-var NC_SHEET_ID  = '1Dthsg7TWuYfQi-QU1yCkRJEhFdXKQ3I1wNO5Y90CCEQ';
+var LOG_SHEET_ID = AMB.logSheetId;
+var NC_SHEET_ID  = AMB.logSheetId; // mesmo que LOG_SHEET_ID — aba Usuarios criada por Setup
 
 var EXC_COLS = {
   txKey:         1,  // A
@@ -30,7 +30,7 @@ var EXC_MOTIVOS = [
   'Padrão de time externo (Search/AdServer)'
 ];
 
-var EXC_EMAIL_DESTINO = 'falssp@gmail.com';
+var EXC_EMAIL_DESTINO = AMB.email;
 
 // ── Obter usuário ativo ──────────────────────────────────────
 function _getUsuarioAtivo() {

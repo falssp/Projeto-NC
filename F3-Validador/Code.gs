@@ -1,10 +1,10 @@
 // ============================================================
-// NC Tool | F3 — Validator  ·  Code.gs  (Original — AfSo)
+// NC Tool | F3 — Validator  ·  Code.gs  (código único: corp = oficial · pessoal = backup)
 // ============================================================
 
-var LOG_SHEET_ID = '1fAQfNJ-UkDfhCHZ2GYcxDWpsAojg7z0VglQHeXtAfSo';
-var DICT_ID      = '17vc4UfMz-o2Oz0unAnJlErhHd_2n34tvlFxFnPgTIok'; // dicionário merged (= DICT_ID_MERGE em MergeDict.gs)
-var NC_SHEET_ID  = '1fAQfNJ-UkDfhCHZ2GYcxDWpsAojg7z0VglQHeXtAfSo'; // mesmo que LOG_SHEET_ID — aba Usuarios criada por Setup
+var LOG_SHEET_ID = AMB.logSheetId;
+var DICT_ID      = AMB.dictId; // dicionário merged (= DICT_ID_MERGE em MergeDict.gs)
+var NC_SHEET_ID  = AMB.logSheetId; // mesmo que LOG_SHEET_ID — aba Usuarios criada por Setup
 
 var DICT_COLS = {
   'CampaignLocal': 7,
@@ -19,8 +19,10 @@ function doGet(e) {
 
   // Sem action → entrega o HTML (acesso direto pelo link GAS)
   if (!action) {
+    var conteudo = HtmlService.createHtmlOutputFromFile('index').getContent()
+      .replace("'__NC_ENV__'", "'" + AMBIENTE + "'");
     return HtmlService
-      .createHtmlOutputFromFile('index')
+      .createHtmlOutput(conteudo)
       .setTitle('F3 Validator · NC Tool Unilever BR')
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
       .addMetaTag('viewport', 'width=device-width, initial-scale=1');
@@ -29,7 +31,7 @@ function doGet(e) {
   // Com action → responde JSON (chamado pelo GitHub Pages)
   var result;
   try {
-    if      (action === 'ping')           result = { ok: true, status: 'online', fase: 'F3', env: 'corp', ts: new Date().toISOString() };
+    if      (action === 'ping')           result = { ok: true, status: 'online', fase: 'F3', env: AMBIENTE_ENV, ts: new Date().toISOString() };
     else if (action === 'stats')          result = _getStats();
     else if (action === 'getDicionario')  result = getDicionario(e.parameter.tipo || 'CampaignLocal');
     else if (action === 'getExcecoes')    result = getExcecoes();
@@ -114,6 +116,8 @@ function onOpen() {
         .addItem('🗑️ Limpar Aba Log', 'limparLog')
         .addItem('🔧 Repadronizar Abas', 'fixTodasAbas')
         .addSeparator()
+        .addItem('⏰ Instalar Trigger Arquivamento (Dia 1 do Mês)', 'instalarTriggerArquivamento')
+        .addItem('⏰ Instalar Trigger Semanal (Domingo 3h)', 'instalarTriggerMerge')
         .addItem('🔔 Instalar Notificação Dicionário', 'instalarTriggerNotificacaoDicionario')
         .addItem('🔕 Remover Notificação Dicionário', 'removerTriggerNotificacaoDicionario');
     }

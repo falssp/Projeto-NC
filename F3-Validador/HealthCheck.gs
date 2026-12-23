@@ -1,10 +1,10 @@
 // ============================================================
-// NC Tool | F3 — Validator  ·  HealthCheck.gs  (Corp)
+// NC Tool | F3 — Validator  ·  HealthCheck.gs  (código único)
 // Verifica estrutura completa da planilha e gera relatório
 // Disponível em NC Tool → 🩺 Health Check
 // ============================================================
 
-var HC_SHEET_ID = '1fAQfNJ-UkDfhCHZ2GYcxDWpsAojg7z0VglQHeXtAfSo';
+var HC_SHEET_ID = AMB.logSheetId;
 
 var HC_ABAS_ESPERADAS = {
   'Dashboard': { colunas: null,    minLinhas: 1 },
@@ -86,7 +86,7 @@ function runHealthCheck() {
   // ── Relatório ──
   var linhas = [];
   linhas.push('NC Tool | F3 Validator — Health Check');
-  linhas.push('Corp (Original) · ' + new Date().toLocaleString('pt-BR'));
+  linhas.push(AMB.rotulo + ' · ' + new Date().toLocaleString('pt-BR'));
   linhas.push('');
 
   if (erros.length) {

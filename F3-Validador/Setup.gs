@@ -2,7 +2,7 @@
 // NC Tool | F3 — Validator  ·  Setup.gs
 // ============================================================
 
-var SETUP_SHEET_ID = "1fAQfNJ-UkDfhCHZ2GYcxDWpsAojg7z0VglQHeXtAfSo";
+var SETUP_SHEET_ID = AMB.logSheetId;
 var SETUP_DICT_ID  = "17vc4UfMz-o2Oz0unAnJlErhHd_2n34tvlFxFnPgTIok";
 
 var COR_HEADER  = '#0F1B6E'; // azul escuro — todos os headers de tabela
@@ -48,7 +48,7 @@ function _criarUsuarios(ss) {
   var ws = [80, 120, 120, 240, 90, 260];
   ws.forEach(function(w, i){ sh.setColumnWidth(i + 1, w); });
   if (sh.getLastRow() < 2) {
-    sh.appendRow(['USR001','Felipe','Lima','felipe.lima@stormx.com.br','Admin','Usuário corp']);
+    sh.appendRow(AMB.usuarioSeed);
     sh.getRange('E2:E50').setDataValidation(
       SpreadsheetApp.newDataValidation()
         .requireValueInList(['Dev','Admin','Gerente','Operador'], true).build()

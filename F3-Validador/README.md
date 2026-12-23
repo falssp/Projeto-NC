@@ -7,7 +7,7 @@
 > **Projeto:** NC Tool | Unilever BR × Grasp  
 > **Módulo:** F3 — Validador de Naming Convention  
 > **Stack:** Google Apps Script (API) + GitHub Pages (Frontend)  
-> **Ambientes:** Corp (Original) · Pessoal (Backup)
+> **Ambientes:** Corp (oficial, padrão) · Pessoal (backup) — **código único** para os dois
 
 ---
 
@@ -15,8 +15,8 @@
 
 | Ambiente | GitHub Pages | GAS (API) |
 |---|---|---|
-| Corp | `https://falssp.github.io/Projeto-NC/F3-Validador/corp/` | `https://script.google.com/macros/s/AKfycbzKKuKhr111DFtk5jAhx3ofQzZL78sQvliDKtxDj_FlBZmbPaLuufd6-oHxq7Tsr9sp_w/exec` |
-| Pessoal | `https://falssp.github.io/Projeto-NC/F3-Validador/pessoal/` | `https://script.google.com/macros/s/AKfycby6uFxVBlvGx2bC93m1NK9ixTG8Oa61CA2qeKCEc8FR9JnGJCv5m1AlOgoq4kmzbpS3/exec` |
+| Corp (oficial) | `https://falssp.github.io/Projeto-NC/F3-Validador/` (o link antigo `/corp/` redireciona) | `https://script.google.com/macros/s/AKfycbzKKuKhr111DFtk5jAhx3ofQzZL78sQvliDKtxDj_FlBZmbPaLuufd6-oHxq7Tsr9sp_w/exec` |
+| Pessoal (backup) | `https://falssp.github.io/Projeto-NC/F3-Validador/?env=pessoal` (o link antigo `/pessoal/` redireciona) | `https://script.google.com/macros/s/AKfycby6uFxVBlvGx2bC93m1NK9ixTG8Oa61CA2qeKCEc8FR9JnGJCv5m1AlOgoq4kmzbpS3/exec` |
 
 ---
 
@@ -32,37 +32,58 @@ O frontend roda 100% no browser. O GAS funciona como API REST, respondendo JSON 
 
 ---
 
+## Como o ambiente é escolhido
+
+- **Página:** abre em corp; `?env=pessoal` abre o backup. Quando servida pelo próprio Apps Script, ele informa o ambiente sozinho.
+- **Apps Script:** detecta pelo e-mail do dono do script (`@stormx.com.br` = corp, outro = pessoal). Para forçar, crie a propriedade de script `AMBIENTE` com `corp` ou `pessoal` (recomendado nos dois projetos).
+- **Valores de cada ambiente:** tabela `AMB` em `0_Ambiente.gs` (planilha de log, dicionário, e-mail, usuário inicial) e tabela `NC_CFG` em `index.html` (URL do Apps Script e planilha de log).
+
+## Publicar no Apps Script (clasp)
+
+```bash
+cd F3-Validador/ambientes/corp      # ou ambientes/pessoal
+clasp push
+```
+
+O `.claspignore` garante que só os `.gs`, `StatusAmbiente.html`, `index.html` e `appsscript.json` sobem. Depois: **Implantar → Gerenciar implantações → Editar → Nova versão**.
+
+---
+
 ## Estrutura de Arquivos
 
 ```
 F3-Validador/
-├── corp/
-│   ├── Code.gs               ← Menu, API doGet/doPost, salvarLog, getHistorico
-│   ├── Excecoes.gs           ← CRUD de exceções + e-mail
-│   ├── Jira.gs               ← Integração Jira REST API v3
-│   ├── MergeDict.gs          ← Merge semanal dicionário → PropertiesService
-│   ├── Setup.gs              ← Setup e padronização das abas
-│   ├── HealthCheck.gs        ← Verificação completa do ambiente
-│   ├── NotificacaoDicionario.gs ← Alerta diário se dicionário desatualizado
-│   ├── StatusAmbiente.gs     ← Dados para o painel de status
-│   ├── StatusAmbiente.html   ← Painel visual de status (dialog GAS)
-│   ├── index.html            ← Frontend ON (com Histórico)
-│   └── F3validator.html      ← Frontend OFF (sem backend de log)
-└── pessoal/
-    └── (mesma estrutura, IDs diferentes)
+├── 0_Ambiente.gs             ← detecção do ambiente e tabela AMB (carrega primeiro)
+├── Code.gs                   ← Menu, API doGet/doPost, salvarLog, getHistorico
+├── Excecoes.gs               ← CRUD de exceções + e-mail
+├── Jira.gs                   ← Integração Jira REST API v3
+├── MergeDict.gs              ← Merge semanal dicionário → PropertiesService
+├── Setup.gs                  ← Setup e padronização das abas
+├── HealthCheck.gs            ← Verificação completa do ambiente
+├── NotificacaoDicionario.gs  ← Alerta diário se dicionário desatualizado
+├── AmbienteStatus.gs         ← Dados para o painel de status
+├── StatusAmbiente.html       ← Painel visual de status (dialog GAS)
+├── index.html                ← Frontend ON (com Histórico)
+├── appsscript.json
+├── ambientes/                ← .clasp.json de cada ambiente
+├── offline/                  ← Frontend OFF (sem backend de log)
+├── docs/                     ← manuais e documentação (Corp e Pessoal)
+├── corp/                     ← só redireciona para a página (link antigo)
+└── pessoal/                  ← só redireciona para a página com ?env=pessoal
 ```
 
 ---
 
-## Diferenças Corp × Pessoal
+## Unificação Corp × Pessoal
 
-| | Corp | Pessoal |
-|---|---|---|
-| `LOG_SHEET_ID` | `1fAQfNJ-...AfSo` | `1Dthsg7T-...CCEQ` |
-| `SETUP_DICT_ID` | `17vc4UfMz-...TIok` | `1EpIBzL99-...Ebw` |
-| `GAS_URL` (frontend) | `AKfycbzKKuKhr111...` | `AKfycby6uFxVBlvG...` |
-| `Code.gs` contexto Web App | `openById(LOG_SHEET_ID)` | `getActiveSpreadsheet()` |
-| `MergeDict.gs` | — | `ABAS_IGNORADAS = ['MONITORAMENTO']` |
+O que só existia de um lado entrou no código único:
+
+| Item | Origem |
+|---|---|
+| `openById()` no contexto Web App, menus de exportação, Setup e Health Check mais completos | Corp |
+| `verifRodar()` (verificação de hash do print; o botão existia no corp, mas a função não) | Pessoal |
+| `ABAS_IGNORADAS = ['MONITORAMENTO']` no `MergeDict.gs` | Pessoal |
+| Itens de menu para instalar os triggers de arquivamento e do merge semanal | Pessoal |
 
 ---
 
@@ -196,8 +217,8 @@ Campos de ticket no Modo Ticket fazem busca automática via API REST:
    }
    ```
 4. Deploy → App da Web → Qualquer pessoa → Implantar
-5. Atualizar `GAS_URL` no `index.html` e `F3validator.html`
-6. Push para `F3-Validador/corp/` ou `F3-Validador/pessoal/`
+5. Atualizar `AMB` em `0_Ambiente.gs` e `NC_CFG` em `index.html` com os IDs e a URL do novo ambiente
+6. `clasp push` a partir de `F3-Validador/ambientes/<ambiente>/`
 7. NC Tool Admin → `🔄 Setup Completo`
 8. NC Tool Admin → `⚙️ Configurar Token Jira`
 
@@ -206,7 +227,7 @@ Campos de ticket no Modo Ticket fazem busca automática via API REST:
 ## Observações Técnicas
 
 - `getActiveSpreadsheet()` **não funciona** em contexto Web App — usar `openById()`
-- Corp e Pessoal são **completamente isolados** — nenhum arquivo referencia IDs do outro
+- Corp e Pessoal usam o **mesmo código**, mas dados e implantações separados: cada um grava só na sua planilha e responde só pelo seu Web App
 - `ANYONE_ANONYMOUS` no `appsscript.json` é obrigatório para CORS funcionar no GitHub Pages
 - A aba `Exceções` deve ter nome com acento — `_getExcecoesSheet()` renomeia automaticamente
 - Frontend usa `fetch()` com `Content-Type: text/plain` no POST para evitar preflight CORS
@@ -217,8 +238,11 @@ Campos de ticket no Modo Ticket fazem busca automática via API REST:
 
 ### Subpastas
 
-- [📁 corp](corp/README.md) — F3 — Validator · Corp
-- [📁 pessoal](pessoal/README.md) — F3 — Validator · Pessoal
+- [📁 ambientes](ambientes/README.md) — Configuração do clasp por ambiente
+- [📁 offline](offline/README.md) — Frontend OFF
+- [📁 docs](docs/README.md) — Documentação
+- [📁 corp](corp/README.md) — Redirecionamento do link antigo (oficial)
+- [📁 pessoal](pessoal/README.md) — Redirecionamento do link antigo (backup)
 
 ### Arquivos
 

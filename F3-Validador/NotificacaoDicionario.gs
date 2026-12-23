@@ -1,11 +1,11 @@
 // ============================================================
-// NC Tool | F3 — Validator  ·  NotificacaoDicionario.gs  (Corp)
+// NC Tool | F3 — Validator  ·  NotificacaoDicionario.gs  (código único)
 // Avisa por e-mail + toast se dicionário estiver desatualizado
 // Roda automaticamente via trigger diário — instalar com
 // instalarTriggerNotificacaoDicionario()
 // ============================================================
 
-var ND_EMAIL_DESTINO = 'felipe.lima@stormx.com.br';
+var ND_EMAIL_DESTINO = AMB.email;
 var ND_DIAS_LIMITE   = 8; // alerta se último merge > X dias atrás
 
 function verificarDicionarioDesatualizado() {
@@ -36,7 +36,7 @@ function _ndEnviarAlerta(assunto, corpo) {
     MailApp.sendEmail({
       to:      ND_EMAIL_DESTINO,
       subject: '[NC Tool · F3] ⚠️ ' + assunto,
-      body:    'NC Tool | F3 Validator — Corp\n\n' + corpo + '\n\nMensagem automática gerada pelo trigger diário.'
+      body:    'NC Tool | F3 Validator — ' + AMB.rotulo + '\n\n' + corpo + '\n\nMensagem automática gerada pelo trigger diário.'
     });
     Logger.log('Alerta dicionário enviado: ' + assunto);
   } catch(e) {
