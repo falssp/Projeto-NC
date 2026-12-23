@@ -1,5 +1,7 @@
 /***************************************
  * 🚀 CARGA INICIAL
+ * Rodar UMA VEZ em planilhas novas
+ * Popula a aba Usuarios com a equipe do ambiente (tabela AMB em 0_Ambiente.gs)
  ***************************************/
 
 function cargaInicial() {
@@ -15,16 +17,9 @@ function cargaInicial() {
     usuarios.deleteColumns(10, usuarios.getMaxColumns() - 9);
   }
 
-  const aprovadoPor = "admin@empresa.com.br";
+  const aprovadoPor = AMB.aprovadoPor;
 
-  const dados = [
-    ["", "", "", "admin1@empresa.com.br",    "Admin",    "Ativo", aprovadoPor, "", ""],
-    ["", "", "", "admin2@empresa.com.br",    "Admin",    "Ativo", aprovadoPor, "", ""],
-    ["", "", "", "dev@empresa.com.br",       "Dev",      "Ativo", aprovadoPor, "", ""],
-    ["", "", "", "gerente@empresa.com.br",   "Gerente",  "Ativo", aprovadoPor, "", ""],
-    ["", "", "", "operador1@empresa.com.br", "Operador", "Ativo", aprovadoPor, "", ""],
-    ["", "", "", "operador2@empresa.com.br", "Operador", "Ativo", aprovadoPor, "", ""],
-  ];
+  const dados = AMB.usuarios.map(function (u) { return u.concat([aprovadoPor, "", ""]); });
 
   usuarios.getRange(2, 1, dados.length, 9).setValues(dados);
 
@@ -32,9 +27,13 @@ function cargaInicial() {
   formatarUsuarios();
   protegerEstrutura();
 
-  log("cargaInicial: " + dados.length + " usuários carregados.");
-  SpreadsheetApp.getUi().alert("Carga inicial concluída! " + dados.length + " usuários cadastrados.");
+  log("cargaInicial: " + dados.length + " usuarios carregados.");
+  SpreadsheetApp.getUi().alert("Carga inicial concluida! " + dados.length + " usuarios cadastrados.");
 }
+
+/***************************************
+ * 🔄 MIGRAR ABAS EXISTENTES
+ ***************************************/
 
 function migrarAbasExistentes() {
   const ss    = SpreadsheetApp.getActiveSpreadsheet();
@@ -47,5 +46,5 @@ function migrarAbasExistentes() {
     log("migrarAbasExistentes: " + nome + " atualizada.");
   });
 
-  log("migrarAbasExistentes: concluída.");
+  log("migrarAbasExistentes: concluida.");
 }

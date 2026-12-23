@@ -1,19 +1,19 @@
 /***************************************
- * 🌐 WEB APP — F1 IDs AdServer · Pessoal
+ * 🌐 WEB APP — F1 IDs AdServer · código único (corp/pessoal)
  * Endpoints para o portal e dashboard
  ***************************************/
 
-const SHEET_ID_PES = '1vGM_se-b1rechwv91WnSw-SW2XQFJ4DN4FPWqrEMkq8';
+const SHEET_ID = AMB.sheetId;
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || 'ping';
-  const ss     = SpreadsheetApp.openById(SHEET_ID_PES);
+  const ss     = SpreadsheetApp.openById(SHEET_ID);
 
   try {
     let result;
     switch (action) {
       case 'ping':
-        result = _ping('pes');
+        result = _ping(AMBIENTE_ENV);
         break;
       case 'stats':
         result = _stats(ss);
@@ -35,7 +35,7 @@ function doGet(e) {
 
 function doPost(e) {
   const action = (e && e.parameter && e.parameter.action) || '';
-  const ss     = SpreadsheetApp.openById(SHEET_ID_PES);
+  const ss     = SpreadsheetApp.openById(SHEET_ID);
   let body     = {};
 
   try {
@@ -129,7 +129,7 @@ function _stats(ss) {
 
   return {
     fase:           'F1',
-    env:            'pes',
+    env:            AMBIENTE_ENV,
     totalSlugs:     totalSlugs,
     totalMes:       totalMes,
     totalSX:        totalSX,
@@ -142,7 +142,7 @@ function _stats(ss) {
 
 function _statsVazio() {
   return {
-    fase:'F1', env:'pes', totalSlugs:0, totalMes:0, totalSX:0, totalAMZ:0,
+    fase:'F1', env:AMBIENTE_ENV, totalSlugs:0, totalMes:0, totalSX:0, totalAMZ:0,
     porPlataforma:{}, ultimaEntrada:null, ts:new Date().toISOString()
   };
 }
