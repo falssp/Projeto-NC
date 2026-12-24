@@ -235,6 +235,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Unique Words**](nc-unique-words/) | Remove palavras repetidas dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unique-words/) |
 | [**NC Flip Lines**](nc-reverse-lines/) | Inverte a ordem das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reverse-lines/) |
 | [**NC Every Nth**](nc-every-nth/) | Mantém (ou remove) uma linha a cada N | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-every-nth/) |
+| [**NC Select Columns**](nc-select-columns/) | Escolhe e reordena colunas de uma grade delimitada | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-select-columns/) |
 
 ---
 
@@ -691,6 +692,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-unique-words](nc-unique-words/README.md) — NC Unique Words
 - [📁 nc-reverse-lines](nc-reverse-lines/README.md) — NC Flip Lines
 - [📁 nc-every-nth](nc-every-nth/README.md) — NC Every Nth
+- [📁 nc-select-columns](nc-select-columns/README.md) — NC Select Columns
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
