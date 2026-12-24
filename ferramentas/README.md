@@ -193,6 +193,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bytes Format**](nc-bytes-format/) | Converte bytes em KB, MB, GB com base 1024 ou 1000 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bytes-format/) |
 | [**NC Color Hex**](nc-color-hex/) | Converte cores entre HEX e RGB | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-color-hex/) |
 | [**NC Morse**](nc-morse/) | Converte texto em código Morse e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-morse/) |
+| [**NC Unicode Escape**](nc-unicode-escape/) | Converte caracteres em sequências \uXXXX e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unicode-escape/) |
 
 ---
 
@@ -607,6 +608,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bytes-format](nc-bytes-format/README.md) — NC Bytes Format
 - [📁 nc-color-hex](nc-color-hex/README.md) — NC Color Hex
 - [📁 nc-morse](nc-morse/README.md) — NC Morse
+- [📁 nc-unicode-escape](nc-unicode-escape/README.md) — NC Unicode Escape
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
