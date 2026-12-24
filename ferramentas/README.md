@@ -81,6 +81,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Chunk**](nc-chunk/) | Divide a lista em blocos de N NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-chunk/) |
 | [**NC Value Mapper**](nc-value-mapper/) | Troca valores de uma posição usando uma tabela de-para | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-value-mapper/) |
 | [**NC List Compare**](nc-list-compare/) | Compara duas listas: só em A, só em B e em ambas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-list-compare/) |
+| [**NC Char Stats**](nc-char-stats/) | Conta letras, dígitos, símbolos e espaços de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-stats/) |
 
 ---
 
@@ -383,6 +384,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-chunk](nc-chunk/README.md) — NC Chunk
 - [📁 nc-value-mapper](nc-value-mapper/README.md) — NC Value Mapper
 - [📁 nc-list-compare](nc-list-compare/README.md) — NC List Compare
+- [📁 nc-char-stats](nc-char-stats/README.md) — NC Char Stats
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
