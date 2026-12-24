@@ -164,6 +164,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC List Format**](nc-list-format/) | Formata a lista com marcadores, numeração ou checklist | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-list-format/) |
 | [**NC Count Substring**](nc-count-substring/) | Conta quantas vezes um trecho aparece em cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-substring/) |
 | [**NC Find Value Position**](nc-find-value-position/) | Mostra em que posições um valor aparece em cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-find-value-position/) |
+| [**NC Pad Numbers**](nc-pad-numbers/) | Completa com zeros ou remove zeros de todos os números do texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-numbers/) |
 
 ---
 
@@ -549,6 +550,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-list-format](nc-list-format/README.md) — NC List Format
 - [📁 nc-count-substring](nc-count-substring/README.md) — NC Count Substring
 - [📁 nc-find-value-position](nc-find-value-position/README.md) — NC Find Value Position
+- [📁 nc-pad-numbers](nc-pad-numbers/README.md) — NC Pad Numbers
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
