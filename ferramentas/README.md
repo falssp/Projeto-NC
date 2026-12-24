@@ -96,6 +96,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Whitespace**](nc-whitespace/) | Normaliza espaços: aparar, colapsar, remover tabs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-whitespace/) |
 | [**NC Range Expander**](nc-range-expander/) | Expande padrões como camp_{01-05} e {a,b,c} em listas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-range-expander/) |
 | [**NC UTM From NC**](nc-utm-from-nc/) | Monta a URL com UTMs a partir das posições da NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-utm-from-nc/) |
+| [**NC Columns Join**](nc-columns-join/) | Cola colunas do Sheets e junta em uma NC por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-columns-join/) |
 
 ---
 
@@ -413,6 +414,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-whitespace](nc-whitespace/README.md) — NC Whitespace
 - [📁 nc-range-expander](nc-range-expander/README.md) — NC Range Expander
 - [📁 nc-utm-from-nc](nc-utm-from-nc/README.md) — NC UTM From NC
+- [📁 nc-columns-join](nc-columns-join/README.md) — NC Columns Join
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
