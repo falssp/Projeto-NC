@@ -35,6 +35,8 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Timeline**](nc-timeline/) | Mapeia NCs em grade período × grupo com bolhas coloridas, reordenação de períodos, painel de detalhes por célula e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-timeline/) |
 | [**NC Case Checker**](nc-case-checker/) | Valida o case (lowercase / UPPERCASE / TitleCase) de cada segmento por posição configurável, com tokens coloridos e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-checker/) |
 | [**NC Segment Map**](nc-segment-map/) | Mapa visual de valores únicos por posição × grupo — grade interativa com painel de detalhes por célula e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-map/) |
+| [**NC Forbidden Chars**](nc-forbidden-chars/) | Detecta caracteres proibidos em NCs com presets rápidos e lista customizável — badges por char, filtros e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-forbidden-chars/) |
+| [**NC Prefix / Suffix**](nc-prefix-suffix/) | Adiciona prefixo e sufixo às NCs com filtros de inclusão/exclusão — preview automático, tabs por status e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prefix-suffix/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -289,6 +291,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-segment-counter](nc-segment-counter/README.md) — NC Segment Counter
 - [📁 nc-segment-heatmap](nc-segment-heatmap/README.md) — NC Segment Heatmap
 - [📁 nc-segment-map](nc-segment-map/README.md) — NC Segment Map
+- [📁 nc-forbidden-chars](nc-forbidden-chars/README.md) — NC Forbidden Chars
+- [📁 nc-prefix-suffix](nc-prefix-suffix/README.md) — NC Prefix / Suffix
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
