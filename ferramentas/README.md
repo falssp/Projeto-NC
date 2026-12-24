@@ -162,6 +162,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC JSON To Lines**](nc-json-to-lines/) | Converte um array JSON em uma lista de linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-to-lines/) |
 | [**NC CSV Column**](nc-csv-column/) | Extrai uma coluna de um CSV colado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-csv-column/) |
 | [**NC List Format**](nc-list-format/) | Formata a lista com marcadores, numeração ou checklist | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-list-format/) |
+| [**NC Count Substring**](nc-count-substring/) | Conta quantas vezes um trecho aparece em cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-substring/) |
 
 ---
 
@@ -545,6 +546,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-json-to-lines](nc-json-to-lines/README.md) — NC JSON To Lines
 - [📁 nc-csv-column](nc-csv-column/README.md) — NC CSV Column
 - [📁 nc-list-format](nc-list-format/README.md) — NC List Format
+- [📁 nc-count-substring](nc-count-substring/README.md) — NC Count Substring
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
