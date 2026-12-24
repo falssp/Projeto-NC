@@ -1,0 +1,41 @@
+name: Validar taxonomia × IBGE
+
+on:
+  schedule:
+    - cron: '0 11 1 * *'   # dia 1 de cada mês, 11h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comparar location.json com o IBGE
+        id: v
+        working-directory: ferramentas/location
+        run: |
+          python3 validar_ibge.py | tee /tmp/saida.txt
+          echo "n=$(grep -oP 'DIVERGENCIAS=\K[0-9]+' /tmp/saida.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Salvar relatório na main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ferramentas/location/VALIDACAO_IBGE.md
+          git diff --staged --quiet || git commit -m "auto: relatório de validação IBGE [skip ci]"
+          git push
+
+      - name: Avisar por issue se houver divergência
+        if: steps.v.outputs.n != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Validação IBGE: divergências na taxonomia de cidades"
+          N=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number')
+          CORPO="$(head -c 60000 ferramentas/location/VALIDACAO_IBGE.md)"
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$CORPO"; else gh issue create --title "$TITULO" --body "$CORPO"; fi

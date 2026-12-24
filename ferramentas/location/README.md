@@ -32,6 +32,8 @@ location/
 ├── municipios.json             ← Base de municípios BR (IBGE 2024, 5.499 cidades)
 ├── mapa-brasil.json            ← Geometria dos 27 estados para o mapa da página (svg-maps, CC BY 4.0)
 ├── cidades-geo.json            ← Posição de cada município no mapa (coordenadas IBGE, já projetadas)
+├── validar_ibge.py             ← Compara location.json com a lista oficial do IBGE (gera VALIDACAO_IBGE.md)
+├── UL_Location_IBGE.gs         ← Apps Script: importarIBGE() acrescenta na planilha os municípios que faltam
 ├── UL_Location_Taxonomy.xlsx   ← Referência de valores + fluxo de alterações
 │
 ├── UL_Location.gs              ← Apps Script principal
@@ -105,3 +107,13 @@ python reprocessar_location.py
 - [v1_CORP_location.gs](v1_CORP_location.gs)
 - [v1_PESSOAL_location.gs](v1_PESSOAL_location.gs)
 <!-- links:end -->
+
+
+## Exportar dados (botão ⬇ Exportar na página)
+Escolha o que sair (Nacional, Regiões, Estados, Cidades), filtre por região ou estados (nenhum marcado = todos) e as colunas
+(Tipo, Código, Nome, UF, Estado, Região). Saída em CSV (`;`, abre direto no Excel), JSON ou cópia para colar na planilha.
+
+## Manter a lista igual à do IBGE
+- **Mensal (automático):** o workflow `validar-ibge.yml` roda `validar_ibge.py` todo dia 1, salva `VALIDACAO_IBGE.md` e abre uma issue se houver divergência.
+- **Atualizar a planilha:** no Apps Script da planilha, adicione o arquivo `UL_Location_IBGE.gs`, rode `importarIBGE()` (acrescenta só o que falta, nunca apaga) e, se quiser, rode `criarGatilhoMensalIBGE()` uma vez para repetir todo dia 1.
+- O `location.json` é regenerado da planilha todo dia (workflow `sync-location.yml`).
