@@ -137,6 +137,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Group By**](nc-group-by/) | Ordena e agrupa as NCs pelo valor de uma posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-group-by/) |
 | [**NC Common Affix**](nc-common-affix/) | Acha o prefixo e o sufixo comuns a toda a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-common-affix/) |
 | [**NC Size Check**](nc-size-check/) | Extrai tamanhos LxA das NCs e aponta os fora da lista de tamanhos padrão | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-size-check/) |
+| [**NC Token Extractor**](nc-token-extractor/) | Extrai de textos tamanhos, durações, datas, versões, URLs, @perfis ou #hashtags | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-token-extractor/) |
 
 ---
 
@@ -495,6 +496,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-group-by](nc-group-by/README.md) — NC Group By
 - [📁 nc-common-affix](nc-common-affix/README.md) — NC Common Affix
 - [📁 nc-size-check](nc-size-check/README.md) — NC Size Check
+- [📁 nc-token-extractor](nc-token-extractor/README.md) — NC Token Extractor
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
