@@ -197,6 +197,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Round Numbers**](nc-round-numbers/) | Arredonda números para N casas, para baixo ou para cima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-numbers/) |
 | [**NC CSV Quote**](nc-csv-quote/) | Coloca cada linha entre aspas no padrão CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-csv-quote/) |
 | [**NC YAML List**](nc-yaml-list/) | Transforma linhas em uma lista YAML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-yaml-list/) |
+| [**NC Bool Normalize**](nc-bool-normalize/) | Padroniza sim/não, yes/no, 1/0 em um único formato | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bool-normalize/) |
 
 ---
 
@@ -615,6 +616,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-round-numbers](nc-round-numbers/README.md) — NC Round Numbers
 - [📁 nc-csv-quote](nc-csv-quote/README.md) — NC CSV Quote
 - [📁 nc-yaml-list](nc-yaml-list/README.md) — NC YAML List
+- [📁 nc-bool-normalize](nc-bool-normalize/README.md) — NC Bool Normalize
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
