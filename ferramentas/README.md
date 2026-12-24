@@ -174,6 +174,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Split Position**](nc-split-position/) | Divide uma posição em duas ou mais usando outro caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-position/) |
 | [**NC Length Range Check**](nc-length-range-check/) | Marca NCs curtas ou longas demais para um intervalo de tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-length-range-check/) |
 | [**NC Roman**](nc-roman/) | Converte números em romanos e romanos em números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-roman/) |
+| [**NC First Last**](nc-first-last/) | Extrai o primeiro e/ou o último segmento de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-last/) |
 
 ---
 
@@ -569,6 +570,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-split-position](nc-split-position/README.md) — NC Split Position
 - [📁 nc-length-range-check](nc-length-range-check/README.md) — NC Length Range Check
 - [📁 nc-roman](nc-roman/README.md) — NC Roman
+- [📁 nc-first-last](nc-first-last/README.md) — NC First Last
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
