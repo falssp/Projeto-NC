@@ -259,6 +259,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px;border-t
 </div>
 </div>
 
+<div style="padding:0 48px 48px">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px">
+    <h2 style="font-size:16px;margin-bottom:8px">Para o script (Google Sheets)</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Planilha com script não usa as fórmulas. Cadastre a rede acima e cole cada linha no <code>DICIONARIO_INFLUENCER</code>: a primeira dentro de <code>REDES</code>, a segunda dentro de <code>CORES_REDE</code>, separando do item anterior com vírgula. Depois rode <strong>AdOps → Recalcular aba</strong>.</p>
+    <pre id="out-script" style="background:#12141e;border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:12px;line-height:1.7;overflow:auto;white-space:pre"></pre>
+    <button type="button" id="cp-script" style="margin-top:10px;background:var(--s2,#22263a);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:7px 16px;cursor:pointer">Copiar</button>
+  </div>
+</div>
+
 <footer>StormX Data &amp; Tech · Referência interna · out/2026</footer>
 
 <script>
@@ -272,7 +281,17 @@ var FML={
 // ── redes (cores oficiais) ────────────────────────────────────────────────────
 // X e Twitter separados: Twitter=#1DA1F2 (link twitter.com), X=#000000 (link x.com)
 var REDES=[
-  {n:'Facebook', d:'facebook\.com',            p:'slash',       c:'',                                                    h:'#1877F2',t:'white',tm:'FACEBOOK|META'},
+  {n:'BeReal', d:'bereal\.com', p:'slash', c:'', h:'#1C1C1C',t:'white',tm:'BEREAL'},
+  {n:'Bluesky', d:'bsky\.app', p:'custom', c:'bsky\.app/(?:profile/)?([^/?&]+)', h:'#0085FF',t:'white',tm:'BSKY'},
+  {n:'Discord', d:'discord\.gg|discord\.com', p:'custom', c:'discord\.(?:gg|com)/(?:invite/)?([^/?&]+)', h:'#5865F2',t:'white',tm:'DISCORD'},
+  {n:'Kick', d:'kick\.com', p:'slash', c:'', h:'#53FC18',t:'black',tm:'KICK'},
+  {n:'Reddit', d:'reddit\.com', p:'custom', c:'reddit\.com/(?:u(?:ser)?|r)/([^/?&]+)', h:'#FF4500',t:'white',tm:'REDDIT'},
+  {n:'Rumble', d:'rumble\.com', p:'custom', c:'rumble\.com/c/([^/?&]+)', h:'#85C742',t:'black',tm:'RUMBLE'},
+  {n:'Spotify', d:'open\.spotify\.com', p:'custom', c:'open\.spotify\.com/(?:show|artist)/([^/?&]+)', h:'#1DB954',t:'white',tm:'SPOTIFY'},
+  {n:'Substack', d:'substack\.com', p:'custom', c:'([^./]+)\.substack\.com', h:'#FF6719',t:'white',tm:'SUBSTACK'},
+  {n:'Telegram', d:'//t\.me', p:'custom', c:'t\.me/([^/?&]+)', h:'#26A5E4',t:'white',tm:'TELEGRAM'},
+  {n:'Triller', d:'triller\.co', p:'slash_at_opt', c:'', h:'#FF0050',t:'white',tm:'TRILLER'},
+  {n:'Facebook', d:'facebook\.com',            p:'custom',      c:'facebook\.com/(?:pg/)?([^/?&]+)',                  h:'#1877F2',t:'white',tm:'FACEBOOK|META'},
   {n:'Instagram',d:'instagram\.com',            p:'slash',       c:'',                                                    h:'#E1306C',t:'white',tm:'INSTAGRAM'},
   {n:'Kwai',     d:'kwai\.com',                 p:'slash_at_opt',c:'',                                                    h:'#FF6600',t:'white',tm:'KWAI'},
   {n:'LinkedIn', d:'linkedin\.com',             p:'custom',      c:'linkedin\.com/(?:in/|company/)?([^/?&]+)',           h:'#0A66C2',t:'white',tm:'LINKEDIN'},
@@ -302,7 +321,7 @@ function buildD(){
   var s='=ARRAYFORMULA(SE(H3:H="";"";';
   REDES.forEach(function(r){s+='\nSE(REGEXMATCH(H3:H;"'+r.d+'");"'+r.n+'";';});
   s+='\n"Verificar cadastro da mídia"';
-  s+=Array(REDES.length+1).join(')')+')';
+  s+=Array(REDES.length+1).join(')')+'))';
   return s;
 }
 
@@ -332,7 +351,7 @@ function buildE(){
     L.push('  IFERROR(REGEXEXTRACT(H3:H;"'+rxPat(r)+'");"");');
   });
   L.push('""');
-  L.push(Array(REDES.length+1).join(')')+')');
+  L.push(Array(REDES.length+1).join(')')+'))');
   return L.join('\n');
 }
 function renderList(){
@@ -363,7 +382,29 @@ function setText(id,txt){
   if(btn)el.insertBefore(btn,el.firstChild);
 }
 
+// redes que já vêm no script; só as cadastradas depois geram linha
+var BASE=REDES.map(function(r){return r.n;});
+function linhasScript(){
+  var novas=REDES.filter(function(r){return BASE.indexOf(r.n)===-1;});
+  if(!novas.length) return 'Nenhuma rede nova: as da lista já estão no script.';
+  var lit=function(x){return '/'+x.replace(/\\?\//g,'\\/')+'/i';};
+  return novas.map(function(r){
+    var nome="'"+r.n.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
+    return '// '+r.n.replace(/\s+/g,' ')+'\n['+nome+', '+lit(r.d)+', '+lit(rxPat(r))+']\n'+
+      "[["+nome+"], '"+r.h+"', '"+(r.t==='black'?'#000000':'#ffffff')+"']";
+  }).join('\n\n');
+}
+function testUrl(){
+  var u=document.getElementById('ftest').value.trim(), box=document.getElementById('tres');
+  if(!u){box.style.display='none';return;}
+  box.style.display='block';
+  var r=REDES.filter(function(x){return new RegExp(x.d,'i').test(u);})[0];
+  if(!r){box.textContent='Rede ainda não cadastrada: D mostraria "Verificar cadastro da mídia".';return;}
+  var m=(r.n==='TikTok'&&u.match(/@([^\/?&#]+)/))||u.match(new RegExp(rxPat(r),'i'));
+  box.textContent='D: '+r.n+' · E: '+(m?m[1]:'(não extraído)');
+}
 function renderOutputs(){
+  setTimeout(function(){document.getElementById('out-script').textContent=linhasScript();},0);
   var fD=buildD(),fE=buildE();
   setText('out-B',FML.B); setText('out-C',FML.C); setText('out-F',FML.F);
   setText('out-D',fD);    setText('out-E',fE);
@@ -609,6 +650,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(e.key==='Enter')extractFromUrl();
   });
   loadExtras();
+  document.getElementById('cp-script').addEventListener('click',function(){navigator.clipboard.writeText(linhasScript());this.textContent='Copiado!';});
   onColorSel();
   renderList();renderOutputs();
 });
