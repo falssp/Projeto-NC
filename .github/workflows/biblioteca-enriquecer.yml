@@ -1,0 +1,63 @@
+name: Biblioteca de Formatos — enriquecer (IA → PR)
+
+# Varredura assistida por IA: procura formatos novos / specs atualizadas em
+# fontes oficiais e abre um Pull Request com as propostas. NÃO comita na main —
+# você revisa e dá merge. Precisa do secret ANTHROPIC_API_KEY.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # toda segunda, 03h17 em Brasília
+  workflow_dispatch:        # permite rodar na mão pela aba Actions
+
+concurrency:
+  group: biblioteca-enriquecer
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  propor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Gerar propostas com IA
+        id: gen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+        run: |
+          set +e
+          node ferramentas/biblioteca-formatos/scripts/enrich-propose.js
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0 = há propostas; 20 = nada a propor; outro = erro
+          if [ "$code" != "0" ] && [ "$code" != "20" ]; then exit "$code"; fi
+
+      - name: Validar estrutura após inserção
+        if: steps.gen.outputs.code == '0'
+        run: node ferramentas/biblioteca-formatos/scripts/check.js
+
+      - name: Abrir Pull Request
+        if: steps.gen.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATA=$(date +%Y-%m-%d)
+          BR="auto/biblioteca-formatos-$DATA"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add ferramentas/biblioteca-formatos/index.html
+          git commit -m "feat(biblioteca): propostas automáticas de formatos ($DATA) [revisar]"
+          git push -u origin "$BR"
+          gh pr create \
+            --title "Biblioteca de Formatos — propostas automáticas ($DATA)" \
+            --body-file PROPOSTAS.md \
+            --base main --head "$BR"
