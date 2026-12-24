@@ -215,6 +215,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC SQL Like Escape**](nc-sql-like-escape/) | Escapa % e _ para uso em LIKE | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-like-escape/) |
 | [**NC Shell Quote**](nc-shell-quote/) | Coloca textos entre aspas simples seguras para o shell | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-shell-quote/) |
 | [**NC Email Domain**](nc-email-domain/) | Extrai o domínio de e-mails e confere o formato | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-email-domain/) |
+| [**NC Fixed Width Split**](nc-fixed-width-split/) | Divide cada linha em campos de largura fixa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fixed-width-split/) |
 
 ---
 
@@ -651,6 +652,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sql-like-escape](nc-sql-like-escape/README.md) — NC SQL Like Escape
 - [📁 nc-shell-quote](nc-shell-quote/README.md) — NC Shell Quote
 - [📁 nc-email-domain](nc-email-domain/README.md) — NC Email Domain
+- [📁 nc-fixed-width-split](nc-fixed-width-split/README.md) — NC Fixed Width Split
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
