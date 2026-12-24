@@ -1,12 +1,15 @@
 // ============================================================
 // SISTEMA_ABAS_ANO.gs — Unilever / Cadastra — Stormx
-// v20 — Semáforo REAL cross-script via célula CampaignID!Z1
+// v21 — Semáforo REAL cross-script via célula CampaignID!Z1
 //        (substitui ScriptProperties — agora compartilhado de fato
 //        com scripts externos que usam openById() )
 //        + DocumentLock interno
 //        + getDropdownData retorna abaAtiva (para dialog header)
 //        H segue G | aba auto jan | bloqueio ano futuro | menu dialog
 //        validação duplicata col D (Responsável = Felipe)
+// v22 — desfazer ADP só apaga se o topo ainda for o que foi inserido
+// v23 — ano encerrado só consulta; inclusão sempre no ano corrente;
+//       ADP compara Brand + Campaign Local + Extra e deixa decidir
 // ============================================================
 
 // --------------- CONSTANTES ---------------------------------
@@ -16,12 +19,16 @@ const MARGEM_LINHAS        = 300;
 const PRIMEIRA_LINHA_DADOS = 2;
 const RESPONSAVEL_ALVO     = 'Felipe';
 
+// quem continua podendo editar as abas de anos encerrados
+const EDITORES_ANO_ENCERRADO = ['carolina.dobner@stormx.com.br'];
+
 // Semáforo via célula — compartilhado com F4 Web App via mesma célula
 // Célula CampaignID!Z1 está fora do alcance dos dados (col 26, linha 1)
 const _LOCK_SHEET_NOME = 'CampaignID';
 const _LOCK_CELL_ADDR  = 'Z1';
 const _SEM_TIMEOUT     = 15000; // 15s
 const _SEM_POLL        = 300;   // polling a cada 300ms
+let   _semMeuTs        = null;  // token de posse desta execução
 
 const HEADERS = [
   'Data de Inclusão',
@@ -46,6 +53,7 @@ function onOpen() {
     .addToUi();
 
   _comLock(function() {
+    _ocultarColunasLock();
     _preencherCnCodeTodasAbas();
     _auditarAbas();
     _sugerirAbaAnoAtual();
@@ -84,7 +92,7 @@ function _celSemAcquire(ss) {
       SpreadsheetApp.flush();
       Utilities.sleep(100); // janela para detectar conflito com outro script
       const confirmado = String(cell.getValue() || '').trim();
-      if (confirmado === myTs) return true; // posse confirmada
+      if (confirmado === myTs) { _semMeuTs = myTs; return true; } // posse confirmada
       // Outro script escreveu antes: continua esperando
     }
     Utilities.sleep(_SEM_POLL);
@@ -95,11 +103,16 @@ function _celSemAcquire(ss) {
 function _celSemRelease(ss) {
   try {
     const sheet = ss.getSheetByName(_LOCK_SHEET_NOME);
-    if (sheet) {
-      sheet.getRange(_LOCK_CELL_ADDR).clearContent();
-      SpreadsheetApp.flush();
+    if (sheet && _semMeuTs) {
+      const cell = sheet.getRange(_LOCK_CELL_ADDR);
+      // só libera se a posse ainda é nossa (evita apagar lock de outro script)
+      if (String(cell.getValue() || '').trim() === _semMeuTs) {
+        cell.clearContent();
+        SpreadsheetApp.flush();
+      }
     }
   } catch(e) {}
+  _semMeuTs = null;
 }
 
 /**
@@ -234,7 +247,7 @@ function _preencherCnCodeTodasAbas() {
   const refs = _getRefSheets(ss);
   if (!refs) return;
   ss.getSheets().forEach(function(sheet) {
-    if (_isAbaAtiva(sheet.getName())) {
+    if (_isAbaAtiva(sheet.getName()) && !_anoEncerrado(sheet.getName())) {
       _preencherHNaAba(sheet, refs.campSheet);
     }
   });
@@ -319,6 +332,19 @@ function _ocultarColunaC(sheet) {
   }
 }
 
+// Oculta da coluna C em diante na CampaignID (Z1 é usada pelo semáforo)
+function _ocultarColunasLock() {
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet()
+                                .getSheetByName(_LOCK_SHEET_NOME);
+    if (!sheet) return;
+    const total = sheet.getMaxColumns();
+    if (total > 2) sheet.hideColumns(3, total - 2);
+  } catch(e) {
+    console.error('[SISTEMA_ABAS] Erro ao ocultar colunas do lock: ' + e.message);
+  }
+}
+
 // --------------- PROTEÇÃO DO CABEÇALHO ----------------------
 
 function _reverterCabecalho(sheet) {
@@ -385,7 +411,7 @@ function _aplicarCondicionalDuplicata(sheet) {
 
   const regras = sheet.getConditionalFormatRules().filter(function(r) {
     const style = r.getBooleanCondition();
-    return !(style && style.getBackground() === '#FF6B6B');
+    return !(style && String(style.getBackground()).toLowerCase() === '#ff6b6b');
   });
   regras.unshift(novaRegra);
   sheet.setConditionalFormatRules(regras);
@@ -491,13 +517,13 @@ function _criarAbaAno(ss, nomeNovo) {
   console.log('[SISTEMA_ABAS] Aba ' + nomeNovo + ' criada automaticamente.');
 }
 
-// --------------- TRIGGER MENSAL: só age em janeiro ----------
+// --------------- TRIGGER MENSAL: aba nova em janeiro + trava --
 
 function criarAbaAnoAutomatico() {
-  if (new Date().getMonth() !== 0) return;
   _comLock(function() {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    _criarAbaAno(ss, new Date().getFullYear().toString());
+    if (new Date().getMonth() === 0) _criarAbaAno(ss, _anoCorrente());
+    _travarAnosAnteriores(ss);
   }, true);
 }
 
@@ -541,17 +567,52 @@ function _preencherDataNaAba(sheet) {
   _flush(grupo);
 }
 
+// --------------- ANO ENCERRADO ------------------------------
+
+function _anoCorrente() {
+  return String(new Date().getFullYear());
+}
+
+function _anoEncerrado(nome) {
+  return /^\d{4}$/.test(nome) && nome < _anoCorrente();
+}
+
+// Protege as abas de anos anteriores (quem criou o gatilho, o dono e a lista abaixo editam)
+function _travarAnosAnteriores(ss) {
+  ss.getSheets().forEach(function(sheet) {
+    if (!_anoEncerrado(sheet.getName())) return;
+    const ja = sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET)
+      .filter(function(p) { return p.getDescription() === 'Ano encerrado'; })[0];
+    if (ja) {
+      ja.addEditors(EDITORES_ANO_ENCERRADO);
+      return;
+    }
+    const protecao = sheet.protect().setDescription('Ano encerrado');
+    protecao.addEditor(Session.getEffectiveUser());
+    protecao.removeEditors(protecao.getEditors());
+    if (protecao.canDomainEdit()) protecao.setDomainEdit(false);
+    protecao.addEditors(EDITORES_ANO_ENCERRADO);
+  });
+}
+
+// Brand|CampaignLocal|Extra → linhas em que aparece
+function _mapaExistentes(sheet) {
+  const mapa = {};
+  if (!sheet) return mapa;
+  const qtd = sheet.getLastRow() - PRIMEIRA_LINHA_DADOS + 1;
+  if (qtd < 1) return mapa;
+  sheet.getRange(PRIMEIRA_LINHA_DADOS, 1, qtd, 6).getDisplayValues().forEach(function(r, i) {
+    const cl = r[1].trim(), extra = r[3].trim(), brand = r[5].trim();
+    if (!brand || !cl) return;
+    const chave = [brand, cl, extra].join('|').toLowerCase();
+    (mapa[chave] = mapa[chave] || []).push(i + PRIMEIRA_LINHA_DADOS);
+  });
+  return mapa;
+}
+
 // --------------- MENU: abre diálogo de nova linha -----------
 
 function novaLinhaNoTopo() {
-  const ss    = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getActiveSheet();
-
-  if (!_isAbaAtiva(sheet.getName())) {
-    SpreadsheetApp.getUi().alert('Use essa função apenas nas abas de ano (ex: 2026).');
-    return;
-  }
-
   // Nota: o lock real está em processarNovasLinhas (chamado pelo dialog).
   // novaLinhaNoTopo apenas abre o dialog — não escreve nada aqui.
   const html = HtmlService.createHtmlOutputFromFile('DialogNovaLinha')
@@ -593,25 +654,25 @@ function getDropdownData() {
     currentResp = EMAIL_RESP_MAP[email] || '';
   } catch(e) { /* sem permissão de email: silencioso */ }
 
-  // Nome da aba destino (exibido no cabeçalho do dialog)
-  const abaAtiva = ss.getActiveSheet().getName();
-
-  // Pares Brand+CampaignLocal já existentes na aba ativa (para deduplicação no dialog ADP)
-  let existentes = [];
-  if (_isAbaAtiva(abaAtiva)) {
-    const sheet   = ss.getActiveSheet();
-    const lastRow = sheet.getLastRow();
-    if (lastRow >= PRIMEIRA_LINHA_DADOS) {
-      const numRows = lastRow - PRIMEIRA_LINHA_DADOS + 1;
-      // cols B (2) e F (6) → índices 1 e 5 (0-based no getValues)
-      const vals = sheet.getRange(PRIMEIRA_LINHA_DADOS, 1, numRows, 6).getValues();
-      vals.forEach(function(r) {
-        const brand = (r[5] || '').toString().trim();  // col F
-        const cl    = (r[1] || '').toString().trim();  // col B
-        if (brand && cl) existentes.push(brand + '|' + cl);
-      });
-    }
+  // destino é sempre o ano corrente, esteja a pessoa na aba que estiver
+  const abaDestino = _anoCorrente();
+  if (!ss.getSheetByName(abaDestino)) {
+    _comLock(function() { _criarAbaAno(ss, abaDestino); }, true);
   }
+
+  // Brand|CampaignLocal|Extra → onde já existe
+  const existentes = _mapaExistentes(ss.getSheetByName(abaDestino));
+  const anteriores = {};
+  ss.getSheets()
+    .map(function(s) { return s.getName(); })
+    .filter(function(n) { return _isAbaAtiva(n) && _anoEncerrado(n); })
+    .sort()
+    .forEach(function(n) {
+      const mapa = _mapaExistentes(ss.getSheetByName(n));
+      Object.keys(mapa).forEach(function(k) {
+        anteriores[k] = n + ', linha ' + mapa[k][0]; // fica o ano mais novo
+      });
+    });
 
   return {
     brands:      _col(brandSheet, 1),
@@ -619,8 +680,9 @@ function getDropdownData() {
     resps:       _col(brandSheet, 3),
     agencias:    _col(brandSheet, 5),
     currentResp: currentResp,
-    abaAtiva:    _isAbaAtiva(abaAtiva) ? abaAtiva : '',
-    existentes:  existentes
+    abaAtiva:    abaDestino,
+    existentes:  existentes,
+    anteriores:  anteriores
   };
 }
 
@@ -628,10 +690,10 @@ function getDropdownData() {
 
 function processarNovasLinhas(dados) {
   const ss    = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getActiveSheet();
-  if (!_isAbaAtiva(sheet.getName())) return;
+  const sheet = ss.getSheetByName(_anoCorrente());
+  if (!sheet) return { ok: false, msg: 'Aba do ano não encontrada. Feche e abra a janela.' };
 
-  _comLock(function() {
+  const resNL = _comLock(function() {
     const qtd    = Math.min(Math.max(parseInt(dados.qty, 10) || 1, 1), 20);
     sheet.insertRows(PRIMEIRA_LINHA_DADOS, qtd);
 
@@ -667,8 +729,10 @@ function processarNovasLinhas(dados) {
     sheet.getRange(PRIMEIRA_LINHA_DADOS, 1, qtd, 1).setNumberFormat('@STRING@');
 
     _corrigirDrops(sheet);
-    return { msg: qtd + (qtd === 1 ? ' linha inserida' : ' linhas inseridas') + '!' };
+    ss.setActiveSheet(sheet);
+    return { ok: true, msg: qtd + (qtd === 1 ? ' linha inserida' : ' linhas inseridas') + ' em ' + sheet.getName() + '!' };
   });
+  return resNL || { ok: false, msg: '⏳ Planilha em uso. Nada foi inserido, tente novamente.' };
 }
 
 // --------------- SERVER: insere linhas do ADP ---------------
@@ -677,14 +741,15 @@ function processarNovasLinhas(dados) {
 
 function processarLinhasADP(payload) {
   const ss    = SpreadsheetApp.getActiveSpreadsheet();
-  const nomeAba = payload.aba || ss.getActiveSheet().getName();
-  const sheet = ss.getSheetByName(nomeAba) || ss.getActiveSheet();
-  if (!_isAbaAtiva(sheet.getName())) return { msg: 'Aba inválida.' };
+  const nomeAba = payload.aba || _anoCorrente();
+  if (_anoEncerrado(nomeAba)) return { ok: false, msg: 'O ano ' + nomeAba + ' foi encerrado. Feche e abra a janela.' };
+  const sheet = ss.getSheetByName(nomeAba);
+  if (!sheet || !_isAbaAtiva(nomeAba)) return { ok: false, msg: 'Aba inválida.' };
 
   const linhas = Array.isArray(payload.linhas) ? payload.linhas : [];
-  if (!linhas.length) return { msg: 'Nenhuma linha selecionada.' };
+  if (!linhas.length) return { ok: false, msg: 'Nenhuma linha selecionada.' };
 
-  _comLock(function() {
+  const resADP = _comLock(function() {
     const qtd  = linhas.length;
     sheet.insertRows(PRIMEIRA_LINHA_DADOS, qtd);
 
@@ -712,36 +777,51 @@ function processarLinhasADP(payload) {
     sheet.getRange(PRIMEIRA_LINHA_DADOS, 1, qtd, 11).setValues(batch);
     sheet.getRange(PRIMEIRA_LINHA_DADOS, 1, qtd, 1).setNumberFormat('@STRING@');
     _corrigirDrops(sheet);
-    return { msg: qtd + (qtd === 1 ? ' linha inserida' : ' linhas inseridas') + ' do ADP!' };
+    return { ok: true, msg: qtd + (qtd === 1 ? ' linha inserida' : ' linhas inseridas') + ' do ADP!' };
   });
+  return resADP || { ok: false, msg: '⏳ Planilha em uso. Nada foi inserido, tente novamente.' };
 }
 
 // --------------- SERVER: desfaz última importação ADP -------
-// payload: { qtd: N, aba: 'nomeAba' }
-// Remove as primeiras N linhas de dados (topo da aba), que são
-// exatamente as que processarLinhasADP acabou de inserir.
+// payload: { qtd: N, aba: 'nomeAba', linhas: [{colB,colD,colF},...] }
+// Remove as primeiras N linhas de dados (topo da aba) só se ainda forem
+// as que processarLinhasADP inseriu (compara B, D e F).
 
 function desfazADP(payload) {
   const ss      = SpreadsheetApp.getActiveSpreadsheet();
-  const nomeAba = payload.aba || ss.getActiveSheet().getName();
-  const sheet   = ss.getSheetByName(nomeAba) || ss.getActiveSheet();
-  if (!_isAbaAtiva(sheet.getName())) return { msg: 'Aba inválida.' };
+  const nomeAba = payload.aba || _anoCorrente();
+  if (_anoEncerrado(nomeAba)) return { ok: false, msg: 'O ano ' + nomeAba + ' foi encerrado.' };
+  const sheet   = ss.getSheetByName(nomeAba);
+  if (!sheet || !_isAbaAtiva(nomeAba)) return { ok: false, msg: 'Aba inválida.' };
 
   const qtd = parseInt(payload.qtd, 10) || 0;
-  if (qtd <= 0) return { msg: 'Nada a desfazer.' };
+  if (qtd <= 0) return { ok: false, msg: 'Nada a desfazer.' };
 
   const lastRow = sheet.getLastRow();
-  if (lastRow < PRIMEIRA_LINHA_DADOS) return { msg: 'Aba sem dados.' };
+  if (lastRow < PRIMEIRA_LINHA_DADOS) return { ok: false, msg: 'Aba sem dados.' };
 
   const disponivel = lastRow - PRIMEIRA_LINHA_DADOS + 1;
   const remover    = Math.min(qtd, disponivel);
 
-  _comLock(function() {
+  const okDesfaz = _comLock(function() {
+    // se outra pessoa inseriu no topo depois, não apaga nada
+    const esperadas = Array.isArray(payload.linhas) ? payload.linhas : [];
+    const topo = sheet.getRange(PRIMEIRA_LINHA_DADOS, 1, remover, 6).getDisplayValues();
+    const igual = esperadas.length === remover && topo.every(function(r, i) {
+      const l = esperadas[i];
+      return [[r[1], l.colB], [r[3], l.colD], [r[5], l.colF]].every(function(p) {
+        return String(p[0]).trim() === String(p[1] || '').trim();
+      });
+    });
+    if (!igual) return 'mudou';
     sheet.deleteRows(PRIMEIRA_LINHA_DADOS, remover);
     _corrigirDrops(sheet);
+    return true;
   });
+  if (!okDesfaz) return { ok: false, msg: '⏳ Planilha em uso. Nada foi removido, tente novamente.' };
+  if (okDesfaz === 'mudou') return { ok: false, msg: 'O topo da aba mudou. Apague as linhas manualmente.' };
 
-  return { msg: remover + ' linha(s) removida(s). Importação desfeita.' };
+  return { ok: true, msg: remover + ' linha(s) removida(s). Importação desfeita.' };
 }
 
 // --------------- TRIGGER onEdit -----------------------------
@@ -761,7 +841,7 @@ function onEdit(e) {
 
   if (!_jaConfigurada(sheet)) { _comLock(function(){ _setupAba(sheet); }, true); return; }
   if (row === 1)              { _comLock(function(){ _reverterCabecalho(sheet); }, true); return; }
-  if (col === 1)              { _comLock(function(){ range.clearContent(); }, true); return; }
+  if (col === 1)              { _comLock(function(){ sheet.getRange(row, 1, numRows, 1).clearContent(); }, true); if (numCols === 1) return; }
 
   _comLock(function() {
     const ss   = SpreadsheetApp.getActiveSpreadsheet();
@@ -773,12 +853,14 @@ function onEdit(e) {
       const mapa          = _buildCampMap(refs.campSheet);
       const primeiraLinha = Math.max(row, PRIMEIRA_LINHA_DADOS);
       const ultimaLinha   = row + numRows - 1;
-      for (let r = primeiraLinha; r <= ultimaLinha; r++) {
-        const valorG = sheet.getRange(r, 7).getValue();
-        const hVal   = (valorG !== '' && valorG !== null)
-                       ? _lookupCnCode(mapa, valorG)
-                       : '';
-        sheet.getRange(r, 8).setValue(hVal);
+      const nLinG         = ultimaLinha - primeiraLinha + 1;
+      if (nLinG > 0) {
+        const colGvals = sheet.getRange(primeiraLinha, 7, nLinG, 1).getValues();
+        const novosH   = colGvals.map(function(r) {
+          const g = r[0];
+          return [(g !== '' && g !== null) ? _lookupCnCode(mapa, g) : ''];
+        });
+        sheet.getRange(primeiraLinha, 8, nLinG, 1).setValues(novosH); // 1 escrita
       }
     }
 
@@ -786,17 +868,27 @@ function onEdit(e) {
     const dropCols = { 6: true, 7: true, 9: true, 10: true };
     if (dropCols[col] && !range.getDataValidation()) { _corrigirDrops(sheet); }
 
-    // Auto-data
+    // Auto-data (em lote: 1 leitura + 1 escrita)
     if (row >= PRIMEIRA_LINHA_DADOS) {
-      for (let r = row; r < row + numRows; r++) {
-        if (r < PRIMEIRA_LINHA_DADOS) continue;
-        const dateCell = sheet.getRange(r, 1);
-        dateCell.setNumberFormat('@STRING@');
-        if (_linhaVazia(sheet, r)) {
-          dateCell.clearContent();
-        } else if (dateCell.getValue().toString().trim() === '') {
-          dateCell.setValue(_dataHoje());
-        }
+      const primeiraA = Math.max(row, PRIMEIRA_LINHA_DADOS);
+      const ultimaA   = row + numRows - 1;
+      const nLinA     = ultimaA - primeiraA + 1;
+      if (nLinA > 0) {
+        const bloco = sheet.getRange(primeiraA, 1, nLinA, 11).getValues();
+        const hoje  = _dataHoje();
+        const colA  = sheet.getRange(primeiraA, 1, nLinA, 1);
+        colA.setNumberFormat('@STRING@');
+        const saidaA = bloco.map(function(linha) {
+          let vazia = true;
+          for (let j = 1; j <= 10; j++) {
+            const v = linha[j];
+            if (!(v === '' || v === null || v === 0)) { vazia = false; break; }
+          }
+          if (vazia) return [''];                                   // limpa A
+          if (linha[0].toString().trim() === '') return [hoje];     // preenche data
+          return [linha[0]];                                        // mantém
+        });
+        colA.setValues(saidaA);
       }
     }
   }, true);

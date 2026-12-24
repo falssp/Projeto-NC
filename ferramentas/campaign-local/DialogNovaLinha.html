@@ -345,8 +345,10 @@
 
   var _abaAtiva    = '';
   var _adpLinhas   = []; // linhas parseadas do ADP
-  var _existentes  = {}; // set de "Brand|CampaignLocal" já na planilha
+  var _existentes  = {}; // "brand|campaign local|extra" → linhas no ano corrente
+  var _anteriores  = {}; // mesma chave → "2026, linha 9" (só informação)
   var _ultimoCount = 0;  // qtd de linhas da última importação ADP (para desfazer)
+  var _ultimas = [];     // linhas da última importação
 
   // ── Guard: fora do GAS ──
   if (typeof google === 'undefined' || !google.script) {
@@ -375,10 +377,9 @@
           document.getElementById('abaAtivaNome').textContent = data.abaAtiva;
           document.getElementById('abaBadge').style.display = 'inline';
         }
-        // Indexa pares existentes para deduplicação ADP
-        if (data.existentes) {
-          data.existentes.forEach(function(par) { _existentes[par] = true; });
-        }
+        // o que já está na planilha, para avisar no ADP
+        _existentes = data.existentes || {};
+        _anteriores = data.anteriores || {};
       })
       .withFailureHandler(function(e) {
         _status('Erro ao carregar opções: ' + e.message, 'error');
@@ -525,24 +526,29 @@
     empty.style.display = 'none';
     selBar.style.display = 'flex';
     linhas.forEach(function(l, i) {
-      var existe = !!_existentes[l.colF + '|' + l.colB];
+      var chave  = [l.colF, l.colB, l.colD].join('|').toLowerCase();
+      var onde   = _existentes[chave];
+      var antes  = _anteriores[chave];
+      var existe = !!onde;
+      var nota = existe ? 'já existe: linha ' + onde.slice(0, 3).join(', ') + ' · marque para inserir mesmo assim'
+                        : (antes ? 'já cadastrada em ' + antes : '');
       var tr = document.createElement('tr');
-      if (existe) tr.style.cssText = 'opacity:.45;background:#F8F8F8';
+      if (existe) tr.style.cssText = 'background:#FFF8E1';
       tr.innerHTML =
         '<td><input type="checkbox" class="adp-chk" data-i="' + i + '"' +
-          (existe ? ' disabled title="Já existe nesta aba"' : ' checked onchange="_atualizarBtnAdp()"') +
-        '></td>' +
+          (existe ? ' data-existe="1"' : ' checked') + ' onchange="_atualizarBtnAdp()"></td>' +
         '<td>' + _esc(l.colF) + '</td>' +
         '<td>' + _esc(l.colG) + '</td>' +
         '<td>' + _esc(l.colB) + '</td>' +
-        '<td>' + _esc(l.colD) + (existe ? ' <span style="color:var(--ul-muted);font-size:11px">✓ já existe</span>' : '') + '</td>';
+        '<td>' + _esc(l.colD) + (nota ? '<div style="color:var(--ul-muted);font-size:11px">' + _esc(nota) + '</div>' : '') + '</td>';
       tbody.appendChild(tr);
     });
     _atualizarBtnAdp();
   }
 
   function adpToggleAll(checked) {
-    document.querySelectorAll('.adp-chk').forEach(function(chk) { chk.checked = checked; });
+    // "selecionar tudo" não marca o que já existe: esses são um a um
+    document.querySelectorAll('.adp-chk').forEach(function(chk) { chk.checked = checked && !chk.dataset.existe; });
     document.getElementById('adpChkAll').checked = checked;
     _atualizarBtnAdp();
   }
@@ -581,6 +587,11 @@
     _status('Inserindo…');
     google.script.run
       .withSuccessHandler(function(res) {
+        if (res && res.ok === false) {
+          _status(res.msg || 'Nada foi inserido.', 'error');
+          if (document.getElementById('colB').value.trim()) document.getElementById('btnOk').disabled = false;
+          return;
+        }
         _status(res && res.msg ? res.msg : 'Linhas inseridas!', 'ok');
         setTimeout(function(){ google.script.host.close(); }, 1400);
       })
@@ -613,12 +624,17 @@
     _status('Inserindo ' + linhasSel.length + ' linha(s)…');
     google.script.run
       .withSuccessHandler(function(res) {
+        if (res && res.ok === false) {
+          _status(res.msg || 'Nada foi inserido.', 'error');
+          _atualizarBtnAdp();
+          return;
+        }
         _ultimoCount = linhasSel.length;
+        _ultimas = linhasSel;
         document.getElementById('btnUndo').style.display = '';
         _status(res && res.msg ? res.msg : 'Linhas inseridas!', 'ok');
-        // Desmarca todos e desabilita insert para evitar duplo-clique acidental
-        adpToggleAll(false);
-        document.getElementById('btnOkAdp').disabled = true;
+        // relê a planilha: o que entrou passa a aparecer como "já existe"
+        recarregarExistentes(false);
       })
       .withFailureHandler(function(e) {
         _status('Erro: ' + e.message, 'error');
@@ -635,15 +651,34 @@
     _status('Desfazendo ' + _ultimoCount + ' linha(s)…');
     google.script.run
       .withSuccessHandler(function(res) {
+        if (res && res.ok === false) {
+          _status(res.msg || 'Nada foi desfeito.', 'error');
+          btn.disabled = false;
+          return;
+        }
         _ultimoCount = 0;
+        btn.disabled = false;
         btn.style.display = 'none';
+        recarregarExistentes(true);
         _status(res && res.msg ? res.msg : 'Importação desfeita.', 'ok');
       })
       .withFailureHandler(function(e) {
         btn.disabled = false;
         _status('Erro ao desfazer: ' + e.message, 'error');
       })
-      .desfazADP({qtd: _ultimoCount, aba: _abaAtiva});
+      .desfazADP({qtd: _ultimoCount, aba: _abaAtiva, linhas: _ultimas});
+  }
+
+  function recarregarExistentes(marcarNovas) {
+    google.script.run
+      .withSuccessHandler(function(data) {
+        _existentes = data.existentes || {};
+        _anteriores = data.anteriores || {};
+        _renderTabela(_adpLinhas);
+        if (!marcarNovas) adpToggleAll(false); // evita inserir de novo sem querer
+      })
+      .withFailureHandler(function(e) { _status('Erro ao atualizar a lista: ' + e.message, 'error'); })
+      .getDropdownData();
   }
 
   // ── Utilitários ──

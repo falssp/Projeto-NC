@@ -18,6 +18,7 @@
 // v12 — janela mostra se o perfil já foi cadastrado em ano anterior
 // v13 — nome reaproveitado de todas as abas de ano
 // v14 — janela mantém os links não inseridos e avisa o limite de 30
+// v15 — anos encerrados são protegidos já na primeira execução, não só em janeiro
 // ============================================================
 
 const PRIMEIRO_ANO   = 2026;   // 2025 e 2024 têm outro layout: não são tocadas
@@ -478,10 +479,9 @@ function recalcularAbaAtual() {
 }
 
 function criarAbaAnoAutomatico() {
-  if (new Date().getMonth() !== 0) return;
   _comLock(function() {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    _criarAbaAno(ss, _anoCorrente());
+    if (new Date().getMonth() === 0) _criarAbaAno(ss, _anoCorrente());
     _travarAnosAnteriores(ss);
   });
 }
