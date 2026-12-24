@@ -69,6 +69,28 @@ Depois: **Implantar → Gerenciar implantações → Editar → Nova versão**.
 
 ---
 
+## Equivalentes standalone
+
+Cada módulo do F4 tem uma versão standalone em `ferramentas/`. O F4 continua como backup.
+
+| Módulo do F4 | Standalone |
+|---|---|
+| Ad Name Sync | [ad-name-sync](https://falssp.github.io/Projeto-NC/ferramentas/ad-name-sync/) |
+| Gerador de IDs | [gerador-ids-ul](https://falssp.github.io/Projeto-NC/ferramentas/gerador-ids-ul/) |
+| Extrator — Campaign Local | [extrator-campanha](https://falssp.github.io/Projeto-NC/ferramentas/extrator-campanha/) |
+| Mapeador RM → ADP | [mapeador-rm](https://falssp.github.io/Projeto-NC/ferramentas/mapeador-rm/) |
+| Merge RM → ADP | [merge-rm-adp](https://falssp.github.io/Projeto-NC/ferramentas/merge-rm-adp/) |
+| Extrator — Dicionário de Influs | [extrator-influs](https://falssp.github.io/Projeto-NC/ferramentas/extrator-influs/) |
+| Extrator de Influencer | [link-extrator](https://falssp.github.io/Projeto-NC/ferramentas/link-extrator/) |
+| Influencer Name Tool | [influ-name](https://falssp.github.io/Projeto-NC/ferramentas/influ-name/) |
+| Contador de Linhas — ADP | [contador-adp](https://falssp.github.io/Projeto-NC/ferramentas/contador-adp/) |
+| Comparador de Estruturas | [comparador-adp](https://falssp.github.io/Projeto-NC/ferramentas/comparador-adp/) |
+| Extrator de Fórmulas | [extractor-formulas](https://falssp.github.io/Projeto-NC/ferramentas/extractor-formulas/) |
+| Gerador de Fórmulas — Influencer | [influencer-formulas](https://falssp.github.io/Projeto-NC/ferramentas/influencer-formulas/) |
+| Removedor de Caracteres | [char-cleaner](https://falssp.github.io/Projeto-NC/ferramentas/char-cleaner/) |
+
+> O Gerador de IDs standalone grava no Web App do corp, onde está o sequencial do chefe.
+
 ## Arquivos no repo
 
 ```
