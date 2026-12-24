@@ -117,6 +117,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Position Filter**](nc-position-filter/) | Filtra as NCs pelo valor de uma posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-filter/) |
 | [**NC Repeated Values**](nc-repeated-values/) | Acha NCs com o mesmo valor repetido em posições diferentes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-repeated-values/) |
 | [**NC Text To NC**](nc-text-to-nc/) | Transforma textos livres em NC: sem acentos, sem palavras de ligação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-text-to-nc/) |
+| [**NC Segment Truncate**](nc-segment-truncate/) | Limita o tamanho de cada segmento a N caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-truncate/) |
 
 ---
 
@@ -455,6 +456,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-position-filter](nc-position-filter/README.md) — NC Position Filter
 - [📁 nc-repeated-values](nc-repeated-values/README.md) — NC Repeated Values
 - [📁 nc-text-to-nc](nc-text-to-nc/README.md) — NC Text To NC
+- [📁 nc-segment-truncate](nc-segment-truncate/README.md) — NC Segment Truncate
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
