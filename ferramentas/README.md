@@ -90,6 +90,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Segment Count Check**](nc-segment-count-check/) | Lista as NCs com número de segmentos diferente do esperado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-count-check/) |
 | [**NC Regex Extract**](nc-regex-extract/) | Extrai o grupo de captura de uma regex de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-extract/) |
 | [**NC Char Frequency**](nc-char-frequency/) | Frequência de cada caractere em toda a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-frequency/) |
+| [**NC Combinator**](nc-combinator/) | Gera todas as combinações a partir de valores por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-combinator/) |
 
 ---
 
@@ -401,6 +402,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-segment-count-check](nc-segment-count-check/README.md) — NC Segment Count Check
 - [📁 nc-regex-extract](nc-regex-extract/README.md) — NC Regex Extract
 - [📁 nc-char-frequency](nc-char-frequency/README.md) — NC Char Frequency
+- [📁 nc-combinator](nc-combinator/README.md) — NC Combinator
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
