@@ -135,6 +135,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC SQL Values**](nc-sql-values/) | Gera linhas VALUES (...) para INSERT a partir da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-values/) |
 | [**NC Random Generator**](nc-random-generator/) | Sorteia NCs aleatórias a partir de valores por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-random-generator/) |
 | [**NC Group By**](nc-group-by/) | Ordena e agrupa as NCs pelo valor de uma posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-group-by/) |
+| [**NC Common Affix**](nc-common-affix/) | Acha o prefixo e o sufixo comuns a toda a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-common-affix/) |
 
 ---
 
@@ -491,6 +492,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sql-values](nc-sql-values/README.md) — NC SQL Values
 - [📁 nc-random-generator](nc-random-generator/README.md) — NC Random Generator
 - [📁 nc-group-by](nc-group-by/README.md) — NC Group By
+- [📁 nc-common-affix](nc-common-affix/README.md) — NC Common Affix
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
