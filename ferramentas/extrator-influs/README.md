@@ -127,6 +127,10 @@ Ao abrir, a ferramenta busca em segundo plano os links já cadastrados no Dicion
 ---
 ## Navegação
 
+### Subpastas
+
+- [📁 gas](gas/README.md) — API só-leitura do Dicionário (Apps Script)
+
 ### Arquivos
 
 - [index.html](https://falssp.github.io/Projeto-NC/ferramentas/extrator-influs/)
