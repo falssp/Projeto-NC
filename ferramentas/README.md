@@ -37,6 +37,8 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Segment Map**](nc-segment-map/) | Mapa visual de valores únicos por posição × grupo — grade interativa com painel de detalhes por célula e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-map/) |
 | [**NC Forbidden Chars**](nc-forbidden-chars/) | Detecta caracteres proibidos em NCs com presets rápidos e lista customizável — badges por char, filtros e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-forbidden-chars/) |
 | [**NC Prefix / Suffix**](nc-prefix-suffix/) | Adiciona prefixo e sufixo às NCs com filtros de inclusão/exclusão — preview automático, tabs por status e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prefix-suffix/) |
+| [**NC Deduplicator**](nc-deduplicator/) | Remove duplicatas com opção case-insensitive e trim — tabs por status, contagem de ocorrências e cópia rápida das únicas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-deduplicator/) |
+| [**NC Tokenizer**](nc-tokenizer/) | Chips coloridos por posição + frequência de valores por posição com barras relativas e export CSV P1–Pn | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tokenizer/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -293,6 +295,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-segment-map](nc-segment-map/README.md) — NC Segment Map
 - [📁 nc-forbidden-chars](nc-forbidden-chars/README.md) — NC Forbidden Chars
 - [📁 nc-prefix-suffix](nc-prefix-suffix/README.md) — NC Prefix / Suffix
+- [📁 nc-deduplicator](nc-deduplicator/README.md) — NC Deduplicator
+- [📁 nc-tokenizer](nc-tokenizer/README.md) — NC Tokenizer
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
