@@ -76,6 +76,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Split Line**](nc-split-line/) | Divide uma linha única em várias NCs por um delimitador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-line/) |
 | [**NC Quote List**](nc-quote-list/) | Coloca cada NC entre aspas, com vírgula opcional | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-list/) |
 | [**NC SQL IN**](nc-sql-in/) | Gera uma cláusula IN (...) pronta para filtros e queries | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-in/) |
+| [**NC Line Filter**](nc-line-filter/) | Mantém ou remove linhas que contêm um texto ou regex | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-line-filter/) |
 
 ---
 
@@ -373,6 +374,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-split-line](nc-split-line/README.md) — NC Split Line
 - [📁 nc-quote-list](nc-quote-list/README.md) — NC Quote List
 - [📁 nc-sql-in](nc-sql-in/README.md) — NC SQL IN
+- [📁 nc-line-filter](nc-line-filter/README.md) — NC Line Filter
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
