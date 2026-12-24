@@ -183,6 +183,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Number Format**](nc-number-format/) | Converte números entre formato brasileiro e americano | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-format/) |
 | [**NC HTML Escape**](nc-html-escape/) | Escapa ou desfaz entidades HTML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-escape/) |
 | [**NC JSON Escape**](nc-json-escape/) | Escapa ou desfaz texto para uso dentro de strings JSON | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-escape/) |
+| [**NC Query Builder**](nc-query-builder/) | Monta uma URL com query string a partir de linhas chave=valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-query-builder/) |
 
 ---
 
@@ -587,6 +588,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-number-format](nc-number-format/README.md) — NC Number Format
 - [📁 nc-html-escape](nc-html-escape/README.md) — NC HTML Escape
 - [📁 nc-json-escape](nc-json-escape/README.md) — NC JSON Escape
+- [📁 nc-query-builder](nc-query-builder/README.md) — NC Query Builder
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
