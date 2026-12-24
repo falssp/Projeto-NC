@@ -87,6 +87,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Digits Filter**](nc-digits-filter/) | Remove dígitos, mantém só dígitos ou remove letras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-digits-filter/) |
 | [**NC Substring**](nc-substring/) | Extrai um trecho de cada NC por posição e tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-substring/) |
 | [**NC Trim Edges**](nc-trim-edges/) | Remove N caracteres do início e/ou do fim das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-edges/) |
+| [**NC Segment Count Check**](nc-segment-count-check/) | Lista as NCs com número de segmentos diferente do esperado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-count-check/) |
 
 ---
 
@@ -395,6 +396,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-digits-filter](nc-digits-filter/README.md) — NC Digits Filter
 - [📁 nc-substring](nc-substring/README.md) — NC Substring
 - [📁 nc-trim-edges](nc-trim-edges/README.md) — NC Trim Edges
+- [📁 nc-segment-count-check](nc-segment-count-check/README.md) — NC Segment Count Check
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
