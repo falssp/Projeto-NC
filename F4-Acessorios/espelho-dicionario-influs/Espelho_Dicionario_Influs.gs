@@ -10,6 +10,7 @@
  *  - A cada INTERVALO_MIN minutos o gatilho compara um "hash" (valores + fórmulas) de cada aba.
  *    Só as abas que mudaram são recopiadas (rápido).
  *  - 1x por dia (FULL_A_CADA_HORAS) recopia tudo, para pegar mudanças só de formatação.
+ *  - Abas que não são as oficiais (temporárias da cópia, log) nascem e ficam sempre ocultas.
  *  - Abas ocultas no corp ficam ocultas aqui (e vice-versa), a cada execução.
  *  - Abas novas no corp aparecem aqui, abas renomeadas/removidas no corp saem daqui.
  *  - Abas locais (ABAS_LOCAIS) nunca são apagadas.
@@ -19,7 +20,7 @@
  */
 
 const ORIGEM_ID = '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg'; // [UL] Dicionário_InfluencerName (CORP, oficial)
-const SYNC_VERSAO = 'v2';          // mude para forçar recópia completa
+const SYNC_VERSAO = 'v3';          // mude para forçar recópia completa
 const INTERVALO_MIN = 5;           // 1, 5, 10, 15 ou 30
 const FULL_A_CADA_HORAS = 24;
 const ABAS_LOCAIS = ['_Log_Espelho'];
@@ -149,6 +150,7 @@ function _copiarAba(shOrigem, destino, nome) {
   const antiga = destino.getSheetByName(nome);
   const tmp = shOrigem.copyTo(destino);
   tmp.setName('_tmp_' + nome.substring(0, 80));
+  try { tmp.hideSheet(); } catch (e) {} // aba nasce oculta; a visibilidade final segue o corp
   if (antiga) destino.deleteSheet(antiga);
   tmp.setName(nome);
 }
