@@ -119,6 +119,10 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Dicion
 
 Abre no **corp** (oficial). Para o backup **pessoal**, use `?env=pessoal` no final do link. O backend de cada ambiente é o mesmo da fase `F4-Acessorios`.
 
+### Links já cadastrados (carga automática)
+
+Ao abrir, a ferramenta busca em segundo plano os links já cadastrados no Dicionário e usa como base de comparação. O campo "Links já cadastrados" fica só para acrescentar links manualmente. Se o ambiente escolhido não responder, tenta o outro (o selo mostra se veio do Oficial ou do Backup). A verificação de duplicatas na etapa 2 também passou a ler a resposta `duplicatas` do GAS.
+
 <!-- links:start -->
 ---
 ## Navegação
