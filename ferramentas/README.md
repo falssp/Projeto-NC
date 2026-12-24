@@ -208,6 +208,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pad Line**](nc-pad-line/) | Completa cada linha até um tamanho com um caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-line/) |
 | [**NC Repeat Lines**](nc-repeat-lines/) | Repete cada linha N vezes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-repeat-lines/) |
 | [**NC Month Names**](nc-month-names/) | Mostra nome, abreviação, trimestre e semestre de um mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-names/) |
+| [**NC Date Add**](nc-date-add/) | Soma ou subtrai dias, semanas, meses ou anos de datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-add/) |
 
 ---
 
@@ -637,6 +638,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pad-line](nc-pad-line/README.md) — NC Pad Line
 - [📁 nc-repeat-lines](nc-repeat-lines/README.md) — NC Repeat Lines
 - [📁 nc-month-names](nc-month-names/README.md) — NC Month Names
+- [📁 nc-date-add](nc-date-add/README.md) — NC Date Add
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
