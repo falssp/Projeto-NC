@@ -133,6 +133,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC URL Parts**](nc-url-parts/) | Extrai domínio, caminho, protocolo ou número de parâmetros das URLs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-parts/) |
 | [**NC Date Format**](nc-date-format/) | Converte datas (dd/mm/aaaa ou aaaa-mm-dd) para o formato da NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-format/) |
 | [**NC SQL Values**](nc-sql-values/) | Gera linhas VALUES (...) para INSERT a partir da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-values/) |
+| [**NC Random Generator**](nc-random-generator/) | Sorteia NCs aleatórias a partir de valores por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-random-generator/) |
 
 ---
 
@@ -487,6 +488,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-url-parts](nc-url-parts/README.md) — NC URL Parts
 - [📁 nc-date-format](nc-date-format/README.md) — NC Date Format
 - [📁 nc-sql-values](nc-sql-values/README.md) — NC SQL Values
+- [📁 nc-random-generator](nc-random-generator/README.md) — NC Random Generator
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
