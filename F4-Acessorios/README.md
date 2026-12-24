@@ -137,6 +137,7 @@ Mantém o script aquecido para evitar timeout na primeira chamada.
 - [📁 ambientes](ambientes/README.md) — Configuração do clasp por ambiente
 - [📁 offline](offline/README.md) — Versão offline
 - [📁 docs](docs/README.md) — Documentação
+- [📁 espelho-dicionario-influs](espelho-dicionario-influs/README.md) — Script que espelha o Dicionário de Influs do corp para o pessoal
 - [📁 corp](corp/README.md) — Redirecionamento do link antigo (oficial)
 - [📁 pessoal](pessoal/README.md) — Redirecionamento do link antigo (backup)
 
