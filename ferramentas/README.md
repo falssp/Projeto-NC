@@ -143,6 +143,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC HTML Options**](nc-html-options/) | Gera <option>, <li> ou <datalist> HTML a partir da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-options/) |
 | [**NC Sheet Split Formula**](nc-sheet-split-formula/) | Gera as fórmulas do Sheets para separar a NC em colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sheet-split-formula/) |
 | [**NC Lookup Formula**](nc-xlookup-formula/) | Gera fórmulas XLOOKUP, INDEX/MATCH e PROCV para o Sheets | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-xlookup-formula/) |
+| [**NC Segment Count Hist**](nc-segment-count-hist/) | Histograma de quantos segmentos têm as NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-count-hist/) |
 
 ---
 
@@ -507,6 +508,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-html-options](nc-html-options/README.md) — NC HTML Options
 - [📁 nc-sheet-split-formula](nc-sheet-split-formula/README.md) — NC Sheet Split Formula
 - [📁 nc-xlookup-formula](nc-xlookup-formula/README.md) — NC Lookup Formula
+- [📁 nc-segment-count-hist](nc-segment-count-hist/README.md) — NC Segment Count Hist
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
