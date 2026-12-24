@@ -45,6 +45,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Regex Tester**](nc-regex-tester/) | Testa regex contra a lista de NCs em tempo real com destaque do trecho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-tester/) |
 | [**NC Find & Replace**](nc-find-replace/) | Localiza e substitui trechos em todas as NCs (texto ou regex) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-find-replace/) |
 | [**NC Numbering**](nc-numbering/) | Adiciona numeração sequencial às NCs (prefixo ou sufixo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-numbering/) |
+| [**NC Case Converter**](nc-case-converter/) | Converte NCs para minúsculas, MAIÚSCULAS, Title ou kebab/snake | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-converter/) |
+| [**NC Separator Converter**](nc-separator-converter/) | Troca o separador das NCs (ex: _ para - ou |) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-separator-converter/) |
+| [**NC Clean Text**](nc-clean-text/) | Limpa espaços, acentos e caracteres especiais das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clean-text/) |
+| [**NC Split Columns**](nc-split-columns/) | Divide cada NC em colunas e exporta CSV com P1..Pn | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-columns/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -309,6 +313,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-regex-tester](nc-regex-tester/README.md) — NC Regex Tester
 - [📁 nc-find-replace](nc-find-replace/README.md) — NC Find & Replace
 - [📁 nc-numbering](nc-numbering/README.md) — NC Numbering
+- [📁 nc-case-converter](nc-case-converter/README.md) — NC Case Converter
+- [📁 nc-separator-converter](nc-separator-converter/README.md) — NC Separator Converter
+- [📁 nc-clean-text](nc-clean-text/README.md) — NC Clean Text
+- [📁 nc-split-columns](nc-split-columns/README.md) — NC Split Columns
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
