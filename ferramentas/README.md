@@ -228,6 +228,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Levenshtein**](nc-levenshtein/) | Calcula a distância de edição entre dois textos por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-levenshtein/) |
 | [**NC Strip HTML**](nc-strip-html/) | Remove tags HTML e deixa só o texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-html/) |
 | [**NC Name Case PT**](nc-name-case-pt/) | Coloca nomes em maiúsculas iniciais respeitando de, da, do, e | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-name-case-pt/) |
+| [**NC Remove Stopwords PT**](nc-remove-stopwords-pt/) | Remove palavras comuns (de, da, para, com...) de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-stopwords-pt/) |
 
 ---
 
@@ -677,6 +678,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-levenshtein](nc-levenshtein/README.md) — NC Levenshtein
 - [📁 nc-strip-html](nc-strip-html/README.md) — NC Strip HTML
 - [📁 nc-name-case-pt](nc-name-case-pt/README.md) — NC Name Case PT
+- [📁 nc-remove-stopwords-pt](nc-remove-stopwords-pt/README.md) — NC Remove Stopwords PT
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
