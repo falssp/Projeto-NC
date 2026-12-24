@@ -187,6 +187,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Wrap Lines**](nc-wrap-lines/) | Quebra textos longos em linhas de largura máxima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-lines/) |
 | [**NC Transpose**](nc-transpose/) | Transpõe uma grade: linhas viram colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-transpose/) |
 | [**NC Sum Per Line**](nc-sum-per-line/) | Soma os números que aparecem em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-per-line/) |
+| [**NC Percent Of Total**](nc-percent-of-total/) | Mostra quanto cada número representa do total | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of-total/) |
 
 ---
 
@@ -595,6 +596,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-wrap-lines](nc-wrap-lines/README.md) — NC Wrap Lines
 - [📁 nc-transpose](nc-transpose/README.md) — NC Transpose
 - [📁 nc-sum-per-line](nc-sum-per-line/README.md) — NC Sum Per Line
+- [📁 nc-percent-of-total](nc-percent-of-total/README.md) — NC Percent Of Total
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
