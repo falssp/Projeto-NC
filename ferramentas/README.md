@@ -148,6 +148,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Smart Chars**](nc-smart-chars/) | Troca aspas curvas, travessões e outros símbolos tipográficos por ASCII | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-smart-chars/) |
 | [**NC Near Duplicates**](nc-near-duplicates/) | Acha NCs que só diferem por caixa, acentos ou separadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-near-duplicates/) |
 | [**NC Closest Match**](nc-closest-match/) | Sugere a NC de referência mais parecida para cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-closest-match/) |
+| [**NC Typo Finder**](nc-typo-finder/) | Acha valores quase iguais numa posição, que podem ser erros de digitação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-typo-finder/) |
 
 ---
 
@@ -517,6 +518,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-smart-chars](nc-smart-chars/README.md) — NC Smart Chars
 - [📁 nc-near-duplicates](nc-near-duplicates/README.md) — NC Near Duplicates
 - [📁 nc-closest-match](nc-closest-match/README.md) — NC Closest Match
+- [📁 nc-typo-finder](nc-typo-finder/README.md) — NC Typo Finder
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
