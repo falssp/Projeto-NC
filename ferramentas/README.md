@@ -160,6 +160,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Custom Order**](nc-custom-order/) | Ordena as NCs seguindo uma ordem de prioridade que você define | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-custom-order/) |
 | [**NC Regex Escape**](nc-regex-escape/) | Escapa textos para usar literalmente dentro de uma regex | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-escape/) |
 | [**NC JSON To Lines**](nc-json-to-lines/) | Converte um array JSON em uma lista de linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-to-lines/) |
+| [**NC CSV Column**](nc-csv-column/) | Extrai uma coluna de um CSV colado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-csv-column/) |
 
 ---
 
@@ -541,6 +542,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-custom-order](nc-custom-order/README.md) — NC Custom Order
 - [📁 nc-regex-escape](nc-regex-escape/README.md) — NC Regex Escape
 - [📁 nc-json-to-lines](nc-json-to-lines/README.md) — NC JSON To Lines
+- [📁 nc-csv-column](nc-csv-column/README.md) — NC CSV Column
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
