@@ -179,6 +179,7 @@ function gerarIDs(payload) {
   if (!lock.tryLock(30000))
     return _jsonOut({ ok: false, error: 'Sistema ocupado. Tente novamente.' });
 
+  var etapa = 'abrir planilhas';
   try {
     var ssChefe = SpreadsheetApp.openById(CHEFE_SHEET_ID);
     var ssMinha = SpreadsheetApp.openById(MINHA_SHEET_ID);
@@ -222,6 +223,7 @@ function gerarIDs(payload) {
       resultado.push({ plataforma: plat, tipo: tipo, ids: ids });
     });
 
+    etapa = 'gravar linhas na planilha MINHA (' + AMBIENTE + ')';
     if (batchMinha.length) {
       var startMinha = batchMinha[0][0];
       var datas = batchMinha.map(function(r) { return [r[1]]; });
@@ -231,6 +233,7 @@ function gerarIDs(payload) {
     }
 
     SpreadsheetApp.flush();
+    etapa = 'atualizar contador na aba Config da planilha do CHEFE (' + AMBIENTE + ')';
     resultado.forEach(function(r) {
       var cont = contMap[r.tipo];
       if (cont) cfg.getRange(cont.row, 4).setValue(cont.last);
@@ -246,7 +249,7 @@ function gerarIDs(payload) {
 
   } catch (err) {
     try { lock.releaseLock(); } catch(e2) {}
-    return _jsonOut({ ok: false, error: err.message });
+    return _jsonOut({ ok: false, error: err.message + ' [etapa: ' + etapa + ']' });
   }
 }
 
@@ -257,6 +260,7 @@ function fillAdNames(payload) {
   var itens = payload.itens || [];
   if (!itens.length) return _jsonOut({ ok: false, error: 'Nenhum item.' });
 
+  var etapa = 'abrir planilhas';
   try {
     var ssChefe  = SpreadsheetApp.openById(CHEFE_SHEET_ID);
     var ssMinha  = SpreadsheetApp.openById(MINHA_SHEET_ID);
@@ -315,6 +319,7 @@ function fillAdNames(payload) {
       salvos++;
     });
 
+    etapa = 'gravar Ad Name na planilha MINHA, aba ' + anoAtual + ' (' + AMBIENTE + ')';
     writeAdName.forEach(function(w) { abaMinha.getRange(w[0], 4).setValue(w[1]); });
     writeID.forEach(function(w)     { abaMinha.getRange(w[0], w[1]).setValue(w[2]); });
 
@@ -336,7 +341,7 @@ function fillAdNames(payload) {
     return _jsonOut(resp);
 
   } catch (err) {
-    return _jsonOut({ ok: false, error: err.message });
+    return _jsonOut({ ok: false, error: err.message + ' [etapa: ' + etapa + ']' });
   }
 }
 
