@@ -60,6 +60,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Abbreviate**](nc-abbreviate/) | Aplica uma tabela de abreviações nas NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-abbreviate/) |
 | [**NC Date Stamp**](nc-date-stamp/) | Adiciona a data de hoje às NCs (prefixo ou sufixo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-stamp/) |
 | [**NC Wrap Segments**](nc-wrap-segments/) | Envolve cada segmento com caracteres (ex: [seg]) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-segments/) |
+| [**NC Replace Position**](nc-replace-position/) | Substitui o valor de uma posição em todas as NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-replace-position/) |
+| [**NC Insert Position**](nc-insert-position/) | Insere um novo segmento numa posição das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-insert-position/) |
+| [**NC Case Position**](nc-case-position/) | Muda a caixa de uma posição específica das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-position/) |
+| [**NC Swap Positions**](nc-swap-positions/) | Troca duas posições de lugar em todas as NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-swap-positions/) |
 
 ---
 
@@ -341,6 +345,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-abbreviate](nc-abbreviate/README.md) — NC Abbreviate
 - [📁 nc-date-stamp](nc-date-stamp/README.md) — NC Date Stamp
 - [📁 nc-wrap-segments](nc-wrap-segments/README.md) — NC Wrap Segments
+- [📁 nc-replace-position](nc-replace-position/README.md) — NC Replace Position
+- [📁 nc-insert-position](nc-insert-position/README.md) — NC Insert Position
+- [📁 nc-case-position](nc-case-position/README.md) — NC Case Position
+- [📁 nc-swap-positions](nc-swap-positions/README.md) — NC Swap Positions
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
