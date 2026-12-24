@@ -191,6 +191,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percent Change**](nc-percent-change/) | Calcula a variação percentual entre dois valores por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-change/) |
 | [**NC Duration Format**](nc-duration-format/) | Converte segundos em HH:MM:SS e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-duration-format/) |
 | [**NC Bytes Format**](nc-bytes-format/) | Converte bytes em KB, MB, GB com base 1024 ou 1000 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bytes-format/) |
+| [**NC Color Hex**](nc-color-hex/) | Converte cores entre HEX e RGB | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-color-hex/) |
 
 ---
 
@@ -603,6 +604,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percent-change](nc-percent-change/README.md) — NC Percent Change
 - [📁 nc-duration-format](nc-duration-format/README.md) — NC Duration Format
 - [📁 nc-bytes-format](nc-bytes-format/README.md) — NC Bytes Format
+- [📁 nc-color-hex](nc-color-hex/README.md) — NC Color Hex
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
