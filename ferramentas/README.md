@@ -171,6 +171,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC UUID**](nc-uuid/) | Gera UUIDs v4 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-uuid/) |
 | [**NC Epoch**](nc-epoch/) | Converte timestamp Unix em data e data em timestamp | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-epoch/) |
 | [**NC Merge Positions**](nc-merge-positions/) | Junta um intervalo de posições em uma só | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-merge-positions/) |
+| [**NC Split Position**](nc-split-position/) | Divide uma posição em duas ou mais usando outro caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-position/) |
 
 ---
 
@@ -563,6 +564,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-uuid](nc-uuid/README.md) — NC UUID
 - [📁 nc-epoch](nc-epoch/README.md) — NC Epoch
 - [📁 nc-merge-positions](nc-merge-positions/README.md) — NC Merge Positions
+- [📁 nc-split-position](nc-split-position/README.md) — NC Split Position
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
