@@ -212,6 +212,28 @@ button.hd-btn{cursor:pointer;background:rgba(255,255,255,.12);}
 .map-leg i{width:10px;height:10px;border-radius:50%;display:inline-block;}
 .map-credit{padding:8px 14px 10px;font-size:10px;color:#9BA3B5;}
 .map-credit a{color:inherit;}
+
+/* ── EXPORTAR ───────────────────────────────────────────────────── */
+.exp-ov{position:fixed;inset:0;background:rgba(8,14,40,.55);z-index:300;display:none;align-items:center;justify-content:center;padding:12px;}
+.exp-ov.on{display:flex;}
+.exp-box{background:var(--surface);border-radius:12px;width:min(760px,100%);max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+[data-theme="dark"] .exp-box{background:#1a1f3a;color:#c5ccf5;}
+.exp-hd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:inherit;z-index:1;}
+.exp-hd b{font-size:15px;} .exp-hd button{margin-left:auto;background:none;border:none;font-size:20px;cursor:pointer;color:var(--sub);}
+.exp-bd{padding:14px 18px;display:grid;gap:14px;}
+.exp-sec .section-lbl{margin-bottom:6px;}
+.exp-opts{display:flex;flex-wrap:wrap;gap:6px;}
+.exp-opts label{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1.5px solid var(--border);border-radius:20px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--sub);user-select:none;}
+.exp-opts label:has(input:checked){border-color:var(--blue);background:var(--blue-l);color:var(--blue);}
+[data-theme="dark"] .exp-opts label:has(input:checked){background:#2a3060;color:#c5ccf5;border-color:#6870a8;}
+.exp-opts input{accent-color:var(--blue);}
+.exp-opts.uf label{padding:3px 9px;font-size:11.5px;}
+.exp-mini{font-size:11.5px;color:var(--blue);cursor:pointer;background:none;border:none;font-weight:700;padding:0 4px;}
+.exp-ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--border);position:sticky;bottom:0;background:inherit;}
+.exp-cnt{font-size:12.5px;color:var(--sub);margin-right:auto;} .exp-cnt b{color:var(--blue);font-size:14px;}
+.exp-ft button{border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;}
+.exp-ft button.sec{background:var(--blue-l);color:var(--blue);}
+.exp-ft button:disabled{opacity:.35;cursor:not-allowed;}
 </style>
 </head>
 <body>
@@ -233,6 +255,7 @@ button.hd-btn{cursor:pointer;background:rgba(255,255,255,.12);}
   <div class="hd-right">
     <a class="hd-btn" href="/Projeto-NC/ferramentas/">← Ferramentas</a>
     <button class="hd-btn" onclick="resetTudo()">↺ Limpar</button>
+    <button class="hd-btn" onclick="abrirExport()">⬇ Exportar</button>
     <button class="hd-btn" id="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
   </div>
 </div>
@@ -331,6 +354,33 @@ button.hd-btn{cursor:pointer;background:rgba(255,255,255,.12);}
   </div>
   <div class="res-bc" id="res-bc"></div>
   <button class="res-copy" id="res-copy" onclick="copiar()" disabled>Copiar</button>
+</div>
+
+<!-- EXPORTAR -->
+<div class="exp-ov" id="exp-ov" onclick="if(event.target===this)fecharExport()">
+  <div class="exp-box" role="dialog" aria-label="Exportar dados">
+    <div class="exp-hd"><b>⬇ Exportar dados</b><button onclick="fecharExport()" aria-label="Fechar">✕</button></div>
+    <div class="exp-bd">
+      <div class="exp-sec"><div class="section-lbl">O que exportar</div>
+        <div class="exp-opts" id="exp-niv">
+          <label><input type="checkbox" value="nac" onchange="expCnt()"> Nacional</label>
+          <label><input type="checkbox" value="reg" onchange="expCnt()"> Regiões</label>
+          <label><input type="checkbox" value="est" onchange="expCnt()"> Estados</label>
+          <label><input type="checkbox" value="cid" checked onchange="expCnt()"> Cidades</label>
+        </div></div>
+      <div class="exp-sec"><div class="section-lbl">Estados <button class="exp-mini" onclick="expUF('all')">todos</button><button class="exp-mini" onclick="expUF('none')">limpar</button> <span style="font-weight:400;text-transform:none;letter-spacing:0">(nenhum marcado = todos)</span></div>
+        <div class="exp-opts" id="exp-reg" style="margin-bottom:8px"></div>
+        <div class="exp-opts uf" id="exp-uf"></div></div>
+      <div class="exp-sec"><div class="section-lbl">Colunas</div>
+        <div class="exp-opts" id="exp-col"></div></div>
+    </div>
+    <div class="exp-ft">
+      <div class="exp-cnt"><b id="exp-n">0</b> linhas</div>
+      <button class="sec" id="exp-b-copy" onclick="expSaida('copy')">Copiar (colar na planilha)</button>
+      <button class="sec" onclick="expSaida('json')">Baixar JSON</button>
+      <button onclick="expSaida('csv')">Baixar CSV</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -432,7 +482,7 @@ function init(dados){
   DB={
     regiao:dados.regiao.map(r=>({...r,sigla:String(r.sigla).replace(/^reg-/,'')})).sort((a,b)=>a.label.localeCompare(b.label,'pt')),
     estado:[...dados.estado].sort((a,b)=>a.label.localeCompare(b.label,'pt')),
-    cidade:dados.cidade||[]
+    cidade:[...(dados.cidade||[])].sort((a,b)=>a.label.localeCompare(b.label,'pt'))
   };
 
   // Preenche grid de regiões
@@ -972,6 +1022,57 @@ function renderMap(){
     const s=b.dataset.r;
     b.classList.toggle('on',(tab==='reg'&&selReg.has(s))||(tab==='est'&&estRegFilt===s));
   });
+}
+
+// ── EXPORTAR ──────────────────────────────────────────────────────────────────
+const EXP_COLS=[['tipo','Tipo'],['codigo','Código'],['nome','Nome'],['uf','UF'],['estado','Estado'],['regiao','Região']];
+let expInit=false;
+function abrirExport(){
+  if(!DB)return;
+  if(!expInit){
+    expInit=true;
+    $m('exp-col').innerHTML=EXP_COLS.map(([k,l])=>`<label><input type="checkbox" value="${k}" checked onchange="expCnt()"> ${l}</label>`).join('');
+    $m('exp-reg').innerHTML=Object.keys(REG_NOME).map(r=>`<label><input type="checkbox" value="${r}" onchange="expReg('${r}',this.checked)"> ${REG_NOME[r]}</label>`).join('');
+    $m('exp-uf').innerHTML=DB.estado.map(e=>`<label title="${e.label}"><input type="checkbox" value="${e.uf}" onchange="expCnt()"> ${e.uf}</label>`).join('');
+  }
+  $m('exp-ov').classList.add('on');expCnt();
+}
+function fecharExport(){$m('exp-ov').classList.remove('on');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharExport();});
+function expUF(m){document.querySelectorAll('#exp-uf input').forEach(i=>i.checked=m==='all');document.querySelectorAll('#exp-reg input').forEach(i=>i.checked=false);expCnt();}
+function expReg(r,on){document.querySelectorAll('#exp-uf input').forEach(i=>{if(UF_REG[i.value]===r)i.checked=on;});expCnt();}
+function expLinhas(){
+  const niv=[...document.querySelectorAll('#exp-niv input:checked')].map(i=>i.value);
+  const ufs=new Set([...document.querySelectorAll('#exp-uf input:checked')].map(i=>i.value));
+  const todos=ufs.size===0, ok=u=>todos||ufs.has(u);
+  const nomeEst={};DB.estado.forEach(e=>{nomeEst[e.uf]=e.label;});
+  const out=[];
+  if(niv.includes('nac'))out.push({tipo:'nacional',codigo:'nac',nome:'Nacional',uf:'',estado:'',regiao:''});
+  if(niv.includes('reg'))DB.regiao.forEach(r=>{if(todos||Object.keys(UF_REG).some(u=>UF_REG[u]===r.sigla&&ufs.has(u)))out.push({tipo:'região',codigo:'reg-'+r.sigla,nome:r.label,uf:'',estado:'',regiao:r.label});});
+  if(niv.includes('est'))DB.estado.forEach(e=>{if(ok(e.uf))out.push({tipo:'estado',codigo:'est-'+e.uf.toLowerCase(),nome:e.label,uf:e.uf,estado:e.label,regiao:REG_NOME[UF_REG[e.uf]]});});
+  if(niv.includes('cid'))DB.cidade.forEach(c=>{if(ok(c.uf))out.push({tipo:'cidade',codigo:c.sigla,nome:c.label,uf:c.uf,estado:nomeEst[c.uf]||'',regiao:REG_NOME[UF_REG[c.uf]]||''});});
+  return out;
+}
+function expCols(){return EXP_COLS.filter(([k])=>document.querySelector(`#exp-col input[value="${k}"]`).checked);}
+function expCnt(){const n=expLinhas().length;$m('exp-n').textContent=n.toLocaleString('pt-BR');document.querySelectorAll('.exp-ft button').forEach(b=>b.disabled=!n||!expCols().length);}
+function expSaida(fmt){
+  const cols=expCols(),rows=expLinhas();if(!rows.length||!cols.length)return;
+  const data=new Date().toISOString().slice(0,10);
+  if(fmt==='json'){
+    baixar(JSON.stringify(rows.map(r=>Object.fromEntries(cols.map(([k])=>[k,r[k]]))),null,1),`location_${data}.json`,'application/json');
+  }else if(fmt==='csv'){
+    const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+    const txt=[cols.map(([,l])=>q(l)).join(';'),...rows.map(r=>cols.map(([k])=>q(r[k])).join(';'))].join('\r\n');
+    baixar('\ufeff'+txt,`location_${data}.csv`,'text/csv;charset=utf-8');
+  }else{
+    const txt=[cols.map(([,l])=>l).join('\t'),...rows.map(r=>cols.map(([k])=>r[k]).join('\t'))].join('\n');
+    navigator.clipboard.writeText(txt).then(()=>toast(rows.length+' linhas copiadas — cole na planilha')).catch(()=>toast('Não consegui copiar; use o CSV'));
+  }
+}
+function baixar(txt,nome,tipo){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  toast(nome+' baixado');
 }
 </script>
 
