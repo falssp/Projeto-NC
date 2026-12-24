@@ -141,6 +141,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Hashtag Builder**](nc-hashtag-builder/) | Transforma textos em hashtags em PascalCase | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hashtag-builder/) |
 | [**NC Aspect Ratio**](nc-aspect-ratio/) | Calcula a proporção e a orientação a partir de tamanhos LxA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-aspect-ratio/) |
 | [**NC HTML Options**](nc-html-options/) | Gera <option>, <li> ou <datalist> HTML a partir da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-options/) |
+| [**NC Sheet Split Formula**](nc-sheet-split-formula/) | Gera as fórmulas do Sheets para separar a NC em colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sheet-split-formula/) |
 
 ---
 
@@ -503,6 +504,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-hashtag-builder](nc-hashtag-builder/README.md) — NC Hashtag Builder
 - [📁 nc-aspect-ratio](nc-aspect-ratio/README.md) — NC Aspect Ratio
 - [📁 nc-html-options](nc-html-options/README.md) — NC HTML Options
+- [📁 nc-sheet-split-formula](nc-sheet-split-formula/README.md) — NC Sheet Split Formula
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
