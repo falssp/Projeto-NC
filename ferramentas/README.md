@@ -214,6 +214,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pattern Mask**](nc-pattern-mask/) | Mostra o padrão de cada NC: a minúscula, A maiúscula, 9 número | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pattern-mask/) |
 | [**NC SQL Like Escape**](nc-sql-like-escape/) | Escapa % e _ para uso em LIKE | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-like-escape/) |
 | [**NC Shell Quote**](nc-shell-quote/) | Coloca textos entre aspas simples seguras para o shell | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-shell-quote/) |
+| [**NC Email Domain**](nc-email-domain/) | Extrai o domínio de e-mails e confere o formato | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-email-domain/) |
 
 ---
 
@@ -649,6 +650,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pattern-mask](nc-pattern-mask/README.md) — NC Pattern Mask
 - [📁 nc-sql-like-escape](nc-sql-like-escape/README.md) — NC SQL Like Escape
 - [📁 nc-shell-quote](nc-shell-quote/README.md) — NC Shell Quote
+- [📁 nc-email-domain](nc-email-domain/README.md) — NC Email Domain
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
