@@ -68,6 +68,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Keep Segments**](nc-keep-segments/) | Mantém só os N primeiros ou N últimos segmentos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-keep-segments/) |
 | [**NC Dedupe Segments**](nc-dedupe-segments/) | Remove segmentos repetidos em sequência (camp_camp vira camp) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-segments/) |
 | [**NC Camel Case**](nc-camel-case/) | Converte NCs para camelCase, PascalCase, kebab-case ou snake_case | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-camel-case/) |
+| [**NC Segment Pad**](nc-segment-pad/) | Completa cada segmento até um tamanho mínimo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-pad/) |
+| [**NC Short Hash**](nc-short-hash/) | Acrescenta um hash curto estável ao final da NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-short-hash/) |
+| [**NC Initials**](nc-initials/) | Gera as iniciais dos segmentos de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/) |
+| [**NC Mask Position**](nc-mask-position/) | Mascara o valor de uma posição das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mask-position/) |
 
 ---
 
@@ -357,6 +361,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-keep-segments](nc-keep-segments/README.md) — NC Keep Segments
 - [📁 nc-dedupe-segments](nc-dedupe-segments/README.md) — NC Dedupe Segments
 - [📁 nc-camel-case](nc-camel-case/README.md) — NC Camel Case
+- [📁 nc-segment-pad](nc-segment-pad/README.md) — NC Segment Pad
+- [📁 nc-short-hash](nc-short-hash/README.md) — NC Short Hash
+- [📁 nc-initials](nc-initials/README.md) — NC Initials
+- [📁 nc-mask-position](nc-mask-position/README.md) — NC Mask Position
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
