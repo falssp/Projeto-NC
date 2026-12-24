@@ -149,6 +149,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Near Duplicates**](nc-near-duplicates/) | Acha NCs que só diferem por caixa, acentos ou separadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-near-duplicates/) |
 | [**NC Closest Match**](nc-closest-match/) | Sugere a NC de referência mais parecida para cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-closest-match/) |
 | [**NC Typo Finder**](nc-typo-finder/) | Acha valores quase iguais numa posição, que podem ser erros de digitação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-typo-finder/) |
+| [**NC Make Unique**](nc-make-unique/) | Torna as NCs únicas acrescentando um número às repetidas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-make-unique/) |
 
 ---
 
@@ -519,6 +520,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-near-duplicates](nc-near-duplicates/README.md) — NC Near Duplicates
 - [📁 nc-closest-match](nc-closest-match/README.md) — NC Closest Match
 - [📁 nc-typo-finder](nc-typo-finder/README.md) — NC Typo Finder
+- [📁 nc-make-unique](nc-make-unique/README.md) — NC Make Unique
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
