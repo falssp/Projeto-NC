@@ -14,6 +14,7 @@ Script do Apps Script para a planilha **pessoal** (backup). Copia a planilha **c
 ## O que copia
 
 - Todas as abas, na mesma ordem: valores, fórmulas (as `ARRAYFORMULA` das colunas B–F), formatação, validações, larguras e linhas congeladas.
+- Abas ocultas no corp (hoje `Não encontrados` e `Nomes encontrados no banco - 07.05`) ficam ocultas no pessoal; se uma aba for ocultada ou reexibida no corp, o pessoal acompanha na próxima execução.
 - Aba nova no corp aparece no pessoal; aba removida ou renomeada no corp sai do pessoal.
 - Abas locais (`_Log_Espelho`, sempre oculta; veja pelo menu **Abrir log**) nunca são apagadas.
 
