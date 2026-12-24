@@ -181,6 +181,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Hex Codec**](nc-hex-codec/) | Converte texto em bytes hexadecimais e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hex-codec/) |
 | [**NC Number Stats**](nc-number-stats/) | Soma, média, mediana, mínimo e máximo de uma lista de números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-stats/) |
 | [**NC Number Format**](nc-number-format/) | Converte números entre formato brasileiro e americano | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-format/) |
+| [**NC HTML Escape**](nc-html-escape/) | Escapa ou desfaz entidades HTML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-escape/) |
 
 ---
 
@@ -583,6 +584,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-hex-codec](nc-hex-codec/README.md) — NC Hex Codec
 - [📁 nc-number-stats](nc-number-stats/README.md) — NC Number Stats
 - [📁 nc-number-format](nc-number-format/README.md) — NC Number Format
+- [📁 nc-html-escape](nc-html-escape/README.md) — NC HTML Escape
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
