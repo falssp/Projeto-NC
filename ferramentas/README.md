@@ -169,6 +169,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date Range List**](nc-date-range-list/) | Lista todos os dias, semanas ou meses entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-range-list/) |
 | [**NC Date Info**](nc-date-info/) | Mostra dia da semana, semana ISO, trimestre e mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-info/) |
 | [**NC UUID**](nc-uuid/) | Gera UUIDs v4 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-uuid/) |
+| [**NC Epoch**](nc-epoch/) | Converte timestamp Unix em data e data em timestamp | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-epoch/) |
 
 ---
 
@@ -559,6 +560,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-range-list](nc-date-range-list/README.md) — NC Date Range List
 - [📁 nc-date-info](nc-date-info/README.md) — NC Date Info
 - [📁 nc-uuid](nc-uuid/README.md) — NC UUID
+- [📁 nc-epoch](nc-epoch/README.md) — NC Epoch
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
