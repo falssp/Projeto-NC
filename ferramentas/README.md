@@ -178,6 +178,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Checksum Add**](nc-checksum-add/) | Acrescenta um dígito verificador no fim de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-checksum-add/) |
 | [**NC Checksum Verify**](nc-checksum-verify/) | Confere o dígito verificador gerado pelo Checksum Add | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-checksum-verify/) |
 | [**NC Rot13**](nc-rot13/) | Aplica ROT13 ou cifra de César em letras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rot13/) |
+| [**NC Hex Codec**](nc-hex-codec/) | Converte texto em bytes hexadecimais e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hex-codec/) |
 
 ---
 
@@ -577,6 +578,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-checksum-add](nc-checksum-add/README.md) — NC Checksum Add
 - [📁 nc-checksum-verify](nc-checksum-verify/README.md) — NC Checksum Verify
 - [📁 nc-rot13](nc-rot13/README.md) — NC Rot13
+- [📁 nc-hex-codec](nc-hex-codec/README.md) — NC Hex Codec
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
