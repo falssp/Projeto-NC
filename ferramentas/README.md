@@ -223,6 +223,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Remove Stopwords PT**](nc-remove-stopwords-pt/) | Remove palavras comuns (de, da, para, com...) de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-stopwords-pt/) |
 | [**NC Word Limit**](nc-word-limit/) | Mantém só as N primeiras palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-word-limit/) |
 | [**NC Sentence Split**](nc-sentence-split/) | Separa textos em uma frase por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-split/) |
+| [**NC Sort Words**](nc-sort-words/) | Ordena as palavras dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-words/) |
 
 ---
 
@@ -667,6 +668,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-remove-stopwords-pt](nc-remove-stopwords-pt/README.md) — NC Remove Stopwords PT
 - [📁 nc-word-limit](nc-word-limit/README.md) — NC Word Limit
 - [📁 nc-sentence-split](nc-sentence-split/README.md) — NC Sentence Split
+- [📁 nc-sort-words](nc-sort-words/README.md) — NC Sort Words
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
