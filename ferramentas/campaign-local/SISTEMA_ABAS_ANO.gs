@@ -20,7 +20,7 @@ const PRIMEIRA_LINHA_DADOS = 2;
 const RESPONSAVEL_ALVO     = 'Felipe';
 
 // quem continua podendo editar as abas de anos encerrados
-const EDITORES_ANO_ENCERRADO = ['carolina.dobner@stormx.com.br'];
+const EDITORES_ANO_ENCERRADO = []; // e-mails, ex.: 'nome@empresa.com'
 
 // Semáforo via célula — compartilhado com F4 Web App via mesma célula
 // Célula CampaignID!Z1 está fora do alcance dos dados (col 26, linha 1)
