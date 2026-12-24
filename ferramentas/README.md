@@ -152,6 +152,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Make Unique**](nc-make-unique/) | Torna as NCs únicas acrescentando um número às repetidas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-make-unique/) |
 | [**NC Wildcard Filter**](nc-wildcard-filter/) | Filtra NCs com curinga (camp_*_q1), sem precisar de regex | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wildcard-filter/) |
 | [**NC Template Fill**](nc-template-fill/) | Monta novas NCs a partir de um modelo com {1}, {2}, {last} | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-template-fill/) |
+| [**NC If Then**](nc-if-then/) | Aplica regras "se a posição X for A, então a posição Y vira B" | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-if-then/) |
 
 ---
 
@@ -525,6 +526,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-make-unique](nc-make-unique/README.md) — NC Make Unique
 - [📁 nc-wildcard-filter](nc-wildcard-filter/README.md) — NC Wildcard Filter
 - [📁 nc-template-fill](nc-template-fill/README.md) — NC Template Fill
+- [📁 nc-if-then](nc-if-then/README.md) — NC If Then
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
