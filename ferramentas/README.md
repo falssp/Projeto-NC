@@ -79,6 +79,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Line Filter**](nc-line-filter/) | Mantém ou remove linhas que contêm um texto ou regex | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-line-filter/) |
 | [**NC Shuffle**](nc-shuffle/) | Embaralha a lista de NCs ou sorteia uma amostra de N | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-shuffle/) |
 | [**NC Chunk**](nc-chunk/) | Divide a lista em blocos de N NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-chunk/) |
+| [**NC Value Mapper**](nc-value-mapper/) | Troca valores de uma posição usando uma tabela de-para | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-value-mapper/) |
 
 ---
 
@@ -379,6 +380,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-line-filter](nc-line-filter/README.md) — NC Line Filter
 - [📁 nc-shuffle](nc-shuffle/README.md) — NC Shuffle
 - [📁 nc-chunk](nc-chunk/README.md) — NC Chunk
+- [📁 nc-value-mapper](nc-value-mapper/README.md) — NC Value Mapper
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
