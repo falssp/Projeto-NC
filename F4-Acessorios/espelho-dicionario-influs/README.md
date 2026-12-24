@@ -15,7 +15,7 @@ Script do Apps Script para a planilha **pessoal** (backup). Copia a planilha **c
 
 - Todas as abas, na mesma ordem: valores, fórmulas (as `ARRAYFORMULA` das colunas B–F), formatação, validações, larguras e linhas congeladas.
 - Aba nova no corp aparece no pessoal; aba removida ou renomeada no corp sai do pessoal.
-- Abas locais (`_Log_Espelho`) nunca são apagadas.
+- Abas locais (`_Log_Espelho`, sempre oculta; veja pelo menu **Abrir log**) nunca são apagadas.
 
 ## Como mantém igual
 
