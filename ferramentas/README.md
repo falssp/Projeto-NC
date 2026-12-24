@@ -211,6 +211,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date Add**](nc-date-add/) | Soma ou subtrai dias, semanas, meses ou anos de datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-add/) |
 | [**NC Month Bounds**](nc-month-bounds/) | Mostra o primeiro e o último dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-bounds/) |
 | [**NC Business Days**](nc-business-days/) | Conta dias úteis (segunda a sexta) entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-business-days/) |
+| [**NC Pattern Mask**](nc-pattern-mask/) | Mostra o padrão de cada NC: a minúscula, A maiúscula, 9 número | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pattern-mask/) |
 
 ---
 
@@ -643,6 +644,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-add](nc-date-add/README.md) — NC Date Add
 - [📁 nc-month-bounds](nc-month-bounds/README.md) — NC Month Bounds
 - [📁 nc-business-days](nc-business-days/README.md) — NC Business Days
+- [📁 nc-pattern-mask](nc-pattern-mask/README.md) — NC Pattern Mask
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
