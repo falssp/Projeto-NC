@@ -91,6 +91,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Regex Extract**](nc-regex-extract/) | Extrai o grupo de captura de uma regex de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-extract/) |
 | [**NC Char Frequency**](nc-char-frequency/) | Frequência de cada caractere em toda a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-frequency/) |
 | [**NC Combinator**](nc-combinator/) | Gera todas as combinações a partir de valores por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-combinator/) |
+| [**NC Head Tail**](nc-head-tail/) | Pega as primeiras ou últimas N linhas, ou inverte a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-head-tail/) |
 
 ---
 
@@ -403,6 +404,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-regex-extract](nc-regex-extract/README.md) — NC Regex Extract
 - [📁 nc-char-frequency](nc-char-frequency/README.md) — NC Char Frequency
 - [📁 nc-combinator](nc-combinator/README.md) — NC Combinator
+- [📁 nc-head-tail](nc-head-tail/README.md) — NC Head Tail
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
