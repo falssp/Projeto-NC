@@ -107,6 +107,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Quick Audit**](nc-quick-audit/) | Auditoria rápida: espaços, caixa, acentos, símbolos, segmentos e tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quick-audit/) |
 | [**NC Unique Values**](nc-unique-values/) | Lista os valores únicos de uma posição, com contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unique-values/) |
 | [**NC Version Bump**](nc-version-bump/) | Incrementa o segmento de versão (v1 vira v2) nas NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-version-bump/) |
+| [**NC Sequence Gaps**](nc-sequence-gaps/) | Encontra números faltando em sequências (001, 003 → 002) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sequence-gaps/) |
 
 ---
 
@@ -435,6 +436,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-quick-audit](nc-quick-audit/README.md) — NC Quick Audit
 - [📁 nc-unique-values](nc-unique-values/README.md) — NC Unique Values
 - [📁 nc-version-bump](nc-version-bump/README.md) — NC Version Bump
+- [📁 nc-sequence-gaps](nc-sequence-gaps/README.md) — NC Sequence Gaps
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
