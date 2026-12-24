@@ -40,7 +40,10 @@
 | IDs da Unilever (chefe) | `1kcW8wlRXFua9RV24BI7c7FqbsMN-90ywxq7VCmQoQXI` | [Abrir](https://docs.google.com/spreadsheets/d/1kcW8wlRXFua9RV24BI7c7FqbsMN-90ywxq7VCmQoQXI) |
 | IDs da Unilever sem Ad Server | `1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o` | [Abrir](https://docs.google.com/spreadsheets/d/1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o) |
 | Dicionario Grasp 2026 — Backup | `1EpIBzL99_Dh03MySNE-hHiToeN4HiN5yeHSf6XLEEBw` | [Abrir](https://docs.google.com/spreadsheets/d/1EpIBzL99_Dh03MySNE-hHiToeN4HiN5yeHSf6XLEEBw) |
-| Dicionario InfluencerName | `1PEBpspeDx8gFUYVoVYkdJgj3E5KU2GTvf7VqBBuG9hQ` | [Abrir](https://docs.google.com/spreadsheets/d/1PEBpspeDx8gFUYVoVYkdJgj3E5KU2GTvf7VqBBuG9hQ) |
+| Dicionario InfluencerName (corp, oficial) | `1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg` | [Abrir](https://docs.google.com/spreadsheets/d/1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg) |
+| Dicionario InfluencerName (pessoal, backup) | `1fbM3XJfe212P8i-iFaUkbb0tom4FN6kp02ReT8tUoZA` | [Abrir](https://docs.google.com/spreadsheets/d/1fbM3XJfe212P8i-iFaUkbb0tom4FN6kp02ReT8tUoZA) |
+| Dicionario InfluencerName — antigo corp (Excel) | `1HlWrUbQGstYtb6NZUHpDNmVYmXJFUOyJ` | [Abrir](https://docs.google.com/spreadsheets/d/1HlWrUbQGstYtb6NZUHpDNmVYmXJFUOyJ) |
+| Dicionario InfluencerName — antigo pessoal | `1PEBpspeDx8gFUYVoVYkdJgj3E5KU2GTvf7VqBBuG9hQ` | [Abrir](https://docs.google.com/spreadsheets/d/1PEBpspeDx8gFUYVoVYkdJgj3E5KU2GTvf7VqBBuG9hQ) |
 | Inclusao Campaign Local | `1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc` | [Abrir](https://docs.google.com/spreadsheets/d/1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc) |
 | HUB Consolidado | `1LSsbKWvRxidKm84NC2x7ekd7GzGW01nk6EenTO3-kYA` | [Abrir](https://docs.google.com/spreadsheets/d/1LSsbKWvRxidKm84NC2x7ekd7GzGW01nk6EenTO3-kYA) |
 

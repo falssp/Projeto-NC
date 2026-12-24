@@ -108,7 +108,7 @@ function _montarAbaSistemas(ss) {
 
   var recursos = [
     { nome: "[UL] Dicionário | Grasp 2026",   url: "https://docs.google.com/spreadsheets/d/17vc4UfMz-o2Oz0unAnJlErhHd_2n34tvlFxFnPgTIok/edit?gid=1909520238",  tipo: "Google Sheets", obs: "Fonte de verdade — valores válidos (910 linhas)" },
-    { nome: "[UL] Dicionário_InfluencerName", url: "https://docs.google.com/spreadsheets/d/1HlWrUbQGstYtb6NZUHpDNmVYmXJFUOyJ/edit?gid=359468873",             tipo: "Excel Online",  obs: "Read-only — não pode ser alterado ou substituído" },
+    { nome: "[UL] Dicionário_InfluencerName", url: "https://docs.google.com/spreadsheets/d/1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg/edit?gid=359468873",             tipo: "Google Sheets", obs: "Dicionário de Influs — oficial (substituiu o Excel Online)" },
     { nome: "[UL] Inclusão Campaign Local",   url: "https://docs.google.com/spreadsheets/d/1dZ-TiUcFgjdc45Fpc9frztG1Bqsi9e0F0aAHQzXoHjw/edit?gid=1967119477", tipo: "Google Sheets", obs: "Valores de CampaignLocal para o dicionário" },
     { nome: "IDs da Unilever",               url: "https://docs.google.com/spreadsheets/d/17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s/edit?gid=0",          tipo: "Google Sheets", obs: "IDs Unilever — referência geral" },
     { nome: "IDs da Unilever sem Ad Server", url: "https://docs.google.com/spreadsheets/d/1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc/edit?gid=0",          tipo: "Google Sheets", obs: "IDs Unilever — sem Ad Server" },

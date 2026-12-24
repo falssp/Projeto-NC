@@ -16,7 +16,7 @@ var CAPA_CONFIG = {
     acessoF5:          "https://script.google.com/macros/s/AKfycbym0772425DQEUrNQn9TZc6C-wdRuqU1_erQVSoWzV-MEBbyCN4DOfJkaSd90cdVZHjSA/exec",
     acessoSuperApp:    "https://script.google.com/macros/s/AKfycbyVRcaI7RHdRIasOIi5V6WKdU3QztcDYiIT4dJZpr1ptzYDfnoL_rlfSykkjxz4UnA-Sw/exec",
     dicionario:        "https://docs.google.com/spreadsheets/d/1EpIBzL99_Dh03MySNE-hHiToeN4HiN5yeHSf6XLEEBw/edit",
-    dicInfluencer:     "https://docs.google.com/spreadsheets/d/1PEBpspeDx8gFUYVoVYkdJgj3E5KU2GTvf7VqBBuG9hQ/edit",
+    dicInfluencer:     "https://docs.google.com/spreadsheets/d/1fbM3XJfe212P8i-iFaUkbb0tom4FN6kp02ReT8tUoZA/edit",
     campaignLocal:     "https://docs.google.com/spreadsheets/d/1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc/edit",
     idsUnilever:       "https://docs.google.com/spreadsheets/d/1kcW8wlRXFua9RV24BI7c7FqbsMN-90ywxq7VCmQoQXI/edit",
     idsSemAdServer:    "https://docs.google.com/spreadsheets/d/1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o/edit",
@@ -97,7 +97,7 @@ function _montarAbaSistemas(ss) {
 
   var recursos = [
     { nome: "[UL] Dicionário | Grasp 2026 — Backup", url: CAPA_CONFIG.links.dicionario,     tipo: "Google Sheets", obs: "Cópia do dicionário principal — fonte de verdade do sistema pessoal" },
-    { nome: "[UL] Dicionário_InfluencerName",         url: CAPA_CONFIG.links.dicInfluencer,  tipo: "Google Sheets", obs: "Read-only — não pode ser alterado ou substituído" },
+    { nome: "[UL] Dicionário_InfluencerName",         url: CAPA_CONFIG.links.dicInfluencer,  tipo: "Google Sheets", obs: "Dicionário de Influs — backup (espelho do corp)" },
     { nome: "[UL] Inclusão Campaign Local",           url: CAPA_CONFIG.links.campaignLocal,  tipo: "Google Sheets", obs: "Valores de CampaignLocal para o dicionário" },
     { nome: "IDs da Unilever",                       url: CAPA_CONFIG.links.idsUnilever,    tipo: "Google Sheets", obs: "IDs Unilever — referência geral" },
     { nome: "IDs da Unilever sem Ad Server",         url: CAPA_CONFIG.links.idsSemAdServer, tipo: "Google Sheets", obs: "IDs Unilever — sem Ad Server" },
