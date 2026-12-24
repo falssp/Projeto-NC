@@ -33,6 +33,7 @@ function onOpen() {
     .addItem('Remover gatilho', 'removerGatilho')
     .addSeparator()
     .addItem('Ver status', 'statusEspelho')
+    .addItem('Abrir log (aba oculta)', 'abrirLog')
     .addToUi();
 }
 
@@ -185,5 +186,15 @@ function _log(msg, destino) {
     sh.appendRow([new Date(), msg]);
     const extra = sh.getLastRow() - 301;
     if (extra > 0) sh.deleteRows(2, extra);
+    if (!sh.isSheetHidden() && ss.getSheets().length > 1) sh.hideSheet(); // log fica sempre oculto
   } catch (e) {}
+}
+
+/* Mostra o log na tela; volta a ficar oculto na próxima sincronização que registrar algo */
+function abrirLog() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('_Log_Espelho');
+  if (!sh) { _ui('Ainda não há log.'); return; }
+  if (sh.isSheetHidden()) sh.showSheet();
+  ss.setActiveSheet(sh);
 }
