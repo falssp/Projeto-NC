@@ -39,6 +39,8 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Prefix / Suffix**](nc-prefix-suffix/) | Adiciona prefixo e sufixo às NCs com filtros de inclusão/exclusão — preview automático, tabs por status e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prefix-suffix/) |
 | [**NC Deduplicator**](nc-deduplicator/) | Remove duplicatas com opção case-insensitive e trim — tabs por status, contagem de ocorrências e cópia rápida das únicas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-deduplicator/) |
 | [**NC Tokenizer**](nc-tokenizer/) | Chips coloridos por posição + frequência de valores por posição com barras relativas e export CSV P1–Pn | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tokenizer/) |
+| [**NC Position Swap**](nc-position-swap/) | Reordena, remove ou duplica posições de NCs por nova ordem — copiar e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-swap/) |
+| [**NC Length Report**](nc-length-report/) | Distribuição de comprimento das NCs — KPIs, histograma e NCs acima do limite | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-length-report/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -297,6 +299,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-prefix-suffix](nc-prefix-suffix/README.md) — NC Prefix / Suffix
 - [📁 nc-deduplicator](nc-deduplicator/README.md) — NC Deduplicator
 - [📁 nc-tokenizer](nc-tokenizer/README.md) — NC Tokenizer
+- [📁 nc-position-swap](nc-position-swap/README.md) — NC Position Swap
+- [📁 nc-length-report](nc-length-report/README.md) — NC Length Report
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
