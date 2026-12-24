@@ -213,6 +213,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Business Days**](nc-business-days/) | Conta dias úteis (segunda a sexta) entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-business-days/) |
 | [**NC Pattern Mask**](nc-pattern-mask/) | Mostra o padrão de cada NC: a minúscula, A maiúscula, 9 número | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pattern-mask/) |
 | [**NC SQL Like Escape**](nc-sql-like-escape/) | Escapa % e _ para uso em LIKE | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-like-escape/) |
+| [**NC Shell Quote**](nc-shell-quote/) | Coloca textos entre aspas simples seguras para o shell | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-shell-quote/) |
 
 ---
 
@@ -647,6 +648,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-business-days](nc-business-days/README.md) — NC Business Days
 - [📁 nc-pattern-mask](nc-pattern-mask/README.md) — NC Pattern Mask
 - [📁 nc-sql-like-escape](nc-sql-like-escape/README.md) — NC SQL Like Escape
+- [📁 nc-shell-quote](nc-shell-quote/README.md) — NC Shell Quote
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
