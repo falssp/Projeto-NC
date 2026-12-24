@@ -167,6 +167,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pad Numbers**](nc-pad-numbers/) | Completa com zeros ou remove zeros de todos os números do texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-numbers/) |
 | [**NC Strip Suffix Number**](nc-strip-suffix-number/) | Remove o número do final das NCs (_2, _03) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-suffix-number/) |
 | [**NC Date Range List**](nc-date-range-list/) | Lista todos os dias, semanas ou meses entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-range-list/) |
+| [**NC Date Info**](nc-date-info/) | Mostra dia da semana, semana ISO, trimestre e mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-info/) |
 
 ---
 
@@ -555,6 +556,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pad-numbers](nc-pad-numbers/README.md) — NC Pad Numbers
 - [📁 nc-strip-suffix-number](nc-strip-suffix-number/README.md) — NC Strip Suffix Number
 - [📁 nc-date-range-list](nc-date-range-list/README.md) — NC Date Range List
+- [📁 nc-date-info](nc-date-info/README.md) — NC Date Info
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
