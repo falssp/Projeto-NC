@@ -203,6 +203,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Codepoints**](nc-codepoints/) | Mostra os pontos de código Unicode (U+XXXX) de cada caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-codepoints/) |
 | [**NC EAN Check**](nc-ean-check/) | Confere ou calcula o dígito verificador de EAN/UPC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ean-check/) |
 | [**NC Ordinal PT**](nc-ordinal-pt/) | Transforma números em ordinais (1º, 2ª) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ordinal-pt/) |
+| [**NC Number Words PT**](nc-number-words-pt/) | Escreve números de 0 a 999.999 por extenso em português | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-words-pt/) |
 
 ---
 
@@ -627,6 +628,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-codepoints](nc-codepoints/README.md) — NC Codepoints
 - [📁 nc-ean-check](nc-ean-check/README.md) — NC EAN Check
 - [📁 nc-ordinal-pt](nc-ordinal-pt/README.md) — NC Ordinal PT
+- [📁 nc-number-words-pt](nc-number-words-pt/README.md) — NC Number Words PT
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
