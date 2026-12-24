@@ -157,6 +157,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Zip Lists**](nc-zip-lists/) | Junta duas listas linha a linha numa NC só | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-zip-lists/) |
 | [**NC Col Letters**](nc-col-letters/) | Converte número de coluna em letra do Sheets e vice-versa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-col-letters/) |
 | [**NC Date Diff**](nc-date-diff/) | Calcula dias, semanas e meses cobertos entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-diff/) |
+| [**NC Custom Order**](nc-custom-order/) | Ordena as NCs seguindo uma ordem de prioridade que você define | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-custom-order/) |
 
 ---
 
@@ -535,6 +536,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-zip-lists](nc-zip-lists/README.md) — NC Zip Lists
 - [📁 nc-col-letters](nc-col-letters/README.md) — NC Col Letters
 - [📁 nc-date-diff](nc-date-diff/README.md) — NC Date Diff
+- [📁 nc-custom-order](nc-custom-order/README.md) — NC Custom Order
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
