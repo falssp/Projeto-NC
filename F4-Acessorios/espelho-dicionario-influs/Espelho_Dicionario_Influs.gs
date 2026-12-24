@@ -10,6 +10,7 @@
  *  - A cada INTERVALO_MIN minutos o gatilho compara um "hash" (valores + fórmulas) de cada aba.
  *    Só as abas que mudaram são recopiadas (rápido).
  *  - 1x por dia (FULL_A_CADA_HORAS) recopia tudo, para pegar mudanças só de formatação.
+ *  - Fonte, cores do tema, idioma e fuso da planilha seguem o corp (hoje: Calibri 11 e fuso America/Los_Angeles).
  *  - Abas que não são as oficiais (temporárias da cópia, log) nascem e ficam sempre ocultas.
  *  - Abas ocultas no corp ficam ocultas aqui (e vice-versa), a cada execução.
  *  - Abas novas no corp aparecem aqui, abas renomeadas/removidas no corp saem daqui.
@@ -20,7 +21,7 @@
  */
 
 const ORIGEM_ID = '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg'; // [UL] Dicionário_InfluencerName (CORP, oficial)
-const SYNC_VERSAO = 'v3';          // mude para forçar recópia completa
+const SYNC_VERSAO = 'v4';          // mude para forçar recópia completa
 const INTERVALO_MIN = 5;           // 1, 5, 10, 15 ou 30
 const FULL_A_CADA_HORAS = 24;
 const ABAS_LOCAIS = ['_Log_Espelho'];
@@ -55,6 +56,7 @@ function _sincronizar(opts) {
 
     const destino = SpreadsheetApp.getActiveSpreadsheet();
     _limparTemporarias(destino);
+    _copiarPropriedades(origem, destino); // fonte do tema, cores do tema, idioma e fuso
 
     const abas = origem.getSheets();
     const nomes = abas.map(function (s) { return s.getName(); });
@@ -153,12 +155,42 @@ function _copiarAba(shOrigem, destino, nome) {
   try { tmp.hideSheet(); } catch (e) {} // aba nasce oculta; a visibilidade final segue o corp
   if (antiga) destino.deleteSheet(antiga);
   tmp.setName(nome);
+  _copiarFontes(shOrigem, tmp);
 }
 
 function _limparTemporarias(destino) {
   destino.getSheets().forEach(function (s) {
     if (s.getName().indexOf('_tmp_') === 0 && destino.getSheets().length > 1) destino.deleteSheet(s);
   });
+}
+
+/* Fonte, cores do tema, idioma e fuso da planilha CORP (o padrão das células vem daqui) */
+function _copiarPropriedades(origem, destino) {
+  try { if (destino.getSpreadsheetLocale() !== origem.getSpreadsheetLocale()) destino.setSpreadsheetLocale(origem.getSpreadsheetLocale()); } catch (e) {}
+  try { if (destino.getSpreadsheetTimeZone() !== origem.getSpreadsheetTimeZone()) destino.setSpreadsheetTimeZone(origem.getSpreadsheetTimeZone()); } catch (e) {}
+  try {
+    const to = origem.getSpreadsheetTheme();
+    const td = destino.getSpreadsheetTheme();
+    if (!to || !td) return;
+    if (td.getFontFamily() !== to.getFontFamily()) td.setFontFamily(to.getFontFamily());
+    const T = SpreadsheetApp.ThemeColorType;
+    [T.TEXT, T.BACKGROUND, T.ACCENT1, T.ACCENT2, T.ACCENT3, T.ACCENT4, T.ACCENT5, T.ACCENT6, T.HYPERLINK].forEach(function (tipo) {
+      try { td.setConcreteColor(tipo, to.getConcreteColor(tipo)); } catch (e) {}
+    });
+  } catch (e) {}
+}
+
+/* Garante fonte e tamanho idênticos célula a célula (o padrão do corp é Calibri 11; o de uma planilha nova é Arial 10) */
+function _copiarFontes(shOrigem, shDestino) {
+  try {
+    const nl = Math.min(shOrigem.getLastRow(), shDestino.getMaxRows());
+    const nc = Math.min(shOrigem.getLastColumn(), shDestino.getMaxColumns());
+    if (nl < 1 || nc < 1 || nl * nc > 400000) return;
+    const o = shOrigem.getRange(1, 1, nl, nc);
+    const d = shDestino.getRange(1, 1, nl, nc);
+    d.setFontFamilies(o.getFontFamilies());
+    d.setFontSizes(o.getFontSizes());
+  } catch (e) { Logger.log('Fontes (' + shOrigem.getName() + '): ' + e.message); }
 }
 
 /* ─────────────── GATILHO ─────────────── */
