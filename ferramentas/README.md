@@ -194,6 +194,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Color Hex**](nc-color-hex/) | Converte cores entre HEX e RGB | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-color-hex/) |
 | [**NC Morse**](nc-morse/) | Converte texto em código Morse e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-morse/) |
 | [**NC Unicode Escape**](nc-unicode-escape/) | Converte caracteres em sequências \uXXXX e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unicode-escape/) |
+| [**NC Round Numbers**](nc-round-numbers/) | Arredonda números para N casas, para baixo ou para cima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-numbers/) |
 
 ---
 
@@ -609,6 +610,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-color-hex](nc-color-hex/README.md) — NC Color Hex
 - [📁 nc-morse](nc-morse/README.md) — NC Morse
 - [📁 nc-unicode-escape](nc-unicode-escape/README.md) — NC Unicode Escape
+- [📁 nc-round-numbers](nc-round-numbers/README.md) — NC Round Numbers
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
