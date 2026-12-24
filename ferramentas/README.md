@@ -112,6 +112,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Markdown Table**](nc-markdown-table/) | Converte NCs separadas por posição em tabela Markdown ou HTML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/) |
 | [**NC JSON Export**](nc-json-export/) | Exporta as NCs como JSON (objetos por posição ou lista) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-export/) |
 | [**NC Position Profile**](nc-position-profile/) | Perfil de cada posição: valores distintos, tamanho, tipo de caractere e mais comum | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-profile/) |
+| [**NC Camel Split**](nc-camel-split/) | Separa camelCase e PascalCase em palavras com separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-camel-split/) |
 
 ---
 
@@ -445,6 +446,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-markdown-table](nc-markdown-table/README.md) — NC Markdown Table
 - [📁 nc-json-export](nc-json-export/README.md) — NC JSON Export
 - [📁 nc-position-profile](nc-position-profile/README.md) — NC Position Profile
+- [📁 nc-camel-split](nc-camel-split/README.md) — NC Camel Split
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
