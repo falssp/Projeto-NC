@@ -94,6 +94,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Head Tail**](nc-head-tail/) | Pega as primeiras ou últimas N linhas, ou inverte a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-head-tail/) |
 | [**NC ASCII Only**](nc-ascii-only/) | Remove emojis ou qualquer caractere fora do ASCII | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ascii-only/) |
 | [**NC Whitespace**](nc-whitespace/) | Normaliza espaços: aparar, colapsar, remover tabs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-whitespace/) |
+| [**NC Range Expander**](nc-range-expander/) | Expande padrões como camp_{01-05} e {a,b,c} em listas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-range-expander/) |
 
 ---
 
@@ -409,6 +410,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-head-tail](nc-head-tail/README.md) — NC Head Tail
 - [📁 nc-ascii-only](nc-ascii-only/README.md) — NC ASCII Only
 - [📁 nc-whitespace](nc-whitespace/README.md) — NC Whitespace
+- [📁 nc-range-expander](nc-range-expander/README.md) — NC Range Expander
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
