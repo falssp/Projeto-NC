@@ -239,6 +239,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Fill Down**](nc-fill-down/) | Preenche células vazias com o valor da linha de cima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fill-down/) |
 | [**NC Char Classes**](nc-char-classes/) | Conta letras, números, espaços, acentos e símbolos de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-classes/) |
 | [**NC CRC32**](nc-crc32/) | Calcula o CRC32 de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-crc32/) |
+| [**NC Column Swap**](nc-column-swap/) | Troca duas colunas de lugar numa grade delimitada | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-column-swap/) |
 
 ---
 
@@ -699,6 +700,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-fill-down](nc-fill-down/README.md) — NC Fill Down
 - [📁 nc-char-classes](nc-char-classes/README.md) — NC Char Classes
 - [📁 nc-crc32](nc-crc32/README.md) — NC CRC32
+- [📁 nc-column-swap](nc-column-swap/README.md) — NC Column Swap
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
