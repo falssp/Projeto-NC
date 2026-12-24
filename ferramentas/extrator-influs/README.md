@@ -115,6 +115,10 @@ Os valores padrão apontam para o ambiente **corp**. Para outros ambientes, subs
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Dicionário de Influs"). A versão standalone aqui é idêntica em funcionalidade de extração e edição.
 
+## Ambientes
+
+Abre no **corp** (oficial). Para o backup **pessoal**, use `?env=pessoal` no final do link. O backend de cada ambiente é o mesmo da fase `F4-Acessorios`.
+
 <!-- links:start -->
 ---
 ## Navegação
