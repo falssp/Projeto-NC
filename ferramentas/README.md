@@ -64,6 +64,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Insert Position**](nc-insert-position/) | Insere um novo segmento numa posição das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-insert-position/) |
 | [**NC Case Position**](nc-case-position/) | Muda a caixa de uma posição específica das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-position/) |
 | [**NC Swap Positions**](nc-swap-positions/) | Troca duas posições de lugar em todas as NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-swap-positions/) |
+| [**NC Fix Separators**](nc-fix-separators/) | Corrige separadores duplicados, sobrando no início/fim e espaços | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fix-separators/) |
+| [**NC Keep Segments**](nc-keep-segments/) | Mantém só os N primeiros ou N últimos segmentos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-keep-segments/) |
+| [**NC Dedupe Segments**](nc-dedupe-segments/) | Remove segmentos repetidos em sequência (camp_camp vira camp) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-segments/) |
+| [**NC Camel Case**](nc-camel-case/) | Converte NCs para camelCase, PascalCase, kebab-case ou snake_case | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-camel-case/) |
 
 ---
 
@@ -349,6 +353,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-insert-position](nc-insert-position/README.md) — NC Insert Position
 - [📁 nc-case-position](nc-case-position/README.md) — NC Case Position
 - [📁 nc-swap-positions](nc-swap-positions/README.md) — NC Swap Positions
+- [📁 nc-fix-separators](nc-fix-separators/README.md) — NC Fix Separators
+- [📁 nc-keep-segments](nc-keep-segments/README.md) — NC Keep Segments
+- [📁 nc-dedupe-segments](nc-dedupe-segments/README.md) — NC Dedupe Segments
+- [📁 nc-camel-case](nc-camel-case/README.md) — NC Camel Case
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
