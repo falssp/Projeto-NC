@@ -41,6 +41,8 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Tokenizer**](nc-tokenizer/) | Chips coloridos por posição + frequência de valores por posição com barras relativas e export CSV P1–Pn | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tokenizer/) |
 | [**NC Position Swap**](nc-position-swap/) | Reordena, remove ou duplica posições de NCs por nova ordem — copiar e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-swap/) |
 | [**NC Length Report**](nc-length-report/) | Distribuição de comprimento das NCs — KPIs, histograma e NCs acima do limite | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-length-report/) |
+| [**NC Sorter**](nc-sorter/) | Ordena NCs por texto, comprimento ou posição específica — copiar e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sorter/) |
+| [**NC Regex Tester**](nc-regex-tester/) | Testa regex contra a lista de NCs em tempo real com destaque do trecho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-tester/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -301,6 +303,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-tokenizer](nc-tokenizer/README.md) — NC Tokenizer
 - [📁 nc-position-swap](nc-position-swap/README.md) — NC Position Swap
 - [📁 nc-length-report](nc-length-report/README.md) — NC Length Report
+- [📁 nc-sorter](nc-sorter/README.md) — NC Sorter
+- [📁 nc-regex-tester](nc-regex-tester/README.md) — NC Regex Tester
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
