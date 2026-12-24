@@ -155,6 +155,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC If Then**](nc-if-then/) | Aplica regras "se a posição X for A, então a posição Y vira B" | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-if-then/) |
 | [**NC Regex Presets**](nc-regex-presets/) | Biblioteca de regex prontas para NCs, com teste na sua lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-presets/) |
 | [**NC Zip Lists**](nc-zip-lists/) | Junta duas listas linha a linha numa NC só | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-zip-lists/) |
+| [**NC Col Letters**](nc-col-letters/) | Converte número de coluna em letra do Sheets e vice-versa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-col-letters/) |
 
 ---
 
@@ -531,6 +532,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-if-then](nc-if-then/README.md) — NC If Then
 - [📁 nc-regex-presets](nc-regex-presets/README.md) — NC Regex Presets
 - [📁 nc-zip-lists](nc-zip-lists/README.md) — NC Zip Lists
+- [📁 nc-col-letters](nc-col-letters/README.md) — NC Col Letters
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
