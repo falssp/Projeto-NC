@@ -153,6 +153,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Wildcard Filter**](nc-wildcard-filter/) | Filtra NCs com curinga (camp_*_q1), sem precisar de regex | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wildcard-filter/) |
 | [**NC Template Fill**](nc-template-fill/) | Monta novas NCs a partir de um modelo com {1}, {2}, {last} | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-template-fill/) |
 | [**NC If Then**](nc-if-then/) | Aplica regras "se a posição X for A, então a posição Y vira B" | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-if-then/) |
+| [**NC Regex Presets**](nc-regex-presets/) | Biblioteca de regex prontas para NCs, com teste na sua lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-presets/) |
 
 ---
 
@@ -527,6 +528,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-wildcard-filter](nc-wildcard-filter/README.md) — NC Wildcard Filter
 - [📁 nc-template-fill](nc-template-fill/README.md) — NC Template Fill
 - [📁 nc-if-then](nc-if-then/README.md) — NC If Then
+- [📁 nc-regex-presets](nc-regex-presets/README.md) — NC Regex Presets
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
