@@ -236,6 +236,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Flip Lines**](nc-reverse-lines/) | Inverte a ordem das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reverse-lines/) |
 | [**NC Every Nth**](nc-every-nth/) | Mantém (ou remove) uma linha a cada N | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-every-nth/) |
 | [**NC Select Columns**](nc-select-columns/) | Escolhe e reordena colunas de uma grade delimitada | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-select-columns/) |
+| [**NC Fill Down**](nc-fill-down/) | Preenche células vazias com o valor da linha de cima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fill-down/) |
 
 ---
 
@@ -693,6 +694,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-reverse-lines](nc-reverse-lines/README.md) — NC Flip Lines
 - [📁 nc-every-nth](nc-every-nth/README.md) — NC Every Nth
 - [📁 nc-select-columns](nc-select-columns/README.md) — NC Select Columns
+- [📁 nc-fill-down](nc-fill-down/README.md) — NC Fill Down
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
