@@ -131,6 +131,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC UTM Parser**](nc-utm-parser/) | Lê as UTMs de cada URL e aponta as que faltam | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-utm-parser/) |
 | [**NC URL Clean**](nc-url-clean/) | Remove parâmetros de rastreio das URLs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-clean/) |
 | [**NC URL Parts**](nc-url-parts/) | Extrai domínio, caminho, protocolo ou número de parâmetros das URLs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-parts/) |
+| [**NC Date Format**](nc-date-format/) | Converte datas (dd/mm/aaaa ou aaaa-mm-dd) para o formato da NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-format/) |
 
 ---
 
@@ -483,6 +484,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-utm-parser](nc-utm-parser/README.md) — NC UTM Parser
 - [📁 nc-url-clean](nc-url-clean/README.md) — NC URL Clean
 - [📁 nc-url-parts](nc-url-parts/README.md) — NC URL Parts
+- [📁 nc-date-format](nc-date-format/README.md) — NC Date Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
