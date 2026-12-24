@@ -90,7 +90,20 @@ function getDados_() {
     região:   lerAba_(ss, CFG.REGIAO),
     estado:   lerAba_(ss, CFG.ESTADO),
     cidade:   lerAba_(ss, CFG.CIDADE),
+    iata:     lerIata_(ss),
   };
+}
+
+// Aba "Cidades IATA": A=sigla B=IATA C=cidade D=UF G=status → [sigla, IATA, cidade, UF]
+function lerIata_(ss) {
+  try {
+    const aba = ss.getSheetByName('Cidades IATA');
+    if (!aba) return [];
+    return aba.getDataRange().getValues().slice(1)
+      .filter(r => r[0] && !r[6])
+      .map(r => [String(r[0]).trim().toLowerCase(), String(r[1]).trim().toUpperCase(),
+                 String(r[2]).trim(), String(r[3]).trim().toUpperCase()]);
+  } catch(e) { console.error('Erro ao ler Cidades IATA: ' + e); return []; }
 }
 
 function lerAba_(ss, cfg) {
