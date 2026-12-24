@@ -85,24 +85,16 @@
       .getAbaDestino();
   }
 
-  function trocar(novo) {
-    modo = novo;
-    el('manual').style.display = novo === 'manual' ? '' : 'none';
-    el('lote').style.display   = novo === 'lote'   ? '' : 'none';
-    el('tabManual').classList.toggle('active', novo === 'manual');
-    el('tabLote').classList.toggle('active', novo === 'lote');
-    status('');
-    agendar();
-  }
-
   var linhas = [];                  // o que está na tabela
   var digitado = {};                // o que a pessoa escreveu, por link
 
-  function itens() {
-    return el('texto').value.split('\n')
-      .filter(function(l) { return l.trim(); })
-      .map(lerLinha);
+  var MAXIMO = 30;                  // mesmo limite da prévia no script
+
+  function preenchidas() {
+    return el('texto').value.split('\n').filter(function(l) { return l.trim(); });
   }
+
+  function itens() { return preenchidas().map(lerLinha); }
 
   // acha o link em qualquer posição; o número é seguidores e o resto é o nome
   function lerLinha(texto) {
@@ -131,6 +123,9 @@
   function previa() {
     var lista = itens(), minha = versao;
     if (!aba || !lista.length) { vazia('A prévia aparece aqui.'); return; }
+    if (lista.length > MAXIMO) status('Mostrando ' + MAXIMO + ' de ' + lista.length + ' links. O restante fica na caixa para a próxima vez.');
+    else if (el('status').textContent.indexOf('Mostrando') === 0) status('');
+    lista = lista.slice(0, MAXIMO);
     vazia('Buscando dados dos perfis…');
     google.script.run
       .withSuccessHandler(function(res) { if (minha === versao) mostrar(res); })
@@ -226,6 +221,8 @@
   }
 
   function inserir() {
+    var enviadas = [];
+    linhas.forEach(function(r, i) { if (!r.erro && (!r.aviso || r.forcar)) enviadas.push(i); });
     var lista = validas().map(function(r) {
       return { nome: r.linha[0], link: r.linha[7], seguidores: String(r.linha[6]), semNomeOk: true, forcar: !!r.forcar };
     });
@@ -236,9 +233,9 @@
         status(res.msg);
         if (!res.ok) { botao(); return; }
         ultimos = res.inseridas;
-        digitado = {};
         el('desfazer').style.display = 'inline-block';
-        el('texto').value = '';
+        // só saem da caixa os links que entraram; o resto continua para revisar
+        el('texto').value = preenchidas().filter(function(l, i) { return enviadas.indexOf(i) === -1; }).join('\n');
         agendar();
       })
       .withFailureHandler(function(e) { botao(); falha(e); })

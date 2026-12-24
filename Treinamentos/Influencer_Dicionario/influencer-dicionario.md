@@ -10,6 +10,7 @@ O guia nasceu com a planilha em Excel online (só fórmulas). Ela agora é Googl
 
 - Código: [codigo/](codigo/README.md)
 - Rede nova: menu **AdOps → Cadastrar rede nova**.
+- A janela aceita até 30 links por vez; os que não entrarem continuam na caixa.
 - No ano seguinte, a aba nova é criada sozinha e a anterior fica só para consulta.
 - Na janela, perfil repetido no ano bloqueia até confirmar; cadastro em qualquer ano anterior só é informado, e o nome é reaproveitado.
 - As fórmulas usam sintaxe do Google Sheets e não colam direto no Excel.

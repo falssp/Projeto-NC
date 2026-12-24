@@ -17,6 +17,7 @@
 //       cadastro de rede nova pelo menu
 // v12 — janela mostra se o perfil já foi cadastrado em ano anterior
 // v13 — nome reaproveitado de todas as abas de ano
+// v14 — janela mantém os links não inseridos e avisa o limite de 30
 // ============================================================
 
 const PRIMEIRO_ANO   = 2026;   // 2025 e 2024 têm outro layout: não são tocadas
