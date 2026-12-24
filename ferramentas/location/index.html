@@ -232,6 +232,8 @@ button.hd-btn{cursor:pointer;background:rgba(255,255,255,.12);}
 .exp-ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--border);position:sticky;bottom:0;background:inherit;}
 .exp-cnt{font-size:12.5px;color:var(--sub);margin-right:auto;} .exp-cnt b{color:var(--blue);font-size:14px;}
 .exp-ft button{border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;}
+.exp-ft button.main{flex-basis:100%;order:-1;padding:11px 16px;font-size:14px;}
+.exp-cnt{order:-2;}
 .exp-ft button.sec{background:var(--blue-l);color:var(--blue);}
 .exp-ft button:disabled{opacity:.35;cursor:not-allowed;}
 </style>
@@ -371,15 +373,16 @@ button.hd-btn{cursor:pointer;background:rgba(255,255,255,.12);}
       <div class="exp-sec"><div class="section-lbl">Estados <button class="exp-mini" onclick="expUF('all')">todos</button><button class="exp-mini" onclick="expUF('none')">limpar</button> <span style="font-weight:400;text-transform:none;letter-spacing:0">(nenhum marcado = todos)</span></div>
         <div class="exp-opts" id="exp-reg" style="margin-bottom:8px"></div>
         <div class="exp-opts uf" id="exp-uf"></div></div>
-      <div class="exp-sec"><div class="section-lbl">Colunas <span style="font-weight:400;text-transform:none;letter-spacing:0">(CSV, JSON e cópia · o Excel segue sempre o modelo)</span></div>
+      <div class="exp-sec"><div class="section-lbl">Colunas <span style="font-weight:400;text-transform:none;letter-spacing:0">(o Excel mantém sempre as colunas do modelo; as extras marcadas entram no fim das abas Cidades e Estados)</span></div>
         <div class="exp-opts" id="exp-col"></div></div>
     </div>
     <div class="exp-ft">
       <div class="exp-cnt"><b id="exp-n">0</b> linhas</div>
-      <button class="sec" id="exp-b-copy" onclick="expSaida('copy')">Copiar (colar na planilha)</button>
-      <button class="sec" onclick="expSaida('json')">Baixar JSON</button>
-      <button class="sec" onclick="expSaida('csv')">Baixar CSV</button>
-      <button onclick="expSaida('xlsx')">Baixar Excel (modelo UL_Location_Taxonomy)</button>
+      <button class="main" onclick="expSaida('xlsx')">⬇ Baixar Excel (modelo UL_Location_Taxonomy)</button>
+      <button class="sec" onclick="expSaida('sheets')" title="Copia os dados e abre uma planilha nova do Google Sheets: é só colar (Ctrl+V)">Copiar + abrir planilha nova</button>
+      <button class="sec" onclick="expSaida('copy')">Só copiar</button>
+      <button class="sec" onclick="expSaida('json')">JSON</button>
+      <button class="sec" onclick="expSaida('csv')">CSV</button>
     </div>
   </div>
 </div>
@@ -1026,17 +1029,27 @@ function renderMap(){
 }
 
 // ── EXPORTAR ──────────────────────────────────────────────────────────────────
-const EXP_COLS=[['tipo','Tipo'],['codigo','Código'],['nome','Nome'],['uf','UF'],['estado','Estado'],['regiao','Região']];
+const EXP_COLS=[['tipo','Tipo'],['codigo','Código'],['nome','Nome'],['uf','UF'],['estado','Estado'],['regiao','Região'],['ibge','Cód. IBGE'],['lat','Latitude'],['lon','Longitude'],['ddd','DDD'],['capital','Capital?'],['fuso','Fuso horário'],['iata','Sigla IATA']];
+const EXP_EXTRA=['ibge','lat','lon','ddd','capital','fuso','iata'];
+let _extra=null;
+async function expCarregar(){
+  try{if(!_extra)_extra=await (await fetch('cidades-extra.json')).json();}catch(e){_extra={c:{},e:{}};}
+  try{if(!_iata)_iata=await (await fetch('iata.json')).json();}catch(e){_iata=[];}
+  expCnt();
+}
+function expExtraCid(c){const x=((_extra&&_extra.c[c.uf])||{})[norm(c.label)];const ia=(_iata||[]).find(r=>r[0]===c.sigla&&r[2]===c.label&&r[3]===c.uf);
+  return{ibge:x?x[0]:'',lat:x?x[1]:'',lon:x?x[2]:'',ddd:x&&x[3]?x[3]:'',capital:x?(x[4]?'Sim':'Não'):'',fuso:x?x[5]:'',iata:ia?ia[1]:''};}
+function expExtraEst(e){const x=_extra&&_extra.e[e.uf];return x?{ibge:x[0],lat:x[1],lon:x[2],capital:'',ddd:'',fuso:'',iata:''}:{};}
 let expInit=false;
 function abrirExport(){
   if(!DB)return;
   if(!expInit){
     expInit=true;
-    $m('exp-col').innerHTML=EXP_COLS.map(([k,l])=>`<label><input type="checkbox" value="${k}" checked onchange="expCnt()"> ${l}</label>`).join('');
+    $m('exp-col').innerHTML=EXP_COLS.map(([k,l])=>`<label><input type="checkbox" value="${k}"${EXP_EXTRA.includes(k)?'':' checked'} onchange="expCnt()"> ${l}</label>`).join('');
     $m('exp-reg').innerHTML=Object.keys(REG_NOME).map(r=>`<label><input type="checkbox" value="${r}" onchange="expReg('${r}',this.checked)"> ${REG_NOME[r]}</label>`).join('');
     $m('exp-uf').innerHTML=DB.estado.map(e=>`<label title="${e.label}"><input type="checkbox" value="${e.uf}" onchange="expCnt()"> ${e.uf}</label>`).join('');
   }
-  $m('exp-ov').classList.add('on');expCnt();
+  $m('exp-ov').classList.add('on');expCnt();expCarregar();
 }
 function fecharExport(){$m('exp-ov').classList.remove('on');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharExport();});
@@ -1050,8 +1063,8 @@ function expLinhas(){
   const out=[];
   if(niv.includes('nac'))out.push({tipo:'nacional',codigo:'nac',nome:'Nacional',uf:'',estado:'',regiao:''});
   if(niv.includes('reg'))DB.regiao.forEach(r=>{if(todos||Object.keys(UF_REG).some(u=>UF_REG[u]===r.sigla&&ufs.has(u)))out.push({tipo:'região',codigo:'reg-'+r.sigla,nome:r.label,uf:'',estado:'',regiao:r.label});});
-  if(niv.includes('est'))DB.estado.forEach(e=>{if(ok(e.uf))out.push({tipo:'estado',codigo:'est-'+e.uf.toLowerCase(),nome:e.label,uf:e.uf,estado:e.label,regiao:REG_NOME[UF_REG[e.uf]]});});
-  if(niv.includes('cid'))DB.cidade.forEach(c=>{if(ok(c.uf))out.push({tipo:'cidade',codigo:c.sigla,nome:c.label,uf:c.uf,estado:nomeEst[c.uf]||'',regiao:REG_NOME[UF_REG[c.uf]]||''});});
+  if(niv.includes('est'))DB.estado.forEach(e=>{if(ok(e.uf))out.push({tipo:'estado',codigo:'est-'+e.uf.toLowerCase(),nome:e.label,uf:e.uf,estado:e.label,regiao:REG_NOME[UF_REG[e.uf]],...expExtraEst(e)});});
+  if(niv.includes('cid'))DB.cidade.forEach(c=>{if(ok(c.uf))out.push({tipo:'cidade',codigo:c.sigla,nome:c.label,uf:c.uf,estado:nomeEst[c.uf]||'',regiao:REG_NOME[UF_REG[c.uf]]||'',...expExtraCid(c)});});
   return out;
 }
 function expCols(){return EXP_COLS.filter(([k])=>document.querySelector(`#exp-col input[value="${k}"]`).checked);}
@@ -1067,8 +1080,9 @@ function expSaida(fmt){
     const txt=[cols.map(([,l])=>q(l)).join(';'),...rows.map(r=>cols.map(([k])=>q(r[k])).join(';'))].join('\r\n');
     baixar('\ufeff'+txt,`location_${data}.csv`,'text/csv;charset=utf-8');
   }else{
+    if(fmt==='sheets')window.open('https://sheets.new','_blank');
     const txt=[cols.map(([,l])=>l).join('\t'),...rows.map(r=>cols.map(([k])=>r[k]).join('\t'))].join('\n');
-    navigator.clipboard.writeText(txt).then(()=>toast(rows.length+' linhas copiadas — cole na planilha')).catch(()=>toast('Não consegui copiar; use o CSV'));
+    navigator.clipboard.writeText(txt).then(()=>toast(rows.length+' linhas copiadas'+(fmt==='sheets'?' — na planilha que abriu, clique na A1 e cole (Ctrl+V)':' — cole na planilha'))).catch(()=>toast('Não consegui copiar; use o CSV'));
   }
 }
 function baixar(txt,nome,tipo){
@@ -1118,7 +1132,7 @@ const _x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 function _colL(i){return String.fromCharCode(65+i);}
 function _sheetXml(head,rows,widths,opts){
   opts=opts||{};
-  const cel=(v,i,r,st)=>v===''||v==null?`<c r="${_colL(i)}${r}" s="${st}"/>`:`<c r="${_colL(i)}${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${_x(v)}</t></is></c>`;
+  const cel=(v,i,r,st)=>v===''||v==null?`<c r="${_colL(i)}${r}" s="${st}"/>`:typeof v==='number'?`<c r="${_colL(i)}${r}" s="${st}"><v>${v}</v></c>`:`<c r="${_colL(i)}${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${_x(v)}</t></is></c>`;
   let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
   const last=_colL(Math.max(head.length,1)-1)+(rows.length+1);
   x+=`<dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"${opts.first?' tabSelected="1"':''}>${opts.nofreeze?'':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>`;
@@ -1132,6 +1146,7 @@ function _sheetXml(head,rows,widths,opts){
 const _STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="20"/><color rgb="FF0066CC"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0066CC"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE5F0FA"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 let _iata=null;
 async function expXlsx(){
+  await expCarregar();
   if(!_iata){try{_iata=await (await fetch('iata.json')).json();}catch(e){_iata=[];}}
   const niv=[...document.querySelectorAll('#exp-niv input:checked')].map(i=>i.value);
   const ufs=new Set([...document.querySelectorAll('#exp-uf input:checked')].map(i=>i.value)),todos=ufs.size===0,ok=u=>todos||ufs.has(u);
@@ -1142,11 +1157,13 @@ async function expXlsx(){
   const abas=[];
   if(niv.includes('nac'))abas.push(['Nacional',['Valor Taxonomy','Label','Abrangência'],[['nac','Nacional','Todo o Brasil']],[24,32,52],{plain:1,nofreeze:1}]);
   if(niv.includes('reg')){const l=DB.regiao.filter(r=>todos||Object.keys(UF_REG).some(u=>UF_REG[u]===r.sigla&&ufs.has(u)));abas.push(['Regiões',['Valor Taxonomy','Região','Exemplo combinado','Status'],l.map(r=>['reg-'+r.sigla,r.label,'reg-'+r.sigla+'-'+EX[r.sigla],'']),[24,34,40,16]]);}
-  if(niv.includes('est')){const l=DB.estado.filter(e=>ok(e.uf));abas.push(['Estados',['Valor Taxonomy','UF','Estado','Região','Status'],l.map(e=>['est-'+e.uf.toLowerCase(),e.uf,e.label,rg(e.uf),'']),[20,10,34,24,16]]);}
+  const xc=EXP_COLS.filter(([k])=>EXP_EXTRA.includes(k)&&document.querySelector(`#exp-col input[value="${k}"]`).checked&&k!=='iata');
+  const xcE=xc.filter(([k])=>['ibge','lat','lon'].includes(k)),W=k=>k==='fuso'?22:14;
+  if(niv.includes('est')){const l=DB.estado.filter(e=>ok(e.uf));abas.push(['Estados',['Valor Taxonomy','UF','Estado','Região','Status',...xcE.map(x=>x[1])],l.map(e=>{const x=expExtraEst(e);return['est-'+e.uf.toLowerCase(),e.uf,e.label,rg(e.uf),'',...xcE.map(([k])=>x[k]??'')];}),[20,10,34,24,16,...xcE.map(([k])=>W(k))]]);}
   let nCid=0,nIata=0;
   if(niv.includes('cid')){
     const l=DB.cidade.filter(c=>ok(c.uf));nCid=l.length;
-    abas.push(['Cidades',['Valor Taxonomy','Cidade','UF','Estado','Região','IATA?','Sigla IATA','Status'],l.map(c=>[c.sigla,c.label,c.uf,nomeEst[c.uf]||'',rg(c.uf),iMap[iK(c.sigla,c.label,c.uf)]?'Sim':'Não',iMap[iK(c.sigla,c.label,c.uf)]||'','']),[26,32,9,30,22,10,14,16]]);
+    abas.push(['Cidades',['Valor Taxonomy','Cidade','UF','Estado','Região','IATA?','Sigla IATA','Status',...xc.map(x=>x[1])],l.map(c=>[c.sigla,c.label,c.uf,nomeEst[c.uf]||'',rg(c.uf),iMap[iK(c.sigla,c.label,c.uf)]?'Sim':'Não',iMap[iK(c.sigla,c.label,c.uf)]||'','',...xc.map(([k])=>expExtraCid(c)[k])]),[26,32,9,30,22,10,14,16,...xc.map(([k])=>W(k))]]);
     const li=_iata.filter(r=>ok(r[3]));nIata=li.length;
     abas.push(['Cidades IATA',['Valor Taxonomy','Sigla IATA','Cidade','UF','Estado','Região','Status'],li.map(r=>[r[0],r[1],r[2],r[3],nomeEst[r[3]]||'',rg(r[3]),'']),[20,14,32,9,30,22,16]]);
   }

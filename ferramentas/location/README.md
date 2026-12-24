@@ -32,6 +32,7 @@ location/
 ├── municipios.json             ← Base de municípios BR (IBGE 2024, 5.499 cidades)
 ├── mapa-brasil.json            ← Geometria dos 27 estados para o mapa da página (svg-maps, CC BY 4.0)
 ├── cidades-geo.json            ← Posição de cada município no mapa (coordenadas IBGE, já projetadas)
+├── cidades-extra.json          ← Dados extras por município/UF (cód. IBGE, lat/lon, DDD, capital, fuso) usados só na exportação
 ├── iata.json                   ← Cidades com aeroporto (aba Cidades IATA do xlsx exportado)
 ├── validar_ibge.py             ← Compara location.json com a lista oficial do IBGE (gera VALIDACAO_IBGE.md)
 ├── UL_Location_IBGE.gs         ← Apps Script: importarIBGE() acrescenta na planilha os municípios que faltam
@@ -118,3 +119,6 @@ Escolha o que sair (Nacional, Regiões, Estados, Cidades), filtre por região ou
 - **Mensal (automático):** o workflow `validar-ibge.yml` roda `validar_ibge.py` todo dia 1, salva `VALIDACAO_IBGE.md` e abre uma issue se houver divergência.
 - **Atualizar a planilha:** no Apps Script da planilha, adicione o arquivo `UL_Location_IBGE.gs`, rode `importarIBGE()` (acrescenta só o que falta, nunca apaga) e, se quiser, rode `criarGatilhoMensalIBGE()` uma vez para repetir todo dia 1.
 - O `location.json` é regenerado da planilha todo dia (workflow `sync-location.yml`).
+
+**Colunas extras (opcionais):** Cód. IBGE, Latitude, Longitude, DDD, Capital?, Fuso horário e Sigla IATA. No Excel entram no fim das abas Cidades e Estados, sem mexer nas colunas do modelo.
+**Sem planilha criada?** O botão *Copiar + abrir planilha nova* copia os dados e abre um Google Sheets em branco: é só clicar na A1 e colar.
