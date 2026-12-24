@@ -230,6 +230,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Name Case PT**](nc-name-case-pt/) | Coloca nomes em maiúsculas iniciais respeitando de, da, do, e | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-name-case-pt/) |
 | [**NC Remove Stopwords PT**](nc-remove-stopwords-pt/) | Remove palavras comuns (de, da, para, com...) de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-stopwords-pt/) |
 | [**NC Word Limit**](nc-word-limit/) | Mantém só as N primeiras palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-word-limit/) |
+| [**NC Sentence Split**](nc-sentence-split/) | Separa textos em uma frase por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-split/) |
 
 ---
 
@@ -681,6 +682,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-name-case-pt](nc-name-case-pt/README.md) — NC Name Case PT
 - [📁 nc-remove-stopwords-pt](nc-remove-stopwords-pt/README.md) — NC Remove Stopwords PT
 - [📁 nc-word-limit](nc-word-limit/README.md) — NC Word Limit
+- [📁 nc-sentence-split](nc-sentence-split/README.md) — NC Sentence Split
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
