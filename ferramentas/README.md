@@ -113,6 +113,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC JSON Export**](nc-json-export/) | Exporta as NCs como JSON (objetos por posição ou lista) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-export/) |
 | [**NC Position Profile**](nc-position-profile/) | Perfil de cada posição: valores distintos, tamanho, tipo de caractere e mais comum | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-profile/) |
 | [**NC Camel Split**](nc-camel-split/) | Separa camelCase e PascalCase em palavras com separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-camel-split/) |
+| [**NC Period Generator**](nc-period-generator/) | Gera listas de períodos: meses, trimestres, anos, AAAAMM e semanas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-period-generator/) |
 
 ---
 
@@ -447,6 +448,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-json-export](nc-json-export/README.md) — NC JSON Export
 - [📁 nc-position-profile](nc-position-profile/README.md) — NC Position Profile
 - [📁 nc-camel-split](nc-camel-split/README.md) — NC Camel Split
+- [📁 nc-period-generator](nc-period-generator/README.md) — NC Period Generator
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
