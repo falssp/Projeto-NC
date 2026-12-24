@@ -122,6 +122,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sort Segments**](nc-sort-segments/) | Ordena os segmentos de cada NC em ordem alfabética | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-segments/) |
 | [**NC Same Segments**](nc-same-segments/) | Agrupa NCs com os mesmos segmentos em ordem diferente | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-same-segments/) |
 | [**NC Blacklist Check**](nc-blacklist-check/) | Sinaliza NCs que contêm palavras proibidas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-blacklist-check/) |
+| [**NC Whitelist Check**](nc-whitelist-check/) | Confere se todos os segmentos estão numa lista de valores permitidos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-whitelist-check/) |
 
 ---
 
@@ -465,6 +466,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sort-segments](nc-sort-segments/README.md) — NC Sort Segments
 - [📁 nc-same-segments](nc-same-segments/README.md) — NC Same Segments
 - [📁 nc-blacklist-check](nc-blacklist-check/README.md) — NC Blacklist Check
+- [📁 nc-whitelist-check](nc-whitelist-check/README.md) — NC Whitelist Check
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
