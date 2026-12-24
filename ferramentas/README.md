@@ -189,6 +189,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sum Per Line**](nc-sum-per-line/) | Soma os números que aparecem em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-per-line/) |
 | [**NC Percent Of Total**](nc-percent-of-total/) | Mostra quanto cada número representa do total | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of-total/) |
 | [**NC Percent Change**](nc-percent-change/) | Calcula a variação percentual entre dois valores por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-change/) |
+| [**NC Duration Format**](nc-duration-format/) | Converte segundos em HH:MM:SS e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-duration-format/) |
 
 ---
 
@@ -599,6 +600,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sum-per-line](nc-sum-per-line/README.md) — NC Sum Per Line
 - [📁 nc-percent-of-total](nc-percent-of-total/README.md) — NC Percent Of Total
 - [📁 nc-percent-change](nc-percent-change/README.md) — NC Percent Change
+- [📁 nc-duration-format](nc-duration-format/README.md) — NC Duration Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
