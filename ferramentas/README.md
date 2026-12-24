@@ -89,6 +89,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Trim Edges**](nc-trim-edges/) | Remove N caracteres do início e/ou do fim das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-edges/) |
 | [**NC Segment Count Check**](nc-segment-count-check/) | Lista as NCs com número de segmentos diferente do esperado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-count-check/) |
 | [**NC Regex Extract**](nc-regex-extract/) | Extrai o grupo de captura de uma regex de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-extract/) |
+| [**NC Char Frequency**](nc-char-frequency/) | Frequência de cada caractere em toda a lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-frequency/) |
 
 ---
 
@@ -399,6 +400,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-trim-edges](nc-trim-edges/README.md) — NC Trim Edges
 - [📁 nc-segment-count-check](nc-segment-count-check/README.md) — NC Segment Count Check
 - [📁 nc-regex-extract](nc-regex-extract/README.md) — NC Regex Extract
+- [📁 nc-char-frequency](nc-char-frequency/README.md) — NC Char Frequency
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
