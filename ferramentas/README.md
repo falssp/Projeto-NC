@@ -132,6 +132,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC URL Clean**](nc-url-clean/) | Remove parâmetros de rastreio das URLs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-clean/) |
 | [**NC URL Parts**](nc-url-parts/) | Extrai domínio, caminho, protocolo ou número de parâmetros das URLs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-parts/) |
 | [**NC Date Format**](nc-date-format/) | Converte datas (dd/mm/aaaa ou aaaa-mm-dd) para o formato da NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-format/) |
+| [**NC SQL Values**](nc-sql-values/) | Gera linhas VALUES (...) para INSERT a partir da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-values/) |
 
 ---
 
@@ -485,6 +486,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-url-clean](nc-url-clean/README.md) — NC URL Clean
 - [📁 nc-url-parts](nc-url-parts/README.md) — NC URL Parts
 - [📁 nc-date-format](nc-date-format/README.md) — NC Date Format
+- [📁 nc-sql-values](nc-sql-values/README.md) — NC SQL Values
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
