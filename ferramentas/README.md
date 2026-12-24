@@ -209,6 +209,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Repeat Lines**](nc-repeat-lines/) | Repete cada linha N vezes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-repeat-lines/) |
 | [**NC Month Names**](nc-month-names/) | Mostra nome, abreviação, trimestre e semestre de um mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-names/) |
 | [**NC Date Add**](nc-date-add/) | Soma ou subtrai dias, semanas, meses ou anos de datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-add/) |
+| [**NC Month Bounds**](nc-month-bounds/) | Mostra o primeiro e o último dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-bounds/) |
 
 ---
 
@@ -639,6 +640,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-repeat-lines](nc-repeat-lines/README.md) — NC Repeat Lines
 - [📁 nc-month-names](nc-month-names/README.md) — NC Month Names
 - [📁 nc-date-add](nc-date-add/README.md) — NC Date Add
+- [📁 nc-month-bounds](nc-month-bounds/README.md) — NC Month Bounds
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
