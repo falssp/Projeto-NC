@@ -15,6 +15,7 @@
 // v10 — cores das demais redes (guia Influencer_Dicionario); Facebook /pg/
 // v11 — ano encerrado só para consulta; janela sempre no ano corrente;
 //       cadastro de rede nova pelo menu
+// v12 — janela mostra se o perfil já foi cadastrado em ano anterior
 // ============================================================
 
 const PRIMEIRO_ANO   = 2026;   // 2025 e 2024 têm outro layout: não são tocadas
@@ -510,7 +511,32 @@ function _numSeguidores(valor) {
 }
 
 // Calcula as colunas e aponta problemas, sem gravar nada
+// handle → ['2026, linha 9 (TikTok)', '2025, linha 5 (Instagram)'] — só informação
+function _anosAnteriores(ss, ano) {
+  const achados = {};
+  ss.getSheets()
+    .filter(function(s) { return /^\d{4}$/.test(s.getName()) && s.getName() < ano; })
+    .sort(function(a, b) { return b.getName().localeCompare(a.getName()); })
+    .forEach(function(sheet) {
+      const nomeAba = sheet.getName();
+      const qtd = sheet.getLastRow() - PRIMEIRA_LINHA + 1;
+      if (qtd < 1) return;
+      // 2024 e 2025 não têm a coluna Handle: sai do Perfil (coluna E)
+      const colHandle = _isAbaAtiva(nomeAba) ? 5 : 4;
+      const vistos = {};
+      sheet.getRange(PRIMEIRA_LINHA, 1, qtd, 6).getValues().forEach(function(r, i) {
+        const handle = String(r[colHandle]).replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        if (!handle || vistos[handle]) return; // uma linha por ano
+        vistos[handle] = true;
+        (achados[handle] = achados[handle] || [])
+          .push(nomeAba + ', linha ' + (i + PRIMEIRA_LINHA) + ' (' + r[3] + ')');
+      });
+    });
+  return achados;
+}
+
 function _avaliar(sheet, itens) {
+  const antigos = _anosAnteriores(sheet.getParent(), sheet.getName());
   const chave = function(rede, perfil) { return (rede + '|' + perfil).toLowerCase(); };
   // onde cada handle já aparece na aba (só leitura: nada existente é alterado)
   const existentes = {};
@@ -552,6 +578,9 @@ function _avaliar(sheet, itens) {
     return {
       erro: erro,
       aviso: aviso,
+      anterior: !erro && antigos[def[2].toLowerCase()]
+        ? 'Já cadastrada em ' + antigos[def[2].toLowerCase()].join(' · ')
+        : '',
       original: String(item.original || item.link || '').trim(),
       linha: [nome, bc[0], bc[1], def[0], def[1], def[2], seguidores === null ? '' : seguidores, gravar]
     };
