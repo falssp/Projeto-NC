@@ -172,6 +172,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Epoch**](nc-epoch/) | Converte timestamp Unix em data e data em timestamp | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-epoch/) |
 | [**NC Merge Positions**](nc-merge-positions/) | Junta um intervalo de posições em uma só | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-merge-positions/) |
 | [**NC Split Position**](nc-split-position/) | Divide uma posição em duas ou mais usando outro caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-position/) |
+| [**NC Length Range Check**](nc-length-range-check/) | Marca NCs curtas ou longas demais para um intervalo de tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-length-range-check/) |
 
 ---
 
@@ -565,6 +566,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-epoch](nc-epoch/README.md) — NC Epoch
 - [📁 nc-merge-positions](nc-merge-positions/README.md) — NC Merge Positions
 - [📁 nc-split-position](nc-split-position/README.md) — NC Split Position
+- [📁 nc-length-range-check](nc-length-range-check/README.md) — NC Length Range Check
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
