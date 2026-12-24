@@ -85,6 +85,9 @@ const CORES_REDE = [
   [['Triller'], '#ff0050', '#ffffff']
 ];
 
+// quem continua podendo editar as abas de anos encerrados
+const EDITORES_ANO_ENCERRADO = []; // e-mails, ex.: 'nome@empresa.com'
+
 const COR_DUPLICATA = '#b7e1cd';
 
 // --------------- CÁLCULOS (substituem as fórmulas) ----------
@@ -212,12 +215,16 @@ function _travarAnosAnteriores(ss) {
   ss.getSheets().forEach(function(sheet) {
     if (!_anoEncerrado(sheet.getName())) return;
     const ja = sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET)
-      .some(function(p) { return p.getDescription() === 'Ano encerrado'; });
-    if (ja) return;
+      .filter(function(p) { return p.getDescription() === 'Ano encerrado'; })[0];
+    if (ja) {
+      if (EDITORES_ANO_ENCERRADO.length) ja.addEditors(EDITORES_ANO_ENCERRADO);
+      return;
+    }
     const protecao = sheet.protect().setDescription('Ano encerrado');
     protecao.addEditor(Session.getEffectiveUser());
     protecao.removeEditors(protecao.getEditors());
     if (protecao.canDomainEdit()) protecao.setDomainEdit(false);
+    if (EDITORES_ANO_ENCERRADO.length) protecao.addEditors(EDITORES_ANO_ENCERRADO);
   });
 }
 
