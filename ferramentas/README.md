@@ -72,6 +72,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Short Hash**](nc-short-hash/) | Acrescenta um hash curto estável ao final da NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-short-hash/) |
 | [**NC Initials**](nc-initials/) | Gera as iniciais dos segmentos de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/) |
 | [**NC Mask Position**](nc-mask-position/) | Mascara o valor de uma posição das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mask-position/) |
+| [**NC Join Lines**](nc-join-lines/) | Junta todas as NCs em uma única linha com delimitador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-join-lines/) |
+| [**NC Split Line**](nc-split-line/) | Divide uma linha única em várias NCs por um delimitador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-line/) |
+| [**NC Quote List**](nc-quote-list/) | Coloca cada NC entre aspas, com vírgula opcional | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-list/) |
+| [**NC SQL IN**](nc-sql-in/) | Gera uma cláusula IN (...) pronta para filtros e queries | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-in/) |
 
 ---
 
@@ -365,6 +369,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-short-hash](nc-short-hash/README.md) — NC Short Hash
 - [📁 nc-initials](nc-initials/README.md) — NC Initials
 - [📁 nc-mask-position](nc-mask-position/README.md) — NC Mask Position
+- [📁 nc-join-lines](nc-join-lines/README.md) — NC Join Lines
+- [📁 nc-split-line](nc-split-line/README.md) — NC Split Line
+- [📁 nc-quote-list](nc-quote-list/README.md) — NC Quote List
+- [📁 nc-sql-in](nc-sql-in/README.md) — NC SQL IN
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
