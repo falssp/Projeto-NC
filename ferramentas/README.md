@@ -102,6 +102,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Regex Builder**](nc-regex-builder/) | Infere uma regex de validação a partir de NCs de exemplo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-builder/) |
 | [**NC ID Generator**](nc-id-generator/) | Gera IDs curtos e únicos para usar em NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-id-generator/) |
 | [**NC Lookup**](nc-lookup/) | Busca cada NC numa tabela chave=valor e anexa o resultado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lookup/) |
+| [**NC GAS Validator**](nc-gas-validator/) | Gera uma função do Apps Script que valida NCs por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-gas-validator/) |
 
 ---
 
@@ -425,6 +426,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-regex-builder](nc-regex-builder/README.md) — NC Regex Builder
 - [📁 nc-id-generator](nc-id-generator/README.md) — NC ID Generator
 - [📁 nc-lookup](nc-lookup/README.md) — NC Lookup
+- [📁 nc-gas-validator](nc-gas-validator/README.md) — NC GAS Validator
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
