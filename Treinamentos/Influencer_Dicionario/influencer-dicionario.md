@@ -9,6 +9,8 @@
 O guia nasceu com a planilha em Excel online (só fórmulas). Ela agora é Google Sheets, e um Apps Script calcula B–F, aplica cores e cadastra pela janela **AdOps → Incluir Influenciador**. Na planilha com script, **não cole as fórmulas abaixo**.
 
 - Código: [codigo/](codigo/README.md)
+- Rede nova: menu **AdOps → Cadastrar rede nova**.
+- No ano seguinte, a aba nova é criada sozinha e a anterior fica só para consulta.
 - As fórmulas usam sintaxe do Google Sheets e não colam direto no Excel.
 - Este script não roda no Excel. Fontes: [VBA no Excel para a Web](https://support.microsoft.com/en-us/excel/work-with-vba-macros-in-excel-for-the-web) · [Office Scripts × VBA](https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences) · [Apps Script no Sheets](https://developers.google.com/apps-script/guides/sheets)
 

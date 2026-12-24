@@ -13,6 +13,8 @@
 // v8 — prévia com as colunas A–H
 // v9 — grava o link limpo do perfil; post/vídeo sem perfil é recusado
 // v10 — cores das demais redes (guia Influencer_Dicionario); Facebook /pg/
+// v11 — ano encerrado só para consulta; janela sempre no ano corrente;
+//       cadastro de rede nova pelo menu
 // ============================================================
 
 const PRIMEIRO_ANO   = 2026;   // 2025 e 2024 têm outro layout: não são tocadas
@@ -102,7 +104,7 @@ function _calcLink(valorH) {
   const link = String(valorH || '').trim();
   if (!link) return ['', '', ''];
 
-  const rede = REDES.filter(function(r) { return r[1].test(link); })[0];
+  const rede = _redes().filter(function(r) { return r[1].test(link); })[0];
   if (!rede) return ['Verificar cadastro da mídia', '', ''];
 
   let perfil = '';
@@ -133,6 +135,90 @@ function _linkPerfil(rede, perfil, link) {
   if (/profile\.php\?/i.test(link)) return link; // o perfil está no parâmetro
   if (rede === 'Facebook') return 'https://www.facebook.com/' + perfil + '/';
   return link.replace(/[?#].*$/, '');
+}
+
+// --------------- REDES CADASTRADAS PELO MENU ----------------
+
+let _extrasCache = null;
+
+function _extras() {
+  if (_extrasCache) return _extrasCache;
+  try {
+    _extrasCache = JSON.parse(PropertiesService.getDocumentProperties().getProperty('REDES_EXTRAS') || '[]');
+  } catch (e) {
+    return [];
+  }
+  return _extrasCache;
+}
+
+function _redes() {
+  return REDES.concat(_extras().map(function(x) {
+    const d = x.d.replace(/\./g, '\\.');
+    return [x.n, new RegExp('(//|\\.)' + d, 'i'), new RegExp(d + '/@?([^\\/?&#]+)', 'i')];
+  }));
+}
+
+function _cores() {
+  return CORES_REDE.concat(_extras().map(function(x) { return [[x.n], x.cor, '#ffffff']; }));
+}
+
+// "https://www.vimeo.com/fulano" → { d: 'vimeo.com', n: 'Vimeo', perfil: 'fulano' }
+function _lerRedeNova(link) {
+  const m = String(link || '').trim()
+    .match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/@?([^\/?&#]+)/i);
+  if (!m) return null;
+  const d = m[1].toLowerCase();
+  const nome = d.split('.')[0];
+  return { d: d, n: nome.charAt(0).toUpperCase() + nome.slice(1), perfil: m[2] };
+}
+
+function cadastrarRede() {
+  const ui = SpreadsheetApp.getUi();
+  const resp = ui.prompt('Cadastrar rede nova',
+    'Cole o link de um perfil da rede (ex.: https://www.vimeo.com/fulano)', ui.ButtonSet.OK_CANCEL);
+  if (resp.getSelectedButton() !== ui.Button.OK) return;
+
+  const link = resp.getResponseText().trim();
+  const nova = _lerRedeNova(link);
+  if (!nova) return ui.alert('Link não reconhecido. Use o link de um perfil, com o nome depois da barra.');
+  const completo = /^https?:/i.test(link) ? link : 'https://' + link;
+  const jaExiste = _redes().filter(function(r) {
+    return r[1].test(completo) || r[0].toLowerCase() === nova.n.toLowerCase();
+  })[0];
+  if (jaExiste) return ui.alert('A rede ' + jaExiste[0] + ' já está cadastrada.');
+
+  const ok = ui.alert('Confirmar rede',
+    'Rede: ' + nova.n + '\nSite: ' + nova.d + '\nPerfil lido do link: ' + nova.perfil, ui.ButtonSet.YES_NO);
+  if (ok !== ui.Button.YES) return;
+
+  const lista = _extras().concat([{ n: nova.n, d: nova.d, cor: '#5b6af0' }]);
+  PropertiesService.getDocumentProperties().setProperty('REDES_EXTRAS', JSON.stringify(lista));
+  _extrasCache = lista;
+  ui.alert(nova.n + ' cadastrada. Já pode usar os links em Incluir Influenciador.');
+}
+
+// --------------- ANO ENCERRADO ------------------------------
+
+function _anoCorrente() {
+  return String(new Date().getFullYear());
+}
+
+function _anoEncerrado(nome) {
+  return /^\d{4}$/.test(nome) && nome < _anoCorrente();
+}
+
+// Protege as abas de anos anteriores (dono da planilha continua podendo editar)
+function _travarAnosAnteriores(ss) {
+  ss.getSheets().forEach(function(sheet) {
+    if (!_anoEncerrado(sheet.getName())) return;
+    const ja = sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET)
+      .some(function(p) { return p.getDescription() === 'Ano encerrado'; });
+    if (ja) return;
+    const protecao = sheet.protect().setDescription('Ano encerrado');
+    protecao.addEditor(Session.getEffectiveUser());
+    protecao.removeEditors(protecao.getEditors());
+    if (protecao.canDomainEdit()) protecao.setDomainEdit(false);
+  });
 }
 
 // --------------- ESCRITA ------------------------------------
@@ -226,7 +312,7 @@ function _pintar(sheet) {
   });
 
   const estilos = dados.map(function(r) {
-    return CORES_REDE.filter(function(c) { return c[0].indexOf(r[3]) !== -1; })[0];
+    return _cores().filter(function(c) { return c[0].indexOf(r[3]) !== -1; })[0];
   });
 
   sheet.getRange(PRIMEIRA_LINHA, 4, n, 1)
@@ -273,7 +359,7 @@ function _garantirFiltro(sheet) {
 function onSelectionChange(e) {
   if (!e || !e.range) return;
   const sheet = e.range.getSheet();
-  if (!_isAbaAtiva(sheet.getName()) || _filtroOk(sheet)) return;
+  if (!_isAbaAtiva(sheet.getName()) || _anoEncerrado(sheet.getName()) || _filtroOk(sheet)) return;
   _comLock(function() { _garantirFiltro(sheet); });
 }
 
@@ -328,13 +414,16 @@ function onOpen() {
     .createMenu('📋 AdOps')
     .addItem('＋ Incluir Influenciador', 'abrirDialogInfluencer')
     .addItem('↻ Recalcular aba', 'recalcularAbaAtual')
+    .addItem('⚙ Cadastrar rede nova', 'cadastrarRede')
     .addToUi();
 
   _comLock(function() {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     _auditarAbas(ss);
     _criarAbaAno(ss, String(new Date().getFullYear()));
-    _abasAtivas(ss).forEach(function(nome) { _garantirFiltro(ss.getSheetByName(nome)); });
+    _abasAtivas(ss).forEach(function(nome) {
+      if (!_anoEncerrado(nome)) _garantirFiltro(ss.getSheetByName(nome));
+    });
   });
 }
 
@@ -367,6 +456,10 @@ function recalcularAbaAtual() {
     ss.toast('Use apenas nas abas de ano a partir de ' + PRIMEIRO_ANO + '.');
     return;
   }
+  if (_anoEncerrado(sheet.getName())) {
+    ss.toast('Ano encerrado: aba só para consulta.');
+    return;
+  }
   _comLock(function() {
     _recalcularAba(sheet);
     _formatar(sheet);
@@ -377,25 +470,26 @@ function recalcularAbaAtual() {
 function criarAbaAnoAutomatico() {
   if (new Date().getMonth() !== 0) return;
   _comLock(function() {
-    _criarAbaAno(SpreadsheetApp.getActiveSpreadsheet(), String(new Date().getFullYear()));
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    _criarAbaAno(ss, _anoCorrente());
+    _travarAnosAnteriores(ss);
   });
 }
 
 // --------------- JANELA: INCLUIR INFLUENCIADOR --------------
 
 function abrirDialogInfluencer() {
-  const sheet = SpreadsheetApp.getActiveSheet();
-  if (!_isAbaAtiva(sheet.getName())) {
-    SpreadsheetApp.getUi().alert('Use essa função apenas nas abas de ano (ex: 2026).');
-    return;
-  }
   const html = HtmlService.createHtmlOutputFromFile('DialogInfluencer')
     .setWidth(1600).setHeight(720);
   SpreadsheetApp.getUi().showModalDialog(html, 'Incluir Influenciador');
 }
 
+// sempre o ano corrente, esteja a pessoa na aba que estiver
 function getAbaDestino() {
-  return SpreadsheetApp.getActiveSheet().getName();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ano = _anoCorrente();
+  if (!ss.getSheetByName(ano)) _comLock(function() { _criarAbaAno(ss, ano); });
+  return ano;
 }
 
 // "36.700", "36700", "300k", "1,2 mi" → número | '' se vazio | null se inválido
@@ -555,6 +649,7 @@ function testarBusca() {
 // Insere no topo (linha 3) somente os itens sem problema
 function inserirInfluencers(aba, itens) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(aba);
+  if (_anoEncerrado(aba)) return { ok: false, msg: 'O ano ' + aba + ' foi encerrado. Feche e abra a janela.' };
   if (!sheet || !_isAbaAtiva(aba)) return { ok: false, msg: 'Aba inválida.' };
 
   const res = _comLock(function() {
@@ -580,6 +675,7 @@ function inserirInfluencers(aba, itens) {
 
 // Só remove se o topo ainda for exatamente o que foi inserido (linha inteira)
 function desfazerInfluencers(aba, inseridas) {
+  if (_anoEncerrado(aba)) return { ok: false, msg: 'O ano ' + aba + ' foi encerrado.' };
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(aba);
   const res = _comLock(function() {
     const topo = sheet.getRange(PRIMEIRA_LINHA, 1, inseridas.length, NUM_COLS).getValues();
