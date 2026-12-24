@@ -225,6 +225,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sentence Split**](nc-sentence-split/) | Separa textos em uma frase por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-split/) |
 | [**NC Sort Words**](nc-sort-words/) | Ordena as palavras dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-words/) |
 | [**NC Unique Words**](nc-unique-words/) | Remove palavras repetidas dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unique-words/) |
+| [**NC Levenshtein**](nc-levenshtein/) | Calcula a distância de edição entre dois textos por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-levenshtein/) |
 
 ---
 
@@ -671,6 +672,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sentence-split](nc-sentence-split/README.md) — NC Sentence Split
 - [📁 nc-sort-words](nc-sort-words/README.md) — NC Sort Words
 - [📁 nc-unique-words](nc-unique-words/README.md) — NC Unique Words
+- [📁 nc-levenshtein](nc-levenshtein/README.md) — NC Levenshtein
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
