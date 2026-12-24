@@ -99,6 +99,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Columns Join**](nc-columns-join/) | Cola colunas do Sheets e junta em uma NC por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-columns-join/) |
 | [**NC To TSV**](nc-to-tsv/) | Divide as NCs em colunas separadas por tab, prontas para colar no Sheets | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-to-tsv/) |
 | [**NC Sheet Formula**](nc-sheet-formula/) | Gera a fórmula do Sheets que monta a NC a partir das colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sheet-formula/) |
+| [**NC Regex Builder**](nc-regex-builder/) | Infere uma regex de validação a partir de NCs de exemplo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-builder/) |
 
 ---
 
@@ -419,6 +420,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-columns-join](nc-columns-join/README.md) — NC Columns Join
 - [📁 nc-to-tsv](nc-to-tsv/README.md) — NC To TSV
 - [📁 nc-sheet-formula](nc-sheet-formula/README.md) — NC Sheet Formula
+- [📁 nc-regex-builder](nc-regex-builder/README.md) — NC Regex Builder
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
