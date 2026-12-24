@@ -14,6 +14,7 @@ Script do Apps Script para a planilha **pessoal** (backup). Copia a planilha **c
 ## O que copia
 
 - Todas as abas, na mesma ordem: valores, fórmulas (as `ARRAYFORMULA` das colunas B–F), formatação, validações, larguras e linhas congeladas.
+- A planilha pessoal também copia as propriedades da corp: fonte e cores do tema, idioma e fuso horário. A corp usa Calibri 11 e fuso `America/Los_Angeles`; uma planilha nova nasce em Arial 10, por isso o script iguala fonte e tamanho célula a célula.
 - Abas ocultas no corp (hoje `Não encontrados` e `Nomes encontrados no banco - 07.05`) ficam ocultas no pessoal; se uma aba for ocultada ou reexibida no corp, o pessoal acompanha na próxima execução.
 - Abas que não são as oficiais (temporárias da cópia e o log) nascem e ficam sempre ocultas.
 - Aba nova no corp aparece no pessoal; aba removida ou renomeada no corp sai do pessoal.
