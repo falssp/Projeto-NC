@@ -188,6 +188,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Transpose**](nc-transpose/) | Transpõe uma grade: linhas viram colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-transpose/) |
 | [**NC Sum Per Line**](nc-sum-per-line/) | Soma os números que aparecem em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-per-line/) |
 | [**NC Percent Of Total**](nc-percent-of-total/) | Mostra quanto cada número representa do total | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of-total/) |
+| [**NC Percent Change**](nc-percent-change/) | Calcula a variação percentual entre dois valores por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-change/) |
 
 ---
 
@@ -597,6 +598,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-transpose](nc-transpose/README.md) — NC Transpose
 - [📁 nc-sum-per-line](nc-sum-per-line/README.md) — NC Sum Per Line
 - [📁 nc-percent-of-total](nc-percent-of-total/README.md) — NC Percent Of Total
+- [📁 nc-percent-change](nc-percent-change/README.md) — NC Percent Change
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
