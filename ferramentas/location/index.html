@@ -1029,8 +1029,8 @@ function renderMap(){
 }
 
 // ── EXPORTAR ──────────────────────────────────────────────────────────────────
-const EXP_COLS=[['tipo','Tipo'],['codigo','Código'],['nome','Nome'],['uf','UF'],['estado','Estado'],['regiao','Região'],['ibge','Cód. IBGE'],['lat','Latitude'],['lon','Longitude'],['ddd','DDD'],['capital','Capital?'],['fuso','Fuso horário'],['iata','Sigla IATA']];
-const EXP_EXTRA=['ibge','lat','lon','ddd','capital','fuso','iata'];
+const EXP_COLS=[['tipo','Tipo'],['codigo','Código'],['nome','Nome'],['uf','UF'],['estado','Estado'],['regiao','Região'],['ibge','Cód. IBGE'],['lat','Latitude'],['lon','Longitude'],['ddd','DDD'],['capital','Capital?'],['fuso','Fuso horário'],['iata','Sigla IATA'],['pop','População (Censo 2022)'],['area','Área (km²)'],['dens','Densidade (hab/km²)'],['pib','PIB (mil R$)'],['pibano','Ano do PIB'],['micro','Microrregião'],['meso','Mesorregião'],['imed','Região imediata'],['interm','Região intermediária']];
+const EXP_EXTRA=['ibge','lat','lon','ddd','capital','fuso','iata','pop','area','dens','pib','pibano','micro','meso','imed','interm'];
 let _extra=null;
 async function expCarregar(){
   try{if(!_extra)_extra=await (await fetch('cidades-extra.json')).json();}catch(e){_extra={c:{},e:{}};}
@@ -1038,8 +1038,8 @@ async function expCarregar(){
   expCnt();
 }
 function expExtraCid(c){const x=((_extra&&_extra.c[c.uf])||{})[norm(c.label)];const ia=(_iata||[]).find(r=>r[0]===c.sigla&&r[2]===c.label&&r[3]===c.uf);
-  return{ibge:x?x[0]:'',lat:x?x[1]:'',lon:x?x[2]:'',ddd:x&&x[3]?x[3]:'',capital:x?(x[4]?'Sim':'Não'):'',fuso:x?x[5]:'',iata:ia?ia[1]:''};}
-function expExtraEst(e){const x=_extra&&_extra.e[e.uf];return x?{ibge:x[0],lat:x[1],lon:x[2],capital:'',ddd:'',fuso:'',iata:''}:{};}
+  return{ibge:x?x[0]:'',lat:x?x[1]:'',lon:x?x[2]:'',ddd:x&&x[3]?x[3]:'',capital:x?(x[4]?'Sim':'Não'):'',fuso:x?x[5]:'',iata:ia?ia[1]:'',pop:x?x[6]??'':'',area:x?x[7]??'':'',dens:x?x[8]??'':'',pib:x?x[9]??'':'',pibano:x?x[10]??'':'',micro:x?x[11]??'':'',meso:x?x[12]??'':'',imed:x?x[13]??'':'',interm:x?x[14]??'':''};}
+function expExtraEst(e){const x=_extra&&_extra.e[e.uf];return x?{ibge:x[0],lat:x[1],lon:x[2],pop:x[3]??'',area:x[4]??'',dens:x[5]??'',pib:x[6]??'',pibano:x[7]??''}:{};}
 let expInit=false;
 function abrirExport(){
   if(!DB)return;
@@ -1158,7 +1158,7 @@ async function expXlsx(){
   if(niv.includes('nac'))abas.push(['Nacional',['Valor Taxonomy','Label','Abrangência'],[['nac','Nacional','Todo o Brasil']],[24,32,52],{plain:1,nofreeze:1}]);
   if(niv.includes('reg')){const l=DB.regiao.filter(r=>todos||Object.keys(UF_REG).some(u=>UF_REG[u]===r.sigla&&ufs.has(u)));abas.push(['Regiões',['Valor Taxonomy','Região','Exemplo combinado','Status'],l.map(r=>['reg-'+r.sigla,r.label,'reg-'+r.sigla+'-'+EX[r.sigla],'']),[24,34,40,16]]);}
   const xc=EXP_COLS.filter(([k])=>EXP_EXTRA.includes(k)&&document.querySelector(`#exp-col input[value="${k}"]`).checked&&k!=='iata');
-  const xcE=xc.filter(([k])=>['ibge','lat','lon'].includes(k)),W=k=>k==='fuso'?22:14;
+  const xcE=xc.filter(([k])=>['ibge','lat','lon','pop','area','dens','pib','pibano'].includes(k)),W=k=>['fuso','micro','meso','imed','interm'].includes(k)?26:16;
   if(niv.includes('est')){const l=DB.estado.filter(e=>ok(e.uf));abas.push(['Estados',['Valor Taxonomy','UF','Estado','Região','Status',...xcE.map(x=>x[1])],l.map(e=>{const x=expExtraEst(e);return['est-'+e.uf.toLowerCase(),e.uf,e.label,rg(e.uf),'',...xcE.map(([k])=>x[k]??'')];}),[20,10,34,24,16,...xcE.map(([k])=>W(k))]]);}
   let nCid=0,nIata=0;
   if(niv.includes('cid')){
