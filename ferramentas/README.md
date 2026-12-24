@@ -77,6 +77,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Quote List**](nc-quote-list/) | Coloca cada NC entre aspas, com vírgula opcional | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-list/) |
 | [**NC SQL IN**](nc-sql-in/) | Gera uma cláusula IN (...) pronta para filtros e queries | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sql-in/) |
 | [**NC Line Filter**](nc-line-filter/) | Mantém ou remove linhas que contêm um texto ou regex | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-line-filter/) |
+| [**NC Shuffle**](nc-shuffle/) | Embaralha a lista de NCs ou sorteia uma amostra de N | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-shuffle/) |
 
 ---
 
@@ -375,6 +376,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-quote-list](nc-quote-list/README.md) — NC Quote List
 - [📁 nc-sql-in](nc-sql-in/README.md) — NC SQL IN
 - [📁 nc-line-filter](nc-line-filter/README.md) — NC Line Filter
+- [📁 nc-shuffle](nc-shuffle/README.md) — NC Shuffle
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
