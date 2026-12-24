@@ -115,6 +115,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Camel Split**](nc-camel-split/) | Separa camelCase e PascalCase em palavras com separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-camel-split/) |
 | [**NC Period Generator**](nc-period-generator/) | Gera listas de períodos: meses, trimestres, anos, AAAAMM e semanas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-period-generator/) |
 | [**NC Position Filter**](nc-position-filter/) | Filtra as NCs pelo valor de uma posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-filter/) |
+| [**NC Repeated Values**](nc-repeated-values/) | Acha NCs com o mesmo valor repetido em posições diferentes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-repeated-values/) |
 
 ---
 
@@ -451,6 +452,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-camel-split](nc-camel-split/README.md) — NC Camel Split
 - [📁 nc-period-generator](nc-period-generator/README.md) — NC Period Generator
 - [📁 nc-position-filter](nc-position-filter/README.md) — NC Position Filter
+- [📁 nc-repeated-values](nc-repeated-values/README.md) — NC Repeated Values
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
