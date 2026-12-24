@@ -127,6 +127,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Crosstab**](nc-crosstab/) | Tabela cruzada de contagem entre duas posições | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-crosstab/) |
 | [**NC Position Diff**](nc-position-diff/) | Mostra quais posições mudaram entre a NC antiga e a nova | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-position-diff/) |
 | [**NC All Formats**](nc-all-formats/) | Mostra cada NC em todos os formatos de escrita | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-all-formats/) |
+| [**NC Array Literal**](nc-array-literal/) | Converte a lista em array para JavaScript, JSON, Python ou SQL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-array-literal/) |
 
 ---
 
@@ -475,6 +476,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-crosstab](nc-crosstab/README.md) — NC Crosstab
 - [📁 nc-position-diff](nc-position-diff/README.md) — NC Position Diff
 - [📁 nc-all-formats](nc-all-formats/README.md) — NC All Formats
+- [📁 nc-array-literal](nc-array-literal/README.md) — NC Array Literal
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
