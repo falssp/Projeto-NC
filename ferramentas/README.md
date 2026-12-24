@@ -84,6 +84,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Char Stats**](nc-char-stats/) | Conta letras, dígitos, símbolos e espaços de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-stats/) |
 | [**NC URL Codec**](nc-url-codec/) | Codifica ou decodifica NCs para uso em URLs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-codec/) |
 | [**NC Base64**](nc-base64/) | Codifica ou decodifica NCs em Base64 (UTF-8) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-base64/) |
+| [**NC Digits Filter**](nc-digits-filter/) | Remove dígitos, mantém só dígitos ou remove letras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-digits-filter/) |
 
 ---
 
@@ -389,6 +390,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-char-stats](nc-char-stats/README.md) — NC Char Stats
 - [📁 nc-url-codec](nc-url-codec/README.md) — NC URL Codec
 - [📁 nc-base64](nc-base64/README.md) — NC Base64
+- [📁 nc-digits-filter](nc-digits-filter/README.md) — NC Digits Filter
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
