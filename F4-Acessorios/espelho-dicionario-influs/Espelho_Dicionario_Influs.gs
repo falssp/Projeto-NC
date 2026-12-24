@@ -21,7 +21,7 @@
  */
 
 const ORIGEM_ID = '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg'; // [UL] Dicionário_InfluencerName (CORP, oficial)
-const SYNC_VERSAO = 'v4';          // mude para forçar recópia completa
+const SYNC_VERSAO = 'v5';          // mude para forçar recópia completa
 const INTERVALO_MIN = 5;           // 1, 5, 10, 15 ou 30
 const FULL_A_CADA_HORAS = 24;
 const ABAS_LOCAIS = ['_Log_Espelho'];
@@ -131,6 +131,7 @@ function _sincronizar(opts) {
       'Removidas: ' + removidas + '\n' +
       'Erros: ' + erros.length + (erros.length ? '\n\n' + erros.join('\n') : ''));
   } catch (e) {
+    _garantirVisivel(SpreadsheetApp.getActiveSpreadsheet());
     _log('ERRO: ' + e.message);
     _aviso(opts, '❌ ' + e.message);
     if (!opts.ui) throw e; // gatilho: deixa o erro aparecer em "Execuções"
@@ -152,15 +153,34 @@ function _copiarAba(shOrigem, destino, nome) {
   const antiga = destino.getSheetByName(nome);
   const tmp = shOrigem.copyTo(destino);
   tmp.setName('_tmp_' + nome.substring(0, 80));
-  try { tmp.hideSheet(); } catch (e) {} // aba nasce oculta; a visibilidade final segue o corp
+  // a temporária nasce oculta, mas só se sobrar outra aba visível além dela e da antiga
+  // (o Sheets não deixa um documento sem nenhuma aba visível)
+  if (_visiveisExceto(destino, [tmp, antiga]) >= 1) { try { tmp.hideSheet(); } catch (e) {} }
   if (antiga) destino.deleteSheet(antiga);
   tmp.setName(nome);
   _copiarFontes(shOrigem, tmp);
 }
 
+function _visiveisExceto(destino, excluir) {
+  const ids = excluir.filter(Boolean).map(function (s) { return s.getSheetId(); });
+  return destino.getSheets().filter(function (s) { return !s.isSheetHidden() && ids.indexOf(s.getSheetId()) < 0; }).length;
+}
+
+/* Rede de segurança: nunca deixa a planilha sem aba visível nem com _tmp_ sobrando */
+function _garantirVisivel(destino) {
+  try {
+    const todas = destino.getSheets();
+    if (!todas.some(function (s) { return !s.isSheetHidden(); })) {
+      const alvo = todas.filter(function (s) { return s.getName().indexOf('_tmp_') !== 0 && ABAS_LOCAIS.indexOf(s.getName()) < 0; })[0] || todas[0];
+      if (alvo) alvo.showSheet();
+    }
+  } catch (e) {}
+}
+
 function _limparTemporarias(destino) {
+  _garantirVisivel(destino);
   destino.getSheets().forEach(function (s) {
-    if (s.getName().indexOf('_tmp_') === 0 && destino.getSheets().length > 1) destino.deleteSheet(s);
+    if (s.getName().indexOf('_tmp_') === 0 && _visiveisExceto(destino, [s]) >= 1) destino.deleteSheet(s);
   });
 }
 
