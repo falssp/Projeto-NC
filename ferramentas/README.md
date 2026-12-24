@@ -206,6 +206,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Number Words PT**](nc-number-words-pt/) | Escreve números de 0 a 999.999 por extenso em português | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-words-pt/) |
 | [**NC Collapse Repeats**](nc-collapse-repeats/) | Reduz caracteres repetidos em sequência a um só | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-collapse-repeats/) |
 | [**NC Pad Line**](nc-pad-line/) | Completa cada linha até um tamanho com um caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-line/) |
+| [**NC Repeat Lines**](nc-repeat-lines/) | Repete cada linha N vezes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-repeat-lines/) |
 
 ---
 
@@ -633,6 +634,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-number-words-pt](nc-number-words-pt/README.md) — NC Number Words PT
 - [📁 nc-collapse-repeats](nc-collapse-repeats/README.md) — NC Collapse Repeats
 - [📁 nc-pad-line](nc-pad-line/README.md) — NC Pad Line
+- [📁 nc-repeat-lines](nc-repeat-lines/README.md) — NC Repeat Lines
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
