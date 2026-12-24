@@ -196,6 +196,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Unicode Escape**](nc-unicode-escape/) | Converte caracteres em sequências \uXXXX e de volta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unicode-escape/) |
 | [**NC Round Numbers**](nc-round-numbers/) | Arredonda números para N casas, para baixo ou para cima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-numbers/) |
 | [**NC CSV Quote**](nc-csv-quote/) | Coloca cada linha entre aspas no padrão CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-csv-quote/) |
+| [**NC YAML List**](nc-yaml-list/) | Transforma linhas em uma lista YAML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-yaml-list/) |
 
 ---
 
@@ -613,6 +614,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-unicode-escape](nc-unicode-escape/README.md) — NC Unicode Escape
 - [📁 nc-round-numbers](nc-round-numbers/README.md) — NC Round Numbers
 - [📁 nc-csv-quote](nc-csv-quote/README.md) — NC CSV Quote
+- [📁 nc-yaml-list](nc-yaml-list/README.md) — NC YAML List
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
