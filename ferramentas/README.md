@@ -225,14 +225,6 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sentence Split**](nc-sentence-split/) | Separa textos em uma frase por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-split/) |
 | [**NC Sort Words**](nc-sort-words/) | Ordena as palavras dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-words/) |
 | [**NC Unique Words**](nc-unique-words/) | Remove palavras repetidas dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unique-words/) |
-| [**NC Levenshtein**](nc-levenshtein/) | Calcula a distância de edição entre dois textos por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-levenshtein/) |
-| [**NC Strip HTML**](nc-strip-html/) | Remove tags HTML e deixa só o texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-html/) |
-| [**NC Name Case PT**](nc-name-case-pt/) | Coloca nomes em maiúsculas iniciais respeitando de, da, do, e | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-name-case-pt/) |
-| [**NC Remove Stopwords PT**](nc-remove-stopwords-pt/) | Remove palavras comuns (de, da, para, com...) de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-stopwords-pt/) |
-| [**NC Word Limit**](nc-word-limit/) | Mantém só as N primeiras palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-word-limit/) |
-| [**NC Sentence Split**](nc-sentence-split/) | Separa textos em uma frase por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-split/) |
-| [**NC Sort Words**](nc-sort-words/) | Ordena as palavras dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-words/) |
-| [**NC Unique Words**](nc-unique-words/) | Remove palavras repetidas dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unique-words/) |
 | [**NC Flip Lines**](nc-reverse-lines/) | Inverte a ordem das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reverse-lines/) |
 | [**NC Every Nth**](nc-every-nth/) | Mantém (ou remove) uma linha a cada N | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-every-nth/) |
 | [**NC Select Columns**](nc-select-columns/) | Escolhe e reordena colunas de uma grade delimitada | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-select-columns/) |
@@ -678,14 +670,6 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-email-domain](nc-email-domain/README.md) — NC Email Domain
 - [📁 nc-fixed-width-split](nc-fixed-width-split/README.md) — NC Fixed Width Split
 - [📁 nc-swap-case](nc-swap-case/README.md) — NC Swap Case
-- [📁 nc-levenshtein](nc-levenshtein/README.md) — NC Levenshtein
-- [📁 nc-strip-html](nc-strip-html/README.md) — NC Strip HTML
-- [📁 nc-name-case-pt](nc-name-case-pt/README.md) — NC Name Case PT
-- [📁 nc-remove-stopwords-pt](nc-remove-stopwords-pt/README.md) — NC Remove Stopwords PT
-- [📁 nc-word-limit](nc-word-limit/README.md) — NC Word Limit
-- [📁 nc-sentence-split](nc-sentence-split/README.md) — NC Sentence Split
-- [📁 nc-sort-words](nc-sort-words/README.md) — NC Sort Words
-- [📁 nc-unique-words](nc-unique-words/README.md) — NC Unique Words
 - [📁 nc-levenshtein](nc-levenshtein/README.md) — NC Levenshtein
 - [📁 nc-strip-html](nc-strip-html/README.md) — NC Strip HTML
 - [📁 nc-name-case-pt](nc-name-case-pt/README.md) — NC Name Case PT
