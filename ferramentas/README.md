@@ -218,6 +218,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Fixed Width Split**](nc-fixed-width-split/) | Divide cada linha em campos de largura fixa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fixed-width-split/) |
 | [**NC Swap Case**](nc-swap-case/) | Inverte maiúsculas e minúsculas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-swap-case/) |
 | [**NC Levenshtein**](nc-levenshtein/) | Calcula a distância de edição entre dois textos por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-levenshtein/) |
+| [**NC Strip HTML**](nc-strip-html/) | Remove tags HTML e deixa só o texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-html/) |
 
 ---
 
@@ -657,6 +658,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-fixed-width-split](nc-fixed-width-split/README.md) — NC Fixed Width Split
 - [📁 nc-swap-case](nc-swap-case/README.md) — NC Swap Case
 - [📁 nc-levenshtein](nc-levenshtein/README.md) — NC Levenshtein
+- [📁 nc-strip-html](nc-strip-html/README.md) — NC Strip HTML
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
