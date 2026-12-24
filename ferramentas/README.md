@@ -105,6 +105,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC GAS Validator**](nc-gas-validator/) | Gera uma função do Apps Script que valida NCs por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-gas-validator/) |
 | [**NC REGEXMATCH Formula**](nc-regexmatch-formula/) | Gera a fórmula REGEXMATCH do Sheets para validar NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regexmatch-formula/) |
 | [**NC Quick Audit**](nc-quick-audit/) | Auditoria rápida: espaços, caixa, acentos, símbolos, segmentos e tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quick-audit/) |
+| [**NC Unique Values**](nc-unique-values/) | Lista os valores únicos de uma posição, com contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unique-values/) |
 
 ---
 
@@ -431,6 +432,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-gas-validator](nc-gas-validator/README.md) — NC GAS Validator
 - [📁 nc-regexmatch-formula](nc-regexmatch-formula/README.md) — NC REGEXMATCH Formula
 - [📁 nc-quick-audit](nc-quick-audit/README.md) — NC Quick Audit
+- [📁 nc-unique-values](nc-unique-values/README.md) — NC Unique Values
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
