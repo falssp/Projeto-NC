@@ -185,6 +185,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC JSON Escape**](nc-json-escape/) | Escapa ou desfaz texto para uso dentro de strings JSON | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-escape/) |
 | [**NC Query Builder**](nc-query-builder/) | Monta uma URL com query string a partir de linhas chave=valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-query-builder/) |
 | [**NC Wrap Lines**](nc-wrap-lines/) | Quebra textos longos em linhas de largura máxima | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-lines/) |
+| [**NC Transpose**](nc-transpose/) | Transpõe uma grade: linhas viram colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-transpose/) |
 
 ---
 
@@ -591,6 +592,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-json-escape](nc-json-escape/README.md) — NC JSON Escape
 - [📁 nc-query-builder](nc-query-builder/README.md) — NC Query Builder
 - [📁 nc-wrap-lines](nc-wrap-lines/README.md) — NC Wrap Lines
+- [📁 nc-transpose](nc-transpose/README.md) — NC Transpose
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
