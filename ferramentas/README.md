@@ -119,6 +119,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Text To NC**](nc-text-to-nc/) | Transforma textos livres em NC: sem acentos, sem palavras de ligação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-text-to-nc/) |
 | [**NC Segment Truncate**](nc-segment-truncate/) | Limita o tamanho de cada segmento a N caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-truncate/) |
 | [**NC Vowel Strip**](nc-vowel-strip/) | Abrevia segmentos longos removendo vogais (performance vira prfrmnc) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vowel-strip/) |
+| [**NC Sort Segments**](nc-sort-segments/) | Ordena os segmentos de cada NC em ordem alfabética | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-segments/) |
 
 ---
 
@@ -459,6 +460,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-text-to-nc](nc-text-to-nc/README.md) — NC Text To NC
 - [📁 nc-segment-truncate](nc-segment-truncate/README.md) — NC Segment Truncate
 - [📁 nc-vowel-strip](nc-vowel-strip/README.md) — NC Vowel Strip
+- [📁 nc-sort-segments](nc-sort-segments/README.md) — NC Sort Segments
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
