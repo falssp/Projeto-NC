@@ -16,6 +16,7 @@
 // v11 — ano encerrado só para consulta; janela sempre no ano corrente;
 //       cadastro de rede nova pelo menu
 // v12 — janela mostra se o perfil já foi cadastrado em ano anterior
+// v13 — nome reaproveitado de todas as abas de ano
 // ============================================================
 
 const PRIMEIRO_ANO   = 2026;   // 2025 e 2024 têm outro layout: não são tocadas
@@ -606,6 +607,19 @@ function _nomesCadastrados(ss) {
       if (!nomes[handle] || nome.length > nomes[handle].length) nomes[handle] = nome;
     });
   });
+  // 2024 e 2025: o nome sai do Nome_Único (C) e só vale se não houver um mais novo
+  ss.getSheets()
+    .filter(function(s) { return /^\d{4}$/.test(s.getName()) && !_isAbaAtiva(s.getName()); })
+    .sort(function(a, b) { return b.getName().localeCompare(a.getName()); })
+    .forEach(function(sheet) {
+      const qtd = sheet.getLastRow() - PRIMEIRA_LINHA + 1;
+      if (qtd < 1) return;
+      sheet.getRange(PRIMEIRA_LINHA, 1, qtd, 5).getValues().forEach(function(r) {
+        const handle = String(r[4]).replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        const nome = String(r[2]).replace(/_+/g, ' ').trim();
+        if (handle && nome && nome.charAt(0) !== '#' && !nomes[handle]) nomes[handle] = nome;
+      });
+    });
   return nomes;
 }
 
