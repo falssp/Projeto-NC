@@ -4,6 +4,16 @@
 
 ---
 
+## Excel × Google Sheets
+
+O guia nasceu com a planilha em Excel online (só fórmulas). Ela agora é Google Sheets, e um Apps Script calcula B–F, aplica cores e cadastra pela janela **AdOps → Incluir Influenciador**. Na planilha com script, **não cole as fórmulas abaixo**.
+
+- Código: [codigo/](codigo/README.md)
+- As fórmulas usam sintaxe do Google Sheets e não colam direto no Excel.
+- Este script não roda no Excel. Fontes: [VBA no Excel para a Web](https://support.microsoft.com/en-us/excel/work-with-vba-macros-in-excel-for-the-web) · [Office Scripts × VBA](https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences) · [Apps Script no Sheets](https://developers.google.com/apps-script/guides/sheets)
+
+---
+
 ## Colunas
 
 | Col | Campo | Origem | Observação |
@@ -110,12 +120,12 @@ SE(REGEXMATCH(H3:H;"snapchat\.com");
 
 | Rede | URL | D | E |
 |---|---|---|---|
-| TikTok | `https://www.tiktok.com/@crismacahiba` | TikTok | crismacahiba |
-| Instagram | `https://www.instagram.com/crismacahiba/` | Instagram | crismacahiba |
+| TikTok | `https://www.tiktok.com/@nomeperfil` | TikTok | nomeperfil |
+| Instagram | `https://www.instagram.com/nomeperfil/` | Instagram | nomeperfil |
 | YouTube canal | `https://www.youtube.com/@NomeCanal` | YouTube | NomeCanal |
 | YouTube vídeo | `https://www.youtube.com/watch?v=xxx` | YouTube | ⚠️ link de vídeo — informe o canal |
 | Twitch | `https://www.twitch.tv/nomecanal` | Twitch | nomecanal |
-| Kwai | `https://www.kwai.com/@bialourolopes` | Kwai | bialourolopes |
+| Kwai | `https://www.kwai.com/@nomeperfil` | Kwai | nomeperfil |
 | X | `https://x.com/handle` | X | handle |
 | Twitter | `https://twitter.com/handle` | Twitter | handle |
 | Facebook | `https://www.facebook.com/NomePagina` | Facebook | NomePagina |

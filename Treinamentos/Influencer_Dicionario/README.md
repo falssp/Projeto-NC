@@ -4,7 +4,7 @@
 
 # Dicionário Influencer — Fórmulas e Cores por Rede
 
-Guia de referência para a planilha `[UL] Dicionário_InfluencerName`: lógica de cada coluna automatizada (B, C, D, E, F) e regras de formatação condicional por plataforma na coluna D.
+Guia de referência para a planilha `Dicionário de Influenciadores`: lógica de cada coluna automatizada (B, C, D, E, F) e regras de formatação condicional por plataforma na coluna D.
 
 ## Arquivos
 
@@ -12,6 +12,7 @@ Guia de referência para a planilha `[UL] Dicionário_InfluencerName`: lógica d
 |---|---|
 | `index.html` | Guia interativo completo (fórmulas + tabela de cores) |
 | `influencer-dicionario.md` | Versão Markdown para consulta rápida |
+| [codigo/](codigo/README.md) | Apps Script da versão em Google Sheets |
 
 ## Visão rápida das colunas
 
