@@ -56,6 +56,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
+| [**NC Slug**](nc-slug/) | Normaliza texto em slug: sem acentos, minúsculas, separador único | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-slug/) |
+| [**NC Abbreviate**](nc-abbreviate/) | Aplica uma tabela de abreviações nas NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-abbreviate/) |
+| [**NC Date Stamp**](nc-date-stamp/) | Adiciona a data de hoje às NCs (prefixo ou sufixo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-stamp/) |
+| [**NC Wrap Segments**](nc-wrap-segments/) | Envolve cada segmento com caracteres (ex: [seg]) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-segments/) |
 
 ---
 
@@ -333,6 +337,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-tool-gerador](nc-tool-gerador/README.md) — Gerador NC · NC Tools
 - [📁 nc-tool-validador](nc-tool-validador/README.md) — Validador NC · NC Tools
 - [📁 nc-tool-validador-ft](nc-tool-validador-ft/README.md) — Validador Flashtalking · NC Tools
+- [📁 nc-slug](nc-slug/README.md) — NC Slug
+- [📁 nc-abbreviate](nc-abbreviate/README.md) — NC Abbreviate
+- [📁 nc-date-stamp](nc-date-stamp/README.md) — NC Date Stamp
+- [📁 nc-wrap-segments](nc-wrap-segments/README.md) — NC Wrap Segments
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
