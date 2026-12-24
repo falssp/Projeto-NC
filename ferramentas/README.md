@@ -101,6 +101,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sheet Formula**](nc-sheet-formula/) | Gera a fórmula do Sheets que monta a NC a partir das colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sheet-formula/) |
 | [**NC Regex Builder**](nc-regex-builder/) | Infere uma regex de validação a partir de NCs de exemplo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-builder/) |
 | [**NC ID Generator**](nc-id-generator/) | Gera IDs curtos e únicos para usar em NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-id-generator/) |
+| [**NC Lookup**](nc-lookup/) | Busca cada NC numa tabela chave=valor e anexa o resultado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lookup/) |
 
 ---
 
@@ -423,6 +424,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sheet-formula](nc-sheet-formula/README.md) — NC Sheet Formula
 - [📁 nc-regex-builder](nc-regex-builder/README.md) — NC Regex Builder
 - [📁 nc-id-generator](nc-id-generator/README.md) — NC ID Generator
+- [📁 nc-lookup](nc-lookup/README.md) — NC Lookup
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
