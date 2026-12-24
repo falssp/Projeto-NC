@@ -200,6 +200,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bool Normalize**](nc-bool-normalize/) | Padroniza sim/não, yes/no, 1/0 em um único formato | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bool-normalize/) |
 | [**NC Time 12 24**](nc-time-12-24/) | Converte horas entre 12h (AM/PM) e 24h | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-12-24/) |
 | [**NC Base Convert**](nc-base-convert/) | Converte números entre bases de 2 a 36 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-base-convert/) |
+| [**NC Codepoints**](nc-codepoints/) | Mostra os pontos de código Unicode (U+XXXX) de cada caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-codepoints/) |
 
 ---
 
@@ -621,6 +622,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bool-normalize](nc-bool-normalize/README.md) — NC Bool Normalize
 - [📁 nc-time-12-24](nc-time-12-24/README.md) — NC Time 12 24
 - [📁 nc-base-convert](nc-base-convert/README.md) — NC Base Convert
+- [📁 nc-codepoints](nc-codepoints/README.md) — NC Codepoints
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
