@@ -10,6 +10,7 @@
  *  - A cada INTERVALO_MIN minutos o gatilho compara um "hash" (valores + fórmulas) de cada aba.
  *    Só as abas que mudaram são recopiadas (rápido).
  *  - 1x por dia (FULL_A_CADA_HORAS) recopia tudo, para pegar mudanças só de formatação.
+ *  - Abas ocultas no corp ficam ocultas aqui (e vice-versa), a cada execução.
  *  - Abas novas no corp aparecem aqui, abas renomeadas/removidas no corp saem daqui.
  *  - Abas locais (ABAS_LOCAIS) nunca são apagadas.
  *
@@ -18,7 +19,7 @@
  */
 
 const ORIGEM_ID = '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg'; // [UL] Dicionário_InfluencerName (CORP, oficial)
-const SYNC_VERSAO = 'v1';          // mude para forçar recópia completa
+const SYNC_VERSAO = 'v2';          // mude para forçar recópia completa
 const INTERVALO_MIN = 5;           // 1, 5, 10, 15 ou 30
 const FULL_A_CADA_HORAS = 24;
 const ABAS_LOCAIS = ['_Log_Espelho'];
@@ -88,11 +89,25 @@ function _sincronizar(opts) {
       });
     }
 
-    // mesma ordem do corp
+    // mesma ordem e mesma visibilidade (oculta/visível) do corp
+    destino.getSheets().forEach(function (s) { if (s.isSheetHidden()) s.showSheet(); }); // precisa estar visível para reordenar
     nomes.forEach(function (n, i) {
       const s = destino.getSheetByName(n);
       if (s) { destino.setActiveSheet(s); destino.moveActiveSheet(i + 1); }
     });
+    let primeiraVisivel = null;
+    abas.forEach(function (sh) {
+      const s = destino.getSheetByName(sh.getName());
+      if (!s) return;
+      if (sh.isSheetHidden()) return;
+      if (!primeiraVisivel) primeiraVisivel = s;
+    });
+    if (primeiraVisivel) destino.setActiveSheet(primeiraVisivel);
+    abas.forEach(function (sh) {
+      const s = destino.getSheetByName(sh.getName());
+      if (s && sh.isSheetHidden() && primeiraVisivel) s.hideSheet();
+    });
+    ABAS_LOCAIS.forEach(function (n) { const l = destino.getSheetByName(n); if (l && primeiraVisivel) l.hideSheet(); });
     SpreadsheetApp.flush();
 
     PROP.setProperty('hashes', JSON.stringify(novos));
@@ -124,7 +139,7 @@ function _sincronizar(opts) {
 /* Hash de valores + fórmulas (getFormulas sozinho devolve "" nas células sem fórmula) */
 function _hashAba(sh) {
   const r = sh.getDataRange();
-  const base = [SYNC_VERSAO, sh.getName(), sh.getMaxRows(), sh.getMaxColumns(), r.getValues(), r.getFormulas()];
+  const base = [SYNC_VERSAO, sh.getName(), sh.isSheetHidden(), sh.getTabColor(), sh.getMaxRows(), sh.getMaxColumns(), r.getValues(), r.getFormulas()];
   const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(base), Utilities.Charset.UTF_8);
   return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
 }
@@ -136,7 +151,6 @@ function _copiarAba(shOrigem, destino, nome) {
   tmp.setName('_tmp_' + nome.substring(0, 80));
   if (antiga) destino.deleteSheet(antiga);
   tmp.setName(nome);
-  if (shOrigem.isSheetHidden()) tmp.hideSheet(); else if (tmp.isSheetHidden()) tmp.showSheet();
 }
 
 function _limparTemporarias(destino) {
