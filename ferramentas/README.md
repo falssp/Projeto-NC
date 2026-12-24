@@ -156,6 +156,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Regex Presets**](nc-regex-presets/) | Biblioteca de regex prontas para NCs, com teste na sua lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-presets/) |
 | [**NC Zip Lists**](nc-zip-lists/) | Junta duas listas linha a linha numa NC só | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-zip-lists/) |
 | [**NC Col Letters**](nc-col-letters/) | Converte número de coluna em letra do Sheets e vice-versa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-col-letters/) |
+| [**NC Date Diff**](nc-date-diff/) | Calcula dias, semanas e meses cobertos entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-diff/) |
 
 ---
 
@@ -533,6 +534,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-regex-presets](nc-regex-presets/README.md) — NC Regex Presets
 - [📁 nc-zip-lists](nc-zip-lists/README.md) — NC Zip Lists
 - [📁 nc-col-letters](nc-col-letters/README.md) — NC Col Letters
+- [📁 nc-date-diff](nc-date-diff/README.md) — NC Date Diff
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
