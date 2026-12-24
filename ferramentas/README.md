@@ -43,6 +43,8 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Length Report**](nc-length-report/) | Distribuição de comprimento das NCs — KPIs, histograma e NCs acima do limite | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-length-report/) |
 | [**NC Sorter**](nc-sorter/) | Ordena NCs por texto, comprimento ou posição específica — copiar e export CSV | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sorter/) |
 | [**NC Regex Tester**](nc-regex-tester/) | Testa regex contra a lista de NCs em tempo real com destaque do trecho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-regex-tester/) |
+| [**NC Find & Replace**](nc-find-replace/) | Localiza e substitui trechos em todas as NCs (texto ou regex) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-find-replace/) |
+| [**NC Numbering**](nc-numbering/) | Adiciona numeração sequencial às NCs (prefixo ou sufixo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-numbering/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -305,6 +307,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-length-report](nc-length-report/README.md) — NC Length Report
 - [📁 nc-sorter](nc-sorter/README.md) — NC Sorter
 - [📁 nc-regex-tester](nc-regex-tester/README.md) — NC Regex Tester
+- [📁 nc-find-replace](nc-find-replace/README.md) — NC Find & Replace
+- [📁 nc-numbering](nc-numbering/README.md) — NC Numbering
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
