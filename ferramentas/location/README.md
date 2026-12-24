@@ -32,6 +32,7 @@ location/
 ├── municipios.json             ← Base de municípios BR (IBGE 2024, 5.499 cidades)
 ├── mapa-brasil.json            ← Geometria dos 27 estados para o mapa da página (svg-maps, CC BY 4.0)
 ├── cidades-geo.json            ← Posição de cada município no mapa (coordenadas IBGE, já projetadas)
+├── iata.json                   ← Cidades com aeroporto (aba Cidades IATA do xlsx exportado)
 ├── validar_ibge.py             ← Compara location.json com a lista oficial do IBGE (gera VALIDACAO_IBGE.md)
 ├── UL_Location_IBGE.gs         ← Apps Script: importarIBGE() acrescenta na planilha os municípios que faltam
 ├── UL_Location_Taxonomy.xlsx   ← Referência de valores + fluxo de alterações
@@ -111,7 +112,7 @@ python reprocessar_location.py
 
 ## Exportar dados (botão ⬇ Exportar na página)
 Escolha o que sair (Nacional, Regiões, Estados, Cidades), filtre por região ou estados (nenhum marcado = todos) e as colunas
-(Tipo, Código, Nome, UF, Estado, Região). Saída em CSV (`;`, abre direto no Excel), JSON ou cópia para colar na planilha.
+(Tipo, Código, Nome, UF, Estado, Região). Saída em **Excel no mesmo modelo do `UL_Location_Taxonomy.xlsx`** (Capa, Nacional, Regiões, Estados, Cidades, Cidades IATA, com as mesmas colunas e visual), CSV (`;`), JSON ou cópia para colar na planilha. O Excel é montado no navegador, sem biblioteca externa.
 
 ## Manter a lista igual à do IBGE
 - **Mensal (automático):** o workflow `validar-ibge.yml` roda `validar_ibge.py` todo dia 1, salva `VALIDACAO_IBGE.md` e abre uma issue se houver divergência.
