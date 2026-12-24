@@ -19,3 +19,7 @@ ferramentas/nc-tool-validador/
 ├── index.html   ← Ferramenta completa
 └── README.md
 ```
+
+## Ambientes
+
+Abre no **corp** (oficial). Para o backup **pessoal**, use `?env=pessoal` no final do link. O backend de cada ambiente é o mesmo da fase `F3-Validador`.
