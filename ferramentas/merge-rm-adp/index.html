@@ -371,6 +371,7 @@ code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:3px;font-family:va
         <div id="mrg-rev-content"></div>
         <div class="rev-confirm-bar" id="mrg-rev-bar">
           <div class="sum" id="mrg-rev-sum"></div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--g600);cursor:pointer" title="Colunas REVISAR (Campaign Name, Ad Name, URL…) têm fórmula no ADP. Marcado: a fórmula é mantida e a célula só fica amarela; o valor do RM vai para um relatório CSV. Desmarcado: o valor do RM substitui a fórmula."><input type="checkbox" id="mrg-opt-keepR" checked style="cursor:pointer"> Manter fórmulas do ADP nas colunas REVISAR</label>
           <button class="btn btn-g" onclick="mrgRevVoltarEdit()">← Editar seleção</button>
           <button class="btn btn-ok" id="mrg-btn-confirm" onclick="mrgConfirm()">✓ Confirmar e exportar</button>
         </div>
@@ -401,8 +402,61 @@ function mrgC(l){
   return n-1;
 }
 
+// Lê a aba sempre a partir de A1: as abas do ADP começam na coluna B, e sem isso
+// o SheetJS desloca todas as colunas em 1 (a chave e os valores antigos vinham errados).
+function mrgSheetRows(ws){
+  var r=ws['!ref']?XLSX.utils.decode_range(ws['!ref']):{s:{r:0,c:0},e:{r:0,c:0}};
+  r.s.r=0;r.s.c=0;
+  return XLSX.utils.sheet_to_json(ws,{header:1,defval:'',range:r});
+}
+
+// Linhas livres do ADP: já vêm formatadas (fórmulas, validações) mas sem dados digitados.
+// Linha-modelo = última linha de dados com fórmulas. Livre = todas as colunas de entrada
+// (COPIAR que estão vazias na linha-modelo) vazias. Os dados começam na linha 15.
+// Devolve {free:[nºs de linha], lastF: última linha-modelo (1-based)}.
+function mrgComputeFree(ws,adpD,mp){
+  var START=14,n=adpD.length,res={free:[],lastF:n};
+  if(n<=START)return res;
+  function cnt(row){var k=0;for(var i=0;i<row.length;i++)if(row[i]!==''&&row[i]!==null&&row[i]!==undefined)k++;return k;}
+  var fc=[],mxF=0;
+  for(var i=START;i<n;i++){
+    var k=0,row=adpD[i];
+    for(var c=0;c<row.length;c++){var cell=ws[XLSX.utils.encode_cell({r:i,c:c})];if(cell&&cell.f)k++;}
+    fc[i]=k;if(k>mxF)mxF=k;
+  }
+  var lastF=-1;
+  for(var j=START;j<n;j++)if(mxF>0&&fc[j]>=mxF*0.5)lastF=j;
+  if(lastF<0)return res;
+  res.lastF=lastF+1;
+  var mxC=0;
+  for(var q=START;q<=lastF;q++){var cq=cnt(adpD[q]);if(cq>mxC)mxC=cq;}
+  if(cnt(adpD[lastF])>mxC*0.8)return res;
+  var last=adpD[lastF],det=[];
+  mp.forEach(function(r){
+    if(r.t==='C'&&r.ai!==null&&det.indexOf(r.ai)===-1&&(last[r.ai]===''||last[r.ai]===undefined))det.push(r.ai);
+  });
+  if(det.length<3)return res;
+  for(var m=START;m<=lastF;m++){
+    var ok=true;
+    for(var d=0;d<det.length;d++){var v=adpD[m][det[d]];if(v!==''&&v!==undefined&&v!==null){ok=false;break;}}
+    if(ok)res.free.push(m+1);
+  }
+  return res;
+}
+
 // Alias: sheet names in RM that differ from ADP/MRG_MAPS keys (RM v6.0 uses same names, kept for compatibility)
 var MRG_RM_TO_ADP={};
+// O RM v6.0 chama duas abas de forma diferente do ADP ('YouTube', 'Pinterest, Snapchat e X').
+// As chaves de MRG_MAPS/MRG_COLS usam o nome do ADP; esta função acha a aba real no RM.
+var MRG_RM_ALIASES={'Youtube':['YouTube'],'Pinterest, Snapchat e Twitter':['Pinterest, Snapchat e X']};
+function mrgRmSheetFor(canon){
+  if(!mrgRmWb)return null;
+  var names=mrgRmWb.SheetNames,cands=[canon].concat(MRG_RM_ALIASES[canon]||[]);
+  for(var i=0;i<cands.length;i++)if(names.indexOf(cands[i])!==-1)return cands[i];
+  var low=canon.toLowerCase();
+  for(var j=0;j<names.length;j++)if(names[j].toLowerCase()===low)return names[j];
+  return null;
+}
 
 // MRG_COLS updated for RM v6.0 + ADP v5.2
 var MRG_COLS={
@@ -484,6 +538,7 @@ var mrgRmWb=null,mrgAdpWb=null,mrgAdpName='',mrgRmName='';
 var mrgAdpBytes=null,mrgRmBytes=null;
 var mrgSel=new Set();
 var mrgProcessando=false;
+var mrgFreeRows={},mrgLastRow={},mrgKeepR=true,mrgLastReport=null;
 
 // ── Pending changes list ──────────────────────────────────────────────────
 // Each item: {id, sht, shtAdp, act:'new'|'upd'|'can', rmRow, adpRow, chave,
@@ -533,7 +588,7 @@ function mrgBuildChips(){
   chips.innerHTML='';ranges.innerHTML='';mrgSel=new Set();
 
   var availableNames=Object.keys(MRG_MAPS).filter(function(name){
-    return mrgRmWb&&mrgRmWb.SheetNames.indexOf(name)!==-1;
+    return mrgRmSheetFor(name)!==null;
   });
 
   var btnTodas=document.createElement('button');
@@ -575,7 +630,7 @@ function mrgBuildChips(){
   ranges.appendChild(divGlobal);
 
   Object.keys(MRG_MAPS).forEach(function(name){
-    var inRM=mrgRmWb&&mrgRmWb.SheetNames.indexOf(name)!==-1;
+    var inRM=mrgRmSheetFor(name)!==null;
     var btn=document.createElement('button');
     var sid=name.replace(/[^a-z0-9]/gi,'_');
     btn.className='chip'+(inRM?'':' na');
@@ -633,7 +688,7 @@ function mrgGetRange(name){
 
 // ── ANALYSE (dry run — build mrgPending) ─────────────────────────────────
 function mrgRun(){
-  mrgPending=[];mrgRevFilter='all';mrgNoMatch=[];
+  mrgPending=[];mrgRevFilter='all';mrgNoMatch=[];mrgFreeRows={};mrgLastRow={};mrgLastReport=null;
   // validação prévia
   var avisos=mrgValidarArquivos();
   if(avisos.length){
@@ -679,23 +734,28 @@ function mrgRun(){
 
 function mrgAnalyseSheet(shtRm){
   var shtAdp=MRG_RM_TO_ADP[shtRm]||shtRm;
-  var rmWs=mrgRmWb.Sheets[shtRm],adpWs=mrgAdpWb.Sheets[shtAdp];
+  var rmShtName=mrgRmSheetFor(shtRm);
+  var rmWs=rmShtName?mrgRmWb.Sheets[rmShtName]:null,adpWs=mrgAdpWb.Sheets[shtAdp];
   if(!rmWs||!adpWs)return;
-  var rmD=XLSX.utils.sheet_to_json(rmWs,{header:1,defval:''});
-  var adpD=XLSX.utils.sheet_to_json(adpWs,{header:1,defval:''});
+  var rmD=mrgSheetRows(rmWs);
+  var adpD=mrgSheetRows(adpWs);
   var mp=MRG_IDX[shtRm]||[];
   var cols=MRG_COLS[shtAdp]||{};
   var rmKeyI=cols.rmKey?mrgC(cols.rmKey):null;
   var adpKeyI=cols.adpKey?mrgC(cols.adpKey):null;
   var adpSpcI=cols.adpSpc?mrgC(cols.adpSpc):null;
+  var fr=mrgComputeFree(adpWs,adpD,mp);
+  var freeRows=fr.free;
+  mrgFreeRows[shtAdp]=freeRows;mrgLastRow[shtAdp]=fr.lastF;
+  var freeSet={};freeRows.forEach(function(n){freeSet[n]=1;});
   var adpMap={};
   if(adpKeyI!==null){
-    for(var ri=1;ri<adpD.length;ri++){
+    for(var ri=14;ri<adpD.length;ri++){
+      if(freeSet[ri+1])continue;
       var kval=String(adpD[ri][adpKeyI]||'').trim();
       if(kval)adpMap[kval]=ri;
     }
   }
-  var nextAdpRow=adpD.length;
   var rng=mrgGetRange(shtRm),rowFrom=rng.from,rowTo=rng.to!==null?rng.to:rmD.length-1;
 
   for(var i=rowFrom;i<=rowTo&&i<rmD.length;i++){
@@ -712,9 +772,9 @@ function mrgAnalyseSheet(shtRm){
         var val=row[rule.ri];
         if(val===undefined||val==='')return;
         if(rule.t==='C'&&rule.ai!==null){
-          fields.push({rmCol:rule.rmCol,adpCol:rule.adpCol,oldVal:'',newVal:val,type:'C'});
+          fields.push({rmCol:rule.rmCol,adpCol:rule.adpCol,oldVal:'',newVal:val,raw:val,type:'C'});
         }else if(rule.t==='R'&&rule.ai!==null){
-          fields.push({rmCol:rule.rmCol,adpCol:rule.adpCol,oldVal:'',newVal:val,type:'R'});
+          fields.push({rmCol:rule.rmCol,adpCol:rule.adpCol,oldVal:'',newVal:val,raw:val,type:'R'});
         }
       });
       // add key field
@@ -723,8 +783,7 @@ function mrgAnalyseSheet(shtRm){
         var already=fields.some(function(f){return f.adpCol===keyCol;});
         if(!already)fields.unshift({rmCol:cols.rmKey,adpCol:keyCol,oldVal:'',newVal:chave,type:'KEY'});
       }
-      mrgPending.push({id:mrgPending.length,sht:shtRm,shtAdp:shtAdp,act:'new',rmRow:i+1,adpRow:nextAdpRow+1,chave:chave,fields:fields,approved:true});
-      nextAdpRow++;
+      mrgPending.push({id:mrgPending.length,sht:shtRm,rmSht:rmShtName,shtAdp:shtAdp,act:'new',rmRow:i+1,adpRow:null,chave:chave,fields:fields,approved:true});
     }else if(statusRaw==='alterar'){
       if(!chave||adpMap[chave]===undefined){
         if(chave)mrgNoMatch.push({sht:shtRm,rmRow:i+1,chave:chave,act:'alterar'});
@@ -739,17 +798,17 @@ function mrgAnalyseSheet(shtRm){
         var oldVal=String(adpD[adpRowIdx][rule.ai]||'');
         var nv=String(newVal);
         if(nv!==oldVal){
-          fields.push({rmCol:rule.rmCol,adpCol:rule.adpCol,oldVal:oldVal,newVal:nv,type:'C'});
+          fields.push({rmCol:rule.rmCol,adpCol:rule.adpCol,oldVal:oldVal,newVal:nv,raw:newVal,type:'C'});
         }
       });
-      mrgPending.push({id:mrgPending.length,sht:shtRm,shtAdp:shtAdp,act:'upd',rmRow:i+1,adpRow:adpRowIdx+1,chave:chave,fields:fields,approved:true});
+      mrgPending.push({id:mrgPending.length,sht:shtRm,rmSht:rmShtName,shtAdp:shtAdp,act:'upd',rmRow:i+1,adpRow:adpRowIdx+1,chave:chave,fields:fields,approved:true});
     }else if(statusRaw==='cancelar'){
       if(!chave||adpMap[chave]===undefined){
         if(chave)mrgNoMatch.push({sht:shtRm,rmRow:i+1,chave:chave,act:'cancelar'});
         continue;
       }
       var adpRowIdx=adpMap[chave];
-      mrgPending.push({id:mrgPending.length,sht:shtRm,shtAdp:shtAdp,act:'can',rmRow:i+1,adpRow:adpRowIdx+1,chave:chave,fields:[],approved:true});
+      mrgPending.push({id:mrgPending.length,sht:shtRm,rmSht:rmShtName,shtAdp:shtAdp,act:'can',rmRow:i+1,adpRow:adpRowIdx+1,chave:chave,fields:[],approved:true});
     }
   }
 }
@@ -948,93 +1007,114 @@ function mrgRevVoltarEdit(){
 }
 
 // ── CONFIRM & APPLY ───────────────────────────────────────────────────────
+// Monta as operações (sem tocar nos workbooks do SheetJS) e aplica direto no XML dos
+// arquivos originais — assim fórmulas, estilos, validações e formatação condicional ficam intactos.
+function mrgBuildOps(approved){
+  var adp={},rm={},st={n:0,u:0,can:0,where:{}},cursor={};
+  function A(s){return adp[s]||(adp[s]={newRows:[],edits:[]});}
+  function R(c){var s=c.rmSht||c.sht;return rm[s]||(rm[s]={newRows:[],edits:[]});}
+  approved.forEach(function(c){
+    var cols=MRG_COLS[c.shtAdp]||{};
+    var spcI=cols.adpSpc?mrgC(cols.adpSpc):null;
+    if(c.act==='new'){
+      // 1º: preenche as linhas livres já formatadas do ADP; só depois cria linhas novas (clone da última)
+      var free=mrgFreeRows[c.shtAdp]||[],k=cursor[c.shtAdp]||0;
+      cursor[c.shtAdp]=k+1;
+      var N=k<free.length?free[k]:(mrgLastRow[c.shtAdp]||0)+(k-free.length)+1;
+      var cells=[];
+      c.fields.forEach(function(f){
+        if(f.type==='KEY'||!f.adpCol)return;
+        var ci=mrgC(f.adpCol);if(ci===null)return;
+        var isR=f.type==='R';
+        cells.push({c:ci,v:f.raw!==undefined?f.raw:f.newVal,fill:isR?'Y':'G',kind:isR?'R':'C',m:{rm:f.rmCol,chave:c.chave}});
+      });
+      A(c.shtAdp).newRows.push({row:N,cells:cells});
+      R(c).edits.push({row:c.rmRow,cells:[{c:0,v:'Concluído Stormx',kind:'C'}]});
+      (st.where[c.shtAdp]=st.where[c.shtAdp]||[]).push(N);
+      st.n++;
+    }else if(c.act==='upd'){
+      var ucells=[];
+      c.fields.forEach(function(f){
+        if(f.type!=='C'||!f.adpCol)return;
+        var ci=mrgC(f.adpCol);if(ci===null)return;
+        ucells.push({c:ci,v:f.raw!==undefined?f.raw:f.newVal,fill:'U',kind:'C'});
+      });
+      if(spcI!==null)ucells.push({c:spcI,v:'Alterar',fill:'U',kind:'C'});
+      A(c.shtAdp).edits.push({row:c.adpRow,cells:ucells});
+      R(c).edits.push({row:c.rmRow,cells:[{c:0,v:'Alterado',kind:'C'}]});
+      st.u++;
+    }else if(c.act==='can'){
+      if(spcI!==null)A(c.shtAdp).edits.push({row:c.adpRow,cells:[{c:spcI,v:'Cancelar',fill:'C',kind:'C'}]});
+      R(c).edits.push({row:c.rmRow,cells:[{c:0,v:'Cancelado',kind:'C'}]});
+      st.can++;
+    }
+  });
+  return{adp:adp,rm:rm,stats:st};
+}
+
+function mrgDownloadBlob(blob,filename){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
+}
+
+function mrgPatchAndSave(bytes,ops,filename,opts){
+  return mrgPatchXlsx(bytes,ops,opts).then(function(r){
+    return r.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}).then(function(blob){
+      mrgDownloadBlob(blob,filename);
+      return r.report;
+    });
+  });
+}
+
 function mrgConfirm(){
   var approved=mrgPending.filter(function(c){return c.approved;});
   if(!approved.length){alert('Nenhuma mudança aprovada.');return;}
-
-  // deep copy workbooks
-  var adpWbCopy=JSON.parse(JSON.stringify(mrgAdpWb));
-  var rmWbCopy=JSON.parse(JSON.stringify(mrgRmWb));
-
-  // Track next adp row per sheet for new lines
-  var nextRow={};
-  Object.keys(adpWbCopy.Sheets).forEach(function(s){
-    var ws=adpWbCopy.Sheets[s];
-    var rng=ws['!ref']?XLSX.utils.decode_range(ws['!ref']):{e:{r:0}};
-    nextRow[s]=rng.e.r+1;
-  });
-
-  var stats={n:0,u:0,can:0,err:0};
-  var adpPatchMap={},rmPatchMap={};
-
-  approved.forEach(function(c){
-    var rmWs=rmWbCopy.Sheets[c.sht];
-    var adpWs=adpWbCopy.Sheets[c.shtAdp];
-    if(!rmWs||!adpWs)return;
-
-    var adpD=XLSX.utils.sheet_to_json(adpWs,{header:1,defval:''});
-    var cols=MRG_COLS[c.shtAdp]||{};
-    var adpKeyI=cols.adpKey?mrgC(cols.adpKey):null;
-    var adpSpcI=cols.adpSpc?mrgC(cols.adpSpc):null;
-    var mp=MRG_IDX[c.sht]||[];
-    if(!adpPatchMap[c.shtAdp])adpPatchMap[c.shtAdp]={};
-    if(!rmPatchMap[c.sht])rmPatchMap[c.sht]={};
-
-    if(c.act==='new'){
-      var ri=nextRow[c.shtAdp]!==undefined?nextRow[c.shtAdp]:adpD.length;
-      var rmRow=XLSX.utils.sheet_to_json(rmWs,{header:1,defval:''})[c.rmRow-1];
-      if(rmRow){
-        mrgApplyRow(adpWs,rmRow,ri,mp,MRG_FILL_G,adpPatchMap[c.shtAdp]);
-        var rmA=XLSX.utils.encode_cell({r:c.rmRow-1,c:0});
-        var rmC={t:'s',v:'Concluído Stormx'};
-        rmWs[rmA]=rmC;rmPatchMap[c.sht][rmA]=rmC;
-        nextRow[c.shtAdp]=(nextRow[c.shtAdp]||adpD.length)+1;
-        stats.n++;
-      }
-    }else if(c.act==='upd'){
-      var adpRowIdx=c.adpRow-1;
-      var rmRow=XLSX.utils.sheet_to_json(rmWs,{header:1,defval:''})[c.rmRow-1];
-      if(rmRow){
-        mrgApplyRow(adpWs,rmRow,adpRowIdx,mp,MRG_FILL_U,adpPatchMap[c.shtAdp]);
-        if(adpSpcI!==null){
-          var spcA=XLSX.utils.encode_cell({r:adpRowIdx,c:adpSpcI});
-          var spcC={t:'s',v:'Alterar',s:{fill:MRG_FILL_U}};
-          adpWs[spcA]=spcC;adpPatchMap[c.shtAdp][spcA]=spcC;
-        }
-        var rmA=XLSX.utils.encode_cell({r:c.rmRow-1,c:0});
-        var rmC={t:'s',v:'Alterado'};
-        rmWs[rmA]=rmC;rmPatchMap[c.sht][rmA]=rmC;
-        stats.u++;
-      }
-    }else if(c.act==='can'){
-      var adpRowIdx=c.adpRow-1;
-      if(adpSpcI!==null){
-        var spcA=XLSX.utils.encode_cell({r:adpRowIdx,c:adpSpcI});
-        var spcC={t:'s',v:'Cancelar',s:{fill:MRG_FILL_C}};
-        adpWs[spcA]=spcC;adpPatchMap[c.shtAdp][spcA]=spcC;
-      }
-      var rmA=XLSX.utils.encode_cell({r:c.rmRow-1,c:0});
-      var rmC={t:'s',v:'Cancelado'};
-      rmWs[rmA]=rmC;rmPatchMap[c.sht][rmA]=rmC;
-      stats.can++;
-    }
-  });
-
-  // Download both files
-  var modAdp=[],modRm=[];
-  mrgSel.forEach(function(s){
-    modAdp.push(MRG_RM_TO_ADP[s]||s);
-    modRm.push(s);
-  });
-
+  var keepEl=document.getElementById('mrg-opt-keepR');
+  mrgKeepR=keepEl?keepEl.checked:true;
+  var ops=mrgBuildOps(approved);
   var adpFilename=mrgAdpName.replace(/\.xlsx?$/i,'')+'_MERGED.xlsx';
   var rmFilename=mrgRmName.replace(/\.xlsx?$/i,'')+'_ATUALIZADO.xlsx';
-
-  _mrgPatchAndDownload(mrgAdpBytes,adpPatchMap,modAdp,adpFilename,function(){
-    _mrgPatchAndDownload(mrgRmBytes,rmPatchMap,modRm,rmFilename,function(){
-      mrgRenderFinal(stats,adpFilename,rmFilename,approved.length);
-    });
+  var btn=document.getElementById('mrg-btn-confirm');
+  btn.disabled=true;btn.textContent='Gerando arquivos…';
+  mrgPatchAndSave(mrgAdpBytes,ops.adp,adpFilename,{keepFormulaR:mrgKeepR}).then(function(rep){
+    mrgLastReport=rep;
+    return new Promise(function(res){setTimeout(res,500);});
+  }).then(function(){
+    return mrgPatchAndSave(mrgRmBytes,ops.rm,rmFilename,{keepFormulaR:false});
+  }).then(function(){
+    btn.disabled=false;btn.textContent='✓ Confirmar e exportar';
+    mrgRenderFinal(ops.stats,adpFilename,rmFilename,approved.length);
+  }).catch(function(e){
+    btn.disabled=false;btn.textContent='✓ Confirmar e exportar';
+    console.error(e);alert('Erro ao gerar arquivo: '+e.message);
   });
+}
+
+// Relatório dos campos REVISAR cuja fórmula do ADP foi mantida (valor do RM p/ conferência)
+function mrgDownloadRevisar(){
+  var rep=mrgLastReport;
+  if(!rep||!rep.kept.length)return;
+  var rows=[['Aba','Linha no ADP','Coluna no ADP','Coluna no RM','Chave (RM)','Valor no RM']];
+  rep.kept.forEach(function(k){
+    rows.push([k.sht,k.row,mrgColL(k.col),k.m?k.m.rm:'',k.m?k.m.chave:'',k.v]);
+  });
+  var csv=rows.map(function(r){return r.map(function(v){return'"'+String(v===undefined||v===null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  mrgDownloadBlob(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),'revisar_RM_vs_ADP_'+new Date().toISOString().slice(0,10)+'.csv');
+}
+
+// Avisos da tela final: onde as linhas novas foram gravadas, campos REVISAR mantidos, abas não encontradas
+function mrgFinalNotes(stats){
+  var rep=mrgLastReport||{kept:[],missing:[]};
+  var html='';
+  var where=Object.keys(stats.where||{}).map(function(sh){
+    var rows=stats.where[sh].slice().sort(function(a,b){return a-b;});
+    return'<strong>'+esc(sh)+'</strong>: '+(rows.length===1?'linha '+rows[0]:'linhas '+rows[0]+'–'+rows[rows.length-1]);
+  });
+  if(where.length)html+='<div class="ib" style="margin-top:12px">Novas linhas gravadas em '+where.join(' · ')+'. Usei as linhas livres já formatadas do ADP (com fórmulas e validações); só criei linhas novas, copiando o formato da última, quando acabaram as livres.</div>';
+  if(rep.kept.length)html+='<div class="ib warn" style="margin-top:10px"><strong>'+rep.kept.length+' campos REVISAR</strong> mantiveram a fórmula do ADP (fundo amarelo). Para conferir com o que veio do RM: <button class="btn btn-g" style="font-size:11px;padding:3px 10px;margin-left:6px" onclick="mrgDownloadRevisar()">⬇ Relatório REVISAR (CSV)</button></div>';
+  if(rep.missing.length)html+='<div class="ib warn" style="margin-top:10px"><strong>Aba não encontrada no ADP:</strong> '+rep.missing.map(esc).join(', ')+' — nada foi gravado nelas.</div>';
+  return html;
 }
 
 function mrgRenderFinal(stats,adpFile,rmFile,total){
@@ -1069,187 +1149,328 @@ function mrgRenderFinal(stats,adpFile,rmFile,total){
       (rej?'<div class="card cs"><div class="num">'+rej+'</div><div class="lbl">Rejeitadas</div></div>':'')+
     '</div>'+
     '<p style="font-size:12px;color:var(--g500);margin-top:10px">Os dois arquivos foram baixados automaticamente: <strong>'+esc(adpFile)+'</strong> e <strong>'+esc(rmFile)+'</strong>.</p>'+
+    mrgFinalNotes(stats)+
     mrgExportParcialUI()+
     '<div style="margin-top:14px;display:flex;gap:8px"><button class="btn btn-g" onclick="mrgReset()">Novo merge</button></div>';
 }
 
-function mrgApplyRow(ws,row,ri,mp,fill,pmap){
-  var rng=XLSX.utils.decode_range(ws['!ref']||'A1');
-  mp.forEach(function(rule){
-    if(rule.ri===null||rule.ai===null)return;if(rule.t!=='C'&&rule.t!=='R')return;
-    var val=row[rule.ri];if(val===undefined||val==='')return;
-    var addr=XLSX.utils.encode_cell({r:ri,c:rule.ai});
-    var existingStyle=(ws[addr]&&ws[addr].s)?ws[addr].s:{};
-    var useFill=rule.t==='R'?MRG_FILL_Y:fill;
-    var s=Object.assign({},existingStyle);if(useFill)s.fill=useFill;
-    var cell={t:typeof val==='number'?'n':'s',v:val,s:s};
-    ws[addr]=cell;if(pmap)pmap[addr]=cell;
-    if(rule.ai>rng.e.c)rng.e.c=rule.ai;if(ri>rng.e.r)rng.e.r=ri;
-  });
-  ws['!ref']=XLSX.utils.encode_range(rng);
+// ══ PATCHER XLSX — preserva formato, fórmulas, validações e formatação condicional ══
+// Edita o XML das abas diretamente (sem reserializar pelo SheetJS), mantendo o estilo
+// original de cada célula. Cores de destaque viram novos estilos derivados do original.
+var MRG_FILL_RGB={G:'FFE6F4EE',U:'FFE8ECFB',C:'FFFDECEA',Y:'FFFEF3C7'};
+
+function mrgColL(n){var s='';n=n+1;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+function mrgColN(l){var n=0;for(var i=0;i<l.length;i++)n=n*26+(l.charCodeAt(i)-64);return n-1;}
+function mrgXmlE(s){return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mrgXmlU(s){return String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');}
+function mrgAttr(a,n){var m=new RegExp('(?:^|\\s)'+n+'="([^"]*)"').exec(a);return m?m[1]:null;}
+
+// Desloca referências relativas de uma fórmula (linhas e colunas sem $)
+function mrgShiftFormula(f,dRow,dCol){
+  if(!dRow&&!dCol)return f;
+  return f.split(/("(?:[^"]|"")*"|'(?:[^']|'')*')/).map(function(seg,i){
+    if(i%2===1)return seg;
+    return seg.replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)/g,function(m,ca,col,ra,row,off,str){
+      var prev=off>0?str.charAt(off-1):'';
+      var next=str.charAt(off+m.length);
+      if(/[A-Za-z0-9_.]/.test(prev))return m;
+      if(next==='('||/[A-Za-z_]/.test(next))return m;
+      var c=mrgColN(col),r=parseInt(row,10);
+      if(!ca)c+=dCol;
+      if(!ra)r+=dRow;
+      if(c<0||r<1)return m;
+      return ca+mrgColL(c)+ra+r;
+    });
+  }).join('');
 }
 
-function _mrgPatchAndDownload(origBytes,patchMap,modifiedSheetNames,filename,callback){
-  JSZip.loadAsync(origBytes).then(function(zip){
-    // 1. Parse and extend xl/styles.xml with the 4 highlight fill colors
-    return zip.file('xl/styles.xml').async('string').then(function(stylesXml){
-      var fillsList=[],xfsList=[];
-      var fillsM=stylesXml.match(/<fills[^>]*>([\s\S]*?)<\/fills>/);
-      if(fillsM){var fr=/<fill>[\s\S]*?<\/fill>/g,fm;while((fm=fr.exec(fillsM[1]))!==null)fillsList.push(fm[0]);}
-      var xfsM=stylesXml.match(/<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/);
-      if(xfsM){var xr=/<xf\b[\s\S]*?(?:\/>|<\/xf>)/g,xm;while((xm=xr.exec(xfsM[1]))!==null)xfsList.push(xm[0]);}
+function mrgParseSheet(xml){
+  var sdS=xml.indexOf('<sheetData');
+  var sdE=xml.indexOf('</sheetData>');
+  if(sdS<0||sdE<0)return null;
+  var openEnd=xml.indexOf('>',sdS)+1;
+  var head=xml.slice(0,openEnd),body=xml.slice(openEnd,sdE),tail=xml.slice(sdE);
+  var rows=[],re=/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g,m;
+  while((m=re.exec(body))!==null){
+    var attrs=m[1],inner=m[2]||'';
+    var r=parseInt(mrgAttr(attrs,'r'),10);
+    var cells=[],cr=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,cm;
+    while((cm=cr.exec(inner))!==null){
+      var ca=cm[1],ci=cm[2]||'';
+      var ref=mrgAttr(ca,'r');if(!ref)continue;
+      var f=null,fm=/<f\b([^>]*?)(?:\/>|>([\s\S]*?)<\/f>)/.exec(ci);
+      if(fm)f={attrs:fm[1],text:mrgXmlU(fm[2]||'')};
+      cells.push({col:mrgColN(ref.replace(/\d+/,'')),raw:cm[0],attrs:ca,s:mrgAttr(ca,'s'),f:f});
+    }
+    rows.push({r:r,attrs:attrs,cells:cells,raw:m[0],dirty:false});
+  }
+  return{head:head,tail:tail,rows:rows};
+}
 
-      function findOrAddFill(rgb){
-        var r=rgb.toUpperCase();
-        for(var i=0;i<fillsList.length;i++){if(fillsList[i].toUpperCase().indexOf('RGB="'+r+'"')!==-1)return i;}
-        fillsList.push('<fill><patternFill patternType="solid"><fgColor rgb="'+r+'"/><bgColor indexed="64"/></patternFill></fill>');
-        return fillsList.length-1;
+function mrgColStyles(head){
+  var out={};
+  var re=/<col\b([^>]*?)\/>/g,m;
+  while((m=re.exec(head))!==null){
+    var mn=parseInt(mrgAttr(m[1],'min'),10),mx=parseInt(mrgAttr(m[1],'max'),10),st=mrgAttr(m[1],'style');
+    if(st&&mx-mn<400)for(var i=mn;i<=mx;i++)out[i-1]=st;
+  }
+  return out;
+}
+
+// Estilos: cria cópias do estilo original da célula, trocando só o preenchimento
+function mrgStyler(stylesXml){
+  var fills=[],xfs=[],m;
+  var fM=/<fills\b[^>]*>([\s\S]*?)<\/fills>/.exec(stylesXml);
+  if(fM){var fr=/<fill\b[\s\S]*?<\/fill>|<fill\s*\/>/g;while((m=fr.exec(fM[1]))!==null)fills.push(m[0]);}
+  var xM=/<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(stylesXml);
+  if(xM){var xr=/<xf\b[^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g;while((m=xr.exec(xM[1]))!==null)xfs.push(m[0]);}
+  var fillIdx={},cache={},changed=false;
+  function fillId(key){
+    if(fillIdx[key]!==undefined)return fillIdx[key];
+    fills.push('<fill><patternFill patternType="solid"><fgColor rgb="'+MRG_FILL_RGB[key]+'"/><bgColor indexed="64"/></patternFill></fill>');
+    fillIdx[key]=fills.length-1;changed=true;return fillIdx[key];
+  }
+  return{
+    get:function(baseS,key){
+      if(!key||!fM||!xM)return baseS||null;
+      var b=baseS?parseInt(baseS,10):0,ck=b+'|'+key;
+      if(cache[ck]!==undefined)return cache[ck];
+      var xf=xfs[b]||xfs[0]||'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>';
+      var fid=fillId(key);
+      var nx=/fillId="\d+"/.test(xf)?xf.replace(/fillId="\d+"/,'fillId="'+fid+'"'):xf.replace(/^<xf\b/,'<xf fillId="'+fid+'"');
+      nx=/applyFill="\d"/.test(nx)?nx.replace(/applyFill="\d"/,'applyFill="1"'):nx.replace(/^<xf\b/,'<xf applyFill="1"');
+      xfs.push(nx);changed=true;
+      cache[ck]=String(xfs.length-1);return cache[ck];
+    },
+    out:function(){
+      if(!changed)return stylesXml;
+      var o=stylesXml;
+      o=o.replace(/<fills\b[^>]*>[\s\S]*?<\/fills>/,function(){return'<fills count="'+fills.length+'">'+fills.join('')+'</fills>';});
+      o=o.replace(/<cellXfs\b[^>]*>[\s\S]*?<\/cellXfs>/,function(){return'<cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs>';});
+      return o;
+    }
+  };
+}
+
+function mrgCellVal(addr,s,v){
+  var sA=s?' s="'+s+'"':'';
+  if(v instanceof Date)v=(v.getTime()-Date.UTC(1899,11,30))/86400000;
+  if(typeof v==='number'&&isFinite(v))return'<c r="'+addr+'"'+sA+'><v>'+v+'</v></c>';
+  if(typeof v==='boolean')return'<c r="'+addr+'"'+sA+' t="b"><v>'+(v?1:0)+'</v></c>';
+  return'<c r="'+addr+'"'+sA+' t="inlineStr"><is><t xml:space="preserve">'+mrgXmlE(v)+'</t></is></c>';
+}
+
+function mrgRestyle(raw,s){
+  return raw.replace(/^<c\b([^>]*)>/,function(m,a){
+    if(/(?:^|\s)s="/.test(a))a=a.replace(/(^|\s)s="\d+"/,'$1s="'+s+'"');
+    else a=a.replace(/(r="[^"]*")/,'$1 s="'+s+'"');
+    return'<c'+a+'>';
+  });
+}
+
+// Estende faixas de validação/formatação condicional que terminavam na última linha
+function mrgExtendSqref(xml,fromLo,fromHi,newMax){
+  function ext(sq){
+    return sq.split(/\s+/).map(function(tok){
+      var m=/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(tok);
+      if(!m)return tok;
+      var er=parseInt(m[4],10);
+      if(er>=fromLo&&er<=fromHi&&newMax>er)return m[1]+m[2]+':'+m[3]+newMax;
+      return tok;
+    }).join(' ');
+  }
+  xml=xml.replace(/(<conditionalFormatting\b[^>]*?\bsqref=")([^"]*)(")/g,function(a,p,sq,q){return p+ext(sq)+q;});
+  xml=xml.replace(/(<dataValidation\b[^>]*?\bsqref=")([^"]*)(")/g,function(a,p,sq,q){return p+ext(sq)+q;});
+  return xml;
+}
+
+function mrgApplySheetOps(xml,ops,st,opts,report,shName){
+  var P=mrgParseSheet(xml);
+  if(!P){report.missing.push(shName);return{xml:xml,appended:false};}
+  var byRow={},shared={};
+  P.rows.forEach(function(r){
+    byRow[r.r]=r;
+    r.cells.forEach(function(c){
+      if(c.f&&mrgAttr(c.f.attrs,'t')==='shared'&&mrgAttr(c.f.attrs,'ref')&&c.f.text){
+        shared[mrgAttr(c.f.attrs,'si')]={text:c.f.text,row:r.r,col:c.col};
       }
-      var FILL_IDX={'FFE6F4EE':findOrAddFill('FFE6F4EE'),'FFE8ECFB':findOrAddFill('FFE8ECFB'),'FFFDECEA':findOrAddFill('FFFDECEA'),'FFFEF3C7':findOrAddFill('FFFEF3C7')};
+    });
+  });
+  var colSt=mrgColStyles(P.head);
+  var oldMax=P.rows.length?P.rows[P.rows.length-1].r:0;
 
-      var base=xfsList[0]||'';
-      var bNfmt=(base.match(/numFmtId="(\d+)"/))||['','0'];
-      var bFont=(base.match(/fontId="(\d+)"/))||['','0'];
-      var bBrd=(base.match(/borderId="(\d+)"/))||['','0'];
-      function findOrAddXf(fillId){
-        for(var i=0;i<xfsList.length;i++){var fm2=xfsList[i].match(/fillId="(\d+)"/);if(fm2&&parseInt(fm2[1])===fillId)return i;}
-        xfsList.push('<xf numFmtId="'+bNfmt[1]+'" fontId="'+bFont[1]+'" fillId="'+fillId+'" borderId="'+bBrd[1]+'" xfId="0" applyFill="1"/>');
-        return xfsList.length-1;
-      }
-      var XF_IDX={};Object.keys(FILL_IDX).forEach(function(rgb){XF_IDX[rgb]=findOrAddXf(FILL_IDX[rgb]);});
-      function getXfIdx(fill){
-        if(!fill||!fill.fgColor||!fill.fgColor.rgb)return null;
-        var v=XF_IDX[fill.fgColor.rgb.toUpperCase()];return v!==undefined?v:null;
-      }
+  // linha-modelo: a última linha de dados com fórmulas (>=15)
+  var maxF=0;
+  P.rows.forEach(function(r){if(r.r>=15){var n=r.cells.filter(function(c){return c.f;}).length;if(n>maxF)maxF=n;}});
+  var tmpl=null;
+  P.rows.forEach(function(r){if(r.r>=15&&r.cells.filter(function(c){return c.f;}).length>=Math.max(1,maxF*0.5))tmpl=r;});
+  if(!tmpl)tmpl=P.rows[P.rows.length-1];
 
-      var newStyles=stylesXml;
-      if(fillsM)newStyles=newStyles.replace(/<fills[^>]*>[\s\S]*?<\/fills>/,'<fills count="'+fillsList.length+'">'+fillsList.join('')+'</fills>');
-      if(xfsM)newStyles=newStyles.replace(/<cellXfs[^>]*>[\s\S]*?<\/cellXfs>/,'<cellXfs count="'+xfsList.length+'">'+xfsList.join('')+'</cellXfs>');
-      zip.file('xl/styles.xml',newStyles);
-
-      // 2. SharedStrings
-      return zip.file('xl/sharedStrings.xml').async('string').then(function(ssXml){
-        var ssItems=[],ssMap={},ssModified=false,m;
-        var ssRe=/<si>([\s\S]*?)<\/si>/g;
-        while((m=ssRe.exec(ssXml))!==null){
-          var idx=ssItems.length;ssItems.push(m[0]);
-          var tM=m[0].match(/<t[^>]*>([\s\S]*?)<\/t>/);
-          if(tM){var val=tM[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');if(ssMap[val]===undefined)ssMap[val]=idx;}
-        }
-        function getOrAddSS(val){
-          if(val===null||val===undefined||val==='')return null;
-          var s=String(val);if(ssMap[s]!==undefined)return ssMap[s];
-          var ni=ssItems.length;
-          ssItems.push('<si><t>'+s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</t></si>');
-          ssMap[s]=ni;ssModified=true;return ni;
-        }
-
-        // 3. Workbook/rels → sheet paths
-        return zip.file('xl/workbook.xml').async('string').then(function(wbXml){
-          return zip.file('xl/_rels/workbook.xml.rels').async('string').then(function(relsXml){
-            var relMap={};
-            var re=/<Relationship\s[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g;
-            while((m=re.exec(relsXml))!==null)relMap[m[1]]=m[2];
-            var sheetMap={};
-            var rs=/<sheet\s[^>]*name="([^"]*)"[^>]*r:id="([^"]+)"/g;
-            while((m=rs.exec(wbXml))!==null){
-              var nm=m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
-              sheetMap[nm]='xl/'+relMap[m[2]];
-            }
-
-            // 4. Patch each sheet using patchMap (only changed cells)
-            var patchPromises=modifiedSheetNames.map(function(shName){
-              var path=sheetMap[shName];if(!path)return Promise.resolve();
-              var cells=patchMap[shName];if(!cells||!Object.keys(cells).length)return Promise.resolve();
-              return zip.file(path).async('string').then(function(origXml){
-                function mkCell(addr,cell){
-                  var xf=(cell.s&&cell.s.fill)?getXfIdx(cell.s.fill):null;
-                  var sA=xf!==null?' s="'+xf+'"':'';
-                  var t=cell.t||(typeof cell.v==='number'?'n':'s');
-                  if(t==='s'||typeof cell.v==='string'){
-                    var si=getOrAddSS(cell.v);
-                    return si!==null?'<c r="'+addr+'" t="s"'+sA+'><v>'+si+'</v></c>':'';
-                  }else if(t==='n'||typeof cell.v==='number'){
-                    return'<c r="'+addr+'"'+sA+'><v>'+cell.v+'</v></c>';
-                  }else if(t==='b'){
-                    return'<c r="'+addr+'" t="b"'+sA+'><v>'+(cell.v?1:0)+'</v></c>';
-                  }
-                  return'';
-                }
-                function patchCell(rowXml,addr,cxml){
-                  var e=addr.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-                  var re2=new RegExp('<c r="'+e+'"(?:[^/"][^>]*)?>(?:[\\s\\S]*?)<\\/c>|<c r="'+e+'"[^>]*\\/>');
-                  if(re2.test(rowXml))return rowXml.replace(re2,cxml);
-                  return rowXml.replace(/<\/row>/,cxml+'</row>');
-                }
-
-                var existingRows={};
-                var rowRe=/<row r="(\d+)"[\s\S]*?<\/row>/g;
-                while((m=rowRe.exec(origXml))!==null)existingRows[parseInt(m[1])]=m[0];
-                var origMaxRow=Object.keys(existingRows).reduce(function(mx,r){return Math.max(mx,parseInt(r));},0);
-
-                // Max patched row (1-indexed)
-                var patchMaxRow=0;
-                Object.keys(cells).forEach(function(addr){var ri=XLSX.utils.decode_cell(addr).r+1;if(ri>patchMaxRow)patchMaxRow=ri;});
-
-                // Apply patches to existing rows
-                Object.keys(cells).forEach(function(addr){
-                  var ri=XLSX.utils.decode_cell(addr).r+1;
-                  if(ri>origMaxRow)return;
-                  var cxml=mkCell(addr,cells[addr]);if(!cxml)return;
-                  existingRows[ri]=patchCell(existingRows[ri]||'<row r="'+ri+'"></row>',addr,cxml);
-                });
-
-                // Build new rows (beyond origMaxRow)
-                var newRowsXml='';
-                for(var ri=origMaxRow+1;ri<=patchMaxRow;ri++){
-                  var rowCells=[];
-                  Object.keys(cells).forEach(function(addr){
-                    if(XLSX.utils.decode_cell(addr).r+1!==ri)return;
-                    var cxml=mkCell(addr,cells[addr]);if(cxml)rowCells.push({ci:XLSX.utils.decode_cell(addr).c,xml:cxml});
-                  });
-                  if(rowCells.length){
-                    rowCells.sort(function(a,b){return a.ci-b.ci;});
-                    newRowsXml+='<row r="'+ri+'">'+rowCells.map(function(x){return x.xml;}).join('')+'</row>';
-                  }
-                }
-
-                var allRowKeys=Object.keys(existingRows).map(Number).sort(function(a,b){return a-b;});
-                var allRowsXml=allRowKeys.map(function(r){return existingRows[r];}).join('')+newRowsXml;
-                var newXml=origXml.replace(/<sheetData>[\s\S]*<\/sheetData>/,'<sheetData>'+allRowsXml+'</sheetData>');
-                if(newRowsXml){
-                  newXml=newXml.replace(/<dimension ref="([^"]*)"/,function(full,ref){
-                    var r=XLSX.utils.decode_range(ref);if(patchMaxRow-1>r.e.r)r.e.r=patchMaxRow-1;
-                    return'<dimension ref="'+XLSX.utils.encode_range(r)+'"';
-                  });
-                }
-                zip.file(path,newXml);
-              });
-            });
-            return Promise.all(patchPromises).then(function(){
-              if(ssModified){
-                var header=ssXml.slice(0,ssXml.indexOf('<sst '));
-                zip.file('xl/sharedStrings.xml',header+'<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="'+ssItems.length+'" uniqueCount="'+ssItems.length+'">'+ssItems.join('')+'</sst>');
-              }
-              return zip;
-            });
-          });
-        });
+  function unshare(si,exceptRow,exceptCol){
+    P.rows.forEach(function(r){
+      r.cells.forEach(function(c){
+        if(!c.f||mrgAttr(c.f.attrs,'t')!=='shared'||mrgAttr(c.f.attrs,'si')!==si)return;
+        if(r.r===exceptRow&&c.col===exceptCol)return;
+        var mm=shared[si];if(!mm)return;
+        var txt=(r.r===mm.row&&c.col===mm.col)?mm.text:mrgShiftFormula(mm.text,r.r-mm.row,c.col-mm.col);
+        c.raw=c.raw.replace(/<f\b[^>]*?(?:\/>|>[\s\S]*?<\/f>)/,function(){return'<f>'+mrgXmlE(txt)+'</f>';});
+        c.f={attrs:'',text:txt};
+        r.dirty=true;
       });
     });
-  }).then(function(zip){
-    return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
-  }).then(function(blob){
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    setTimeout(function(){URL.revokeObjectURL(a.href);if(callback)callback();},400);
-  }).catch(function(e){alert('Erro ao gerar arquivo: '+e.message);});
+    delete shared[si];
+  }
+
+  function cloneFormulaCell(tc,N){
+    var fa=tc.f.attrs,ft=mrgAttr(fa,'t'),text=tc.f.text,fattr='';
+    if(ft==='shared'){
+      var mm=shared[mrgAttr(fa,'si')];
+      if(!mm)return tc.s?'<c r="'+mrgColL(tc.col)+N+'" s="'+tc.s+'"/>':null;
+      text=mrgShiftFormula(mm.text,N-mm.row,tc.col-mm.col);
+    }else{
+      text=mrgShiftFormula(text,N-tmpl.r,0);
+      if(ft==='array'){
+        var ref=mrgAttr(fa,'ref')||'';
+        fattr=' t="array" ref="'+ref.replace(/(\$?[A-Z]+\$?)(\d+)/g,function(m,a,b){return a+(parseInt(b,10)+N-tmpl.r);})+'"';
+      }else fattr=fa.replace(/(^|\s)(?:t="shared"|ref="[^"]*"|si="[^"]*")/g,'');
+    }
+    var cmA=mrgAttr(tc.attrs,'cm');
+    return'<c r="'+mrgColL(tc.col)+N+'"'+(tc.s?' s="'+tc.s+'"':'')+(cmA?' cm="'+cmA+'"':'')+'><f'+fattr+'>'+mrgXmlE(text)+'</f></c>';
+  }
+
+  function cloneRow(N){
+    var cells=[];
+    tmpl.cells.forEach(function(tc){
+      var raw=tc.f?cloneFormulaCell(tc,N):(tc.s?'<c r="'+mrgColL(tc.col)+N+'" s="'+tc.s+'"/>':null);
+      if(raw)cells.push({col:tc.col,raw:raw,attrs:'',s:tc.s,f:tc.f?{attrs:'',text:'x'}:null});
+    });
+    return{r:N,attrs:tmpl.attrs.replace(/(^|\s)r="\d+"/,'$1r="'+N+'"'),cells:cells,raw:'',dirty:true};
+  }
+
+  function getRow(N,create){
+    if(byRow[N])return byRow[N];
+    if(!create)return null;
+    var r=cloneRow(N);byRow[N]=r;P.rows.push(r);return r;
+  }
+
+  function setCell(row,op){
+    var addr=mrgColL(op.c)+row.r;
+    var idx=-1;
+    for(var i=0;i<row.cells.length;i++)if(row.cells[i].col===op.c){idx=i;break;}
+    var ex=idx>=0?row.cells[idx]:null;
+    var baseS=ex?ex.s:(colSt[op.c]||null);
+    // Colunas REVISAR: preserva a fórmula do ADP, só destaca
+    if(ex&&ex.f&&op.kind==='R'&&opts.keepFormulaR){
+      if(op.fill){ex.raw=mrgRestyle(ex.raw,st.get(baseS,op.fill));ex.s=st.get(baseS,op.fill);row.dirty=true;}
+      report.kept.push({sht:shName,row:row.r,col:op.c,v:op.v,m:op.m||null});
+      return;
+    }
+    if(ex&&ex.f&&mrgAttr(ex.f.attrs,'t')==='shared'&&mrgAttr(ex.f.attrs,'ref')){
+      unshare(mrgAttr(ex.f.attrs,'si'),row.r,op.c);
+    }
+    if(op.v===undefined||op.v===null||op.v==='')return;
+    var s=st.get(baseS,op.fill);
+    var nc={col:op.c,raw:mrgCellVal(addr,s,op.v),attrs:'',s:s,f:null};
+    if(idx>=0)row.cells[idx]=nc;
+    else{
+      var pos=row.cells.length;
+      for(var j=0;j<row.cells.length;j++)if(row.cells[j].col>op.c){pos=j;break;}
+      row.cells.splice(pos,0,nc);
+    }
+    row.dirty=true;
+  }
+
+  var tmplF=tmpl.cells.filter(function(c){return c.f;}).length;
+  var tmax=0;
+  (ops.newRows||[]).forEach(function(nr){
+    // linha existente sem fórmulas (sobra/lixo no fim da aba): troca por um clone da linha-modelo
+    var ex=byRow[nr.row];
+    if(ex&&ex!==tmpl&&ex.cells.filter(function(c){return c.f;}).length<tmplF*0.5){
+      P.rows.splice(P.rows.indexOf(ex),1);delete byRow[nr.row];
+    }
+    if(nr.row>tmax)tmax=nr.row;
+    var row=getRow(nr.row,true);
+    nr.cells.forEach(function(op){setCell(row,op);});
+    row.dirty=true;
+  });
+  (ops.edits||[]).forEach(function(ed){
+    var row=getRow(ed.row,true);
+    ed.cells.forEach(function(op){setCell(row,op);});
+  });
+
+  P.rows.sort(function(a,b){return a.r-b.r;});
+  var body=P.rows.map(function(r){
+    if(!r.dirty)return r.raw;
+    return r.cells.length?'<row'+r.attrs+'>'+r.cells.map(function(c){return c.raw;}).join('')+'</row>':'<row'+r.attrs+'/>';
+  }).join('');
+  var newMax=P.rows.length?P.rows[P.rows.length-1].r:0;
+  var out=P.head+body+P.tail;
+  var appended=tmax>tmpl.r;
+  if(appended){
+    out=mrgExtendSqref(out,tmpl.r,oldMax,Math.max(tmax,oldMax));
+    out=out.replace(/<dimension ref="([^"]*)"/,function(m,ref){
+      var mm=/^([A-Z]+\d+):([A-Z]+)(\d+)$/.exec(ref);
+      return mm?'<dimension ref="'+mm[1]+':'+mm[2]+Math.max(newMax,parseInt(mm[3],10))+'"':m;
+    });
+  }
+  return{xml:out,appended:appended};
+}
+
+function mrgSheetPaths(wbXml,relsXml){
+  var rel={},m,re=/<Relationship\b([^>]*?)\/?>/g;
+  while((m=re.exec(relsXml))!==null){var id=mrgAttr(m[1],'Id'),t=mrgAttr(m[1],'Target');if(id&&t)rel[id]=t.charAt(0)==='/'?t.slice(1):'xl/'+t;}
+  var out={},rs=/<sheet\b([^>]*?)\/?>/g;
+  while((m=rs.exec(wbXml))!==null){
+    var nm=mrgAttr(m[1],'name'),rid=mrgAttr(m[1],'r:id');
+    if(nm&&rid&&rel[rid])out[mrgXmlU(nm)]=rel[rid];
+  }
+  return out;
+}
+
+// opsBySheet: {aba:{newRows:[{row,cells:[{c,v,fill,kind}]}],edits:[{row,cells:[...]}]}}
+// opts: {keepFormulaR:boolean}. Devolve Promise<{zip,report}>
+function mrgPatchXlsx(origBytes,opsBySheet,opts){
+  opts=opts||{};
+  return JSZip.loadAsync(origBytes).then(function(zip){
+    return Promise.all([
+      zip.file('xl/styles.xml').async('string'),
+      zip.file('xl/workbook.xml').async('string'),
+      zip.file('xl/_rels/workbook.xml.rels').async('string')
+    ]).then(function(a){
+      var st=mrgStyler(a[0]),paths=mrgSheetPaths(a[1],a[2]);
+      var report={missing:[],kept:[]},anyNew=false;
+      var names=Object.keys(opsBySheet).filter(function(n){
+        if(!paths[n]){report.missing.push(n);return false;}return true;
+      });
+      return Promise.all(names.map(function(n){
+        return zip.file(paths[n]).async('string').then(function(xml){
+          var r=mrgApplySheetOps(xml,opsBySheet[n],st,opts,report,n);
+          zip.file(paths[n],r.xml);
+          if((opsBySheet[n].newRows||[]).length)anyNew=true;
+        });
+      })).then(function(){
+        zip.file('xl/styles.xml',st.out());
+        if(anyNew){
+          // força recálculo das fórmulas das linhas novas e descarta a cadeia de cálculo antiga
+          var wb2=a[1].replace(/<calcPr\b([^>]*?)(\/?)>/,function(m,at,sl){return/fullCalcOnLoad=/.test(at)?m:'<calcPr'+at+' fullCalcOnLoad="1"'+sl+'>';});
+          zip.file('xl/workbook.xml',wb2);
+          if(zip.file('xl/calcChain.xml')){
+            zip.remove('xl/calcChain.xml');
+            zip.file('xl/_rels/workbook.xml.rels',a[2].replace(/<Relationship\b[^>]*calcChain[^>]*\/>/g,''));
+            var ct=zip.file('[Content_Types].xml');
+            if(ct)return ct.async('string').then(function(c){zip.file('[Content_Types].xml',c.replace(/<Override\b[^>]*calcChain[^>]*\/>/g,''));return{zip:zip,report:report};});
+          }
+        }
+        return{zip:zip,report:report};
+      });
+    });
+  });
 }
 
 function mrgReset(){
   mrgRmWb=null;mrgAdpWb=null;
   mrgAdpName='';mrgRmName='';mrgAdpBytes=null;mrgRmBytes=null;mrgSel=new Set();
-  mrgPending=[];mrgRevFilter='all';mrgProcessando=false;
+  mrgPending=[];mrgRevFilter='all';mrgProcessando=false;mrgFreeRows={};mrgLastRow={};mrgLastReport=null;
   ['rm','adp'].forEach(function(w){
     var z=document.getElementById('mrg-drop-'+w);z.classList.remove('loaded');
     document.getElementById('mrg-icon-'+w).textContent=w==='rm'?'📋':'🔧';
@@ -1284,7 +1505,10 @@ var MG_FAQ=[
   {tag:'Saída',q:'O arquivo gerado substitui o ADP original?',a:'Não. Um novo arquivo é gerado para download. O ADP original nunca é modificado.'},
   {tag:'Revisão',q:'Posso rejeitar mudanças individuais antes de exportar?',a:'Sim — é o fluxo principal. Após clicar "Analisar", a ferramenta mostra todas as mudanças pendentes com os campos que serão alterados. Clique no ✓ de qualquer linha para rejeitar (vira ✕). Somente as aprovadas são aplicadas ao exportar.'},
   {tag:'Revisão',q:'Como aprovar ou rejeitar em bloco?',a:'Use os botões "Aprovar todos" e "Rejeitar todos" na barra de filtros. Os filtros (Novas / Atualizações / Cancelamentos) permitem aplicar em bloco só para um tipo de mudança.'},
-  {tag:'Técnico',q:'O que fazer quando linhas do RM não têm correspondência no ADP?',a:'Linhas com status "Alterar" ou "Cancelar" sem chave correspondente no ADP são ignoradas silenciosamente. Verifique se a chave de cada aba está preenchida corretamente no RM.'},
+  {tag:'Técnico',q:'O que fazer quando linhas do RM não têm correspondência no ADP?',a:'Linhas com status "Alterar" ou "Cancelar" sem chave correspondente no ADP não são aplicadas: aparecem num aviso amarelo na revisão e no Histórico. Verifique se o Ad Name do RM é igual ao do ADP.'},
+  {tag:'Saída',q:'O formato do Excel é preservado?',a:'Sim. A ferramenta edita o arquivo original por dentro: estilos, bordas, fórmulas, dropdowns e formatação condicional continuam como estavam. Só as células gravadas ganham a cor de destaque (verde = novo, azul = alterado, vermelho claro = cancelar, amarelo = REVISAR).'},
+  {tag:'Saída',q:'Em quais linhas do ADP as linhas novas são gravadas?',a:'Nas linhas livres que o ADP já traz pré-formatadas (com fórmulas e dropdowns), em ordem. Só quando elas acabam a ferramenta cria linhas novas, copiando o formato e as fórmulas da última linha de dados. A tela final informa as linhas usadas em cada aba.'},
+  {tag:'Revisão',q:'O que a caixa "Manter fórmulas do ADP nas colunas REVISAR" faz?',a:'Colunas REVISAR (Campaign Name, Ad Name, URL parametrizada…) têm fórmula no ADP. Marcada (padrão): a fórmula fica e a célula só fica amarela; o valor do RM vai para um relatório CSV de conferência. Desmarcada: o valor do RM substitui a fórmula.'},
 ];
 var mgFaqDone=false,mgFaqChip='Todas';
 function mgInitFAQ(){
@@ -1330,55 +1554,13 @@ function mrgExportParcial(){
     var el=document.getElementById(sid);return el&&el.checked;
   });
   if(!shts.length){alert('Selecione ao menos uma plataforma.');return;}
-
-  // deep copy workbooks com só as plataformas selecionadas
-  var adpWbCopy=JSON.parse(JSON.stringify(mrgAdpWb));
-  var rmWbCopy=JSON.parse(JSON.stringify(mrgRmWb));
-  var nextRow={};
-  Object.keys(adpWbCopy.Sheets).forEach(function(s){
-    var ws=adpWbCopy.Sheets[s];
-    var rng=ws['!ref']?XLSX.utils.decode_range(ws['!ref']):{e:{r:0}};
-    nextRow[s]=rng.e.r+1;
-  });
-
   var approved=mrgPending.filter(function(c){return c.approved&&shts.indexOf(c.sht)!==-1;});
-  var adpPatchMap={};
-  approved.forEach(function(c){
-    var rmWs=rmWbCopy.Sheets[c.sht];var adpWs=adpWbCopy.Sheets[c.shtAdp];
-    if(!rmWs||!adpWs)return;
-    var adpD=XLSX.utils.sheet_to_json(adpWs,{header:1,defval:''});
-    var cols=MRG_COLS[c.shtAdp]||{};
-    var adpSpcI=cols.adpSpc?mrgC(cols.adpSpc):null;
-    var mp=MRG_IDX[c.sht]||[];
-    if(!adpPatchMap[c.shtAdp])adpPatchMap[c.shtAdp]={};
-    if(c.act==='new'){
-      var ri=nextRow[c.shtAdp]!==undefined?nextRow[c.shtAdp]:adpD.length;
-      var rmRow=XLSX.utils.sheet_to_json(rmWs,{header:1,defval:''})[c.rmRow-1];
-      if(rmRow){mrgApplyRow(adpWs,rmRow,ri,mp,MRG_FILL_G,adpPatchMap[c.shtAdp]);nextRow[c.shtAdp]=(nextRow[c.shtAdp]||adpD.length)+1;}
-    }else if(c.act==='upd'){
-      var adpRowIdx=c.adpRow-1;
-      var rmRow=XLSX.utils.sheet_to_json(rmWs,{header:1,defval:''})[c.rmRow-1];
-      if(rmRow){
-        mrgApplyRow(adpWs,rmRow,adpRowIdx,mp,MRG_FILL_U,adpPatchMap[c.shtAdp]);
-        if(adpSpcI!==null){
-          var spcA=XLSX.utils.encode_cell({r:adpRowIdx,c:adpSpcI});
-          var spcC={t:'s',v:'Alterar',s:{fill:MRG_FILL_U}};
-          adpWs[spcA]=spcC;adpPatchMap[c.shtAdp][spcA]=spcC;
-        }
-      }
-    }else if(c.act==='can'){
-      var adpRowIdx=c.adpRow-1;
-      if(adpSpcI!==null){
-        var spcA=XLSX.utils.encode_cell({r:adpRowIdx,c:adpSpcI});
-        var spcC={t:'s',v:'Cancelar',s:{fill:MRG_FILL_C}};
-        adpWs[spcA]=spcC;adpPatchMap[c.shtAdp][spcA]=spcC;
-      }
-    }
-  });
-
-  var adpShts=shts.map(function(s){return MRG_RM_TO_ADP[s]||s;});
+  if(!approved.length){alert('Nenhuma mudança aprovada nessas plataformas.');return;}
+  var ops=mrgBuildOps(approved);
   var suffix='_PARCIAL_'+shts.map(function(s){return s.split(/[\s,]/)[0];}).join('-');
-  _mrgPatchAndDownload(mrgAdpBytes,adpPatchMap,adpShts,mrgAdpName.replace(/\.xlsx?$/i,'')+suffix+'.xlsx',null);
+  mrgPatchAndSave(mrgAdpBytes,ops.adp,mrgAdpName.replace(/\.xlsx?$/i,'')+suffix+'.xlsx',{keepFormulaR:mrgKeepR}).catch(function(e){
+    console.error(e);alert('Erro ao gerar arquivo: '+e.message);
+  });
 }
 
 // ── Copiar valor ──────────────────────────────────────────────────────────
@@ -1467,8 +1649,8 @@ function mrgValidarArquivos(){
   var avisos=[];
   Object.keys(MRG_EXPECTED).forEach(function(sht){
     var exp=MRG_EXPECTED[sht];
-    if(mrgRmWb&&mrgRmWb.Sheets[sht]){
-      var ws=mrgRmWb.Sheets[sht];
+    if(mrgRmSheetFor(sht)){
+      var ws=mrgRmWb.Sheets[mrgRmSheetFor(sht)];
       var rng=XLSX.utils.decode_range(ws['!ref']||'A1');
       var cols=rng.e.c+1;
       if(cols<exp.rmMin)avisos.push('RM · '+sht+': '+cols+' colunas (esperado ≥'+exp.rmMin+') — versão desatualizada?');
