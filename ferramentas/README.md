@@ -146,6 +146,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Segment Count Hist**](nc-segment-count-hist/) | Histograma de quantos segmentos têm as NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-count-hist/) |
 | [**NC Hidden Chars**](nc-hidden-chars/) | Detecta ou remove caracteres invisíveis (NBSP, zero-width, tab, BOM) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hidden-chars/) |
 | [**NC Smart Chars**](nc-smart-chars/) | Troca aspas curvas, travessões e outros símbolos tipográficos por ASCII | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-smart-chars/) |
+| [**NC Near Duplicates**](nc-near-duplicates/) | Acha NCs que só diferem por caixa, acentos ou separadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-near-duplicates/) |
 
 ---
 
@@ -513,6 +514,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-segment-count-hist](nc-segment-count-hist/README.md) — NC Segment Count Hist
 - [📁 nc-hidden-chars](nc-hidden-chars/README.md) — NC Hidden Chars
 - [📁 nc-smart-chars](nc-smart-chars/README.md) — NC Smart Chars
+- [📁 nc-near-duplicates](nc-near-duplicates/README.md) — NC Near Duplicates
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
