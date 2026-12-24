@@ -49,6 +49,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Separator Converter**](nc-separator-converter/) | Troca o separador das NCs (ex: _ para - ou |) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-separator-converter/) |
 | [**NC Clean Text**](nc-clean-text/) | Limpa espaços, acentos e caracteres especiais das NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clean-text/) |
 | [**NC Split Columns**](nc-split-columns/) | Divide cada NC em colunas e exporta CSV com P1..Pn | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-columns/) |
+| [**NC Truncate**](nc-truncate/) | Corta as NCs em um limite de caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-truncate/) |
+| [**NC Extract Position**](nc-extract-position/) | Extrai o valor de uma posição de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-position/) |
+| [**NC Remove Position**](nc-remove-position/) | Remove uma ou mais posições de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-position/) |
+| [**NC Reverse**](nc-reverse/) | Inverte a ordem dos segmentos de cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reverse/) |
 | [**NC Preview**](nc-preview/) | Preview visual de NCs com chips coloridos por posição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-preview/) |
 | [**NC Changelog**](nc-changelog/) | Registro de mudanças na naming convention com versionamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-changelog/) |
 | [**NC Scorecard**](nc-scorecard/) | Scorecard comparativo de múltiplas NCs lado a lado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scorecard/) |
@@ -317,6 +321,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-separator-converter](nc-separator-converter/README.md) — NC Separator Converter
 - [📁 nc-clean-text](nc-clean-text/README.md) — NC Clean Text
 - [📁 nc-split-columns](nc-split-columns/README.md) — NC Split Columns
+- [📁 nc-truncate](nc-truncate/README.md) — NC Truncate
+- [📁 nc-extract-position](nc-extract-position/README.md) — NC Extract Position
+- [📁 nc-remove-position](nc-remove-position/README.md) — NC Remove Position
+- [📁 nc-reverse](nc-reverse/README.md) — NC Reverse
 - [📁 nc-segment-normalizer](nc-segment-normalizer/README.md) — NC Segment Normalizer
 - [📁 nc-segment-stats](nc-segment-stats/README.md) — NC Segment Stats
 - [📁 nc-template-builder](nc-template-builder/README.md) — NC Template Builder
