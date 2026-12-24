@@ -120,6 +120,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Segment Truncate**](nc-segment-truncate/) | Limita o tamanho de cada segmento a N caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-segment-truncate/) |
 | [**NC Vowel Strip**](nc-vowel-strip/) | Abrevia segmentos longos removendo vogais (performance vira prfrmnc) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vowel-strip/) |
 | [**NC Sort Segments**](nc-sort-segments/) | Ordena os segmentos de cada NC em ordem alfabética | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-segments/) |
+| [**NC Same Segments**](nc-same-segments/) | Agrupa NCs com os mesmos segmentos em ordem diferente | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-same-segments/) |
 
 ---
 
@@ -461,6 +462,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-segment-truncate](nc-segment-truncate/README.md) — NC Segment Truncate
 - [📁 nc-vowel-strip](nc-vowel-strip/README.md) — NC Vowel Strip
 - [📁 nc-sort-segments](nc-sort-segments/README.md) — NC Sort Segments
+- [📁 nc-same-segments](nc-same-segments/README.md) — NC Same Segments
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
