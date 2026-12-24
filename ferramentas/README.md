@@ -109,6 +109,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Version Bump**](nc-version-bump/) | Incrementa o segmento de versão (v1 vira v2) nas NCs | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-version-bump/) |
 | [**NC Sequence Gaps**](nc-sequence-gaps/) | Encontra números faltando em sequências (001, 003 → 002) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sequence-gaps/) |
 | [**NC Dupes Ignoring**](nc-dupes-ignoring/) | Acha NCs iguais quando se ignoram certas posições | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dupes-ignoring/) |
+| [**NC Markdown Table**](nc-markdown-table/) | Converte NCs separadas por posição em tabela Markdown ou HTML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/) |
 
 ---
 
@@ -439,6 +440,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-version-bump](nc-version-bump/README.md) — NC Version Bump
 - [📁 nc-sequence-gaps](nc-sequence-gaps/README.md) — NC Sequence Gaps
 - [📁 nc-dupes-ignoring](nc-dupes-ignoring/README.md) — NC Dupes Ignoring
+- [📁 nc-markdown-table](nc-markdown-table/README.md) — NC Markdown Table
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
