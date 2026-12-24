@@ -165,6 +165,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Count Substring**](nc-count-substring/) | Conta quantas vezes um trecho aparece em cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-substring/) |
 | [**NC Find Value Position**](nc-find-value-position/) | Mostra em que posições um valor aparece em cada NC | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-find-value-position/) |
 | [**NC Pad Numbers**](nc-pad-numbers/) | Completa com zeros ou remove zeros de todos os números do texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-numbers/) |
+| [**NC Strip Suffix Number**](nc-strip-suffix-number/) | Remove o número do final das NCs (_2, _03) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-suffix-number/) |
 
 ---
 
@@ -551,6 +552,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-count-substring](nc-count-substring/README.md) — NC Count Substring
 - [📁 nc-find-value-position](nc-find-value-position/README.md) — NC Find Value Position
 - [📁 nc-pad-numbers](nc-pad-numbers/README.md) — NC Pad Numbers
+- [📁 nc-strip-suffix-number](nc-strip-suffix-number/README.md) — NC Strip Suffix Number
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
