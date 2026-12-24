@@ -121,6 +121,8 @@ Abre no **corp** (oficial). Para o backup **pessoal**, use `?env=pessoal` no fin
 
 ### Links já cadastrados (carga automática)
 
+A base vem da API só-leitura em `gas/`, publicada na planilha pessoal (espelho do corp). Os dois ambientes usam a mesma API.
+
 Ao abrir, a ferramenta busca em segundo plano os links já cadastrados no Dicionário e usa como base de comparação. O campo "Links já cadastrados" fica só para acrescentar links manualmente. Se o ambiente escolhido não responder, tenta o outro (o selo mostra se veio do Oficial ou do Backup). A verificação de duplicatas na etapa 2 também passou a ler a resposta `duplicatas` do GAS.
 
 <!-- links:start -->
