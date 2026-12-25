@@ -36,7 +36,7 @@ const HUB_URL = 'https://docs.google.com/spreadsheets/d/';
 const PLANOS = [
   { plano: 'Geral', aba: '', origem: '', destino: '', trigger: '—',
      obs: 'Aba consolidada (log de todas as plataformas)' },
-  { plano: 'Campaign Local', limiteH: 26, aba: 'Campaign Local',
+  { plano: 'Campaign Local', aba: 'Campaign Local',   // original (sem log próprio): quem registra é o 'Campaign Local Pessoal'
      origem: HUB_URL + '1dZ-TiUcFgjdc45Fpc9frztG1Bqsi9e0F0aAHQzXoHjw',
      destino: HUB_URL + '1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc/edit?gid=397344097',
      trigger: 'Diário (+ anual / semanal conforme aba)', obs: '—' },

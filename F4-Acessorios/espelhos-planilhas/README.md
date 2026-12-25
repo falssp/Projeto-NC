@@ -6,7 +6,7 @@ Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocult
 
 | Arquivo | Onde colar | Origem → destino |
 |---|---|---|
-| `SYNC_ORIGINAL.gs` (v7) | Apps Script da planilha pessoal "[UL] Inclusão Campaign Local" (1SfrPlVw…); menu **🔄 Sync Campaign Local**, trigger a cada 6h | 1dZ-TiUc… → 1SfrPlVw… |
+| `SYNC_ORIGINAL.gs` (v8) | Apps Script da planilha pessoal "[UL] Inclusão Campaign Local" (1SfrPlVw…); menu **🔄 Sync Campaign Local**, trigger a cada 6h | 1dZ-TiUc… → 1SfrPlVw… |
 | `IDS_UNILEVER_CHEFE_SYNC.gs` (v4) | Apps Script da planilha pessoal "IDs da Unilever" (1kcW8wlR…); menu **🔄 Sync IDs Unilever**, verificação a cada 5 min | 17reFaVI… → 1kcW8wlR… |
 | `IDs_sem_AdServer/ID_SX_e_AMZ.gs` (v3) + `IDs_sem_AdServer/SYNC_IDs.gs` (v2) | mesmo projeto Apps Script da planilha pessoal "IDs da Unilever sem Ad Server" (1WZf3wii…) | 1qHDQx4r… → 1WZf3wii… |
 | `Sync_Dicionario_Grasp.gs` | projeto "[UL] Dicionário \| Grasp 2026 — Sync" (substitui o código; mantém `doGet listarAbas` do sync-audit) | 17vc4UfM… → 1EpIBzL9… |
@@ -15,6 +15,7 @@ Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocult
 | ~~`Espelho_Dicionario_Grasp`~~ | **não usar** (duplicaria o Sync do Grasp) | — |
 
 ## Instalar (Campaign Local pessoal — `SYNC_ORIGINAL.gs`)
+v8: ignora o semáforo da original (`CampaignID!Z1`, usado pelo `SISTEMA_ABAS_ANO.gs` v23 como trava entre scripts): a célula não entra no hash e é limpa na cópia, então o backup não recopia a `CampaignID` (7.300 linhas) à toa nem herda uma trava acesa. O código da original não foi alterado; tabs, validações (Brand/CampaignID) e a regra de duplicata já são copiados fielmente.
 Cole no Apps Script da planilha pessoal, salve, rode **🔄 Sync Campaign Local → ▶ Sincronizar tudo agora** (autorize) e depois **⏱ Ativar trigger automático (6h)**. Só recopia as abas que mudaram; 1x/dia recopia tudo. Restos da v6 (`__temp_sync__`, `__nova__…`) são limpos sozinhos. (`legado/Espelho_Campaign_Local.gs` fazia o mesmo trabalho; não instale os dois.)
 
 ## Instalar (IDs da Unilever Chefe — `IDS_UNILEVER_CHEFE_SYNC.gs`)
