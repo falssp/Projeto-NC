@@ -276,6 +276,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Normalize Weights**](nc-normalize-weights/) | Converte pesos em percentuais que somam exatamente 100% | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-normalize-weights/) |
 | [**NC Moving Average**](nc-moving-average/) | Calcula média móvel de uma série de números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-average/) |
 | [**NC Pareto**](nc-pareto/) | Classifica itens em A, B e C pela participação acumulada (Pareto) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pareto/) |
+| [**NC Z Score**](nc-zscore/) | Calcula o z-score de cada valor e marca os atípicos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-zscore/) |
 
 ---
 
@@ -773,6 +774,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-normalize-weights](nc-normalize-weights/README.md) — NC Normalize Weights
 - [📁 nc-moving-average](nc-moving-average/README.md) — NC Moving Average
 - [📁 nc-pareto](nc-pareto/README.md) — NC Pareto
+- [📁 nc-zscore](nc-zscore/README.md) — NC Z Score
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
