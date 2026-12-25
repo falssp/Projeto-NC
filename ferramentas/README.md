@@ -243,6 +243,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC FX Convert**](nc-fx-convert/) | Converte valores com uma cotação informada por você | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fx-convert/) |
 | [**NC Budget To Imps**](nc-budget-to-imps/) | Estima impressões e cliques a partir de verba e CPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-budget-to-imps/) |
 | [**NC Status Update**](nc-status-update/) | Monta uma mensagem de status curta para o cliente ou o time | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-status-update/) |
+| [**NC Email Subject**](nc-email-subject/) | Gera assuntos de e-mail padronizados para cada campanha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-email-subject/) |
 
 ---
 
@@ -707,6 +708,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-fx-convert](nc-fx-convert/README.md) — NC FX Convert
 - [📁 nc-budget-to-imps](nc-budget-to-imps/README.md) — NC Budget To Imps
 - [📁 nc-status-update](nc-status-update/README.md) — NC Status Update
+- [📁 nc-email-subject](nc-email-subject/README.md) — NC Email Subject
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
