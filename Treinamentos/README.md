@@ -52,6 +52,12 @@ Treinamentos/
 ├── Server_Side_Tagging/          ← Tagueamento Server-Side
 ├── IA_na_Operacao/               ← IA na Operação de Mídia
 ├── Plataforma_CM360/             ← Campaign Manager 360
+├── Planejamento_Metricas/        ← Planejamento e Métricas de Mídia
+├── Nomenclatura_Taxonomia/       ← Nomenclatura e Taxonomia
+├── Incrementalidade_MMM/         ← Incrementalidade e MMM
+├── Criativo_Dinamico_DCO/        ← Criativo Dinâmico (DCO)
+├── Marketing_de_Influencia/      ← Marketing de Influência
+├── Apps_e_MMP/                   ← Apps: Mídia e Atribuição
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -112,6 +118,12 @@ Treinamentos/
 | Tagueamento Server-Side | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Server_Side_Tagging/) |
 | IA na Operação de Mídia | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/IA_na_Operacao/) |
 | Campaign Manager 360 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_CM360/) |
+| Planejamento e Métricas de Mídia | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Planejamento_Metricas/) |
+| Nomenclatura e Taxonomia | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Nomenclatura_Taxonomia/) |
+| Incrementalidade e MMM | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Incrementalidade_MMM/) |
+| Criativo Dinâmico (DCO) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Criativo_Dinamico_DCO/) |
+| Marketing de Influência | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Marketing_de_Influencia/) |
+| Apps: Mídia e Atribuição | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Apps_e_MMP/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -170,6 +182,12 @@ Treinamentos/
 - [📁 Server_Side_Tagging](Server_Side_Tagging/README.md) — Tagueamento Server-Side
 - [📁 IA_na_Operacao](IA_na_Operacao/README.md) — IA na Operação de Mídia
 - [📁 Plataforma_CM360](Plataforma_CM360/README.md) — Campaign Manager 360
+- [📁 Planejamento_Metricas](Planejamento_Metricas/README.md) — Planejamento e Métricas de Mídia
+- [📁 Nomenclatura_Taxonomia](Nomenclatura_Taxonomia/README.md) — Nomenclatura e Taxonomia
+- [📁 Incrementalidade_MMM](Incrementalidade_MMM/README.md) — Incrementalidade e MMM
+- [📁 Criativo_Dinamico_DCO](Criativo_Dinamico_DCO/README.md) — Criativo Dinâmico (DCO)
+- [📁 Marketing_de_Influencia](Marketing_de_Influencia/README.md) — Marketing de Influência
+- [📁 Apps_e_MMP](Apps_e_MMP/README.md) — Apps: Mídia e Atribuição
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
