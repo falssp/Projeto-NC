@@ -295,6 +295,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC ASCII Table**](nc-ascii-table/) | Desenha uma tabela em texto alinhado para e-mails e chats | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ascii-table/) |
 | [**NC Name Parts**](nc-name-parts/) | Separa primeiro nome, último sobrenome e iniciais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-name-parts/) |
 | [**NC Greeting Line**](nc-greeting-line/) | Cria saudações personalizadas a partir de uma lista de nomes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-greeting-line/) |
+| [**NC Stars**](nc-stars/) | Transforma notas em estrelas (★★★☆☆) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-stars/) |
 
 ---
 
@@ -811,6 +812,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ascii-table](nc-ascii-table/README.md) — NC ASCII Table
 - [📁 nc-name-parts](nc-name-parts/README.md) — NC Name Parts
 - [📁 nc-greeting-line](nc-greeting-line/README.md) — NC Greeting Line
+- [📁 nc-stars](nc-stars/README.md) — NC Stars
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
