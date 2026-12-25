@@ -434,6 +434,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Truncate Chars**](nc-truncate-chars/) | Corta textos em um limite de caracteres sem quebrar palavras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-truncate-chars/) |
 | [**NC Remove Emoji**](nc-remove-emoji/) | Remove emojis de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-emoji/) |
 | [**NC Plural PT**](nc-plural-pt/) | Escolhe singular ou plural conforme a quantidade | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-plural-pt/) |
+| [**NC Signed Number**](nc-signed-number/) | Formata números com sinal explícito (+5, −3) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-signed-number/) |
 
 ---
 
@@ -1091,6 +1092,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-truncate-chars](nc-truncate-chars/README.md) — NC Truncate Chars
 - [📁 nc-remove-emoji](nc-remove-emoji/README.md) — NC Remove Emoji
 - [📁 nc-plural-pt](nc-plural-pt/README.md) — NC Plural PT
+- [📁 nc-signed-number](nc-signed-number/README.md) — NC Signed Number
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
