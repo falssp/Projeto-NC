@@ -1,16 +1,23 @@
 /**
  * DICIONÁRIO DE TAXONOMIAS UL — Corp (StormX)
- * - Sem menu visível — tudo via trigger mensal
+ * - Sem menu visível — tudo via trigger diário (só commita no GitHub se o glossário mudou)
  * - Planilha protegida contra edição
  * - Lê dados via openById e commita no GitHub
  *
  * SETUP (uma única vez no editor do Apps Script):
  *   1. Cole este código
- *   2. Execute: setup()
- *   3. Pronto — trigger mensal e proteção configurados automaticamente
+ *   2. Propriedades do script → crie GITHUB_TOKEN
+ *   3. Execute: setup()   (gatilho diário + proteção)
+ *   4. (uma vez) Execute: atualizarTaxonomiasForcado()
  */
 
-const GITHUB_TOKEN = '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';
+// O token fica em Propriedades do script (Configurações do projeto → Propriedades do script → GITHUB_TOKEN),
+// nunca no código.
+function _token() {
+  const t = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!t) throw new Error('Token do GitHub não configurado: crie a propriedade de script GITHUB_TOKEN.');
+  return t;
+}
 const SOURCE_ID    = '1qIJIAz8UnYxHsRk1I5eRl1S9oPbewJhi7l7PjDnvgs0';
 const ABA          = 'Galileo e Freetext';
 
@@ -23,24 +30,24 @@ const TARGETS = [
 function setup() {
   configurarTrigger();
   protegerPlanilha();
-  Logger.log('✓ Setup concluído — trigger mensal e proteção ativos.');
+  Logger.log('✓ Setup concluído — trigger diário e proteção ativos.');
 }
 
-// ── TRIGGER MENSAL ────────────────────────────────────────────
+// ── TRIGGER DIÁRIO ────────────────────────────────────────────
 function configurarTrigger() {
   // Remove triggers existentes para evitar duplicatas
   ScriptApp.getProjectTriggers()
     .filter(t => t.getHandlerFunction() === 'atualizarTaxonomias')
     .forEach(t => ScriptApp.deleteTrigger(t));
 
-  // Cria trigger: todo dia 1 do mês entre 08:00 e 09:00
+  // Roda todo dia às 8h, mas só faz commit no GitHub quando o glossário mudou
   ScriptApp.newTrigger('atualizarTaxonomias')
     .timeBased()
-    .onMonthDay(1)
+    .everyDays(1)
     .atHour(8)
     .create();
 
-  Logger.log('✓ Trigger mensal configurado — todo dia 1 às 08h.');
+  Logger.log('✓ Trigger diário configurado — 08h (só commita se houver mudança).');
 }
 
 // ── PROTEGER PLANILHA ─────────────────────────────────────────
@@ -81,13 +88,20 @@ function doGet() {
 }
 
 // ── ATUALIZAR (chamada pelo trigger ou manualmente) ───────────
-function atualizarTaxonomias() {
+function atualizarTaxonomiasForcado() { atualizarTaxonomias(true); }
+
+function atualizarTaxonomias(forcar) {
+  forcar = forcar === true;   // o gatilho chama sem argumento (vem um objeto de evento)
   try {
     const dados     = lerAba();
     const htmlBase  = buscarHTMLBase();
     const htmlFinal = injetarDATA(htmlBase, JSON.stringify(dados, null, 2));
 
+    const prop = PropertiesService.getScriptProperties();
+    const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(dados), Utilities.Charset.UTF_8));
+    if (!forcar && prop.getProperty('ultimo_hash') === hash) { Logger.log('Sem mudança no glossário — nada a commitar.'); return; }
     TARGETS.forEach(t => commitGitHub(t.owner, t.repo, t.path, htmlFinal));
+    prop.setProperty('ultimo_hash', hash);
     Logger.log('✓ Dicionário atualizado em ' + new Date().toISOString());
   } catch(e) {
     Logger.log('ERRO: ' + e.message + '\n' + e.stack);
@@ -213,9 +227,9 @@ function lerAba() {
   'D2C': 'D2C',
   'External': 'Ext',
   'None': 'None',
-  'Retail': 'restaurant-week',
+  'Retail': 'Retail',
   'Shoppable-Tool-Provider': 'STP',
-  'Social': 'teads',
+  'Social': 'Socl',
   'Category': 'Cat',
   'TikTok-Shop': 'TikTok-Shop',
   'Non-shoppable': 'Non-shoppable',
@@ -269,7 +283,7 @@ function lerAba() {
   'Rewarded-Video': 'Rewarded-Video',
   'Rich-Media-Display': 'Rich-Media-Display',
   'Roadblock/Takeover': 'RbkTkover',
-  'Search': 'revista-hoteis',
+  'Search': 'search',
   'Shorts Video Ads': 'ShortsVid',
   'Skippable In-Stream': 'SkipInStr',
   'Sponsorship': 'Spons',
@@ -379,14 +393,14 @@ function lerAba() {
   'YT-Shorts-NonSkippable': 'ytshortsnskip',
   'YT-Shorts-Skippable': 'ytshorts',
   'Texto': 'Texto',
-  'Video': 'vinijr',
+  'Video': 'vid',
   'Email': 'Email',
   'Image': 'Image',
   'Rich Mix': 'Rmix',
   'Shopping Campaigns with Partners': 'SCwP',
   'Shopping PLA': 'ShopPLA',
   'Shopping Showcase Ads': 'ShopShow',
-  'Audio': '365scores',
+  'Audio': 'aud',
   'Display': 'Disp',
   'NativeDisplay': 'NatDisp',
   'NativeVideo': 'NatVid',
@@ -400,7 +414,7 @@ function lerAba() {
   'offer-ads': 'offer-ads',
   'slideshow': 'Sshow',
   'stories': 'stor',
-  'video': 'vinijr',
+  'video': 'vid',
   'Collection Ad': 'Collection',
   'Display Cards': 'DispCard',
   'Dynamic Showcase Ad': 'DSA',
@@ -472,7 +486,7 @@ function lerAba() {
   'vast': 'vast',
   'pixel': 'pixel',
   'native': 'native',
-  'audio': '365scores',
+  'audio': 'audio',
   'multi-tracker': 'multi-tracker',
   'video-pixel': 'video-pixel',
   'audio-pixel': 'audio-pixel',
@@ -845,7 +859,7 @@ function buscarHTMLBase() {
   const t   = TARGETS[0];
   const url = 'https://api.github.com/repos/' + t.owner + '/' + t.repo + '/contents/' + t.path;
   const r   = UrlFetchApp.fetch(url, {
-    headers: { Authorization: 'token ' + GITHUB_TOKEN, Accept: 'application/vnd.github.v3+json' },
+    headers: { Authorization: 'token ' + _token(), Accept: 'application/vnd.github.v3+json' },
     muteHttpExceptions: true
   });
   if(r.getResponseCode() !== 200)
@@ -881,7 +895,7 @@ function injetarDATA(html, dataJS) {
 function commitGitHub(owner, repo, path, content) {
   const base    = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + path;
   const headers = {
-    Authorization:  'token ' + GITHUB_TOKEN,
+    Authorization:  'token ' + _token(),
     Accept:         'application/vnd.github.v3+json',
     'Content-Type': 'application/json'
   };
