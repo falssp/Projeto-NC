@@ -1,12 +1,13 @@
 # NC Markdown Table
 
-Converte NCs separadas por posição em tabela Markdown ou HTML.
+Converte uma grade CSV em tabela Markdown.
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/
 
 ## Funcionalidades
 
-- Tabela Markdown ou HTML com uma coluna por posição
+- Uso: front office (cliente e time)
+- Pronta para colar em README, chat ou documento
 - Copiar e export CSV (nc_original, nc_resultado)
 
 ## Arquivos
