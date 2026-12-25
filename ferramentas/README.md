@@ -439,6 +439,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Words Per Line**](nc-words-per-line/) | Conta palavras e caracteres de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-words-per-line/) |
 | [**NC Words Flip**](nc-words-flip/) | Inverte a ordem das palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-words-flip/) |
 | [**NC eCPM From CPC**](nc-ecpm-from-cpc/) | Converte CPC e CTR em eCPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ecpm-from-cpc/) |
+| [**NC CPC From CPM**](nc-cpc-from-cpm/) | Converte CPM e CTR em CPC efetivo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpc-from-cpm/) |
 
 ---
 
@@ -1101,6 +1102,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-words-per-line](nc-words-per-line/README.md) — NC Words Per Line
 - [📁 nc-words-flip](nc-words-flip/README.md) — NC Words Flip
 - [📁 nc-ecpm-from-cpc](nc-ecpm-from-cpc/README.md) — NC eCPM From CPC
+- [📁 nc-cpc-from-cpm](nc-cpc-from-cpm/README.md) — NC CPC From CPM
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
