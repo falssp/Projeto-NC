@@ -394,6 +394,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Day Of Year**](nc-day-of-year/) | Mostra o dia do ano e quantos dias faltam para o fim | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-day-of-year/) |
 | [**NC Bullets To Numbered**](nc-bullets-to-numbered/) | Troca marcadores (-, *, •) por numeração | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bullets-to-numbered/) |
 | [**NC Indent Lines**](nc-indent-lines/) | Adiciona ou remove indentação em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-indent-lines/) |
+| [**NC Markdown Table**](nc-markdown-table/) | Converte uma grade CSV em tabela Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/) |
 
 ---
 
@@ -1009,6 +1010,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-day-of-year](nc-day-of-year/README.md) — NC Day Of Year
 - [📁 nc-bullets-to-numbered](nc-bullets-to-numbered/README.md) — NC Bullets To Numbered
 - [📁 nc-indent-lines](nc-indent-lines/README.md) — NC Indent Lines
+- [📁 nc-markdown-table](nc-markdown-table/README.md) — NC Markdown Table
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
