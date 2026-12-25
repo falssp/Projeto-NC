@@ -10,8 +10,9 @@
  *
  * Endpoints:
  *   GET  ?action=ping
+ *   GET  ?action=status                    → { ok, abas: [{aba, linhas}], total }
  *   GET  ?action=list                      → { ok, total, links: [...] }
- *   POST {action:'checkDicDuplicatas', itens:[{h,f,d}]} → { ok, duplicatas: [...] }
+ *   POST {action:'checkDicDuplicatas', itens:[{h,f,d}]} → { ok, duplicatas: [...], detalhes: [{item, aba, linha}] }
  */
 
 const COL_REDE = 4;      // D  (Rede social)
@@ -23,6 +24,10 @@ function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || '';
   try {
     if (action === 'ping') return _out({ ok: true, planilha: SpreadsheetApp.getActive().getName() });
+    if (action === 'status') {
+      const b = _carregar();
+      return _out({ ok: true, total: b.links.length, abas: b.abas });
+    }
     if (action === 'list') {
       const base = _carregar();
       return _out({ ok: true, total: base.links.length, links: base.links });
@@ -39,7 +44,7 @@ function doPost(e) {
     if (p.action !== 'checkDicDuplicatas') return _out({ ok: false, error: 'Ação inválida.' });
     const itens = p.itens || (p.links || []).map(function (l) { return { h: l, f: '', d: '' }; });
     const base = _carregar();
-    const vistos = {}, duplicatas = [];
+    const vistos = {}, duplicatas = [], detalhes = [];
     itens.forEach(function (it) {
       const h = _canon(it.h);
       const f = String(it.f || '').trim().toLowerCase();
@@ -49,9 +54,10 @@ function doPost(e) {
       const chave = kh || kfd;
       if (!chave || vistos[chave]) return;
       vistos[chave] = true;
-      if ((kh && base.chaves[kh]) || (kfd && base.chaves[kfd])) duplicatas.push(it.h || it.f);
+      const achou = (kh && base.chaves[kh]) || (kfd && base.chaves[kfd]);
+      if (achou) { duplicatas.push(it.h || it.f); detalhes.push({ item: it.h || it.f, aba: achou.aba, linha: achou.linha }); }
     });
-    return _out({ ok: true, duplicatas: duplicatas });
+    return _out({ ok: true, duplicatas: duplicatas, detalhes: detalhes });
   } catch (err) {
     return _out({ ok: false, error: err.message });
   }
@@ -60,21 +66,23 @@ function doPost(e) {
 /* Lê todas as abas cujo nome é um ano (4 dígitos) */
 function _carregar() {
   const ss = SpreadsheetApp.getActive();
-  const links = [], chaves = {};
+  const links = [], chaves = {}, abas = [];
   ss.getSheets().forEach(function (sh) {
     if (!/^\d{4}$/.test(sh.getName())) return;
     const n = sh.getLastRow() - PRIMEIRA_LINHA + 1;
     if (n < 1) return;
     const v = sh.getRange(PRIMEIRA_LINHA, COL_REDE, n, COL_LINK - COL_REDE + 1).getValues();
-    v.forEach(function (r) {
+    abas.push({ aba: sh.getName(), linhas: n });
+    v.forEach(function (r, i) {
+      const pos = { aba: sh.getName(), linha: PRIMEIRA_LINHA + i };
       const rede = String(r[0] || '').trim();
       const handle = String(r[COL_HANDLE - COL_REDE] || '').trim();
       const link = String(r[COL_LINK - COL_REDE] || '').trim();
-      if (link) { links.push(link); chaves['h:' + _canon(link)] = true; }
-      if (handle && rede) chaves['fd:' + handle.toLowerCase() + '|' + rede.toLowerCase()] = true;
+      if (link) { links.push(link); chaves['h:' + _canon(link)] = chaves['h:' + _canon(link)] || pos; }
+      if (handle && rede) chaves['fd:' + handle.toLowerCase() + '|' + rede.toLowerCase()] = chaves['fd:' + handle.toLowerCase() + '|' + rede.toLowerCase()] || pos;
     });
   });
-  return { links: links, chaves: chaves };
+  return { links: links, chaves: chaves, abas: abas };
 }
 
 function _canon(url) {
