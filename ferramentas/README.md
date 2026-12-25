@@ -250,6 +250,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Delta Text**](nc-delta-text/) | Escreve frases de variação para relatórios a partir de métrica, anterior e atual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-delta-text/) |
 | [**NC Timeline**](nc-timeline/) | Ordena marcos por data em uma linha do tempo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-timeline/) |
 | [**NC RAG Status**](nc-rag-status/) | Classifica atingimento de meta em verde, amarelo ou vermelho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rag-status/) |
+| [**NC Progress Bar**](nc-progress-bar/) | Desenha barras de progresso em texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-progress-bar/) |
 
 ---
 
@@ -721,6 +722,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-delta-text](nc-delta-text/README.md) — NC Delta Text
 - [📁 nc-timeline](nc-timeline/README.md) — NC Timeline
 - [📁 nc-rag-status](nc-rag-status/README.md) — NC RAG Status
+- [📁 nc-progress-bar](nc-progress-bar/README.md) — NC Progress Bar
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
