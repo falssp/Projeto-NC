@@ -348,6 +348,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC SWOT Format**](nc-swot-format/) | Organiza itens de uma matriz SWOT em quatro grupos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-swot-format/) |
 | [**NC Glossary Format**](nc-glossary-format/) | Formata glossários a partir de linhas termo = definição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-glossary-format/) |
 | [**NC Group Prefix**](nc-group-prefix/) | Agrupa linhas pelo prefixo antes de ":" e gera títulos com listas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-group-prefix/) |
+| [**NC Outline Numbering**](nc-outline-numbering/) | Numera tópicos hierárquicos pela indentação (1., 1.1, 1.2) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-outline-numbering/) |
 
 ---
 
@@ -917,6 +918,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-swot-format](nc-swot-format/README.md) — NC SWOT Format
 - [📁 nc-glossary-format](nc-glossary-format/README.md) — NC Glossary Format
 - [📁 nc-group-prefix](nc-group-prefix/README.md) — NC Group Prefix
+- [📁 nc-outline-numbering](nc-outline-numbering/README.md) — NC Outline Numbering
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
