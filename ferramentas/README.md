@@ -244,6 +244,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Budget To Imps**](nc-budget-to-imps/) | Estima impressões e cliques a partir de verba e CPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-budget-to-imps/) |
 | [**NC Status Update**](nc-status-update/) | Monta uma mensagem de status curta para o cliente ou o time | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-status-update/) |
 | [**NC Email Subject**](nc-email-subject/) | Gera assuntos de e-mail padronizados para cada campanha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-email-subject/) |
+| [**NC Report Title**](nc-report-title/) | Cria títulos de relatório com o período por extenso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-report-title/) |
 
 ---
 
@@ -709,6 +710,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-budget-to-imps](nc-budget-to-imps/README.md) — NC Budget To Imps
 - [📁 nc-status-update](nc-status-update/README.md) — NC Status Update
 - [📁 nc-email-subject](nc-email-subject/README.md) — NC Email Subject
+- [📁 nc-report-title](nc-report-title/README.md) — NC Report Title
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
