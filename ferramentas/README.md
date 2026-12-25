@@ -397,6 +397,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Status Emoji**](nc-status-emoji/) | Troca palavras de status por emoji (ok, atenção, erro...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-status-emoji/) |
 | [**NC CAGR**](nc-cagr/) | Calcula a taxa de crescimento composta (CAGR) entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cagr/) |
 | [**NC Payback**](nc-payback/) | Calcula em quantos períodos um investimento se paga | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-payback/) |
+| [**NC NPV**](nc-npv/) | Calcula o valor presente líquido (VPL) de um fluxo de caixa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-npv/) |
 
 ---
 
@@ -1017,6 +1018,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-status-emoji](nc-status-emoji/README.md) — NC Status Emoji
 - [📁 nc-cagr](nc-cagr/README.md) — NC CAGR
 - [📁 nc-payback](nc-payback/README.md) — NC Payback
+- [📁 nc-npv](nc-npv/README.md) — NC NPV
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
