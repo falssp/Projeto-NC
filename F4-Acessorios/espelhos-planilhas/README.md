@@ -1,18 +1,26 @@
 # Espelhos das planilhas (origem → pessoal) + HUB
 
-Um script por planilha pessoal (container-bound), todos com o mesmo código e só a configuração do topo diferente.
-Deixa o destino **exatamente igual** à origem (abas, fórmulas, formatação, ordem, ocultas, tema) e remove sobras ("Cópia de …").
-Registra o resultado na aba do plano e no Geral do HUB.
+Versões finais. Tudo que a pessoal faz = cópia **exata** da origem (abas, fórmulas, formatação, ordem, ocultas, tema).
+Cada execução registra no HUB (aba do plano + Geral). Sobras ("Cópia de …") são removidas.
+Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocultas, dados): se algo diferir, o status vira "⚠ DIFERENÇA" e a aba é recopiada na próxima execução.
 
-| Arquivo | Origem | Destino |
+| Arquivo | Onde colar | Origem → destino |
 |---|---|---|
-| `Espelho_Campaign_Local.gs` | 1dZ-TiUc… | 1SfrPlVw… |
-| `Espelho_Dicionario_Grasp.gs` | 17vc4UfM… | 1EpIBzL9… (aba local MONITORAMENTO, ordem alfabética) |
-| `Espelho_IDs_Unilever_Chefe.gs` | 17reFaVI… | 1kcW8wlR… |
-| `Espelho_IDs_Unilever_sem_AdServer.gs` | 1qHDQx4r… | 1WZf3wii… |
-| `HUB.gs` | — | HUB Consolidado (Referência, abas de log, Geral) |
+| `Espelho_Campaign_Local.gs` | Apps Script da planilha pessoal (1SfrPlVw…) | 1dZ-TiUc… → 1SfrPlVw… |
+| `Espelho_IDs_Unilever_Chefe.gs` | planilha pessoal 1kcW8wlR… | 17reFaVI… → 1kcW8wlR… |
+| `Espelho_IDs_Unilever_sem_AdServer.gs` | planilha pessoal 1WZf3wii… | 1qHDQx4r… → 1WZf3wii… |
+| `Sync_Dicionario_Grasp.gs` | projeto "[UL] Dicionário \| Grasp 2026 — Sync" (substitui o código; mantém `doGet listarAbas` do sync-audit) | 17vc4UfM… → 1EpIBzL9… |
+| `HUB.gs` | projeto "StormX \| HUB Consolidado" (substitui o código) | — |
+| ~~`Espelho_Dicionario_Grasp`~~ | **não usar** (duplicaria o Sync do Grasp) | — |
 
-Instalar: colar no Apps Script da planilha de destino → menu 🔄 Espelho → Instalar gatilho → Sincronizar agora.
+## Instalar (espelhos)
+1. Cole o arquivo no Apps Script da planilha de destino e salve.
+2. Menu **🔄 Espelho → Instalar gatilho automático** (autorize com a conta que lê a origem).
+3. **Sincronizar agora**. A primeira execução apaga as sobras e recria abas que faltam.
 
-## Dicionário Grasp
-O sync do Grasp já existe (projeto "[UL] Dicionário | Grasp 2026 — Sync", com `doGet listarAbas` usado pelo sync-audit). Use `Sync_Dicionario_Grasp.gs` (versão ajustada do código atual) e **não** instale `Espelho_Dicionario_Grasp.gs` junto: os dois sincronizariam o mesmo destino.
+## Instalar (Grasp)
+Cole no projeto do Sync → menu **🔄 Dicionário Sync → Resetar Histórico e Hashes → Instalar Trigger Automático → Forçar Sync Agora**.
+
+## HUB
+Cole e rode **🛠️ HUB → Fazer tudo**. Isso cria as abas de log que faltam, registra os planos no Geral, atualiza a Referência, ajusta larguras, monta o painel **Saúde** e liga o gatilho horário que manda e-mail (1/dia por plano) quando um plano para de rodar ou dá erro.
+A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviço Planilhas.
