@@ -259,6 +259,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Daily Needed**](nc-daily-needed/) | Calcula quanto gastar por dia até o fim do flight, a partir de hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-daily-needed/) |
 | [**NC Goal Calc**](nc-goal-calc/) | Relaciona verba, CPA e conversões: calcula o que falta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-goal-calc/) |
 | [**NC Sum Check**](nc-sum-check/) | Soma uma lista de valores e compara com um total esperado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-check/) |
+| [**NC Month Workdays**](nc-month-workdays/) | Conta dias úteis, sábados e domingos de cada mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-workdays/) |
 
 ---
 
@@ -739,6 +740,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-daily-needed](nc-daily-needed/README.md) — NC Daily Needed
 - [📁 nc-goal-calc](nc-goal-calc/README.md) — NC Goal Calc
 - [📁 nc-sum-check](nc-sum-check/README.md) — NC Sum Check
+- [📁 nc-month-workdays](nc-month-workdays/README.md) — NC Month Workdays
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
