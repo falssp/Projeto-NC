@@ -22,7 +22,7 @@ PARSERS = {
 }
 
 # Textos específicos por (tipo, ano). Padrão: "Última versão do ano".
-ROTULO_ULTIMA = {('ADP', '2026'): 'Última versão em Excel (usada até o fim de 2026)'}
+ROTULO_ULTIMA = {('ADP', '2026'): 'Última versão em Excel (utilizada até o fim de 2026)'}
 SUFIXO_CONTAGEM = {('RM', '2026'): ' (+ v5.2, só no OneDrive)'}
 SUFIXO_PASTA = {('ADP', '2026'): ' (última em Excel; a partir de jan/2027 o ADP passa a ser o Google Sheets)'}
 

@@ -11,7 +11,7 @@ Versões do String Tool Merge geradas em 2026.
 |-----------|---------|
 | v1.0 – v6.1 | 52 versões |
 
-Última versão em Excel (usada até o fim de 2026): `UNCC_Digital_Platform_String_Tool_Merge_6_1.xlsx`
+Última versão em Excel (utilizada até o fim de 2026): `UNCC_Digital_Platform_String_Tool_Merge_6_1.xlsx`
 <!-- auto:end -->
 
 A partir de jan/2027 o ADP passa a ser o Google Sheets (ver a [página de download](../index.html)); as versões em Excel ficam aqui como histórico.

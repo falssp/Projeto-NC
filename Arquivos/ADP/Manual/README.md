@@ -37,7 +37,7 @@ Manual interativo da ferramenta **ADP String Tool Merge** — geração de strin
 | `index.html` | Redirect para o manual |
 | `manual_adp_stormx.html` | Manual interativo completo |
 
-> A partir de 01/01/2027 o manual mostra, no topo, um aviso de que o ADP passou a ser o Google Sheets (criar novo ADP pelo menu `ADP › 10a`). As partes sobre Excel foram mantidas como referência da versão anterior. Na mesma data, o topo passa a mostrar dois botões: "Abrir ADP (Google Sheets)" e "Baixar Excel 6.1", este marcado como desatualizado (usado até 2026). Para testar antes, abrir com `?modo=sheets`.
+> A partir de 01/01/2027 o manual mostra, no topo, um aviso de que o ADP passou a ser o Google Sheets (criar novo ADP pelo menu `ADP › 10a`). As partes sobre Excel foram mantidas como referência da versão anterior. Na mesma data, o topo passa a mostrar dois botões: "Abrir ADP (Google Sheets)" e "Baixar Excel 6.1", este marcado como desatualizado (utilizado até 2026). Para testar antes, abrir com `?modo=sheets`.
 
 <!-- links:start -->
 ---
