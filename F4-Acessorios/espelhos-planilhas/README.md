@@ -2,6 +2,7 @@
 
 Versões finais. Tudo que a pessoal faz = cópia **exata** da origem (abas, fórmulas, formatação, ordem, ocultas, tema).
 Cada execução registra no HUB (aba do plano + Geral). Sobras ("Cópia de …") são removidas.
+A aba local **_Log_Espelho** (oculta; abra pelo menu → Abrir log) tem colunas Quando | Status (✅ OK / ⚠ Atenção / ❌ Erro) | Mensagem, mais recente no topo, linhas de erro/atenção coloridas, 300 linhas de histórico. O log antigo é convertido sozinho na primeira execução.
 Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocultas, dados): se algo diferir, o status vira "⚠ DIFERENÇA" e a aba é recopiada na próxima execução.
 
 | Arquivo | Onde colar | Origem → destino |
