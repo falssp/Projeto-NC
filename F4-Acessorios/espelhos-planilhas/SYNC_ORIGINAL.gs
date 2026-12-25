@@ -1,5 +1,6 @@
 // ============================================================
 // SYNC_ORIGINAL.gs — Campaign Local PESSOAL (espelho da CORP original)
+// v8 — v7 + ignora o semáforo da original (CampaignID!Z1): não conta no hash e nunca é copiado
 // v7 — mesma ideia da v6 (espelho completo, todas as abas), mais seguro e mais rápido
 // Instalado na planilha PESSOAL "[UL] Inclusão Campaign Local" (Extensões → Apps Script)
 //
@@ -32,6 +33,9 @@ const ABA_HUB   = 'Campaign Local Pessoal';
 
 const ORDEM               = 'origem';  // 'origem' = mesma ordem da original | 'alfabetica'
 const SYNC_VERSAO         = 'p1';      // mude para forçar recópia completa
+// Células que NÃO fazem parte do conteúdo: a original usa CampaignID!Z1 como semáforo (trava) entre scripts.
+// Se a sincronização pegasse a trava acesa, recopiaria a aba à toa e levaria a trava para o backup.
+const CELULAS_IGNORADAS   = { 'CampaignID': ['Z1'] };
 const INTERVALO_HORAS     = 6;         // 1, 2, 4, 6, 8 ou 12
 const FULL_A_CADA_HORAS   = 24;
 const ORCAMENTO_SEG       = 270;       // para antes do limite de 6 min do Apps Script
@@ -180,7 +184,12 @@ function _sincronizar(opts) {
 /* Hash de valores + fórmulas (getFormulas sozinho devolve "" nas células sem fórmula) */
 function _hashAba(sh) {
   const r = sh.getDataRange();
-  const base = [SYNC_VERSAO, sh.getName(), sh.isSheetHidden(), sh.getTabColor(), sh.getMaxRows(), sh.getMaxColumns(), r.getValues(), r.getFormulas()];
+  const vals = r.getValues(), forms = r.getFormulas();
+  (CELULAS_IGNORADAS[sh.getName()] || []).forEach(function (a1) {
+    const c = sh.getRange(a1), i = c.getRow() - r.getRow(), j = c.getColumn() - r.getColumn();
+    if (i >= 0 && j >= 0 && i < vals.length && j < vals[0].length) { vals[i][j] = ''; forms[i][j] = ''; }
+  });
+  const base = [SYNC_VERSAO, sh.getName(), sh.isSheetHidden(), sh.getTabColor(), sh.getMaxRows(), sh.getMaxColumns(), vals, forms];
   const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(base), Utilities.Charset.UTF_8);
   return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
 }
@@ -197,6 +206,7 @@ function _copiarAba(shOrigem, destino, nome) {
   tmp.setName(nome);
   try { if (tmp.isSheetHidden() && !shOrigem.isSheetHidden()) tmp.showSheet(); } catch (e) {} // aba nova já nasce visível (a ocultação é reaplicada no fim)
   _copiarFontes(shOrigem, tmp);
+  (CELULAS_IGNORADAS[nome] || []).forEach(function (a1) { try { tmp.getRange(a1).clearContent(); } catch (e) {} });
 }
 
 function _visiveisExceto(destino, excluir) {
