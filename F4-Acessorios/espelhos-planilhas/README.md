@@ -28,3 +28,6 @@ A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviç
 ## Dicionário de Influs (Influencer Name)
 - `Espelho_Dicionario_Influs.gs` — cola na planilha pessoal (1fbM3XJf…); origem 1fWfXCc0…; gatilho a cada 5 min. Mesmo motor dos demais (integridade, HUB, orçamento de tempo).
 - `ferramentas/extrator-influs/gas/Api_Dicionario_Influs.gs` — API somente-leitura (cole no projeto já publicado e **publique nova versão**: Implantar → Gerenciar implantações → editar → Nova versão, para manter a mesma URL). Novo: `?action=status` e `detalhes` (aba e linha) nas duplicatas.
+
+## Dicionário de Influs — _old (histórico)
+Planilha pessoal antiga (1PEBpsp…), backup do Excel Online. Agora é **arquivo**: cole `Congelar_Influ_old.gs` no projeto dela (substitui o código) e rode **📦 Arquivo → Congelar**. O código anterior (Sync_pes v2) fica em `legado/Sync_pes_legado_v2.gs`.
