@@ -446,6 +446,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CTR Lift**](nc-ctr-lift/) | Calcula o ganho relativo de uma variante sobre a base | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ctr-lift/) |
 | [**NC Split Camel**](nc-split-camel/) | Separa palavras de camelCase e PascalCase | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-camel/) |
 | [**NC To Camel Case**](nc-to-camel-case/) | Converte frases em camelCase ou PascalCase | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-to-camel-case/) |
+| [**NC Smart Quotes**](nc-smart-quotes/) | Troca aspas retas por aspas tipográficas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-smart-quotes/) |
 
 ---
 
@@ -1115,6 +1116,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ctr-lift](nc-ctr-lift/README.md) — NC CTR Lift
 - [📁 nc-split-camel](nc-split-camel/README.md) — NC Split Camel
 - [📁 nc-to-camel-case](nc-to-camel-case/README.md) — NC To Camel Case
+- [📁 nc-smart-quotes](nc-smart-quotes/README.md) — NC Smart Quotes
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
