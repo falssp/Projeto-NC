@@ -395,6 +395,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bullets To Numbered**](nc-bullets-to-numbered/) | Troca marcadores (-, *, •) por numeração | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bullets-to-numbered/) |
 | [**NC Indent Lines**](nc-indent-lines/) | Adiciona ou remove indentação em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-indent-lines/) |
 | [**NC Markdown Table**](nc-markdown-table/) | Converte uma grade CSV em tabela Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/) |
+| [**NC Markdown Links**](nc-markdown-links/) | Converte linhas texto | url em links Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-links/) |
 
 ---
 
@@ -1011,6 +1012,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bullets-to-numbered](nc-bullets-to-numbered/README.md) — NC Bullets To Numbered
 - [📁 nc-indent-lines](nc-indent-lines/README.md) — NC Indent Lines
 - [📁 nc-markdown-table](nc-markdown-table/README.md) — NC Markdown Table
+- [📁 nc-markdown-links](nc-markdown-links/README.md) — NC Markdown Links
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
