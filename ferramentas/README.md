@@ -390,6 +390,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sign Split**](nc-sign-split/) | Soma separadamente positivos e negativos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sign-split/) |
 | [**NC Days Until**](nc-days-until/) | Conta os dias entre hoje e cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-until/) |
 | [**NC Age Years**](nc-age-years/) | Calcula anos completos entre cada data e hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-age-years/) |
+| [**NC Week Number**](nc-week-number/) | Mostra a semana ISO e o dia da semana de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-week-number/) |
 
 ---
 
@@ -1001,6 +1002,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sign-split](nc-sign-split/README.md) — NC Sign Split
 - [📁 nc-days-until](nc-days-until/README.md) — NC Days Until
 - [📁 nc-age-years](nc-age-years/README.md) — NC Age Years
+- [📁 nc-week-number](nc-week-number/README.md) — NC Week Number
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
