@@ -22,8 +22,7 @@ const SOURCE_ID    = '1qIJIAz8UnYxHsRk1I5eRl1S9oPbewJhi7l7PjDnvgs0';
 const ABA          = 'Galileo e Freetext';
 
 const TARGETS = [
-  { owner: 'falssp', repo: 'nc-tool',    path: 'treinamentos/RM_STORMX_ADP/24-08-26/taxonomias-ul.html' },
-  { owner: 'falssp', repo: 'Projeto-NC', path: 'Treinamentos/RM_STORMX_ADP/24-08-26/taxonomias-ul.html' },
+  { owner: 'falssp', repo: 'Projeto-NC', path: 'ferramentas/ul-taxonomias/taxonomias-ul.html' },
 ];
 
 // ── SETUP (rodar uma única vez) ───────────────────────────────

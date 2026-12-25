@@ -67,8 +67,8 @@ Consulta todos os parâmetros de naming (Galileo e Freetext) com siglas, descri�
 
 | Script | Trigger | Função |
 |---|---|---|
-| `atualizar-taxonomias.gs` (corp) | Todo dia 1 às 08h | `atualizarTaxonomias` |
-| `atualizar-taxonomias-pessoal.gs` (pessoal) | Todo dia 1 às 08h | `atualizarTaxonomias` |
+| `atualizar-taxonomias.gs` (corp) | Todo dia às 08h (só publica se mudou) | `atualizarTaxonomias` |
+| `atualizar-taxonomias-pessoal.gs` (pessoal) | Todo dia às 08h (só publica se mudou) | `atualizarTaxonomias` |
 
 ### Forçar atualização manual
 Planilha → Extensões → Apps Script → `atualizarTaxonomias` → Executar
