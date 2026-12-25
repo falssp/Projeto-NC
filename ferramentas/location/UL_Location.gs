@@ -106,9 +106,11 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  // o arquivo HTML do projeto chama "UL_Location" (aceita também "Index")
-  let nomeHtml = 'UL_Location';
-  try { HtmlService.createHtmlOutputFromFile(nomeHtml); } catch (err) { nomeHtml = 'Index'; }
+  // o arquivo HTML do projeto chama "index" (aceita também "Index" e "UL_Location")
+  let nomeHtml = 'index';
+  ['index', 'Index', 'UL_Location'].some(function (n) {
+    try { HtmlService.createHtmlOutputFromFile(n); nomeHtml = n; return true; } catch (err) { return false; }
+  });
   return HtmlService
     .createHtmlOutputFromFile(nomeHtml)
     .setTitle('UL · Taxonomia Location')
