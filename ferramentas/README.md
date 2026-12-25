@@ -445,6 +445,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC AOV Calc**](nc-aov-calc/) | Calcula ticket médio (receita ÷ pedidos) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-aov-calc/) |
 | [**NC CTR Lift**](nc-ctr-lift/) | Calcula o ganho relativo de uma variante sobre a base | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ctr-lift/) |
 | [**NC Split Camel**](nc-split-camel/) | Separa palavras de camelCase e PascalCase | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-camel/) |
+| [**NC To Camel Case**](nc-to-camel-case/) | Converte frases em camelCase ou PascalCase | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-to-camel-case/) |
 
 ---
 
@@ -1113,6 +1114,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-aov-calc](nc-aov-calc/README.md) — NC AOV Calc
 - [📁 nc-ctr-lift](nc-ctr-lift/README.md) — NC CTR Lift
 - [📁 nc-split-camel](nc-split-camel/README.md) — NC Split Camel
+- [📁 nc-to-camel-case](nc-to-camel-case/README.md) — NC To Camel Case
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
