@@ -54,7 +54,7 @@ O botão **★ Gerar nosso Dicionário** cria um arquivo novo, sem tocar no orig
 ## Regras
 
 - **Nome + sigla** andam juntos, lidos linha a linha (inclui `Campaign-Name + Campaign-ID`).
-- **Igual** compara o conjunto de linhas: ordem, maiúscula e acento não contam. Nenhuma grafia se perde: a visão **Grafias** lista todas, com as abas de cada uma.
+- **Igual** compara o conjunto de linhas: ordem, maiúscula, acento e hífen no lugar de espaço não contam. Nenhuma grafia se perde: a visão **Grafias** lista todas, com as abas de cada uma.
 - **O que muda** descreve, por campo diferente, o que cada versão tem a mais ou a menos.
 - Um campo amarelo pode aparecer em Diferentes: a cor é do cabeçalho, a comparação é dos valores.
 - Coluna com cabeçalho **riscado** no Dicionário fica fora de Iguais e Diferentes; aparece só no Resumo.
@@ -84,7 +84,7 @@ Versões anteriores: [versoes/](versoes/README.md)
 
 ## Desde a última vez
 
-A aba **Desde a última vez** compara a leitura de agora com um **nosso Dicionário** gerado antes: o que entrou, saiu ou mudou de sigla, por aba. A comparação usa a aba **Base** desse arquivo (arquivos gerados antes dela não servem). Maiúscula e acento não contam.
+A aba **Desde a última vez** compara a leitura de agora com um **nosso Dicionário** gerado antes: o que entrou, saiu ou mudou de sigla, por aba. A comparação usa a aba **Base** desse arquivo (arquivos gerados antes dela não servem). Maiúscula, acento e hífen no lugar de espaço não contam.
 
 ## Formatos que o app lê
 
