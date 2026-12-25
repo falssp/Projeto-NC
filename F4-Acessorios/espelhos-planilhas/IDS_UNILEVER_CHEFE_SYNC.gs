@@ -119,10 +119,12 @@ function _sincronizar(opts) {
 
     // remove abas que não existem mais na origem (menos as locais)
     if (!erros.length && !pendentes) {
+      destino.getSheets().forEach(function (s) { if (s.isSheetHidden() && ABAS_LOCAIS.indexOf(s.getName()) < 0) { try { s.showSheet(); } catch (e) {} } });
       destino.getSheets().forEach(function (s) {
         const n = s.getName();
-        if (nomes.indexOf(n) < 0 && ABAS_LOCAIS.indexOf(n) < 0 && destino.getSheets().length > 1) {
-          destino.deleteSheet(s); removidas++;
+        // nunca apaga a última aba visível (o Sheets não permite documento sem aba visível)
+        if (nomes.indexOf(n) < 0 && ABAS_LOCAIS.indexOf(n) < 0 && _visiveisExceto(destino, [s]) >= 1) {
+          try { destino.deleteSheet(s); removidas++; } catch (e) { erros.push('remover ' + n + ': ' + e.message); }
         }
       });
     }
@@ -214,6 +216,7 @@ function _copiarAba(shOrigem, destino, nome) {
   if (_visiveisExceto(destino, [tmp, antiga]) >= 1) { try { tmp.hideSheet(); } catch (e) {} }
   if (antiga) destino.deleteSheet(antiga);
   tmp.setName(nome);
+  try { if (tmp.isSheetHidden() && !shOrigem.isSheetHidden()) tmp.showSheet(); } catch (e) {} // aba nova já nasce visível (a ocultação é reaplicada no fim)
   _copiarFontes(shOrigem, tmp);
 }
 
