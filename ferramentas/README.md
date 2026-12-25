@@ -453,6 +453,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Split Pct**](nc-split-pct/) | Divide um valor em duas partes por percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-pct/) |
 | [**NC Weeks Between**](nc-weeks-between/) | Calcula semanas entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weeks-between/) |
 | [**NC Months Between**](nc-months-between/) | Calcula meses entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-months-between/) |
+| [**NC Days Since**](nc-days-since/) | Conta dias desde cada data até hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-since/) |
 
 ---
 
@@ -1129,6 +1130,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-split-pct](nc-split-pct/README.md) — NC Split Pct
 - [📁 nc-weeks-between](nc-weeks-between/README.md) — NC Weeks Between
 - [📁 nc-months-between](nc-months-between/README.md) — NC Months Between
+- [📁 nc-days-since](nc-days-since/README.md) — NC Days Since
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
