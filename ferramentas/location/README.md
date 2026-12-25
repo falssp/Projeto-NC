@@ -88,11 +88,12 @@ python reprocessar_location.py
 4. Publicar → Web App → Acesso: **Somente eu**
 
 ## Web App usado pelo GitHub Actions (`UL_Location.gs`)
-Cole `UL_Location.gs` (+ o HTML como arquivo `Index`) no projeto Apps Script da planilha **UL_Location_Taxonomy** e publique **nova versão** do Web App (Gerenciar implantações → Nova versão: a URL não muda).
+Cole `UL_Location.gs` (+ `UL_Location.html`, que no Apps Script fica com o nome `Index`) no projeto Apps Script da planilha **UL_Location_Taxonomy** e publique **nova versão** do Web App (Gerenciar implantações → Nova versão: a URL não muda).
 - O workflow `sync-location.yml` chama `?action=json` todo dia às 6h UTC e commita `location.json`.
 - **Proteção:** se a base vier incompleta (menos de 1 nacional, 5 regiões, 27 estados ou 5.000 cidades — por exemplo, aba renomeada), o Web App devolve erro, o workflow falha na validação e o `location.json` anterior é mantido.
 - **HUB:** cada chamada registra uma linha na aba **Location** e na **Geral** (o painel Saúde lê a Geral; antes só a aba Location era preenchida e o plano aparecia como "PARADO"). Status de erro começam com `❌ ERRO`.
 - Menu **📍 UL Location → Testar base e registrar no HUB** confere a base e registra sem publicar nada.
+- `UL_Location.html` (v2): corrigido o prefixo da região — a planilha traz `reg-se` e a tela gerava `reg-reg-se`; o filtro de região no nível Estado também não achava nenhum estado.
 - Linhas com Status preenchido (ex.: `REMOVER`) ficam fora do JSON.
 
 <!-- links:start -->
