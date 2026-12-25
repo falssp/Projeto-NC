@@ -19,7 +19,7 @@ A página lê `latest.json` automaticamente e oferece sempre o arquivo mais novo
 
 ```
 ADP/
-  index.html    → página de download (até 31/12/2026 oferece o Excel; a partir de 01/01/2027 o botão principal abre o ADP em Google Sheets e o Excel 6.1 fica como versão legada/desatualizada)
+  index.html    → página de download (até 31/12/2026 oferece o Excel; a partir de 01/01/2027 o botão principal abre o ADP em Google Sheets e o Excel 6.1 fica como versão legada/desatualizada; a página explica o menu ADP › Estrutura e setup › 10a para criar um novo ADP)
   latest.json   → aponta para a versão mais recente (atualizado pelo GitHub Actions)
   Manual/       → manual interativo (manual_adp_stormx.html)
   2025/         → versões v12.4 a v15.8
