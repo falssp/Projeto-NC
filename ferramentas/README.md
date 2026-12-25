@@ -236,6 +236,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC KPI Calc**](nc-kpi-calc/) | Calcula CTR, CPC, CPM e CPA a partir dos totais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kpi-calc/) |
 | [**NC Budget Split**](nc-budget-split/) | Divide uma verba entre itens proporcionalmente a pesos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-budget-split/) |
 | [**NC Reconcile**](nc-reconcile/) | Compara planejado x realizado e marca divergências | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reconcile/) |
+| [**NC Flight Check**](nc-flight-check/) | Valida períodos de veiculação e aponta sobreposições | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-flight-check/) |
 
 ---
 
@@ -693,6 +694,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-kpi-calc](nc-kpi-calc/README.md) — NC KPI Calc
 - [📁 nc-budget-split](nc-budget-split/README.md) — NC Budget Split
 - [📁 nc-reconcile](nc-reconcile/README.md) — NC Reconcile
+- [📁 nc-flight-check](nc-flight-check/README.md) — NC Flight Check
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
