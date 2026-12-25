@@ -269,6 +269,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Ellipsis Middle**](nc-ellipsis-middle/) | Encurta textos longos com reticências no meio | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ellipsis-middle/) |
 | [**NC Top N Summary**](nc-top-n-summary/) | Escreve uma frase com os N maiores itens e suas participações | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-top-n-summary/) |
 | [**NC PP Delta**](nc-pp-delta/) | Mostra a diferença em pontos percentuais entre duas taxas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pp-delta/) |
+| [**NC Duration Sum**](nc-duration-sum/) | Soma durações em formatos mistos (1:30, 45, 2h15) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-duration-sum/) |
 
 ---
 
@@ -759,6 +760,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ellipsis-middle](nc-ellipsis-middle/README.md) — NC Ellipsis Middle
 - [📁 nc-top-n-summary](nc-top-n-summary/README.md) — NC Top N Summary
 - [📁 nc-pp-delta](nc-pp-delta/README.md) — NC PP Delta
+- [📁 nc-duration-sum](nc-duration-sum/README.md) — NC Duration Sum
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
