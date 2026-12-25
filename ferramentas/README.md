@@ -386,6 +386,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Top Bottom**](nc-top-bottom/) | Lista os N maiores e os N menores números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-top-bottom/) |
 | [**NC Median Mode**](nc-median-mode/) | Calcula mediana, moda e média | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-median-mode/) |
 | [**NC Variance Std**](nc-variance-std/) | Calcula variância, desvio padrão e coeficiente de variação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-variance-std/) |
+| [**NC IQR Filter**](nc-iqr-filter/) | Marca valores fora da faixa de Tukey (IQR) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-iqr-filter/) |
 
 ---
 
@@ -993,6 +994,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-top-bottom](nc-top-bottom/README.md) — NC Top Bottom
 - [📁 nc-median-mode](nc-median-mode/README.md) — NC Median Mode
 - [📁 nc-variance-std](nc-variance-std/README.md) — NC Variance Std
+- [📁 nc-iqr-filter](nc-iqr-filter/README.md) — NC IQR Filter
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
