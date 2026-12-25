@@ -314,6 +314,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Minutes Template**](nc-minutes-template/) | Monta o esqueleto de uma ata de reunião | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-minutes-template/) |
 | [**NC Recap Email**](nc-recap-email/) | Monta um e-mail de resumo pós-reunião | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-recap-email/) |
 | [**NC Out Of Office**](nc-out-of-office/) | Gera a mensagem de resposta automática de ausência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-out-of-office/) |
+| [**NC Date Range Text**](nc-date-range-text/) | Escreve períodos por extenso: de 21 a 27 de dezembro de 2026 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-range-text/) |
 
 ---
 
@@ -849,6 +850,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-minutes-template](nc-minutes-template/README.md) — NC Minutes Template
 - [📁 nc-recap-email](nc-recap-email/README.md) — NC Recap Email
 - [📁 nc-out-of-office](nc-out-of-office/README.md) — NC Out Of Office
+- [📁 nc-date-range-text](nc-date-range-text/README.md) — NC Date Range Text
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
