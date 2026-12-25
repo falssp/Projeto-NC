@@ -282,6 +282,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Weekday Count**](nc-weekday-count/) | Conta quantas datas caem em cada dia da semana | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-count/) |
 | [**NC Date Histogram**](nc-date-histogram/) | Conta datas por mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-histogram/) |
 | [**NC Date Gaps**](nc-date-gaps/) | Acha os dias que faltam numa lista de datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-gaps/) |
+| [**NC Key Duplicates**](nc-key-duplicates/) | Acha linhas repetidas por uma chave composta de colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-key-duplicates/) |
 
 ---
 
@@ -785,6 +786,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-weekday-count](nc-weekday-count/README.md) — NC Weekday Count
 - [📁 nc-date-histogram](nc-date-histogram/README.md) — NC Date Histogram
 - [📁 nc-date-gaps](nc-date-gaps/README.md) — NC Date Gaps
+- [📁 nc-key-duplicates](nc-key-duplicates/README.md) — NC Key Duplicates
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
