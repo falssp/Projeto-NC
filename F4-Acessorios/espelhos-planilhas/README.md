@@ -10,6 +10,7 @@ Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocult
 | `IDS_UNILEVER_CHEFE_SYNC.gs` (v4) | Apps Script da planilha pessoal "IDs da Unilever" (1kcW8wlR…); menu **🔄 Sync IDs Unilever**, verificação a cada 5 min | 17reFaVI… → 1kcW8wlR… |
 | `IDs_sem_AdServer/ID_SX_e_AMZ.gs` (v3) + `IDs_sem_AdServer/SYNC_IDs.gs` (v2) | mesmo projeto Apps Script da planilha pessoal "IDs da Unilever sem Ad Server" (1WZf3wii…) | 1qHDQx4r… → 1WZf3wii… |
 | `Sync_Dicionario_Grasp.gs` | projeto "[UL] Dicionário \| Grasp 2026 — Sync" (substitui o código; mantém `doGet listarAbas` do sync-audit) | 17vc4UfM… → 1EpIBzL9… |
+| `BackupPPT.gs` (v2) | **mesmo projeto do HUB**, como arquivo separado (não substitui o `HUB.gs`); menu **🎞️ Backup PPT** | PPT 1qVFFA5i… → cópia pessoal 1YLvJBiA… + fallback Drive 1Cqc… |
 | `HUB.gs` | projeto "StormX \| HUB Consolidado" (substitui o código) | — |
 | ~~`Espelho_Dicionario_Grasp`~~ | **não usar** (duplicaria o Sync do Grasp) | — |
 
@@ -25,6 +26,13 @@ Cole `ID_SX_e_AMZ.gs` e `SYNC_IDs.gs` no mesmo projeto da planilha pessoal (subs
 - A limpeza automática de linhas (5h) não corta mais a aba espelhada — isso é feito na Original (menu **🧹 Reduzir linhas vazias (Original)**).
 - `SYNC_IDs.gs`: o ID novo vai depois do último ID do chefe (antes usava a 1ª célula vazia da coluna e podia gravar por cima de IDs existentes).
 - Proxies (Web Apps): `ferramentas/gerador-ids-ul/gas/PROXY_Gerador_IDs_F4_BACKUP.gs` e `ferramentas/ad-name-sync/gas/PROXY_IDs_sem_AdServer.gs` — publicar nova versão mantém a URL. (`legado/Espelho_IDs_Unilever_sem_AdServer.gs` fazia o sync; não instale junto.)
+
+## Instalar (Backup do PPT Onboarding — `BackupPPT.gs`)
+Cole no projeto Apps Script do HUB como arquivo **separado** (o `HUB.gs` continua como está), salve e rode **🎞️ Backup PPT → ▶ Sincronizar agora** e depois **⏰ Ativar trigger mensal**.
+- O backup faz uma cópia nova do PPT nos 2 destinos (pessoal e fallback Drive). O **ID do destino muda a cada backup**; o link novo fica na aba **UL Onboarding PPT** (coluna DESTINO). A cópia herda o compartilhamento do arquivo anterior.
+- O arquivo antigo só vai para a lixeira depois que a cópia nova existe. Se você jogar o destino na lixeira, o próximo backup recria na raiz do Drive.
+- O gatilho agora é **diário (3h)** e só faz o backup quando passaram **30 dias** do último backup bem-sucedido (antes era semanal e caía a cada ~5 semanas). Manual também reinicia a contagem. Se falhar, tenta de novo no dia seguinte.
+- Log igual ao das outras plataformas: 1 linha nova no topo (aba **UL Onboarding PPT** + **Geral**), 100 linhas de histórico; não reescreve mais a aba inteira. O plano agora aparece como `UL | Onboarding Initiative (PPT)`, igual à aba Referência.
 
 ## Instalar (demais espelhos)
 1. Cole o arquivo no Apps Script da planilha de destino e salve.
