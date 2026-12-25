@@ -1,10 +1,50 @@
 /***************************************
  * 🚀 ID - SX e AMZ | V3 — espelho completo da Original + HUB
  * Planilha BACKUP — 1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o
+ * b4: lista de plataformas validadas e proteção de aba iguais às da Original
  ***************************************/
 
 // Plataformas com validação completa de ID
-const PLATAFORMAS_VALIDADAS = ["Meta", "TikTok", "YouTube", "Search", "Amazon"];
+const PLATAFORMAS_VALIDADAS = [
+  "Amazon",
+  "Band",
+  "BeReal",
+  "Bluesky",
+  "CTV / OTT",
+  "ChatGPT",
+  "Compra Direta",
+  "DV360",
+  "Discord",
+  "Display",
+  "Facebook",
+  "Globo",
+  "Google Ads",
+  "Instagram",
+  "Kick",
+  "Kwai",
+  "LinkedIn",
+  "Meta",
+  "Outbrain",
+  "Pinterest",
+  "Programmatic",
+  "Record",
+  "Reddit",
+  "Rumble",
+  "SBT",
+  "Search",
+  "Snapchat",
+  "Spotify",
+  "Taboola",
+  "Telegram",
+  "Terra",
+  "Threads",
+  "TikTok",
+  "Triller",
+  "Twitch",
+  "Twitter/X",
+  "UOL",
+  "YouTube"
+];
 
 // Colunas protegidas (A=1, B=2, C=3, E=5)
 const COLUNAS_PROTEGIDAS = [1, 2, 3, 5];
@@ -656,6 +696,18 @@ function configurarProtecoes(shArg, silencioso) {
     if (p.canDomainEdit()) p.setDomainEdit(false);
   });
 
+  // Igual à Original: aba bloqueada, edição só em D e E (a partir da linha 2)
+  const DESC_ABA = "Planilha bloqueada - edição apenas em D e E";
+  sh.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach(p => { if (p.getDescription() === DESC_ABA) p.remove(); });
+  const linhasDados = sh.getMaxRows() - 1;
+  if (linhasDados > 0) {
+    const pa = sh.protect().setDescription(DESC_ABA);
+    pa.setUnprotectedRanges([sh.getRange(2, 4, linhasDados, 1), sh.getRange(2, 5, linhasDados, 1)]);
+    pa.removeEditors(pa.getEditors());
+    pa.addEditor(me);
+    if (pa.canDomainEdit()) pa.setDomainEdit(false);
+  }
+
   if (silencioso !== true) _alertSeguro("Proteções configuradas com sucesso.");
 }
 
@@ -761,6 +813,9 @@ function reprocessarIDs() {
   }
 }
 
+// Separador visual no menu (sem ação) — igual à Original
+function noop() {}
+
 /*****************************************************
  * 🔄 SYNC COM A PLANILHA ORIGINAL — espelho completo
  *
@@ -778,7 +833,7 @@ const PLANO_HUB          = 'IDs da Unilever sem Ad Server';
 const HUB_PLATAFORMA     = PLANO_HUB;       // nome usado por "SYNC IDs.gs"
 const ABA_HUB            = PLANO_HUB;
 const ORDEM              = 'origem';        // 'origem' = mesma ordem da Original | 'alfabetica'
-const SYNC_VERSAO        = 'b3';            // mude para forçar recópia completa
+const SYNC_VERSAO        = 'b4';            // mude para forçar recópia completa
 const INTERVALO_MIN      = 5;               // verificação: 1, 5, 10, 15 ou 30
 const FALLBACK_HORAS     = 1;               // sincroniza ao menos 1x por hora
 const FULL_A_CADA_HORAS  = 24;

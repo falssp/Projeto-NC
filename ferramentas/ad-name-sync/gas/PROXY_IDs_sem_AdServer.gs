@@ -9,9 +9,8 @@
  *  • texto começando com "=" não vira fórmula
  *  • GET ?action=ping responde na hora
  *
- * Este proxy é bound à planilha do CHEFE (IDs da Unilever).
- * getActiveSpreadsheet() é correto aqui — retorna a planilha
- * do chefe em contexto de Web App bound.
+ * Abre a planilha do CHEFE sempre por ID (como a Original), então funciona
+ * em qualquer projeto onde for colado.
  *
  * COMO REPUBLICAR APÓS ATUALIZAR:
  * 1. Extensões → Apps Script
@@ -26,6 +25,8 @@
 // ?tab=<nome>  → CSV das cols A:E daquela aba
 // (sem ?tab)   → JSON com lista de abas
 // ─────────────────────────────────────────────────────────────
+var _CHEFE_SHEET_ID = '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s';
+
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'ping') return jsonOut({ ok: true, pong: true });
   var tab = (e && e.parameter && e.parameter.tab) ? e.parameter.tab : null;
@@ -50,7 +51,7 @@ function doPost(e) {
       return jsonOut({ error: 'Parâmetros inválidos.' });
     }
 
-    var ss    = SpreadsheetApp.getActiveSpreadsheet();
+    var ss    = SpreadsheetApp.openById(_CHEFE_SHEET_ID);
     var sheet = ss.getSheetByName(tabName);
 
     if (!sheet) {
@@ -96,13 +97,13 @@ function doPost(e) {
 // Helpers
 // ─────────────────────────────────────────────────────────────
 function listTabs() {
-  var ss   = SpreadsheetApp.getActiveSpreadsheet();
+  var ss   = SpreadsheetApp.openById(_CHEFE_SHEET_ID);
   var tabs = ss.getSheets().map(function(s) { return s.getName(); });
   return jsonOut({ tabs: tabs });
 }
 
 function getTabAsCSV(tabName) {
-  var ss    = SpreadsheetApp.getActiveSpreadsheet();
+  var ss    = SpreadsheetApp.openById(_CHEFE_SHEET_ID);
   var sheet = ss.getSheetByName(tabName);
 
   if (!sheet) return jsonOut({ error: 'Aba "' + tabName + '" não encontrada.' });
