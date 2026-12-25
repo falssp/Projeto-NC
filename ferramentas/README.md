@@ -278,6 +278,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pareto**](nc-pareto/) | Classifica itens em A, B e C pela participação acumulada (Pareto) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pareto/) |
 | [**NC Z Score**](nc-zscore/) | Calcula o z-score de cada valor e marca os atípicos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-zscore/) |
 | [**NC Growth Rate**](nc-growth-rate/) | Calcula a taxa de crescimento composta entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-growth-rate/) |
+| [**NC Linear Forecast**](nc-linear-forecast/) | Projeta os próximos períodos de uma série por tendência linear | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-linear-forecast/) |
 
 ---
 
@@ -777,6 +778,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pareto](nc-pareto/README.md) — NC Pareto
 - [📁 nc-zscore](nc-zscore/README.md) — NC Z Score
 - [📁 nc-growth-rate](nc-growth-rate/README.md) — NC Growth Rate
+- [📁 nc-linear-forecast](nc-linear-forecast/README.md) — NC Linear Forecast
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
