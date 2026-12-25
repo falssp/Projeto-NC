@@ -330,6 +330,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Breakeven ROAS**](nc-breakeven-roas/) | Calcula o ROAS de equilíbrio a partir da margem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-breakeven-roas/) |
 | [**NC Weekly Rollup**](nc-weekly-rollup/) | Soma valores por semana (segunda a domingo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekly-rollup/) |
 | [**NC Monthly Rollup**](nc-monthly-rollup/) | Soma valores por mês e mostra a média por lançamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-monthly-rollup/) |
+| [**NC Weekday Average**](nc-weekday-average/) | Calcula a média dos valores por dia da semana | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-average/) |
 
 ---
 
@@ -881,6 +882,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-breakeven-roas](nc-breakeven-roas/README.md) — NC Breakeven ROAS
 - [📁 nc-weekly-rollup](nc-weekly-rollup/README.md) — NC Weekly Rollup
 - [📁 nc-monthly-rollup](nc-monthly-rollup/README.md) — NC Monthly Rollup
+- [📁 nc-weekday-average](nc-weekday-average/README.md) — NC Weekday Average
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
