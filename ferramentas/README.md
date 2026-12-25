@@ -284,6 +284,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date Gaps**](nc-date-gaps/) | Acha os dias que faltam numa lista de datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-gaps/) |
 | [**NC Key Duplicates**](nc-key-duplicates/) | Acha linhas repetidas por uma chave composta de colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-key-duplicates/) |
 | [**NC Range Compress**](nc-range-compress/) | Comprime números em faixas (1,2,3,5 vira 1-3, 5) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-range-compress/) |
+| [**NC Weighted Average**](nc-weighted-average/) | Calcula média ponderada a partir de pares valor e peso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weighted-average/) |
 
 ---
 
@@ -789,6 +790,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-gaps](nc-date-gaps/README.md) — NC Date Gaps
 - [📁 nc-key-duplicates](nc-key-duplicates/README.md) — NC Key Duplicates
 - [📁 nc-range-compress](nc-range-compress/README.md) — NC Range Compress
+- [📁 nc-weighted-average](nc-weighted-average/README.md) — NC Weighted Average
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
