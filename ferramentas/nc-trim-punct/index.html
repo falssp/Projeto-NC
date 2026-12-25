@@ -1,0 +1,52 @@
+<title>NC Trim Punct</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--bg:#fff;--bg2:#f8fafc;--bg3:#f1f5f9;--border:#e2e8f0;--border2:#cbd5e1;--fg:#0f172a;--fg2:#475569;--fg3:#94a3b8;--accent:#15803d;--radius:10px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;--fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;--accent:#86efac;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;--fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;--accent:#86efac;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+.header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:16px}
+.title{font-size:16px;font-weight:700}.subtitle{font-size:12px;color:var(--fg2)}
+.btn-theme{background:none;border:1px solid var(--border2);border-radius:6px;color:var(--fg2);cursor:pointer;padding:4px 8px}
+.workspace{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 73px)}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}}
+.left{padding:20px 24px;border-right:1px solid var(--border)}.right{padding:20px 24px;overflow-x:auto}
+.sec{font-size:11px;font-weight:700;color:var(--fg3);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 10px}.sec:first-child{margin-top:0}
+label{font-size:12px;color:var(--fg2);font-weight:500;display:block;margin-bottom:4px}
+input[type=text],select{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;padding:6px 10px;outline:none;font-family:'JetBrains Mono',monospace}
+textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;resize:vertical;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.btn{border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px}
+.btn-primary{background:var(--accent);color:#fff}.btn-secondary{background:var(--bg3);border:1px solid var(--border2);color:var(--fg2);font-size:11px;padding:4px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kpi-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;flex:1;min-width:70px}
+.kpi-val{font-size:18px;font-weight:700;color:var(--accent);line-height:1}.kpi-lbl{font-size:10px;color:var(--fg2);margin-top:2px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;word-break:break-all}
+.row{display:flex;gap:10px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:5px;background:var(--bg2)}
+.hint{font-size:11px;color:var(--fg3);margin-top:4px}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--fg);color:var(--bg);border-radius:8px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}#toast.show{opacity:1}
+</style>
+<div class="header"><div class="header-left"><div class="logo">🧼</div><div><div class="title">NC Trim Punct</div><div class="subtitle">Remove pontuação do fim das linhas</div></div></div><button class="btn-theme" onclick="toggleTheme()">◑</button></div>
+<div class="workspace"><div class="left">
+<div class="sec">Configuração</div>
+<div><label>Caracteres</label><input id="p" type="text" value=".,;:!" style="width:120px"></div><div class="hint">Remove só do final de cada linha.</div>
+<div class="sec">NCs</div><textarea id="nc" rows="14" placeholder="camp_perf_app_venda_q1"></textarea>
+<div class="actions"><button class="btn btn-primary" onclick="run()">🧼 Aplicar</button><button class="btn btn-secondary" onclick="copyOut()">📋 Copiar</button><button class="btn btn-secondary" onclick="exportCSV()">↓ CSV</button></div>
+</div><div class="right"><div id="kpi" class="kpi-row" style="display:none"></div><div id="out"></div></div></div><div id="toast"></div>
+<script>
+let res=[];
+function run(){const l=lines(),p=document.getElementById('p').value;if(!l.length||!p){showToast('Cole as linhas!');return;}res=l.map(x=>{let o=x;while(o&&p.includes(o[o.length-1]))o=o.slice(0,-1).trimEnd();return{nc:x,out:o};});render();}
+function exportCSV(){if(!res.length){showToast('Aplique primeiro!');return;}dl('nc-trim-punct.csv',[['nc_original','nc_resultado'],...res.map(r=>[r.nc,r.out])]);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function toggleTheme(){const r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');}
+function dl(name,rows){const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);showToast('CSV exportado!');}
+function copyOut(){if(!res.length){showToast('Aplique primeiro!');return;}navigator.clipboard.writeText(res.map(r=>r.out).join('\n')).then(()=>showToast('Copiado!')).catch(()=>showToast('Erro ao copiar'));}
+function render(){document.getElementById('kpi').style.display='flex';document.getElementById('kpi').innerHTML='<div class="kpi"><div class="kpi-val">'+res.length+'</div><div class="kpi-lbl">NCs</div></div><div class="kpi"><div class="kpi-val">'+res.filter(r=>r.out!==r.nc).length+'</div><div class="kpi-lbl">Alteradas</div></div>';
+document.getElementById('out').innerHTML=res.map(r=>'<div class="row"><div class="mono" style="flex:1;color:var(--fg3)">'+esc(r.nc)+'</div><div class="mono" style="flex:1;font-weight:600;color:var(--accent)">'+esc(r.out)+'</div></div>').join('');}
+function lines(){return document.getElementById('nc').value.split('\n').map(l=>l.trim()).filter(Boolean);}
+</script>

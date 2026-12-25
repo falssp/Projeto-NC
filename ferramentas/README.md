@@ -409,6 +409,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percent Text**](nc-percent-text/) | Converte frações (0,256) e percentuais em texto padrão pt-BR | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-text/) |
 | [**NC Stamp Lines**](nc-stamp-lines/) | Coloca a data de hoje no começo de cada linha (log de anotações) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-stamp-lines/) |
 | [**NC Numbered To Bullets**](nc-numbered-to-bullets/) | Troca numeração (1., 2) por marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-numbered-to-bullets/) |
+| [**NC Trim Punct**](nc-trim-punct/) | Remove pontuação do fim das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-punct/) |
 
 ---
 
@@ -1041,6 +1042,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percent-text](nc-percent-text/README.md) — NC Percent Text
 - [📁 nc-stamp-lines](nc-stamp-lines/README.md) — NC Stamp Lines
 - [📁 nc-numbered-to-bullets](nc-numbered-to-bullets/README.md) — NC Numbered To Bullets
+- [📁 nc-trim-punct](nc-trim-punct/README.md) — NC Trim Punct
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
