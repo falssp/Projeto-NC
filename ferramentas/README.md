@@ -418,6 +418,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Time Between**](nc-time-between/) | Calcula a duração entre dois horários | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-between/) |
 | [**NC Time Add**](nc-time-add/) | Soma ou subtrai minutos de um horário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-add/) |
 | [**NC Extract Numbers**](nc-extract-numbers/) | Extrai todos os números de um texto livre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-numbers/) |
+| [**NC Extract Dates**](nc-extract-dates/) | Extrai datas DD/MM/AAAA e AAAA-MM-DD de um texto livre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-dates/) |
 
 ---
 
@@ -1059,6 +1060,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-time-between](nc-time-between/README.md) — NC Time Between
 - [📁 nc-time-add](nc-time-add/README.md) — NC Time Add
 - [📁 nc-extract-numbers](nc-extract-numbers/README.md) — NC Extract Numbers
+- [📁 nc-extract-dates](nc-extract-dates/README.md) — NC Extract Dates
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
