@@ -437,6 +437,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Signed Number**](nc-signed-number/) | Formata números com sinal explícito (+5, −3) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-signed-number/) |
 | [**NC Extract Brackets**](nc-extract-brackets/) | Extrai o que está entre colchetes ou parênteses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-brackets/) |
 | [**NC Words Per Line**](nc-words-per-line/) | Conta palavras e caracteres de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-words-per-line/) |
+| [**NC Words Flip**](nc-words-flip/) | Inverte a ordem das palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-words-flip/) |
 
 ---
 
@@ -1097,6 +1098,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-signed-number](nc-signed-number/README.md) — NC Signed Number
 - [📁 nc-extract-brackets](nc-extract-brackets/README.md) — NC Extract Brackets
 - [📁 nc-words-per-line](nc-words-per-line/README.md) — NC Words Per Line
+- [📁 nc-words-flip](nc-words-flip/README.md) — NC Words Flip
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
