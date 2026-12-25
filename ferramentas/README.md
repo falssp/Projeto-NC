@@ -248,7 +248,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Deadline Days**](nc-deadline-days/) | Mostra quantos dias faltam (ou passaram) para cada prazo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-deadline-days/) |
 | [**NC Compact Number**](nc-compact-number/) | Abrevia números grandes: 1.234.567 vira 1,2 mi | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-compact-number/) |
 | [**NC Delta Text**](nc-delta-text/) | Escreve frases de variação para relatórios a partir de métrica, anterior e atual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-delta-text/) |
-| [**NC Timeline**](nc-timeline/) | Ordena marcos por data em uma linha do tempo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-timeline/) |
+| [**NC Milestone Timeline**](nc-milestone-timeline/) | Ordena marcos por data em uma linha do tempo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-milestone-timeline/) |
 | [**NC RAG Status**](nc-rag-status/) | Classifica atingimento de meta em verde, amarelo ou vermelho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rag-status/) |
 | [**NC Progress Bar**](nc-progress-bar/) | Desenha barras de progresso em texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-progress-bar/) |
 | [**NC Action Items**](nc-action-items/) | Extrai ações, responsáveis e prazos de notas de reunião | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-action-items/) |
@@ -847,7 +847,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-deadline-days](nc-deadline-days/README.md) — NC Deadline Days
 - [📁 nc-compact-number](nc-compact-number/README.md) — NC Compact Number
 - [📁 nc-delta-text](nc-delta-text/README.md) — NC Delta Text
-- [📁 nc-timeline](nc-timeline/README.md) — NC Timeline
+- [📁 nc-milestone-timeline](nc-milestone-timeline/README.md) — NC Milestone Timeline
 - [📁 nc-rag-status](nc-rag-status/README.md) — NC RAG Status
 - [📁 nc-progress-bar](nc-progress-bar/README.md) — NC Progress Bar
 - [📁 nc-action-items](nc-action-items/README.md) — NC Action Items
