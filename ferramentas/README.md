@@ -416,6 +416,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Range Stats**](nc-range-stats/) | Mostra mínimo, máximo, amplitude e soma de uma lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-range-stats/) |
 | [**NC Group Aggregate**](nc-group-aggregate/) | Agrega valores por chave: soma, média, máximo, mínimo ou contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-group-aggregate/) |
 | [**NC Time Between**](nc-time-between/) | Calcula a duração entre dois horários | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-between/) |
+| [**NC Time Add**](nc-time-add/) | Soma ou subtrai minutos de um horário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-add/) |
 
 ---
 
@@ -1055,6 +1056,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-range-stats](nc-range-stats/README.md) — NC Range Stats
 - [📁 nc-group-aggregate](nc-group-aggregate/README.md) — NC Group Aggregate
 - [📁 nc-time-between](nc-time-between/README.md) — NC Time Between
+- [📁 nc-time-add](nc-time-add/README.md) — NC Time Add
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
