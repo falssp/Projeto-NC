@@ -412,6 +412,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Trim Punct**](nc-trim-punct/) | Remove pontuação do fim das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-punct/) |
 | [**NC CSV To Bullets**](nc-csv-to-bullets/) | Transforma cada linha com itens separados por vírgula em uma lista de marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-csv-to-bullets/) |
 | [**NC Break Even Units**](nc-break-even-units/) | Calcula quantas unidades são necessárias para cobrir os custos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-break-even-units/) |
+| [**NC Percent Rank**](nc-percent-rank/) | Mostra a posição percentual de cada valor dentro da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-rank/) |
 
 ---
 
@@ -1047,6 +1048,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-trim-punct](nc-trim-punct/README.md) — NC Trim Punct
 - [📁 nc-csv-to-bullets](nc-csv-to-bullets/README.md) — NC CSV To Bullets
 - [📁 nc-break-even-units](nc-break-even-units/README.md) — NC Break Even Units
+- [📁 nc-percent-rank](nc-percent-rank/README.md) — NC Percent Rank
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
