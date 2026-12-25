@@ -31,3 +31,9 @@ A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviç
 
 ## Dicionário de Influs — _old (histórico)
 Planilha pessoal antiga (1PEBpsp…), backup do Excel Online. Agora é **arquivo**: cole `Congelar_Influ_old.gs` no projeto dela (substitui o código) e rode **📦 Arquivo → Congelar**. O código anterior (Sync_pes v2) fica em `legado/Sync_pes_legado_v2.gs`.
+
+## Glossário 2026 / Dicionário de Taxonomias UL
+Projeto da planilha pessoal `1hlLAFEk…` (2 arquivos no mesmo projeto):
+- `Glossario_Taxonomias.gs` — lê o glossário e publica `taxonomias-ul.html` no GitHub (só commita se mudou). **O token não fica mais no código**: crie a propriedade de script `GITHUB_TOKEN` (Configurações do projeto → Propriedades do script). Siglas de fallback corrigidas (Video→vid, Audio→aud, Search→search, Social→Socl, Retail→Retail).
+- `Espelho_Glossario.gs` — espelho exato da planilha oficial `1qIJIAz8…` (sem menu; instalado pelo `setup()`).
+Setup: crie `GITHUB_TOKEN` → rode `setup()` → rode `atualizarTaxonomiasForcado()` uma vez para regerar o HTML com as siglas certas.
