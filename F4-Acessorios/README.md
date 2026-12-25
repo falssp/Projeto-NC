@@ -58,7 +58,7 @@ Depois: **Implantar → Gerenciar implantações → Editar → Nova versão**.
 | Ad Name Sync | Compara Ad Names entre Excel e Google Sheets pelo Placement ID |
 | Campaign Local | Lê as 6 abas do ADP e gera linhas para a planilha Campaign Local |
 | Mapeador RM → ADP | Mapeia estrutura do RM para o ADP |
-| Merge RM → ADP | Faz o merge entre RM e ADP |
+| Merge RM → ADP | Passa novas linhas, alterações e cancelamentos do RM para o ADP, com revisão antes de exportar. O ADP sai com formato, fórmulas, dropdowns e formatação condicional preservados (linhas novas ocupam as linhas livres pré-formatadas); histórico e dúvidas na própria página. Detalhes em [merge-rm-adp](../ferramentas/merge-rm-adp/README.md) |
 | Dicionário de Influs | Gestão do dicionário de influencers |
 | Extrator de Influencer | Extrai dados de influencers do ADP |
 | Influencer Name Tool | Ferramenta de naming para influencers |
