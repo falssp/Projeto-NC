@@ -422,6 +422,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Wrap Quotes**](nc-wrap-quotes/) | Envolve cada linha com aspas ou outro caractere | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-quotes/) |
 | [**NC Remove Numbering**](nc-remove-numbering/) | Remove numeração e marcadores do começo das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-numbering/) |
 | [**NC Capitalize Lines**](nc-capitalize-lines/) | Coloca a primeira letra de cada linha em maiúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-capitalize-lines/) |
+| [**NC Char Limit Check**](nc-char-limit-check/) | Confere se cada linha cabe em um limite de caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-limit-check/) |
 
 ---
 
@@ -1067,6 +1068,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-wrap-quotes](nc-wrap-quotes/README.md) — NC Wrap Quotes
 - [📁 nc-remove-numbering](nc-remove-numbering/README.md) — NC Remove Numbering
 - [📁 nc-capitalize-lines](nc-capitalize-lines/README.md) — NC Capitalize Lines
+- [📁 nc-char-limit-check](nc-char-limit-check/README.md) — NC Char Limit Check
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
