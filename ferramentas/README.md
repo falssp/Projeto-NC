@@ -400,6 +400,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Quote Lines**](nc-quote-lines/) | Coloca cada linha como citação (> ) ou remove a citação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-lines/) |
 | [**NC Dedupe Consecutive**](nc-dedupe-consecutive/) | Remove linhas repetidas que aparecem em sequência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-consecutive/) |
 | [**NC Initials**](nc-initials/) | Gera as iniciais de nomes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/) |
+| [**NC Phone Format BR**](nc-phone-format-br/) | Formata telefones brasileiros como (11) 91234-5678 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-phone-format-br/) |
 
 ---
 
@@ -1021,6 +1022,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-quote-lines](nc-quote-lines/README.md) — NC Quote Lines
 - [📁 nc-dedupe-consecutive](nc-dedupe-consecutive/README.md) — NC Dedupe Consecutive
 - [📁 nc-initials](nc-initials/README.md) — NC Initials
+- [📁 nc-phone-format-br](nc-phone-format-br/README.md) — NC Phone Format BR
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
