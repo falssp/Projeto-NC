@@ -288,6 +288,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC List To Sentence**](nc-list-to-sentence/) | Transforma uma lista em frase: A, B e C | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-list-to-sentence/) |
 | [**NC Timezone Convert**](nc-timezone-convert/) | Converte horários de reunião entre fusos horários | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-timezone-convert/) |
 | [**NC ICS Event**](nc-ics-event/) | Gera o texto de um arquivo .ics para convite de calendário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ics-event/) |
+| [**NC Mailto Link**](nc-mailto-link/) | Monta um link mailto com destinatários, assunto e corpo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mailto-link/) |
 
 ---
 
@@ -797,6 +798,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-list-to-sentence](nc-list-to-sentence/README.md) — NC List To Sentence
 - [📁 nc-timezone-convert](nc-timezone-convert/README.md) — NC Timezone Convert
 - [📁 nc-ics-event](nc-ics-event/README.md) — NC ICS Event
+- [📁 nc-mailto-link](nc-mailto-link/README.md) — NC Mailto Link
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
