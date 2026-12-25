@@ -255,6 +255,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Outliers**](nc-outliers/) | Aponta valores fora do padrão numa lista de números (método IQR) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-outliers/) |
 | [**NC Rank Cost**](nc-rank-cost/) | Ranqueia fornecedores ou veículos por custo e mostra a distância para o melhor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rank-cost/) |
 | [**NC Ratio Calc**](nc-ratio-calc/) | Calcula razões e percentuais entre dois valores por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ratio-calc/) |
+| [**NC Daily Budget**](nc-daily-budget/) | Divide a verba pelos dias do flight e mostra o valor diário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-daily-budget/) |
 
 ---
 
@@ -731,6 +732,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-outliers](nc-outliers/README.md) — NC Outliers
 - [📁 nc-rank-cost](nc-rank-cost/README.md) — NC Rank Cost
 - [📁 nc-ratio-calc](nc-ratio-calc/README.md) — NC Ratio Calc
+- [📁 nc-daily-budget](nc-daily-budget/README.md) — NC Daily Budget
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
