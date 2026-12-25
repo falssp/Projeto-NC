@@ -383,6 +383,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Min Max Norm**](nc-min-max-norm/) | Normaliza números para a escala de 0 a 1 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-max-norm/) |
 | [**NC Diff Consecutive**](nc-diff-consecutive/) | Calcula a diferença entre cada número e o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-consecutive/) |
 | [**NC Running Total**](nc-running-total/) | Mostra o total acumulado linha a linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-running-total/) |
+| [**NC Top Bottom**](nc-top-bottom/) | Lista os N maiores e os N menores números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-top-bottom/) |
 
 ---
 
@@ -987,6 +988,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-min-max-norm](nc-min-max-norm/README.md) — NC Min Max Norm
 - [📁 nc-diff-consecutive](nc-diff-consecutive/README.md) — NC Diff Consecutive
 - [📁 nc-running-total](nc-running-total/README.md) — NC Running Total
+- [📁 nc-top-bottom](nc-top-bottom/README.md) — NC Top Bottom
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
