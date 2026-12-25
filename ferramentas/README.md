@@ -301,6 +301,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Installments**](nc-installments/) | Divide um valor em parcelas mensais com datas de vencimento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-installments/) |
 | [**NC Late Fee**](nc-late-fee/) | Calcula multa e juros de atraso com as taxas que você informar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-late-fee/) |
 | [**NC SLA Deadline**](nc-sla-deadline/) | Calcula o prazo de um SLA em horas úteis | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sla-deadline/) |
+| [**NC Aging**](nc-aging/) | Classifica itens por idade (dias desde a abertura) em faixas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-aging/) |
 
 ---
 
@@ -823,6 +824,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-installments](nc-installments/README.md) — NC Installments
 - [📁 nc-late-fee](nc-late-fee/README.md) — NC Late Fee
 - [📁 nc-sla-deadline](nc-sla-deadline/README.md) — NC SLA Deadline
+- [📁 nc-aging](nc-aging/README.md) — NC Aging
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
