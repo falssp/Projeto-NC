@@ -371,35 +371,10 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Day Of Year**](nc-day-of-year/) | Mostra o dia do ano e quantos dias faltam para o fim | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-day-of-year/) |
 | [**NC Bullets To Numbered**](nc-bullets-to-numbered/) | Troca marcadores (-, *, •) por numeração | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bullets-to-numbered/) |
 | [**NC Indent Lines**](nc-indent-lines/) | Adiciona ou remove indentação em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-indent-lines/) |
-| [**NC Markdown Table**](nc-markdown-table/) | Converte uma grade CSV em tabela Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/) |
 | [**NC Markdown Links**](nc-markdown-links/) | Converte linhas texto | url em links Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-links/) |
 | [**NC HTML List**](nc-html-list/) | Converte linhas em lista HTML (ul ou ol) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-list/) |
 | [**NC Quote Lines**](nc-quote-lines/) | Coloca cada linha como citação (> ) ou remove a citação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-lines/) |
 | [**NC Dedupe Consecutive**](nc-dedupe-consecutive/) | Remove linhas repetidas que aparecem em sequência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-consecutive/) |
-| [**NC Initials**](nc-initials/) | Gera as iniciais de nomes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/) |
-| [**NC Phone Format BR**](nc-phone-format-br/) | Formata telefones brasileiros como (11) 91234-5678 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-phone-format-br/) |
-| [**NC CEP Format**](nc-cep-format/) | Formata CEPs como 01310-100 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cep-format/) |
-| [**NC Doc Mask BR**](nc-doc-mask-br/) | Aplica máscara de CPF ou CNPJ conforme a quantidade de dígitos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-doc-mask-br/) |
-| [**NC Min Max Norm**](nc-min-max-norm/) | Normaliza números para a escala de 0 a 1 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-max-norm/) |
-| [**NC Diff Consecutive**](nc-diff-consecutive/) | Calcula a diferença entre cada número e o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-consecutive/) |
-| [**NC Running Total**](nc-running-total/) | Mostra o total acumulado linha a linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-running-total/) |
-| [**NC Top Bottom**](nc-top-bottom/) | Lista os N maiores e os N menores números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-top-bottom/) |
-| [**NC Median Mode**](nc-median-mode/) | Calcula mediana, moda e média | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-median-mode/) |
-| [**NC Variance Std**](nc-variance-std/) | Calcula variância, desvio padrão e coeficiente de variação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-variance-std/) |
-| [**NC IQR Filter**](nc-iqr-filter/) | Marca valores fora da faixa de Tukey (IQR) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-iqr-filter/) |
-| [**NC Sign Split**](nc-sign-split/) | Soma separadamente positivos e negativos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sign-split/) |
-| [**NC Days Until**](nc-days-until/) | Conta os dias entre hoje e cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-until/) |
-| [**NC Age Years**](nc-age-years/) | Calcula anos completos entre cada data e hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-age-years/) |
-| [**NC Week Number**](nc-week-number/) | Mostra a semana ISO e o dia da semana de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-week-number/) |
-| [**NC Day Of Year**](nc-day-of-year/) | Mostra o dia do ano e quantos dias faltam para o fim | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-day-of-year/) |
-| [**NC Bullets To Numbered**](nc-bullets-to-numbered/) | Troca marcadores (-, *, •) por numeração | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bullets-to-numbered/) |
-| [**NC Indent Lines**](nc-indent-lines/) | Adiciona ou remove indentação em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-indent-lines/) |
-| [**NC Markdown Table**](nc-markdown-table/) | Converte uma grade CSV em tabela Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-table/) |
-| [**NC Markdown Links**](nc-markdown-links/) | Converte linhas texto | url em links Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-links/) |
-| [**NC HTML List**](nc-html-list/) | Converte linhas em lista HTML (ul ou ol) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-list/) |
-| [**NC Quote Lines**](nc-quote-lines/) | Coloca cada linha como citação (> ) ou remove a citação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-lines/) |
-| [**NC Dedupe Consecutive**](nc-dedupe-consecutive/) | Remove linhas repetidas que aparecem em sequência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-consecutive/) |
-| [**NC Initials**](nc-initials/) | Gera as iniciais de nomes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/) |
 | [**NC Phone Format BR**](nc-phone-format-br/) | Formata telefones brasileiros como (11) 91234-5678 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-phone-format-br/) |
 | [**NC CEP Format**](nc-cep-format/) | Formata CEPs como 01310-100 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cep-format/) |
 | [**NC Doc Mask BR**](nc-doc-mask-br/) | Aplica máscara de CPF ou CNPJ conforme a quantidade de dígitos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-doc-mask-br/) |
@@ -995,35 +970,10 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-day-of-year](nc-day-of-year/README.md) — NC Day Of Year
 - [📁 nc-bullets-to-numbered](nc-bullets-to-numbered/README.md) — NC Bullets To Numbered
 - [📁 nc-indent-lines](nc-indent-lines/README.md) — NC Indent Lines
-- [📁 nc-markdown-table](nc-markdown-table/README.md) — NC Markdown Table
 - [📁 nc-markdown-links](nc-markdown-links/README.md) — NC Markdown Links
 - [📁 nc-html-list](nc-html-list/README.md) — NC HTML List
 - [📁 nc-quote-lines](nc-quote-lines/README.md) — NC Quote Lines
 - [📁 nc-dedupe-consecutive](nc-dedupe-consecutive/README.md) — NC Dedupe Consecutive
-- [📁 nc-initials](nc-initials/README.md) — NC Initials
-- [📁 nc-phone-format-br](nc-phone-format-br/README.md) — NC Phone Format BR
-- [📁 nc-cep-format](nc-cep-format/README.md) — NC CEP Format
-- [📁 nc-doc-mask-br](nc-doc-mask-br/README.md) — NC Doc Mask BR
-- [📁 nc-min-max-norm](nc-min-max-norm/README.md) — NC Min Max Norm
-- [📁 nc-diff-consecutive](nc-diff-consecutive/README.md) — NC Diff Consecutive
-- [📁 nc-running-total](nc-running-total/README.md) — NC Running Total
-- [📁 nc-top-bottom](nc-top-bottom/README.md) — NC Top Bottom
-- [📁 nc-median-mode](nc-median-mode/README.md) — NC Median Mode
-- [📁 nc-variance-std](nc-variance-std/README.md) — NC Variance Std
-- [📁 nc-iqr-filter](nc-iqr-filter/README.md) — NC IQR Filter
-- [📁 nc-sign-split](nc-sign-split/README.md) — NC Sign Split
-- [📁 nc-days-until](nc-days-until/README.md) — NC Days Until
-- [📁 nc-age-years](nc-age-years/README.md) — NC Age Years
-- [📁 nc-week-number](nc-week-number/README.md) — NC Week Number
-- [📁 nc-day-of-year](nc-day-of-year/README.md) — NC Day Of Year
-- [📁 nc-bullets-to-numbered](nc-bullets-to-numbered/README.md) — NC Bullets To Numbered
-- [📁 nc-indent-lines](nc-indent-lines/README.md) — NC Indent Lines
-- [📁 nc-markdown-table](nc-markdown-table/README.md) — NC Markdown Table
-- [📁 nc-markdown-links](nc-markdown-links/README.md) — NC Markdown Links
-- [📁 nc-html-list](nc-html-list/README.md) — NC HTML List
-- [📁 nc-quote-lines](nc-quote-lines/README.md) — NC Quote Lines
-- [📁 nc-dedupe-consecutive](nc-dedupe-consecutive/README.md) — NC Dedupe Consecutive
-- [📁 nc-initials](nc-initials/README.md) — NC Initials
 - [📁 nc-phone-format-br](nc-phone-format-br/README.md) — NC Phone Format BR
 - [📁 nc-cep-format](nc-cep-format/README.md) — NC CEP Format
 - [📁 nc-doc-mask-br](nc-doc-mask-br/README.md) — NC Doc Mask BR

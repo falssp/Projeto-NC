@@ -1,13 +1,12 @@
 # NC Initials
 
-Gera as iniciais de nomes.
+Gera as iniciais dos segmentos de cada NC.
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/
 
 ## Funcionalidades
 
-- Uso: front office (cliente e time)
-- Útil para avatares e siglas de nomes
+- Primeira letra de cada segmento
 - Copiar e export CSV (nc_original, nc_resultado)
 
 ## Arquivos
