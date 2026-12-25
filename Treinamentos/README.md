@@ -51,6 +51,7 @@ Treinamentos/
 ├── Supply_Chain/                 ← Supply Chain: ads.txt e sellers.json
 ├── Server_Side_Tagging/          ← Tagueamento Server-Side
 ├── IA_na_Operacao/               ← IA na Operação de Mídia
+├── Plataforma_CM360/             ← Campaign Manager 360
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -110,6 +111,7 @@ Treinamentos/
 | Supply Chain: ads.txt e sellers.json | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Supply_Chain/) |
 | Tagueamento Server-Side | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Server_Side_Tagging/) |
 | IA na Operação de Mídia | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/IA_na_Operacao/) |
+| Campaign Manager 360 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_CM360/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -167,6 +169,7 @@ Treinamentos/
 - [📁 Supply_Chain](Supply_Chain/README.md) — Supply Chain: ads.txt e sellers.json
 - [📁 Server_Side_Tagging](Server_Side_Tagging/README.md) — Tagueamento Server-Side
 - [📁 IA_na_Operacao](IA_na_Operacao/README.md) — IA na Operação de Mídia
+- [📁 Plataforma_CM360](Plataforma_CM360/README.md) — Campaign Manager 360
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
