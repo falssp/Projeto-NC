@@ -384,7 +384,7 @@ function _formatarLinhaLog(sh, linha, qtd, msgs) {
 function _prepararLog(sh) {
   if (sh.getMaxColumns() < LOG_N) sh.insertColumnsAfter(sh.getMaxColumns(), LOG_N - sh.getMaxColumns());
   const cab = sh.getRange(1, 1, 1, LOG_N).getValues()[0];
-  if (cab.join('|') === LOG_COLS.join('|') && sh.getFrozenRows() === 1 && sh.getColumnWidth(7) === LOG_LARG[6]) return;
+  if (cab.join('|') === LOG_COLS.join('|') && sh.getFrozenRows() === 1 && sh.getColumnWidth(7) === LOG_LARG[6] && sh.getMaxColumns() === LOG_N) return;
 
   // migra qualquer formato anterior (Quando|Mensagem · Quando|Status|Mensagem · atual), mais novo no topo
   const n = sh.getLastRow() - 1;
@@ -420,6 +420,7 @@ function _prepararLog(sh) {
     try { sh.autoResizeRows(2, linhas.length); } catch (e) {} // altura certa para mensagens longas
   }
   sh.getRange(1, 1, Math.max(2, linhas.length + 1), LOG_N).createFilter(); // permite filtrar por status/erros
+  if (sh.getMaxColumns() > LOG_N) sh.deleteColumns(LOG_N + 1, sh.getMaxColumns() - LOG_N); // sem as 19 colunas vazias
 }
 
 function _log(msg, destino) {
@@ -434,6 +435,8 @@ function _log(msg, destino) {
     try { sh.autoResizeRows(2, 1); } catch (e) {} // a linha nova herdaria a altura do cabeçalho
     const extra = sh.getLastRow() - (LOG_MAX + 1);
     if (extra > 0) sh.deleteRows(LOG_MAX + 2, extra);
+    const sobra = sh.getMaxRows() - Math.max(sh.getLastRow(), 2);
+    if (sobra > 0) sh.deleteRows(Math.max(sh.getLastRow(), 2) + 1, sobra); // sem as ~1000 linhas vazias
     if (!sh.isSheetHidden() && ss.getSheets().length > 1) sh.hideSheet(); // log fica sempre oculto
   } catch (e) {}
 }
