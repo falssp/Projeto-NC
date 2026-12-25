@@ -349,6 +349,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Glossary Format**](nc-glossary-format/) | Formata glossários a partir de linhas termo = definição | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-glossary-format/) |
 | [**NC Group Prefix**](nc-group-prefix/) | Agrupa linhas pelo prefixo antes de ":" e gera títulos com listas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-group-prefix/) |
 | [**NC Outline Numbering**](nc-outline-numbering/) | Numera tópicos hierárquicos pela indentação (1., 1.1, 1.2) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-outline-numbering/) |
+| [**NC Poll Format**](nc-poll-format/) | Formata uma enquete com opções em letras de emoji | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-poll-format/) |
 
 ---
 
@@ -919,6 +920,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-glossary-format](nc-glossary-format/README.md) — NC Glossary Format
 - [📁 nc-group-prefix](nc-group-prefix/README.md) — NC Group Prefix
 - [📁 nc-outline-numbering](nc-outline-numbering/README.md) — NC Outline Numbering
+- [📁 nc-poll-format](nc-poll-format/README.md) — NC Poll Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
