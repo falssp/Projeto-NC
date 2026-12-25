@@ -13,6 +13,7 @@ Documentação técnica e operacional do projeto NC Tool.
 | Arquivo | Descrição |
 |---------|-----------|
 | `overview.md` | Visão geral do projeto — arquitetura e módulos |
+| `MAPA-DO-SISTEMA.md` | O que roda, onde, quando e o que fazer se quebrar (automações, datas, restauração) |
 | `clasp-setup.md` | Setup do clasp para deploy via terminal |
 | `NC_Tool_Manual_Usuario.md` | Manual do usuário final |
 | `NC_Tool_Documentacao_Tecnica.md` | Documentação técnica detalhada |
