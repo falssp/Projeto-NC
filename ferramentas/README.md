@@ -381,6 +381,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Cost Per Unit**](nc-cost-per-unit/) | Calcula o custo por unidade a partir do custo total e da quantidade | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cost-per-unit/) |
 | [**NC Days In Month**](nc-days-in-month/) | Mostra quantos dias tem o mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-in-month/) |
 | [**NC Leap Year**](nc-leap-year/) | Diz se cada ano é bissexto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-leap-year/) |
+| [**NC Fiscal Quarter**](nc-fiscal-quarter/) | Mostra trimestre e semestre de cada data, com mês de início do ano configurável | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fiscal-quarter/) |
 
 ---
 
@@ -985,6 +986,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cost-per-unit](nc-cost-per-unit/README.md) — NC Cost Per Unit
 - [📁 nc-days-in-month](nc-days-in-month/README.md) — NC Days In Month
 - [📁 nc-leap-year](nc-leap-year/README.md) — NC Leap Year
+- [📁 nc-fiscal-quarter](nc-fiscal-quarter/README.md) — NC Fiscal Quarter
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
