@@ -355,6 +355,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Extract Contacts**](nc-extract-contacts/) | Extrai e-mails e URLs de um texto livre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-contacts/) |
 | [**NC Redact Contacts**](nc-redact-contacts/) | Mascara e-mails e telefones antes de compartilhar um texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-redact-contacts/) |
 | [**NC Time Ago**](nc-time-ago/) | Escreve datas de forma relativa: há 3 dias, há 2 meses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-ago/) |
+| [**NC KV Split**](nc-kv-split/) | Separa linhas chave: valor (ou chave=valor) em duas partes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kv-split/) |
 
 ---
 
@@ -931,6 +932,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-extract-contacts](nc-extract-contacts/README.md) — NC Extract Contacts
 - [📁 nc-redact-contacts](nc-redact-contacts/README.md) — NC Redact Contacts
 - [📁 nc-time-ago](nc-time-ago/README.md) — NC Time Ago
+- [📁 nc-kv-split](nc-kv-split/README.md) — NC KV Split
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
