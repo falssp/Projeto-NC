@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --navy:#003087; --blue:#0070CD; --light:#EEF4FF; --border:#BDD0F0; --text:#1A1A2E; --muted:#5A6A8A; --err:#C0392B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { font-family:Arial,sans-serif; font-size:14px; color:var(--text); padding:12px 16px 10px; display:flex; flex-direction:column; }
+  .header { display:flex; justify-content:space-between; padding-bottom:8px; border-bottom:2px solid var(--navy); margin-bottom:8px; }
+  h3 { font-size:14px; color:var(--navy); }
+  .muted { font-size:12px; color:var(--muted); }
+  .tabs { border-bottom:2px solid var(--border); margin-bottom:10px; }
+  .tab { padding:6px 16px; font-size:13px; font-weight:bold; border:none; background:none; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; }
+  .tab.active { color:var(--navy); border-bottom-color:var(--navy); }
+  label { display:block; font-size:12px; font-weight:bold; color:var(--muted); text-transform:uppercase; margin-bottom:4px; }
+  input, textarea { width:100%; padding:6px 9px; border:1px solid var(--border); border-radius:4px; font-size:14px; font-family:inherit; }
+  textarea { resize:vertical; }
+  body { overflow-x:hidden; }
+  input:focus, textarea:focus { outline:none; border-color:var(--blue); }
+  .rede { display:flex; gap:8px; margin-bottom:6px; }
+  .rede .link { flex:1; }
+  .rede .seg { width:130px; }
+  a.acao { color:var(--blue); cursor:pointer; text-decoration:underline; font-size:12px; }
+  #previa { flex:1; overflow:auto; margin-top:10px; border:1px solid var(--border); border-radius:4px; min-height:90px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { background:var(--light); color:var(--navy); text-align:left; padding:5px 7px; position:sticky; top:0; }
+  td { padding:5px 7px; border-bottom:1px solid #E8EEF8; }
+  tr.erro td { color:var(--muted); background:#FBF3F2; }
+  .msg-aviso { color:#856404; font-weight:bold; }
+  label.forcar { display:inline-flex; gap:4px; align-items:center; margin:3px 0 0; text-transform:none; font-weight:normal; cursor:pointer; }
+  label.forcar input { width:auto; }
+  .msg-erro { color:var(--err); font-weight:bold; }
+  .vazio { padding:18px; text-align:center; color:var(--muted); font-size:13px; }
+  #status { font-size:13px; min-height:18px; margin:6px 0; color:var(--muted); }
+  .botoes { display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid var(--border); }
+  button.btn { padding:7px 20px; border-radius:4px; border:1px solid var(--border); font-weight:bold; font-size:14px; cursor:pointer; background:var(--light); color:var(--navy); }
+  button.ok { background:var(--navy); color:#fff; border-color:var(--navy); }
+  button.ok:disabled { background:#9AB2D4; border-color:#9AB2D4; cursor:default; }
+  th { white-space:nowrap; }
+  th, table td { padding:8px 12px; }
+  table td.url, table td.situacao { white-space:normal; overflow-wrap:anywhere; }
+  td.url { min-width:220px; }
+  td.situacao { width:250px; min-width:200px; }
+  td[id], td.quebra { overflow-wrap:anywhere; white-space:normal; }
+  .ajuste { font-size:11px; color:var(--muted); margin-top:2px; }
+  td { white-space:nowrap; }
+  input.nome { min-width:150px; }
+  input.seguidores { width:90px; }
+  td.url { max-width:360px; }
+  td input { padding:3px 6px; font-size:12px; }
+  #desfazer { margin-right:auto; background:#FFF3CD; color:#856404; border-color:#FFCA28; display:none; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h3>Novo(s) Influenciador(es)</h3>
+    <span class="muted">inserindo em <strong id="aba">…</strong></span>
+  </div>
+
+  <label>Cole os links dos perfis (um por linha)</label>
+  <textarea id="texto" rows="6" oninput="agendar()" placeholder="https://www.tiktok.com/@perfil&#10;https://www.instagram.com/perfil/"></textarea>
+  <div class="muted" style="margin-top:4px">Nome e seguidores que não vierem sozinhos você preenche na tabela.</div>
+
+  <div id="previa"><div class="vazio">A prévia aparece aqui.</div></div>
+  <div id="status"></div>
+
+  <div class="botoes">
+    <button class="btn" id="desfazer" onclick="desfazer()">↩ Desfazer última inclusão</button>
+    <button class="btn" onclick="google.script.host.close()">Fechar</button>
+    <button class="btn ok" id="inserir" onclick="inserir()" disabled>Inserir</button>
+  </div>
+
+<script>
+  var aba = '', timer = null, versao = 0, ultimos = [];
+  function el(id) { return document.getElementById(id); }
+
+  // fora do Apps Script (pré-visualização) não existe o objeto google
+  if (typeof google === 'undefined' || !google.script) {
+    status('⚠️ Pré-visualização: abra pela planilha em AdOps → Incluir Influenciador.');
+  } else {
+    google.script.run
+      .withSuccessHandler(function(nome) { aba = nome; el('aba').textContent = nome; agendar(); })
+      .withFailureHandler(falha)
+      .getAbaDestino();
+  }
+
+  var linhas = [];                  // o que está na tabela
+  var digitado = {};                // o que a pessoa escreveu, por link
+
+  var MAXIMO = 30;                  // mesmo limite da prévia no script
+
+  function preenchidas() {
+    return el('texto').value.split('\n').filter(function(l) { return l.trim(); });
+  }
+
+  function itens() { return preenchidas().map(lerLinha); }
+
+  // acha o link em qualquer posição; o número é seguidores e o resto é o nome
+  function lerLinha(texto) {
+    var achado = texto.match(/(https?:\/\/|www\.)[^\s;]+|[\w-]+\.(com|tv|app|net|me|co|gg)\/[^\s;]*/i);
+    var link = achado ? achado[0] : '';
+    var nome = [], seguidores = '';
+    texto.replace(link, '\t').split(/[\t;]/).forEach(function(parte) {
+      var p = parte.trim();
+      if (!p) return;
+      if (/^\d[\d.,]*\s*(k|mil|m|mi)?$/i.test(p)) seguidores = p;
+      else nome.push(p);
+    });
+    return { nome: nome.join(' '), link: link, seguidores: seguidores, semNomeOk: true };
+  }
+
+  function vazia(msg) { el('previa').innerHTML = '<div class="vazio">' + msg + '</div>'; }
+
+  function agendar() {
+    versao++;                       // descarta respostas antigas
+    linhas = [];
+    botao();
+    clearTimeout(timer);
+    timer = setTimeout(previa, 700);
+  }
+
+  function previa() {
+    var lista = itens(), minha = versao;
+    if (!aba || !lista.length) { vazia('A prévia aparece aqui.'); return; }
+    if (lista.length > MAXIMO) status('Mostrando ' + MAXIMO + ' de ' + lista.length + ' links. O restante fica na caixa para a próxima vez.');
+    else if (el('status').textContent.indexOf('Mostrando') === 0) status('');
+    lista = lista.slice(0, MAXIMO);
+    vazia('Buscando dados dos perfis…');
+    google.script.run
+      .withSuccessHandler(function(res) { if (minha === versao) mostrar(res); })
+      .withFailureHandler(function(e) { vazia('Não foi possível montar a prévia.'); falha(e); })
+      .previewInfluencers(aba, lista);
+  }
+
+  function mostrar(res) {
+    linhas = res;
+    res.forEach(function(r) {
+      if (digitado[r.linha[7] + '|forcar']) r.forcar = true;
+      [0, 6].forEach(function(col) {
+        var v = digitado[r.linha[7] + '|' + col];
+        if (v !== undefined) r.linha[col] = v;
+      });
+    });
+    var html = '<table><tr><th>A · Nome do influenciador</th><th>B · Nome_Único</th><th>C · SharePoint</th>' +
+               '<th>D · Rede</th><th>E · Perfil</th><th>F · Handle</th><th>G · Seguidores</th><th>H · Link</th><th>Situação</th></tr>';
+    res.forEach(function(r, i) {
+      var trava = r.erro ? ' disabled' : '';
+      var bc = calcNome(r.linha[0]);
+      r.linha[1] = bc[0]; r.linha[2] = bc[1];
+      var seg = r.linha[6] === '' ? '' : (typeof r.linha[6] === 'number' ? r.linha[6].toLocaleString('pt-BR') : r.linha[6]);
+      html += '<tr class="' + (r.erro ? 'erro' : '') + '">' +
+        '<td><input class="nome" data-i="' + i + '" data-col="0" value="' + esc(r.linha[0]) + '" placeholder="digite o nome"' + trava + '></td>' +
+        '<td id="b' + i + '">' + esc(bc[0]) + '</td><td id="c' + i + '">' + esc(bc[1]) + '</td>' +
+        '<td>' + esc(r.linha[3]) + '</td><td class="quebra">' + esc(r.linha[4]) + '</td><td class="quebra">' + esc(r.linha[5]) + '</td>' +
+        '<td><input class="seguidores" data-i="' + i + '" data-col="6" value="' + esc(seg) + '"' + trava + '></td>' +
+        '<td class="url">' + esc(r.linha[7]) + ajuste(r) + '</td>' +
+        '<td class="situacao">' + situacao(r, i) + '</td></tr>';
+    });
+    el('previa').innerHTML = html + '</table>';
+    botao();
+  }
+
+  // mesma regra do script, para B e C mudarem enquanto o nome é digitado
+  function calcNome(valor) {
+    var texto = String(valor || '').replace(/ +/g, ' ').replace(/^ | $/g, '');
+    if (!texto) return ['', ''];
+    var b = texto.toLowerCase()
+      .replace(/(^|[^\p{L}])(\p{L})/gu, function(m, antes, letra) { return antes + letra.toUpperCase(); })
+      .replace(/ /g, '_').replace(/[._]+/g, '_').replace(/_$/, '');
+    return [b, b.replace(/_/g, '').toLowerCase()];
+  }
+
+  // avisa quando o link gravado não é o que foi colado
+  function ajuste(r) {
+    var limpo = function(u) { return String(u).replace(/\/+$/, ''); };
+    if (limpo(r.original) === limpo(r.linha[7])) return '';
+    return '<div class="ajuste" title="Colado: ' + esc(r.original) + '">link ajustado para o perfil</div>';
+  }
+
+  // cadastro em ano anterior: só informa, não bloqueia
+  function historico(r) {
+    return r.anterior ? '<div class="ajuste">' + esc(r.anterior) + '</div>' : '';
+  }
+
+  function situacao(r, i) {
+    if (r.erro) return '<span class="msg-erro">' + esc(r.erro) + '</span>';
+    if (!r.aviso) return '✓ ok' + historico(r);
+    return '<span class="msg-aviso">' + esc(r.aviso) + '</span><br><label class="forcar">' +
+           '<input type="checkbox" data-forcar="' + i + '"' + (r.forcar ? ' checked' : '') + '> cadastrar mesmo assim</label>' + historico(r);
+  }
+
+  el('previa').addEventListener('change', function(e) {
+    var i = e.target.dataset.forcar;
+    if (i === undefined) return;
+    linhas[i].forcar = e.target.checked;
+    digitado[linhas[i].linha[7] + '|forcar'] = e.target.checked;
+    botao();
+  });
+
+  el('previa').addEventListener('input', function(e) {
+    var campo = e.target;
+    if (campo.dataset.i === undefined) return;
+    var r = linhas[campo.dataset.i];
+    r.linha[campo.dataset.col] = campo.value;
+    digitado[r.linha[7] + '|' + campo.dataset.col] = campo.value;
+    if (campo.dataset.col === '0') {
+      var bc = calcNome(campo.value);
+      r.linha[1] = bc[0]; r.linha[2] = bc[1];
+      el('b' + campo.dataset.i).textContent = bc[0];
+      el('c' + campo.dataset.i).textContent = bc[1];
+    }
+  });
+
+  function validas() { return linhas.filter(function(r) { return !r.erro && (!r.aviso || r.forcar); }); }
+
+  function botao() {
+    var n = validas().length;
+    el('inserir').disabled = n === 0;
+    el('inserir').textContent = n === 0 ? 'Inserir' : 'Inserir ' + n + (n === 1 ? ' linha' : ' linhas');
+  }
+
+  function inserir() {
+    var enviadas = [];
+    linhas.forEach(function(r, i) { if (!r.erro && (!r.aviso || r.forcar)) enviadas.push(i); });
+    var lista = validas().map(function(r) {
+      return { nome: r.linha[0], link: r.linha[7], seguidores: String(r.linha[6]), semNomeOk: true, forcar: !!r.forcar };
+    });
+    el('inserir').disabled = true;
+    status('Inserindo…');
+    google.script.run
+      .withSuccessHandler(function(res) {
+        status(res.msg);
+        if (!res.ok) { botao(); return; }
+        ultimos = res.inseridas;
+        el('desfazer').style.display = 'inline-block';
+        // só saem da caixa os links que entraram; o resto continua para revisar
+        el('texto').value = preenchidas().filter(function(l, i) { return enviadas.indexOf(i) === -1; }).join('\n');
+        agendar();
+      })
+      .withFailureHandler(function(e) { botao(); falha(e); })
+      .inserirInfluencers(aba, lista);
+  }
+
+  function desfazer() {
+    el('desfazer').disabled = true;
+    google.script.run
+      .withSuccessHandler(function(res) {
+        status(res.msg);
+        el('desfazer').disabled = false;
+        if (res.ok) { el('desfazer').style.display = 'none'; agendar(); }
+      })
+      .withFailureHandler(function(e) { el('desfazer').disabled = false; falha(e); })
+      .desfazerInfluencers(aba, ultimos);
+  }
+
+  function status(t) { el('status').textContent = t; }
+  function falha(e) { status('Erro: ' + e.message); }
+  function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+</body>
+</html>

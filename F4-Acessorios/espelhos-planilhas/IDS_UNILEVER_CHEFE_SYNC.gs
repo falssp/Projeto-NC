@@ -396,8 +396,16 @@ function _prepararLog(sh) {
       const msg = antigo ? r[1] : r[2];
       return [r[0], _statusLog(msg).icone, msg];
     });
-    const t = function (x) { return x instanceof Date ? x.getTime() : 0; };
-    if (linhas.length > 1 && t(linhas[0][0]) < t(linhas[linhas.length - 1][0])) linhas.reverse();
+    // ordena do mais novo para o mais antigo (aceita Date ou texto dd/MM/yyyy HH:mm:ss)
+    const t = function (x) {
+      if (x instanceof Date) return x.getTime();
+      const m = String(x).match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+      return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime() : 0;
+    };
+    linhas = linhas.map(function (l, i) { return { l: l, k: t(l[0]), i: i }; })
+      .sort(function (a, b) { return (b.k - a.k) || (a.i - b.i); })
+      .map(function (x) { return x.l; })
+      .slice(0, 300);
   }
   sh.clear();
   if (sh.getMaxColumns() < 3) sh.insertColumnsAfter(sh.getMaxColumns(), 3 - sh.getMaxColumns());
