@@ -50,6 +50,8 @@ A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviç
 
 **Formato dos logs (Geral + abas de plano).** Todo script que grava no HUB (os 4 espelhos, `Sync_Dicionario_Grasp`, `BackupPPT`, `UL_Location`, Glossário) usa o mesmo `_hubEscreverLinha`: a linha nova entra no topo **já no formato padrão** (fundo claro, ❌ vermelho, ⚠ amarelo, data formatada, ABRIR com link, números centralizados em azul) — antes ela herdava o azul escuro do cabeçalho e perdia os links. O `HUB.gs` tem `normalizarLogs()`, que refaz o formato, os links ABRIR e o cabeçalho de todas as abas de log (e cria o cabeçalho em aba vazia); roda no **Fazer tudo**, em **↔️ Ajustar larguras**, em **🧹 Corrigir formato dos logs** e de hora em hora junto com o painel Saúde.
 
+**`_Log_Espelho` (planilha pessoal):** 7 colunas (Quando · Status · Atualizadas · Sem mudança · Removidas · Erros · Mensagem), mais novo no topo, 300 linhas, sem colunas/linhas vazias sobrando, larguras que cabem na tela sem rolagem, altura de linha automática. Se o layout da aba estiver diferente (script antigo), ele é migrado sozinho na próxima execução que registrar algo.
+
 **Ordem das abas do HUB:** Referência, Geral, **Saúde**, depois as demais em ordem alfabética (sem acento) e a `_lock` oculta por último. `ordenarAbas()` no `HUB.gs` (roda no Fazer tudo, em Ajustar larguras, ao criar aba nova e no menu **🔠 Ordenar abas**); o `Sync_Dicionario_Grasp.gs` usa a mesma regra em `_reordenarAbasHub`, para os dois não brigarem. O padrão também fixa cada aba de log em 7 colunas e sem linhas vazias sobrando (Glossário e Influencer Name (antigo) estavam com 1000 linhas / 26 colunas).
 
 ## Dicionário de Influs (Influencer Name)
