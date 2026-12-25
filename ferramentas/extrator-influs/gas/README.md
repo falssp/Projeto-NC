@@ -16,7 +16,7 @@ Apps Script mínimo, **só leitura**, que alimenta a lista "Links já cadastrado
 
 ## O que faz
 
-- Lê todas as abas de ano (`2024`, `2025`, `2026`...), colunas D (rede), F (handle) e H (link), a partir da linha 4.
+- Lê todas as abas de ano (`2024`, `2025`, `2026`...), a partir da linha 3 (o cadastro novo entra ali). Em 2026+: colunas D (rede), F (handle) e H (link). Em 2024/2025 (outro layout, sem Handle nem Link): o handle sai do Perfil (E), sem pontuação, igual ao original.
 - `GET ?action=list` devolve os links cadastrados; `POST checkDicDuplicatas` confere itens por link ou por handle+rede.
 - Não grava nada e não usa token: quem tiver a URL consegue ler a lista de links (que são perfis públicos).
 

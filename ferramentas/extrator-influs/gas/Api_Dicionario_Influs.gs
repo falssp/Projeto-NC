@@ -18,7 +18,8 @@
 const COL_REDE = 4;      // D  (Rede social)
 const COL_HANDLE = 6;    // F  (Influencer Handle)
 const COL_LINK = 8;      // H  (Link)
-const PRIMEIRA_LINHA = 4; // os dados começam depois do cabeçalho (linha 2) e da linha das fórmulas (linha 3)
+const PRIMEIRA_LINHA = 3; // cabeçalho na linha 2; os dados começam na linha 3 (o original grava os novos cadastros ali)
+const PRIMEIRO_ANO = 2026; // 2024 e 2025 têm outro layout: sem Handle (F) e sem Link (H); o handle sai do Perfil (E)
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || '';
@@ -71,13 +72,18 @@ function _carregar() {
     if (!/^\d{4}$/.test(sh.getName())) return;
     const n = sh.getLastRow() - PRIMEIRA_LINHA + 1;
     if (n < 1) return;
+    const nomeAba = sh.getName();
+    const antiga = parseInt(nomeAba, 10) < PRIMEIRO_ANO;
     const v = sh.getRange(PRIMEIRA_LINHA, COL_REDE, n, COL_LINK - COL_REDE + 1).getValues();
-    abas.push({ aba: sh.getName(), linhas: n });
+    abas.push({ aba: nomeAba, linhas: n });
     v.forEach(function (r, i) {
-      const pos = { aba: sh.getName(), linha: PRIMEIRA_LINHA + i };
+      const pos = { aba: nomeAba, linha: PRIMEIRA_LINHA + i };
       const rede = String(r[0] || '').trim();
-      const handle = String(r[COL_HANDLE - COL_REDE] || '').trim();
-      const link = String(r[COL_LINK - COL_REDE] || '').trim();
+      // abas antigas: Perfil (E) sem pontuação, igual ao original; não têm coluna de link
+      const handle = antiga
+        ? String(r[1] || '').replace(/[^A-Za-z0-9]/g, '')
+        : String(r[COL_HANDLE - COL_REDE] || '').trim();
+      const link = antiga ? '' : String(r[COL_LINK - COL_REDE] || '').trim();
       if (link) { links.push(link); chaves['h:' + _canon(link)] = chaves['h:' + _canon(link)] || pos; }
       if (handle && rede) chaves['fd:' + handle.toLowerCase() + '|' + rede.toLowerCase()] = chaves['fd:' + handle.toLowerCase() + '|' + rede.toLowerCase()] || pos;
     });
