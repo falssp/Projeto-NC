@@ -327,6 +327,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Signature Block**](nc-signature-block/) | Monta um bloco de assinatura de e-mail | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-signature-block/) |
 | [**NC Meeting Invite Text**](nc-meeting-invite-text/) | Escreve o texto de um convite de reunião com data por extenso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-meeting-invite-text/) |
 | [**NC Max CPC**](nc-max-cpc/) | Calcula o CPC máximo para bater um CPA alvo, dada a taxa de conversão | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-max-cpc/) |
+| [**NC Breakeven ROAS**](nc-breakeven-roas/) | Calcula o ROAS de equilíbrio a partir da margem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-breakeven-roas/) |
 
 ---
 
@@ -875,6 +876,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-signature-block](nc-signature-block/README.md) — NC Signature Block
 - [📁 nc-meeting-invite-text](nc-meeting-invite-text/README.md) — NC Meeting Invite Text
 - [📁 nc-max-cpc](nc-max-cpc/README.md) — NC Max CPC
+- [📁 nc-breakeven-roas](nc-breakeven-roas/README.md) — NC Breakeven ROAS
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
