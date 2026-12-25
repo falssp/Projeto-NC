@@ -357,6 +357,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Time Ago**](nc-time-ago/) | Escreve datas de forma relativa: há 3 dias, há 2 meses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-ago/) |
 | [**NC KV Split**](nc-kv-split/) | Separa linhas chave: valor (ou chave=valor) em duas partes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kv-split/) |
 | [**NC KV JSON**](nc-kv-json/) | Converte linhas chave: valor em um objeto JSON | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kv-json/) |
+| [**NC Min Max Norm**](nc-min-max-norm/) | Normaliza números para a escala de 0 a 1 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-max-norm/) |
 
 ---
 
@@ -935,6 +936,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-time-ago](nc-time-ago/README.md) — NC Time Ago
 - [📁 nc-kv-split](nc-kv-split/README.md) — NC KV Split
 - [📁 nc-kv-json](nc-kv-json/README.md) — NC KV JSON
+- [📁 nc-min-max-norm](nc-min-max-norm/README.md) — NC Min Max Norm
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
