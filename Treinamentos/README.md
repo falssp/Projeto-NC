@@ -64,6 +64,12 @@ Treinamentos/
 ├── Plataforma_Teads/             ← Teads (e Outbrain)
 ├── Plataforma_Apple_Ads/         ← Apple Ads
 ├── Plataforma_Amazon_Sponsored/  ← Amazon Sponsored Ads
+├── Plataforma_Ad_Manager/        ← Google Ad Manager
+├── Plataforma_Adform/            ← Adform
+├── Plataforma_Yahoo_DSP/         ← Yahoo DSP
+├── Sheets_Excel_AdOps/           ← Sheets e Excel para AdOps
+├── Audiencia_Brand_Lift/         ← Audiência e Brand Lift
+├── Fraude_IVT/                   ← Fraude e tráfego inválido (IVT)
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -136,6 +142,12 @@ Treinamentos/
 | Teads (e Outbrain) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Teads/) |
 | Apple Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Apple_Ads/) |
 | Amazon Sponsored Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Amazon_Sponsored/) |
+| Google Ad Manager | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Ad_Manager/) |
+| Adform | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Adform/) |
+| Yahoo DSP | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Yahoo_DSP/) |
+| Sheets e Excel para AdOps | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Sheets_Excel_AdOps/) |
+| Audiência e Brand Lift | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audiencia_Brand_Lift/) |
+| Fraude e tráfego inválido (IVT) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Fraude_IVT/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -206,6 +218,12 @@ Treinamentos/
 - [📁 Plataforma_Teads](Plataforma_Teads/README.md) — Teads (e Outbrain)
 - [📁 Plataforma_Apple_Ads](Plataforma_Apple_Ads/README.md) — Apple Ads
 - [📁 Plataforma_Amazon_Sponsored](Plataforma_Amazon_Sponsored/README.md) — Amazon Sponsored Ads
+- [📁 Plataforma_Ad_Manager](Plataforma_Ad_Manager/README.md) — Google Ad Manager
+- [📁 Plataforma_Adform](Plataforma_Adform/README.md) — Adform
+- [📁 Plataforma_Yahoo_DSP](Plataforma_Yahoo_DSP/README.md) — Yahoo DSP
+- [📁 Sheets_Excel_AdOps](Sheets_Excel_AdOps/README.md) — Sheets e Excel para AdOps
+- [📁 Audiencia_Brand_Lift](Audiencia_Brand_Lift/README.md) — Audiência e Brand Lift
+- [📁 Fraude_IVT](Fraude_IVT/README.md) — Fraude e tráfego inválido (IVT)
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
