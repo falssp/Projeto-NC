@@ -41,7 +41,7 @@ const PLANOS = [
      destino: HUB_URL + '1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc/edit?gid=397344097',
      trigger: 'Diário (+ anual / semanal conforme aba)', obs: '—' },
   { plano: 'Campaign Local Pessoal', limiteH: 8, aba: 'Campaign Local Pessoal',
-     origem: '',
+     origem: HUB_URL + '1dZ-TiUcFgjdc45Fpc9frztG1Bqsi9e0F0aAHQzXoHjw',
      destino: HUB_URL + '1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc/edit?gid=397344097',
      trigger: 'A cada 6h', obs: 'Cópia pessoal da Campaign Local' },
   { plano: 'Dicionário - Grasp 2026', limiteH: 26, aba: 'Dicionário - Grasp 2026',

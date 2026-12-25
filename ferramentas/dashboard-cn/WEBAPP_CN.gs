@@ -1,105 +1,95 @@
 // ============================================================
-// WEBAPP_CN.gs — [UL] Inclusão Campaign Local
-// Web App para servir dados ao Dashboard CN
+// WEBAPP_CN.gs — Dashboard Campaign Local
+// Instalado na planilha PESSOAL — lê direto da CORP ORIGINAL
 //
-//  DEPLOY:
-//    1. Adicione este arquivo ao Apps Script da planilha.
-//    2. Publicar → Implantar como Web App
-//       • Executar como: EU (minha conta)
-//       • Quem tem acesso: Qualquer pessoa (ou "qualquer pessoa com link")
-//    3. Copie a URL gerada e cole em WEBAPP_URL no index.html do dashboard.
+// Se a original estiver inacessível, lê esta própria planilha
+// (que é uma cópia da original, mantida pelo SYNC_ORIGINAL.gs).
+//
+// DEPLOY (só na primeira vez, ou se mudar a URL):
+//   Implantar → Nova implantação → App da Web
+//   • Executar como: EU (minha conta)
+//   • Quem tem acesso: Qualquer pessoa
+//   Para atualizar o código mantendo a mesma URL: Implantar →
+//   Gerenciar implantações → ✏ → Versão: Nova versão → Implantar.
+//
+// Teste rápido: abra a URL do app com  ?diag=1  (mostra as abas lidas).
 // ============================================================
 
-const _CN_PRIMEIRO_ANO = 2026;
-const _CN_PRIMEIRA_LINHA_DADOS = 3;
-
-const _CN_HEADERS = [
-  'Data de Inclusão',     // A  0
-  'Novo Campaign Local',  // B  1
-  'DE/PARA Campaign Local', // C 2
-  'EXTRA',                // D  3
-  'DE/PARA EXTRA',        // E  4
-  'Brand Name',           // F  5
-  'Campaign Name',        // G  6
-  'CN CODE',              // H  7
-  'Responsável',          // I  8
-  'Agência',              // J  9
-  'Obs'                   // K  10
-];
-
-// Colunas excluídas da comparação de duplicatas (0-based index)
-// CN CODE (7), Campaign Name (6), EXTRA (3)
-const _CN_EXCLUIR_DUP = new Set([3, 6, 7]);
-
-function _cn_isAbaAtiva(nome) {
-  return /^\d{4}$/.test(nome) && parseInt(nome, 10) >= _CN_PRIMEIRO_ANO;
-}
-
-function _cn_getDados() {
-  const ss     = SpreadsheetApp.getActiveSpreadsheet();
-  const sheets = ss.getSheets().filter(s => _cn_isAbaAtiva(s.getName()));
-  const rows   = [];
-  const dupMap = {};
-
-  sheets.forEach(sheet => {
-    const ano     = sheet.getName();
-    const lastRow = sheet.getLastRow();
-    if (lastRow < _CN_PRIMEIRA_LINHA_DADOS) return;
-
-    const numRows = lastRow - _CN_PRIMEIRA_LINHA_DADOS + 1;
-    const vals    = sheet.getRange(_CN_PRIMEIRA_LINHA_DADOS, 1, numRows, 11).getValues();
-
-    vals.forEach((row, i) => {
-      // Linha com pelo menos um campo preenchido (além de A)
-      const temDado = row.slice(1).some(v => v !== '' && v !== null && v !== 0);
-      if (!temDado) return;
-
-      const obj = {};
-      _CN_HEADERS.forEach((h, j) => { obj[h] = row[j] !== null && row[j] !== undefined ? String(row[j]) : ''; });
-      obj['_ano']     = ano;
-      obj['_linha']   = _CN_PRIMEIRA_LINHA_DADOS + i;
-
-      // Chave de duplicata (exclui CN CODE, Campaign Name, EXTRA)
-      const partesDup = [];
-      _CN_HEADERS.forEach((h, j) => {
-        if (!_CN_EXCLUIR_DUP.has(j)) partesDup.push(String(row[j] || '').trim().toLowerCase());
-      });
-      const chave = partesDup.join('|');
-      obj['_dupKey'] = chave;
-
-      if (!dupMap[chave]) dupMap[chave] = [];
-      dupMap[chave].push(rows.length);
-      rows.push(obj);
-    });
-  });
-
-  // Marca duplicatas
-  let totalDup = 0;
-  Object.values(dupMap).forEach(indices => {
-    if (indices.length > 1) {
-      indices.forEach(i => { rows[i]['_duplicata'] = true; });
-      totalDup += indices.length;
-    }
-  });
-
-  const verificar = rows.filter(r => r['CN CODE'] === 'Verificar Campanha').length;
-
-  return {
-    sync:          new Date().toISOString(),
-    total:         rows.length,
-    totalVerificar: verificar,
-    totalDuplicatas: totalDup,
-    rows
-  };
-}
+var WEBAPP_ORIGEM_ID    = '1dZ-TiUcFgjdc45Fpc9frztG1Bqsi9e0F0aAHQzXoHjw'; // corp original
+var WEBAPP_PRIMEIRO_ANO = 2025; // 2024 excluído (estrutura diferente)
 
 function doGet(e) {
-  const p    = (e && e.parameter) || {};
-  const json = JSON.stringify(_cn_getDados());
-
-  if (p.callback) {
+  var p = (e && e.parameter) || {};
+  var resposta;
+  try {
+    resposta = p.diag ? diagnostico_() : { ok: true, sync: new Date().toISOString(), rows: lerTodasAsAbas() };
+    if (resposta.rows) resposta.total = resposta.rows.length;
+  } catch (err) {
+    resposta = { ok: false, error: err.message };
+  }
+  var json = JSON.stringify(resposta);
+  if (p.callback && /^[\w.$]+$/.test(p.callback)) { // JSONP (só nomes de função válidos)
     return ContentService.createTextOutput(p.callback + '(' + json + ')')
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function abrirPlanilha_() {
+  try {
+    return { ss: SpreadsheetApp.openById(WEBAPP_ORIGEM_ID), fonte: 'original' };
+  } catch (e) {
+    var local = SpreadsheetApp.getActiveSpreadsheet();   // cópia pessoal da original
+    if (!local) throw new Error('Sem acesso à planilha original e sem planilha local: ' + e.message);
+    return { ss: local, fonte: 'cópia pessoal' };
+  }
+}
+
+function lerTodasAsAbas() {
+  var ss       = abrirPlanilha_().ss;
+  var tz       = ss.getSpreadsheetTimeZone();
+  var anoAtual = new Date().getFullYear();
+  var resultado = [];
+
+  for (var ano = WEBAPP_PRIMEIRO_ANO; ano <= anoAtual + 1; ano++) {
+    var aba = ss.getSheetByName(String(ano));
+    if (!aba) continue;
+    var dados = aba.getDataRange().getValues();
+
+    // cabeçalho = primeira linha (até a 5ª) que contém "Data de Inclusão"; senão, a linha 1
+    var h = 0;
+    for (var k = 0; k < Math.min(5, dados.length); k++) {
+      if (String(dados[k][0]).trim() === 'Data de Inclusão') { h = k; break; }
+    }
+    if (dados.length < h + 2) continue;
+    var cab = dados[h].map(function (c) { return String(c).trim(); });
+
+    for (var i = h + 1; i < dados.length; i++) {
+      var linha = dados[i];
+      var obj = {};
+      var temDado = false;
+      for (var j = 0; j < cab.length; j++) {
+        if (!cab[j]) continue;
+        var v = linha[j];
+        if (v instanceof Date) v = Utilities.formatDate(v, tz, 'dd/MM'); // o dashboard completa com o ano da aba
+        if (v !== '' && v !== null && v !== undefined) temDado = true;
+        obj[cab[j]] = v;
+      }
+      if (!temDado) continue; // pula linhas totalmente vazias
+      obj._ano = String(ano);
+      resultado.push(obj);
+    }
+  }
+  return resultado;
+}
+
+function diagnostico_() {
+  var a = abrirPlanilha_();
+  var anoAtual = new Date().getFullYear();
+  var abas = [];
+  for (var ano = WEBAPP_PRIMEIRO_ANO; ano <= anoAtual + 1; ano++) {
+    var s = a.ss.getSheetByName(String(ano));
+    abas.push({ aba: String(ano), existe: !!s, linhas: s ? s.getLastRow() : 0 });
+  }
+  return { ok: true, fonte: a.fonte, planilha: a.ss.getName(), abas: abas };
 }
