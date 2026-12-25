@@ -48,3 +48,12 @@ Script do Apps Script para a planilha **pessoal** (backup). Copia a planilha **c
 
 - [Espelho_Dicionario_Influs.gs](Espelho_Dicionario_Influs.gs)
 <!-- links:end -->
+
+## Reserva de cadastro (opcional)
+
+`Reserva_Dicionario_Influs.gs` + `DialogInfluencer.html` são o código do original (v15) sem `onOpen`, `onEdit`, auditoria de abas e proteção de anos. Servem só se o Dicionário original cair e for preciso cadastrar influenciador pelo backup.
+
+- Cole os dois na planilha pessoal (o HTML com o nome `DialogInfluencer`) junto com o `Espelho_Dicionario_Influs.gs` atualizado (traz os itens de menu).
+- Menu 🔄 Espelho → **Reserva: ativar cadastro**: pausa o espelho e libera **Incluir Influenciador (reserva)**.
+- **Reserva: desativar** religa o espelho; o original sobrescreve a planilha, então passe antes o que cadastrou para o original.
+- Desligada (padrão), a janela e a inserção recusam qualquer ação.
