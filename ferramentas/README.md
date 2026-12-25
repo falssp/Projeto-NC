@@ -389,6 +389,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Clamp**](nc-clamp/) | Limita números a um mínimo e a um máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clamp/) |
 | [**NC Ratio Simplify**](nc-ratio-simplify/) | Simplifica proporções como 1920:1080 para 16:9 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ratio-simplify/) |
 | [**NC GCD LCM**](nc-gcd-lcm/) | Calcula o MDC e o MMC de uma lista de inteiros | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-gcd-lcm/) |
+| [**NC Slug To Title**](nc-slug-to-title/) | Transforma slugs e nomes com _ ou - em títulos legíveis | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-slug-to-title/) |
 
 ---
 
@@ -1001,6 +1002,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-clamp](nc-clamp/README.md) — NC Clamp
 - [📁 nc-ratio-simplify](nc-ratio-simplify/README.md) — NC Ratio Simplify
 - [📁 nc-gcd-lcm](nc-gcd-lcm/README.md) — NC GCD LCM
+- [📁 nc-slug-to-title](nc-slug-to-title/README.md) — NC Slug To Title
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
