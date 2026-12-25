@@ -354,9 +354,12 @@ function _toast(msg, opts) {
 function _ui(msg) { try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); } }
 function _aviso(opts, msg) { if (opts && opts.ui) _ui(msg); else Logger.log(msg); }
 
-/* ── Log local (_Log_Espelho): Quando | Status | Mensagem — mais recente no topo, 300 linhas ── */
+/* ── Log local (_Log_Espelho): Quando | Status | contagens | Mensagem — mais recente no topo, 300 linhas ── */
 const LOG_ABA = '_Log_Espelho';
-const LOG_COLS = ['Quando', 'Status', 'Mensagem'];
+const LOG_COLS = ['Quando', 'Status', 'Atualizadas', 'Sem mudança', 'Removidas', 'Erros', 'Mensagem'];
+const LOG_N = LOG_COLS.length;
+const LOG_LARG = [160, 100, 95, 105, 90, 65, 640];
+const LOG_MAX = 300; // linhas de histórico
 
 function _statusLog(msg) {
   const m = String(msg || '');
@@ -365,20 +368,44 @@ function _statusLog(msg) {
   return { icone: '✅ OK', cor: null };
 }
 
+// "Sync completo: 6 atualizada(s), 0 sem mudança, 1 removida(s), 0 erro(s)" → [6, 0, 1, 0]
+function _contagensLog(msg) {
+  const m = String(msg || '').match(/(\d+) atualizada\(s\),\s*(\d+) sem mudan[çc]a,\s*(\d+) removida\(s\),\s*(\d+) erro\(s\)/i);
+  return m ? [+m[1], +m[2], +m[3], +m[4]] : ['', '', '', ''];
+}
+
+function _linhaLog(quando, msg) {
+  return [quando, _statusLog(msg).icone].concat(_contagensLog(msg), [String(msg)]);
+}
+
+// formatação de UMA linha de dados (a linha inserida herda o estilo do cabeçalho, por isso tudo é definido)
+function _formatarLinhaLog(sh, linha, qtd, msgs) {
+  const r = sh.getRange(linha, 1, qtd, LOG_N);
+  r.setFontSize(10).setFontColor('#212121').setFontWeight('normal').setVerticalAlignment('middle')
+    .setHorizontalAlignment('center').setBackground(null);
+  sh.getRange(linha, 1, qtd, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+  sh.getRange(linha, 2, qtd, 1).setFontWeight('bold');
+  sh.getRange(linha, 7, qtd, 1).setWrap(true).setHorizontalAlignment('left');
+  msgs.forEach(function (m, i) {
+    const st = _statusLog(m);
+    if (st.cor) sh.getRange(linha + i, 1, 1, LOG_N).setBackground(st.cor);
+    if (_contagensLog(m)[3] > 0) sh.getRange(linha + i, 6).setFontColor('#c62828').setFontWeight('bold');
+  });
+}
+
 function _prepararLog(sh) {
-  const cab = sh.getRange(1, 1, 1, 3).getValues()[0];
+  if (sh.getMaxColumns() < LOG_N) sh.insertColumnsAfter(sh.getMaxColumns(), LOG_N - sh.getMaxColumns());
+  const cab = sh.getRange(1, 1, 1, LOG_N).getValues()[0];
   if (cab.join('|') === LOG_COLS.join('|') && sh.getFrozenRows() === 1) return;
 
-  // migra o formato antigo (Quando | Mensagem) → (Quando | Status | Mensagem), mais novo no topo
+  // migra qualquer formato anterior (Quando|Mensagem · Quando|Status|Mensagem · atual), mais novo no topo
   const n = sh.getLastRow() - 1;
   let linhas = [];
   if (n > 0) {
-    const antigo = cab[1] === 'Mensagem';
-    const v = sh.getRange(2, 1, n, antigo ? 2 : 3).getValues();
-    linhas = v.map(function (r) {
-      const msg = antigo ? r[1] : r[2];
-      return [r[0], _statusLog(msg).icone, msg];
-    });
+    const colMsg = cab[6] === 'Mensagem' ? 7 : (cab[2] === 'Mensagem' ? 3 : 2);
+    linhas = sh.getRange(2, 1, n, LOG_N).getValues()
+      .filter(function (r) { return r[0] !== '' || r[colMsg - 1] !== ''; })
+      .map(function (r) { return _linhaLog(r[0], r[colMsg - 1]); });
     // ordena do mais novo para o mais antigo (aceita Date ou texto dd/MM/yyyy HH:mm:ss)
     const t = function (x) {
       if (x instanceof Date) return x.getTime();
@@ -388,28 +415,22 @@ function _prepararLog(sh) {
     linhas = linhas.map(function (l, i) { return { l: l, k: t(l[0]), i: i }; })
       .sort(function (a, b) { return (b.k - a.k) || (a.i - b.i); })
       .map(function (x) { return x.l; })
-      .slice(0, 300);
+      .slice(0, LOG_MAX);
   }
+  const filtro = sh.getFilter(); if (filtro) filtro.remove();
   sh.clear();
-  if (sh.getMaxColumns() < 3) sh.insertColumnsAfter(sh.getMaxColumns(), 3 - sh.getMaxColumns());
-  sh.getRange(1, 1, 1, 3).setValues([LOG_COLS])
+  sh.getRange(1, 1, 1, LOG_N).setValues([LOG_COLS])
     .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(11)
-    .setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.setRowHeight(1, 32);
+    .setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
+  sh.setRowHeight(1, 34);
   sh.setFrozenRows(1);
   sh.setHiddenGridlines(true);
-  sh.setColumnWidth(1, 160); sh.setColumnWidth(2, 100); sh.setColumnWidth(3, 900);
+  LOG_LARG.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
   if (linhas.length) {
-    const r = sh.getRange(2, 1, linhas.length, 3);
-    r.setValues(linhas).setFontSize(10).setFontColor('#212121').setVerticalAlignment('middle');
-    sh.getRange(2, 1, linhas.length, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
-    sh.getRange(2, 2, linhas.length, 1).setHorizontalAlignment('center').setFontWeight('bold');
-    sh.getRange(2, 3, linhas.length, 1).setWrap(true).setHorizontalAlignment('left');
-    linhas.forEach(function (l, i) {
-      const cor = _statusLog(l[2]).cor;
-      if (cor) sh.getRange(i + 2, 1, 1, 3).setBackground(cor);
-    });
+    sh.getRange(2, 1, linhas.length, LOG_N).setValues(linhas);
+    _formatarLinhaLog(sh, 2, linhas.length, linhas.map(function (l) { return l[6]; }));
   }
+  sh.getRange(1, 1, Math.max(2, linhas.length + 1), LOG_N).createFilter(); // permite filtrar por status/erros
 }
 
 function _log(msg, destino) {
@@ -418,16 +439,11 @@ function _log(msg, destino) {
     let sh = ss.getSheetByName(LOG_ABA);
     if (!sh) sh = ss.insertSheet(LOG_ABA);
     _prepararLog(sh);
-    const st = _statusLog(msg);
     sh.insertRowsAfter(1, 1);
-    const r = sh.getRange(2, 1, 1, 3);
-    r.setValues([[new Date(), st.icone, String(msg)]])
-      .setBackground(st.cor).setFontColor('#212121').setFontSize(10).setFontWeight('normal')
-      .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(true);
-    sh.getRange(2, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
-    sh.getRange(2, 2).setHorizontalAlignment('center').setFontWeight('bold');
-    const extra = sh.getLastRow() - 301;
-    if (extra > 0) sh.deleteRows(302, extra);
+    sh.getRange(2, 1, 1, LOG_N).setValues([_linhaLog(new Date(), msg)]);
+    _formatarLinhaLog(sh, 2, 1, [String(msg)]);
+    const extra = sh.getLastRow() - (LOG_MAX + 1);
+    if (extra > 0) sh.deleteRows(LOG_MAX + 2, extra);
     if (!sh.isSheetHidden() && ss.getSheets().length > 1) sh.hideSheet(); // log fica sempre oculto
   } catch (e) {}
 }
