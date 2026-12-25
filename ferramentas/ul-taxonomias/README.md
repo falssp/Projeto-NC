@@ -86,3 +86,9 @@ Planilha → Extensões → Apps Script → `atualizarTaxonomias` → Executar
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/ul-taxonomias/)
 <!-- links:end -->
+
+---
+
+## Planilha pessoal
+
+O script `atualizar-taxonomias-pessoal.gs` copia a aba `Galileo e Freetext` da planilha oficial para a pessoal a cada execução (só quando mudou). Isso substitui o `IMPORTRANGE` que ficava na A1. Token do GitHub em Propriedades do script (`GITHUB_TOKEN`). `atualizarTaxonomiasForcado()` publica na hora.
