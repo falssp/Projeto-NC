@@ -450,6 +450,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Normalize Punct**](nc-normalize-punct/) | Padroniza travessões, reticências e espaços especiais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-normalize-punct/) |
 | [**NC And Symbol**](nc-and-symbol/) | Troca & por "e" (ou "and") e vice-versa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-and-symbol/) |
 | [**NC Share Of Two**](nc-share-of-two/) | Mostra a participação percentual de cada um de dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-share-of-two/) |
+| [**NC Split Pct**](nc-split-pct/) | Divide um valor em duas partes por percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-pct/) |
 
 ---
 
@@ -1123,6 +1124,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-normalize-punct](nc-normalize-punct/README.md) — NC Normalize Punct
 - [📁 nc-and-symbol](nc-and-symbol/README.md) — NC And Symbol
 - [📁 nc-share-of-two](nc-share-of-two/README.md) — NC Share Of Two
+- [📁 nc-split-pct](nc-split-pct/README.md) — NC Split Pct
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
