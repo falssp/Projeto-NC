@@ -45,6 +45,12 @@ Treinamentos/
 ├── Plataforma_Reddit_Ads/        ← Reddit Ads
 ├── Plataforma_Spotify_Ads/       ← Spotify Ads
 ├── Plataforma_Mercado_Ads/       ← Mercado Ads
+├── Retail_Media/                 ← Retail Media
+├── Audio_Digital/                ← Áudio Digital
+├── DOOH/                         ← DOOH
+├── Supply_Chain/                 ← Supply Chain: ads.txt e sellers.json
+├── Server_Side_Tagging/          ← Tagueamento Server-Side
+├── IA_na_Operacao/               ← IA na Operação de Mídia
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -98,6 +104,12 @@ Treinamentos/
 | Reddit Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Reddit_Ads/) |
 | Spotify Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Spotify_Ads/) |
 | Mercado Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Mercado_Ads/) |
+| Retail Media | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Retail_Media/) |
+| Áudio Digital | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audio_Digital/) |
+| DOOH | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/DOOH/) |
+| Supply Chain: ads.txt e sellers.json | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Supply_Chain/) |
+| Tagueamento Server-Side | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Server_Side_Tagging/) |
+| IA na Operação de Mídia | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/IA_na_Operacao/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -149,6 +161,12 @@ Treinamentos/
 - [📁 Plataforma_Reddit_Ads](Plataforma_Reddit_Ads/README.md) — Reddit Ads
 - [📁 Plataforma_Spotify_Ads](Plataforma_Spotify_Ads/README.md) — Spotify Ads
 - [📁 Plataforma_Mercado_Ads](Plataforma_Mercado_Ads/README.md) — Mercado Ads
+- [📁 Retail_Media](Retail_Media/README.md) — Retail Media
+- [📁 Audio_Digital](Audio_Digital/README.md) — Áudio Digital
+- [📁 DOOH](DOOH/README.md) — DOOH
+- [📁 Supply_Chain](Supply_Chain/README.md) — Supply Chain: ads.txt e sellers.json
+- [📁 Server_Side_Tagging](Server_Side_Tagging/README.md) — Tagueamento Server-Side
+- [📁 IA_na_Operacao](IA_na_Operacao/README.md) — IA na Operação de Mídia
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads

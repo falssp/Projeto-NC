@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOOH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">DOOH</div><p>Curso completo: do que é a ferramenta à operação e solução de problemas</p></div><div class="slide-footer"><span>DOOH · material interno</span><span>1 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Tela no mundo físico.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>2 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">O que é</div><div class="slide-title">Digital <span>out-of-home</span></div><div class="grid n3"><div class="card teal"><h3>O que é</h3><p>Telas digitais em rua, transporte, shoppings, elevadores.</p></div><div class="card violet"><h3>Natureza</h3><p>Uma exibição pode ser vista por várias pessoas.</p></div><div class="card yellow"><h3>Operação</h3><p>Um CMS gerencia as telas.</p></div></div><div class="fonte">Fonte: <a href="https://assets-oce.mkt.dynamics.com/57dabe3f-beff-ef11-b015-002248942ac9/digitalassets/docs/86a4db87-7c7d-f011-b4cb-000d3acb1aca" target="_blank">IAB Australia — Guia de DOOH</a></div></div><div class="slide-footer"><span>DOOH · material interno</span><span>3 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Ambientes</div><div class="slide-title">Exemplos de <span>telas</span></div><table><tr><th>Local</th><th>Exemplo</th></tr><tr><td>Rua</td><td>Painéis e mobiliário urbano</td></tr><tr><td>Transporte</td><td>Metrô, ônibus, aeroporto</td></tr><tr><td>Varejo</td><td>Shoppings e lojas</td></tr><tr><td>Prédios</td><td>Elevadores e recepções</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>4 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Compra</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Direto e programático.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>5 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Modos</div><div class="slide-title">Como se <span>compra</span></div><table><tr><th>Modo</th><th>Característica</th></tr><tr><td>Direto</td><td>Telas e períodos definidos</td></tr><tr><td>Programático garantido</td><td>Volume acordado, execução automatizada</td></tr><tr><td>Deal privado</td><td>Condições negociadas</td></tr><tr><td>Leilão aberto</td><td>Compra por oportunidade</td></tr></table><div class="fonte">Fonte: <a href="https://assets-oce.mkt.dynamics.com/57dabe3f-beff-ef11-b015-002248942ac9/digitalassets/docs/86a4db87-7c7d-f011-b4cb-000d3acb1aca" target="_blank">IAB Australia — Guia de DOOH</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>6 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Padrão</div><div class="slide-title">OpenRTB para <span>DOOH</span></div><div class="grid"><div class="card teal"><h3>O que mudou</h3><p>IAB Tech Lab incluiu objetos próprios para DOOH no OpenRTB.</p></div><div class="card violet"><h3>Efeito</h3><p>Facilita a integração programática.</p></div></div><div class="fonte">Fonte: <a href="https://www.adexchanger.com/digital-out-of-home/updated-openrtb-standards-are-simplifying-programmatic-digital-out-of-home/" target="_blank">AdExchanger — OpenRTB para DOOH</a></div></div><div class="slide-footer"><span>DOOH · material interno</span><span>7 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Contexto</div><div class="slide-title">Gatilhos <span>possíveis</span></div><div class="grid"><div class="card teal"><h3>Exemplos</h3><p>Horário, clima, local, evento.</p></div><div class="card violet"><h3>Cuidado</h3><p>Sem dado pessoal na tela.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>8 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Criação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Poucos segundos.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>9 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Peça</div><div class="slide-title">Boas <span>práticas</span></div><ul class="ck"><li>Poucas palavras</li><li>Alto contraste</li><li>Marca grande</li><li>Conferir resolução e orientação de cada tela</li><li>Sem depender de som</li><li>QR só onde dá para escanear com segurança</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>10 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Especificações</div><div class="slide-title">O que <span>pedir</span></div><table><tr><th>Item</th><th>Motivo</th></tr><tr><td>Resolução</td><td>Varia por tela</td></tr><tr><td>Duração do slot</td><td>Define o vídeo</td></tr><tr><td>Formato aceito</td><td>Imagem ou vídeo</td></tr><tr><td>Aprovação</td><td>Veículo e regras locais</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>11 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Mensuração</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Multiplicador de impressões.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>12 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Conceito central</div><div class="slide-title">Exibição × <span>impressão</span></div><div class="grid n3"><div class="card teal"><h3>Play</h3><p>Uma vez que a peça passa na tela.</p></div><div class="card violet"><h3>Multiplicador</h3><p>Estimativa de quantas pessoas veem cada play.</p></div><div class="card yellow"><h3>Impressões</h3><p>Plays × multiplicador.</p></div></div><div class="fonte">Fonte: <a href="https://assets-oce.mkt.dynamics.com/57dabe3f-beff-ef11-b015-002248942ac9/digitalassets/docs/86a4db87-7c7d-f011-b4cb-000d3acb1aca" target="_blank">IAB Australia — Guia de DOOH</a></div></div><div class="slide-footer"><span>DOOH · material interno</span><span>13 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Conta</div><div class="slide-title">Exemplo <span>fictício</span></div><div class="grid n3"><div class="card teal"><h3>Plays</h3><p>1.000.</p></div><div class="card violet"><h3>Multiplicador</h3><p>4,5.</p></div><div class="card yellow"><h3>Impressões</h3><p>4.500.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>14 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Guia</div><div class="slide-title">IAB <span>2025</span></div><div class="grid"><div class="card teal"><h3>Cobre</h3><p>Coleta de dados, métricas de audiência, cálculo e relatórios.</p></div><div class="card violet"><h3>Uso</h3><p>Perguntar a fonte do multiplicador.</p></div></div><div class="fonte">Fonte: <a href="https://www.iab.com/wp-content/uploads/2025/07/IAB_DOOH_Measurement_Guide_July_2025.pdf" target="_blank">IAB — DOOH Measurement Guide (jul/2025)</a></div></div><div class="slide-footer"><span>DOOH · material interno</span><span>15 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Efeito</div><div class="slide-title">Além da <span>entrega</span></div><table><tr><th>Método</th><th>Mostra</th></tr><tr><td>Proof of play</td><td>Que a peça passou</td></tr><tr><td>Visitas</td><td>Fluxo a lojas</td></tr><tr><td>Brand lift</td><td>Lembrança</td></tr><tr><td>Busca e site</td><td>Resposta indireta</td></tr></table><div class="fonte">Fonte: <a href="https://www.iab.com/wp-content/uploads/2025/07/IAB_DOOH_Measurement_Guide_July_2025.pdf" target="_blank">IAB — DOOH Measurement Guide (jul/2025)</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>16 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Quando olhar o <span>quê</span></div><table><tr><th>Momento</th><th>Foco</th></tr><tr><td>Primeiras horas</td><td>Aprovação e início</td></tr><tr><td>Dia 1</td><td>Entrega e eventos</td></tr><tr><td>Semanal</td><td>Resultado, público e peças</td></tr><tr><td>Fim</td><td>Relatório e aprendizados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>17 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Montar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>18 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Como <span>montar</span></div><ul class="ck"><li>Definir objetivo e praças</li><li>Escolher telas</li><li>Pedir especificações</li><li>Produzir por tamanho</li><li>Configurar compra e janelas</li><li>Validar proof of play</li><li>Relatar plays e impressões</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>19 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>Lista de telas</li><li>Peças por resolução</li><li>Fonte do multiplicador</li><li>Janela e horário</li><li>Aprovação do veículo</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>20 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar</th></tr><tr><td>Peça cortada</td><td>Resolução e orientação</td></tr><tr><td>Poucos plays</td><td>Disponibilidade e lance</td></tr><tr><td>Impressões diferentes</td><td>Multiplicador</td></tr><tr><td>Peça recusada</td><td>Regras do veículo</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>21 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Cliente vê 1.000 plays e 4.500 impressões.</p></div><div class="card violet"><h3>Pergunta</h3><p>Como explicar?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Multiplicador de 4,5 pessoas por exibição.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>22 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Fornecedor não informa a fonte da audiência.</p></div><div class="card violet"><h3>Pergunta</h3><p>O que fazer?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Cobrar metodologia antes de comparar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>23 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>pDOOH</td><td>DOOH programático</td></tr><tr><td>Proof of play</td><td>Comprovante de exibição</td></tr><tr><td>Multiplicador</td><td>Pessoas por play</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>24 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Um play equivale a uma impressão?</td><td>Não necessariamente</td></tr><tr><td>Quem publicou guia em 2025?</td><td>IAB</td></tr><tr><td>Sistema que gerencia telas?</td><td>CMS</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>DOOH · material interno</span><span>25 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>IAB Australia — Guia de DOOH<br><a href="https://assets-oce.mkt.dynamics.com/57dabe3f-beff-ef11-b015-002248942ac9/digitalassets/docs/86a4db87-7c7d-f011-b4cb-000d3acb1aca" target="_blank">https://assets-oce.mkt.dynamics.com/57dabe3f-beff-ef11-b015-002248942ac9/digitalassets/docs/86a4db87-7c7d</a></li><li>AdExchanger — OpenRTB para DOOH<br><a href="https://www.adexchanger.com/digital-out-of-home/updated-openrtb-standards-are-simplifying-programmatic-digital-out-of-home/" target="_blank">https://www.adexchanger.com/digital-out-of-home/updated-openrtb-standards-are-simplifying-programmatic-di</a></li><li>IAB — DOOH Measurement Guide (jul/2025)<br><a href="https://www.iab.com/wp-content/uploads/2025/07/IAB_DOOH_Measurement_Guide_July_2025.pdf" target="_blank">https://www.iab.com/wp-content/uploads/2025/07/IAB_DOOH_Measurement_Guide_July_2025.pdf</a></li></ul></div><div class="slide-footer"><span>DOOH · material interno</span><span>26 / 26</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">DOOH</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 26</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 26;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>

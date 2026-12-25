@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA na Operação de Mídia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">IA na Operação de Mídia</div><p>Curso completo: do que é a ferramenta à operação e solução de problemas</p></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>1 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Três tipos de IA no dia a dia.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>2 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Tipos</div><div class="slide-title">O que já <span>se usa</span></div><table><tr><th>Tipo</th><th>Exemplo na operação</th></tr><tr><td>Preditiva</td><td>Lances automáticos</td></tr><tr><td>Generativa</td><td>Variações de texto e imagem</td></tr><tr><td>Agentes</td><td>Executam tarefas em várias etapas</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>3 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Papel do AdOps</div><div class="slide-title">Operar e <span>conferir</span></div><div class="grid n3"><div class="card teal"><h3>Define</h3><p>Objetivo, limites e sinais.</p></div><div class="card violet"><h3>Confere</h3><p>O que a IA fez e gastou.</p></div><div class="card yellow"><h3>Responde</h3><p>A decisão continua sendo de gente.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>4 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Usos práticos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Onde ajuda hoje.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>5 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Tarefas</div><div class="slide-title">Onde <span>usar</span></div><table><tr><th>Tarefa</th><th>Como conferir</th></tr><tr><td>Nomenclatura e UTMs</td><td>Validar contra o padrão</td></tr><tr><td>QA de planilha</td><td>Amostra manual</td></tr><tr><td>Fórmulas e scripts</td><td>Testar em cópia</td></tr><tr><td>Análise de relatório</td><td>Recalcular números-chave</td></tr><tr><td>Rascunho de texto</td><td>Revisão humana</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>6 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Pedido</div><div class="slide-title">Escrever bem o <span>prompt</span></div><ul class="ck"><li>Dizer o objetivo</li><li>Dar o contexto e um exemplo</li><li>Pedir o formato de saída</li><li>Listar o que não fazer</li><li>Pedir que aponte dúvidas</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>7 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Dados</div><div class="slide-title">O que <span>não colar</span></div><div class="grid n3"><div class="card teal"><h3>Pessoais</h3><p>Dados de usuários.</p></div><div class="card violet"><h3>Sigilosos</h3><p>Contratos, verbas e credenciais.</p></div><div class="card yellow"><h3>Regra</h3><p>Usar só ferramentas aprovadas pela empresa.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>8 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Agentes e padrões</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>O que o mercado está montando.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>9 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Roadmap</div><div class="slide-title">IAB Tech Lab <span>2026</span></div><div class="grid"><div class="card teal"><h3>Ideia</h3><p>Estender padrões existentes para execução por agentes.</p></div><div class="card violet"><h3>Protocolos</h3><p>MCP, Agent2Agent e gRPC.</p></div></div><div class="fonte">Fonte: <a href="https://www.adnews.com.au/news/iab-tech-lab-details-agentic-advertising-standards" target="_blank">AdNews — IAB Tech Lab Agentic Roadmap (jan/2026)</a></div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>10 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">ARTF</div><div class="slide-title">Agentes no <span>leilão</span></div><div class="grid n3"><div class="card teal"><h3>O que é</h3><p>Agentic RTB Framework, com agentes em contêineres na infraestrutura da plataforma.</p></div><div class="card violet"><h3>Por quê</h3><p>Reduz latência e protege dados.</p></div><div class="card yellow"><h3>Versão</h3><p>1.0 em novembro de 2025.</p></div></div><div class="fonte">Fonte: <a href="https://iabuk.com/news-article/future-agentic-understanding-new-standards-ai-digital-advertising" target="_blank">IAB UK — ARTF e padrões agentic (mar/2026)</a></div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>11 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Disputa</div><div class="slide-title">Outro <span>protocolo</span></div><div class="grid"><div class="card teal"><h3>AdCP</h3><p>Ad Context Protocol, proposto por um grupo de empresas.</p></div><div class="card violet"><h3>Situação</h3><p>Ficou fora do roadmap do IAB Tech Lab.</p></div></div><div class="fonte">Fonte: <a href="https://www.thecurrent.com/marketing/data-privacy-iab-tech-lab-ai-agentic-roadmap-adcp" target="_blank">The Current — Roadmap agentic e AdCP</a></div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>12 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Controle</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Riscos e travas.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>13 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Riscos</div><div class="slide-title">E como <span>segurar</span></div><table><tr><th>Risco</th><th>Trava</th></tr><tr><td>Erro confiante</td><td>Conferir fonte e número</td></tr><tr><td>Gasto indevido</td><td>Limites e aprovação</td></tr><tr><td>Vazamento</td><td>Ferramenta aprovada</td></tr><tr><td>Peça imprópria</td><td>Revisão antes de publicar</td></tr><tr><td>Caixa-preta</td><td>Log do que foi feito</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>14 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Automação</div><div class="slide-title">Regra de <span>ouro</span></div><div class="grid"><div class="card teal"><h3>Pode sozinho</h3><p>Ler, resumir, sugerir.</p></div><div class="card violet"><h3>Pede aprovação</h3><p>Publicar, gastar, apagar, enviar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>15 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Quando olhar o <span>quê</span></div><table><tr><th>Momento</th><th>Foco</th></tr><tr><td>Primeiras horas</td><td>Aprovação e início</td></tr><tr><td>Dia 1</td><td>Entrega e eventos</td></tr><tr><td>Semanal</td><td>Resultado, público e peças</td></tr><tr><td>Fim</td><td>Relatório e aprendizados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>16 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Montar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>17 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Como <span>montar</span></div><ul class="ck"><li>Escolher uma tarefa repetitiva</li><li>Definir como conferir</li><li>Testar em cópia</li><li>Medir tempo e erros</li><li>Documentar o prompt</li><li>Definir o que exige aprovação</li><li>Revisar periodicamente</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>18 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>Ferramenta aprovada</li><li>Sem dado sensível</li><li>Saída conferida</li><li>Limites definidos</li><li>Responsável claro</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>19 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar</th></tr><tr><td>Resposta inventada</td><td>Pedir fonte e conferir</td></tr><tr><td>Formato errado</td><td>Dar exemplo</td></tr><tr><td>Script falha</td><td>Testar em cópia e enviar o erro</td></tr><tr><td>Campanha automática fora do alvo</td><td>Sinais, exclusões e limites</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>20 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>A IA gerou um número sem origem.</p></div><div class="card violet"><h3>Pergunta</h3><p>Usar no relatório?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Não até recalcular na fonte.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>21 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Agente propõe aumentar a verba.</p></div><div class="card violet"><h3>Pergunta</h3><p>Executar?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Só com aprovação humana.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>22 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Agente</td><td>Sistema que executa etapas</td></tr><tr><td>Prompt</td><td>Pedido à IA</td></tr><tr><td>ARTF</td><td>Framework de agentes no RTB</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>23 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Quem responde pela campanha?</td><td>As pessoas</td></tr><tr><td>Pode colar credenciais?</td><td>Não</td></tr><tr><td>Quem lançou o ARTF?</td><td>IAB Tech Lab</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>24 / 25</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>AdNews — IAB Tech Lab Agentic Roadmap (jan/2026)<br><a href="https://www.adnews.com.au/news/iab-tech-lab-details-agentic-advertising-standards" target="_blank">https://www.adnews.com.au/news/iab-tech-lab-details-agentic-advertising-standards</a></li><li>IAB UK — ARTF e padrões agentic (mar/2026)<br><a href="https://iabuk.com/news-article/future-agentic-understanding-new-standards-ai-digital-advertising" target="_blank">https://iabuk.com/news-article/future-agentic-understanding-new-standards-ai-digital-advertising</a></li><li>The Current — Roadmap agentic e AdCP<br><a href="https://www.thecurrent.com/marketing/data-privacy-iab-tech-lab-ai-agentic-roadmap-adcp" target="_blank">https://www.thecurrent.com/marketing/data-privacy-iab-tech-lab-ai-agentic-roadmap-adcp</a></li></ul></div><div class="slide-footer"><span>IA na Operação de Mídia · material interno</span><span>25 / 25</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">IA na Operação de Mídia</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 25</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 25;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>
