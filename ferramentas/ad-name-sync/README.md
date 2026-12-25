@@ -85,6 +85,11 @@ O valor padrão aponta para o ambiente **corp**. Para outros ambientes, substitu
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Ad Name Sync"). A versão standalone aqui é idêntica em funcionalidade.
 
+## Código do proxy (Apps Script)
+
+- [PROXY_IDs_sem_AdServer.gs](gas/PROXY_IDs_sem_AdServer.gs) (v4) — Web App ligado à planilha do chefe (GET lista abas/CSV; POST grava a coluna D). Para atualizar mantendo a URL: Implantar → Gerenciar implantações → ✏ → Nova versão.
+- v4: POST com trava, gravação em blocos, ignora linha < 2 (cabeçalho) e texto com "=" não vira fórmula.
+
 <!-- links:start -->
 ---
 ## Navegação

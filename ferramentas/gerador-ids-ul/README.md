@@ -101,6 +101,11 @@ Cole uma lista de plataformas em texto livre (ex.: saída de planejamento) e a f
 
 Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Gerador de IDs"). A versão standalone aqui é idêntica em funcionalidade.
 
+## Código do proxy (Apps Script)
+
+- [PROXY_Gerador_IDs_F4_BACKUP.gs](gas/PROXY_Gerador_IDs_F4_BACKUP.gs) (v4) — Web App que gera os IDs (ORIGINAL + chefe + BACKUP) e preenche Ad Names. Para atualizar mantendo a URL: Implantar → Gerenciar implantações → ✏ → Nova versão.
+- v4: corrige a gravação no chefe quando o lote alterna SX e AMZ; garante linhas antes de gravar; falha no BACKUP não derruba a geração (vem em `avisos`); `fillAdNames` grava em blocos.
+
 <!-- links:start -->
 ---
 ## Navegação

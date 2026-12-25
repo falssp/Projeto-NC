@@ -8,7 +8,7 @@ Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocult
 |---|---|---|
 | `SYNC_ORIGINAL.gs` (v7) | Apps Script da planilha pessoal "[UL] Inclusão Campaign Local" (1SfrPlVw…); menu **🔄 Sync Campaign Local**, trigger a cada 6h | 1dZ-TiUc… → 1SfrPlVw… |
 | `IDS_UNILEVER_CHEFE_SYNC.gs` (v4) | Apps Script da planilha pessoal "IDs da Unilever" (1kcW8wlR…); menu **🔄 Sync IDs Unilever**, verificação a cada 5 min | 17reFaVI… → 1kcW8wlR… |
-| `Espelho_IDs_Unilever_sem_AdServer.gs` | planilha pessoal 1WZf3wii… | 1qHDQx4r… → 1WZf3wii… |
+| `IDs_sem_AdServer/ID_SX_e_AMZ.gs` (v3) + `IDs_sem_AdServer/SYNC_IDs.gs` (v2) | mesmo projeto Apps Script da planilha pessoal "IDs da Unilever sem Ad Server" (1WZf3wii…) | 1qHDQx4r… → 1WZf3wii… |
 | `Sync_Dicionario_Grasp.gs` | projeto "[UL] Dicionário \| Grasp 2026 — Sync" (substitui o código; mantém `doGet listarAbas` do sync-audit) | 17vc4UfM… → 1EpIBzL9… |
 | `HUB.gs` | projeto "StormX \| HUB Consolidado" (substitui o código) | — |
 | ~~`Espelho_Dicionario_Grasp`~~ | **não usar** (duplicaria o Sync do Grasp) | — |
@@ -18,6 +18,13 @@ Cole no Apps Script da planilha pessoal, salve, rode **🔄 Sync Campaign Local 
 
 ## Instalar (IDs da Unilever Chefe — `IDS_UNILEVER_CHEFE_SYNC.gs`)
 Cole no Apps Script da planilha pessoal, salve, rode **🔄 Sync IDs Unilever → ▶ Sincronizar agora** (autorize) e depois **⏱ Ativar verificação automática (5 min)**. A v4 copia **todas** as abas da original (inclui "Reservas") e remove sobras como "Cópia de IDs da Unilever". (`legado/Espelho_IDs_Unilever_Chefe.gs` fazia o mesmo trabalho; não instale os dois.)
+
+## Instalar (IDs da Unilever sem Ad Server)
+Cole `ID_SX_e_AMZ.gs` e `SYNC_IDs.gs` no mesmo projeto da planilha pessoal (substituem os atuais) e rode **🔄 Sync HUB → 🔄 Sincronizar aba da Original agora** e depois **⏱ Ativar verificação automática (5min)**.
+- O sync agora é **espelho completo**: remove as ~36 abas "Cópia de 2026 N" acumuladas e reaplica as proteções (colunas A, B, C e E) em cada aba de ano recopiada.
+- A limpeza automática de linhas (5h) não corta mais a aba espelhada — isso é feito na Original (menu **🧹 Reduzir linhas vazias (Original)**).
+- `SYNC_IDs.gs`: o ID novo vai depois do último ID do chefe (antes usava a 1ª célula vazia da coluna e podia gravar por cima de IDs existentes).
+- Proxies (Web Apps): `ferramentas/gerador-ids-ul/gas/PROXY_Gerador_IDs_F4_BACKUP.gs` e `ferramentas/ad-name-sync/gas/PROXY_IDs_sem_AdServer.gs` — publicar nova versão mantém a URL. (`legado/Espelho_IDs_Unilever_sem_AdServer.gs` fazia o sync; não instale junto.)
 
 ## Instalar (demais espelhos)
 1. Cole o arquivo no Apps Script da planilha de destino e salve.
