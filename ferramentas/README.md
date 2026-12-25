@@ -332,6 +332,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Monthly Rollup**](nc-monthly-rollup/) | Soma valores por mês e mostra a média por lançamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-monthly-rollup/) |
 | [**NC Weekday Average**](nc-weekday-average/) | Calcula a média dos valores por dia da semana | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-average/) |
 | [**NC Round Multiple**](nc-round-multiple/) | Arredonda valores para o múltiplo mais próximo (5, 10, 50...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-multiple/) |
+| [**NC Tiered Fee**](nc-tiered-fee/) | Calcula uma taxa escalonada por faixas de valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tiered-fee/) |
 
 ---
 
@@ -885,6 +886,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-monthly-rollup](nc-monthly-rollup/README.md) — NC Monthly Rollup
 - [📁 nc-weekday-average](nc-weekday-average/README.md) — NC Weekday Average
 - [📁 nc-round-multiple](nc-round-multiple/README.md) — NC Round Multiple
+- [📁 nc-tiered-fee](nc-tiered-fee/README.md) — NC Tiered Fee
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
