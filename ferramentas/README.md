@@ -316,6 +316,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Out Of Office**](nc-out-of-office/) | Gera a mensagem de resposta automática de ausência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-out-of-office/) |
 | [**NC Date Range Text**](nc-date-range-text/) | Escreve períodos por extenso: de 21 a 27 de dezembro de 2026 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-range-text/) |
 | [**NC Emoji Bullets**](nc-emoji-bullets/) | Coloca marcadores com emoji no começo de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-emoji-bullets/) |
+| [**NC Countdown Text**](nc-countdown-text/) | Escreve frases de contagem regressiva para eventos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-countdown-text/) |
 
 ---
 
@@ -853,6 +854,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-out-of-office](nc-out-of-office/README.md) — NC Out Of Office
 - [📁 nc-date-range-text](nc-date-range-text/README.md) — NC Date Range Text
 - [📁 nc-emoji-bullets](nc-emoji-bullets/README.md) — NC Emoji Bullets
+- [📁 nc-countdown-text](nc-countdown-text/README.md) — NC Countdown Text
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
