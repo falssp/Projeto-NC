@@ -26,23 +26,40 @@
       var on = !chosen || chosen.indexOf(t.name) >= 0;
       return '<label><input type="checkbox" value="' + i + '"' + (on ? ' checked' : '') + '> ' + esc(t.name) + (t.hidden ? ' <i>(oculta)</i>' : '') + '</label>';
     }).join('');
-    $('pick').classList.remove('hide'); $('drop').classList.add('hide'); $('links').classList.add('hide'); $('app').classList.add('hide');
+    $('pick').classList.remove('hide'); $('drop').classList.add('hide'); $('pastebox').classList.add('hide'); $('links').classList.add('hide'); $('app').classList.add('hide');
+  }
+
+  /* junta o que veio: o que tem "Country-Code" é Dicionário; o resto é Glossário ou Documentação */
+  function accept(groups) {
+    var found = [], others = 0, msg = $('msg');
+    groups.forEach(function (g) {
+      if (!isDictionary(g.tabs)) { others++; extra(g.tabs); return; }
+      g.tabs.forEach(function (t) {
+        var name = t.name, n = 2;
+        while (found.some(function (f) { return f.name === t.name; })) t.name = name + ' (' + n++ + ')';
+        found.push(t);
+      });
+    });
+    if (found.length) { grasp = found; source = null; chosen = null; }
+    if (!grasp || source) { msg.textContent = 'Li o conteúdo, mas não achei o cabeçalho "Country-Code" do Dicionário. Envie o arquivo do Dicionário.'; return; }
+    var approx = groups.some(function (g) { return g.approx; });
+    msg.textContent = (approx ? 'PDF é leitura aproximada (só funciona bem se a tabela couber na largura da página): confira o resultado; para valer, prefira o link ou o Excel. ' : '') + (others && found.length ? others + ' arquivo(s) sem "Country-Code" usados como Glossário/Documentação.' : '');
+    picker(grasp.map(function (t) { return { name: t.name, hidden: t.hidden }; }));
   }
 
   async function load(files) {
-    var msg = $('msg');
-    try {
-      var found = null;
-      for (var i = 0; i < files.length; i++) {
-        var f = files[i];
-        var tabs = await XlsxReader.read(await f.arrayBuffer(), function (name, n, t) { msg.textContent = f.name + ': lendo ' + n + '/' + t + ' — ' + name; });
-        if (isDictionary(tabs)) found = tabs; else extra(tabs);
-      }
-      if (found) { grasp = found; source = null; chosen = null; }
-      if (!grasp || source) { msg.textContent = 'Nenhuma aba com o cabeçalho "Country-Code" — solte o arquivo do Dicionário.'; return; }
-      msg.textContent = '';
-      picker(grasp.map(function (t) { return { name: t.name, hidden: t.hidden }; }));
-    } catch (e) { msg.textContent = 'Não consegui ler o arquivo: ' + e.message; }
+    var msg = $('msg'), groups = [], failed = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      try {
+        var tabs = await Readers.read(f, function (name, n, t) { msg.textContent = f.name + ': lendo ' + n + '/' + t + ' — ' + name; });
+        groups.push({ tabs: tabs, approx: /\.pdf$/i.test(f.name) });
+      } catch (e) { failed.push(f.name + ': ' + e.message); }
+    }
+    msg.textContent = '';
+    if (groups.length) accept(groups);
+    if (failed.length) msg.textContent += ' Não consegui ler ' + failed.join(' · ');
+    $('file').value = '';
   }
 
   /* ---------- por link (só no Web App do Apps Script) ---------- */
@@ -217,7 +234,12 @@
     });
   }
 
-  $('file').addEventListener('change', function () { load(this.files); });
+  $('file').addEventListener('change', function () { load(Array.from(this.files)); });
+  $('pasted').addEventListener('click', function () {
+    var text = $('paste').value;
+    if (!text.trim()) { $('msg').textContent = 'Cole o conteúdo na caixa primeiro.'; return; }
+    accept([{ tabs: Readers.text(text, 'Colado') }]);
+  });
   ['dragover', 'dragleave', 'drop'].forEach(function (ev) {
     $('drop').addEventListener(ev, function (e) {
       e.preventDefault(); this.classList.toggle('over', ev === 'dragover');
@@ -227,7 +249,7 @@
   $('q').addEventListener('input', render);
   $('choose').addEventListener('click', function () { picker(available); });
   $('again').addEventListener('click', function () {
-    $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('file').value = '';
+    $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('pastebox').classList.remove('hide'); $('file').value = '';
     $('links').classList.remove('hide');
   });
   $('go').addEventListener('click', compare);

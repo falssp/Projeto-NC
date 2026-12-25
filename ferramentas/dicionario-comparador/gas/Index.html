@@ -18,7 +18,8 @@ input[type=search]{font:inherit;border:1px solid #d6d9e8;border-radius:6px;paddi
 .sp{flex:1}
 #drop{display:block;margin:20px;border:2px dashed #0040CE;border-radius:12px;background:#fff;padding:36px;text-align:center;cursor:pointer;line-height:1.9}
 #drop.over{background:#E5ECFF}
-#msg{margin:0 20px;color:#4a5280}
+#pastebox{margin:0 20px 20px}#pastebox summary{cursor:pointer;color:#0040CE}#paste{display:block;width:100%;margin:8px 0;padding:8px;border:1px solid #d6d9e8;border-radius:6px;font:12px monospace}
+#msg{margin:10px 20px 0;color:#4a5280}
 #view{padding:14px 20px 30px}
 .wrap{overflow:auto;max-height:calc(100vh - 150px);background:#fff;border:1px solid #d6d9e8;border-radius:10px}
 table{border-collapse:collapse;width:100%}
@@ -52,6 +53,7 @@ table.muda td:last-child{white-space:pre-line}
   <h1>Dicionário Comparador</h1>
   <p>Lê todas as abas do Dicionário e separa o que é igual do que é diferente. Só leitura: nada é escrito nas planilhas.</p>
 </header>
+<div id="msg"></div>
 <div id="links" class="box hide">
   <b>Cole o link do Dicionário</b>
   <input id="l1" type="url" placeholder="https://docs.google.com/spreadsheets/d/…">
@@ -62,15 +64,18 @@ table.muda td:last-child{white-space:pre-line}
     <small>Página do site não abre planilha privada: quem lê é o seu Web App. <a href="https://github.com/falssp/Projeto-NC/blob/main/ferramentas/dicionario-comparador/README.md" target="_blank" rel="noopener">Como criar, uma vez só</a>.</small>
   </div>
   <button id="list" class="primary">Ver abas</button>
-  <span>ou envie o arquivo abaixo</span>
+  <span>ou envie arquivos abaixo</span>
 </div>
 <label id="drop">
-  <b>Arraste aqui o Dicionário em .xlsx</b> (ou clique para escolher)<br>
-  No Google Sheets: Arquivo → Fazer download → Microsoft Excel (.xlsx)<br>
-  Pode soltar junto o Glossário e a Documentação (.xlsx)
-  <input id="file" type="file" accept=".xlsx" multiple class="hide">
+  <b>Arraste aqui os arquivos</b> (ou clique para escolher)<br>
+  Excel (.xlsx) · CSV/TSV · ODS · PDF · Word (.docx) · HTML · texto<br>
+  Pode soltar vários de uma vez, junto com o Glossário e a Documentação
+  <input id="file" type="file" multiple class="hide">
 </label>
-<div id="msg"></div>
+<details id="pastebox"><summary>Ou cole o conteúdo copiado da planilha</summary>
+  <textarea id="paste" rows="6" placeholder="Copie as células no Sheets ou Excel, incluindo a linha do Country-Code, e cole aqui"></textarea>
+  <button id="pasted" class="primary">Ler o que colei</button>
+</details>
 <div id="pick" class="box hide">
   <b>Quais abas ler?</b>
   <div id="sheets"></div>
@@ -430,6 +435,8 @@ table.muda td:last-child{white-space:pre-line}
 })(this);
 
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script>
 /* Leitor mínimo de .xlsx (valores + cor de fundo do cabeçalho), em fluxo, para planilhas grandes. */
 (function (root) {
@@ -541,7 +548,168 @@ table.muda td:last-child{white-space:pre-line}
     }
     return out;
   }
-  root.XlsxReader = { read: read };
+  root.XlsxReader = { read: read, unzip: unzip, text: text };
+})(this);
+
+</script>
+<script>
+/* Lê qualquer arquivo e devolve abas no mesmo formato do XlsxReader: {name, hidden, rows, colors, strikes}. */
+(function (root) {
+  'use strict';
+  function tab(name, rows) { return { name: name, hidden: false, rows: rows, colors: [], strikes: [] }; }
+  function baseName(n) { return n.replace(/\.[^.]+$/, '').replace(/^.* - Atualizado - /, ''); /* o Google exporta "Planilha - Aba" */ }
+
+  /* "Country-Code" fora da 1ª coluna (numeração de linha, margem): corta o que vem antes */
+  function align(t) {
+    for (var i = 0; i < Math.min(t.rows.length, 30); i++) {
+      var k = (t.rows[i] || []).findIndex(function (v) { return String(v || '').trim() === 'Country-Code'; });
+      if (k === 0) return t;
+      if (k > 0) {
+        t.rows = t.rows.map(function (r) { return r.slice(k); });
+        t.colors = t.colors.slice(k); t.strikes = t.strikes.slice(k);
+        return t;
+      }
+    }
+    return t;
+  }
+
+  function decode(buf) {
+    var u8 = new Uint8Array(buf);
+    if (u8[0] === 0xff && u8[1] === 0xfe) return new TextDecoder('utf-16le').decode(buf);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { return new TextDecoder('windows-1252').decode(buf); }
+  }
+
+  /* CSV, TSV, texto e conteúdo colado */
+  function delimited(text) {
+    text = text.replace(/^\ufeff/, '');
+    var head = text.split(/\r?\n/).slice(0, 20).join('\n');
+    var sep = ['\t', ';', ',', '|'].map(function (s) { return [s, head.split(s).length]; }).sort(function (a, b) { return b[1] - a[1]; })[0];
+    sep = sep[1] > 1 ? sep[0] : '\t';
+    var rows = [], row = [], cell = '', quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+      } else if (c === '"' && cell === '') quoted = true;
+      else if (c === sep) { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell.replace(/\r$/, '')); rows.push(row); }
+    return rows;
+  }
+
+  function html(text, name) {
+    var doc = new DOMParser().parseFromString(text, 'text/html');
+    var tables = Array.from(doc.querySelectorAll('table')).map(function (tb, i, all) {
+      return tab(all.length > 1 ? name + ' ' + (i + 1) : name, Array.from(tb.rows).map(function (r) { return Array.from(r.cells).map(function (c) { return c.textContent.trim(); }); }));
+    });
+    return tables.length ? tables : [tab(name, delimited(doc.body.textContent))];
+  }
+
+  async function xmlOf(files, path) {
+    if (!files[path]) throw new Error('arquivo sem ' + path);
+    return new DOMParser().parseFromString(await XlsxReader.text(files[path]), 'application/xml');
+  }
+  function all(node, tag) { return Array.from(node.getElementsByTagName(tag)); }
+
+  async function ods(buf, name) {
+    var doc = await xmlOf(XlsxReader.unzip(buf), 'content.xml');
+    return all(doc, 'table:table').map(function (tb) {
+      var rows = [], gap = 0;
+      all(tb, 'table:table-row').forEach(function (r) {
+        var row = [], col = 0;
+        Array.from(r.children).forEach(function (c) {
+          var n = +c.getAttribute('table:number-columns-repeated') || 1;
+          var v = all(c, 'text:p').map(function (p) { return p.textContent; }).join('\n');
+          if (v) for (var i = 0; i < Math.min(n, 100); i++) row[col + i] = v;
+          col += n;
+        });
+        var times = +r.getAttribute('table:number-rows-repeated') || 1;
+        if (!row.length) { gap += times; return; }
+        for (; gap > 0 && rows.length < 100000; gap--) rows.push([]);
+        for (var i = 0; i < Math.min(times, 100); i++) rows.push(row);
+      });
+      return tab(tb.getAttribute('table:name') || name, rows);
+    });
+  }
+
+  /* Word: uma aba por tabela; sem tabela, um parágrafo por linha */
+  async function docx(buf, name) {
+    var doc = await xmlOf(XlsxReader.unzip(buf), 'word/document.xml');
+    function para(p) { return Array.from(p.getElementsByTagName('*')).map(function (e) { return e.nodeName === 'w:t' ? e.textContent : e.nodeName === 'w:tab' ? '\t' : ''; }).join(''); }
+    var tables = all(doc, 'w:tbl').map(function (tb, i, list) {
+      return tab(list.length > 1 ? name + ' ' + (i + 1) : name, all(tb, 'w:tr').map(function (r) {
+        return all(r, 'w:tc').map(function (c) { return all(c, 'w:p').map(para).join(' ').trim(); });
+      }));
+    });
+    return tables.length ? tables : [tab(name, all(doc, 'w:p').map(function (p) { return para(p).split('\t'); }))];
+  }
+
+  /* PDF não tem células: a tabela é remontada pela posição do texto (aproximado) */
+  async function pdf(buf, name, onProgress) {
+    if (!root.pdfjsLib) throw new Error('leitor de PDF não carregou');
+    var doc = await pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    var rows = [], anchors = null;
+    for (var p = 1; p <= doc.numPages; p++) {
+      if (onProgress) onProgress(name, p, doc.numPages);
+      var items = (await (await doc.getPage(p)).getTextContent()).items.filter(function (i) { return i.str.trim(); });
+      items.sort(function (a, b) { return b.transform[5] - a.transform[5] || a.transform[4] - b.transform[4]; });
+      var lines = [], y = null;
+      items.forEach(function (i) {
+        if (y === null || Math.abs(i.transform[5] - y) > 2) { lines.push([]); y = i.transform[5]; }
+        lines[lines.length - 1].push(i);
+      });
+      lines.forEach(function (line) {
+        line.sort(function (a, b) { return a.transform[4] - b.transform[4]; });
+        var cells = [], end = null;
+        line.forEach(function (i) {
+          var x = i.transform[4], size = Math.abs(i.transform[0]) || i.height || 8;
+          if (end !== null && x - end < size * 0.6) cells[cells.length - 1].str += (x - end > size * 0.15 ? ' ' : '') + i.str;
+          else cells.push({ x: x, str: i.str });
+          end = x + i.width;
+        });
+        if (cells.some(function (c) { return c.str.trim() === 'Country-Code'; })) {
+          var repeated = !!anchors;
+          anchors = cells.map(function (c) { return c.x; });
+          if (repeated) return;
+        }
+        var row = [];
+        if (!anchors) row = cells.map(function (c) { return c.str.trim(); });
+        else cells.forEach(function (c) {
+          var k = 0;
+          while (k + 1 < anchors.length && c.x >= anchors[k + 1] - 4) k++;
+          row[k] = (row[k] ? row[k] + ' ' : '') + c.str.trim();
+        });
+        rows.push(Array.from(row, function (v) { return v || ''; }));
+      });
+    }
+    if (!rows.length) throw new Error('PDF sem texto (imagem escaneada não dá para ler)');
+    return [tab(name, rows)];
+  }
+
+  async function read(file, onProgress) {
+    var name = baseName(file.name), ext = (file.name.match(/\.([^.]+)$/) || ['', ''])[1].toLowerCase();
+    var buf = await file.arrayBuffer(), u8 = new Uint8Array(buf.slice(0, 4));
+    var out;
+    if (u8[0] === 0x25 && u8[1] === 0x50) out = await pdf(buf, name, onProgress);
+    else if (u8[0] === 0x50 && u8[1] === 0x4b) {
+      var files = XlsxReader.unzip(buf);
+      if (files['xl/workbook.xml']) out = await XlsxReader.read(buf, onProgress);
+      else if (files['word/document.xml']) out = await docx(buf, name);
+      else if (files['content.xml']) out = await ods(buf, name);
+      else throw new Error('arquivo compactado sem planilha nem documento dentro');
+    } else if (u8[0] === 0xd0 && u8[1] === 0xcf) throw new Error('é o formato antigo do Office (.xls/.doc) — abra e salve como .xlsx ou .docx');
+    else {
+      if (new Uint8Array(buf.slice(0, 4000)).indexOf(0) >= 0 && u8[0] !== 0xff) throw new Error('formato sem texto para ler (imagem, vídeo etc.)');
+      var text = decode(buf);
+      out = /^\s*(<!doctype html|<html|<table|<meta)/i.test(text) || ext === 'html' || ext === 'htm' ? html(text, name) : [tab(name, delimited(text))];
+    }
+    return out.map(align);
+  }
+
+  root.Readers = { read: read, text: function (text, name) { return [align(tab(name, delimited(text)))]; } };
 })(this);
 
 </script>
@@ -574,23 +742,40 @@ table.muda td:last-child{white-space:pre-line}
       var on = !chosen || chosen.indexOf(t.name) >= 0;
       return '<label><input type="checkbox" value="' + i + '"' + (on ? ' checked' : '') + '> ' + esc(t.name) + (t.hidden ? ' <i>(oculta)</i>' : '') + '</label>';
     }).join('');
-    $('pick').classList.remove('hide'); $('drop').classList.add('hide'); $('links').classList.add('hide'); $('app').classList.add('hide');
+    $('pick').classList.remove('hide'); $('drop').classList.add('hide'); $('pastebox').classList.add('hide'); $('links').classList.add('hide'); $('app').classList.add('hide');
+  }
+
+  /* junta o que veio: o que tem "Country-Code" é Dicionário; o resto é Glossário ou Documentação */
+  function accept(groups) {
+    var found = [], others = 0, msg = $('msg');
+    groups.forEach(function (g) {
+      if (!isDictionary(g.tabs)) { others++; extra(g.tabs); return; }
+      g.tabs.forEach(function (t) {
+        var name = t.name, n = 2;
+        while (found.some(function (f) { return f.name === t.name; })) t.name = name + ' (' + n++ + ')';
+        found.push(t);
+      });
+    });
+    if (found.length) { grasp = found; source = null; chosen = null; }
+    if (!grasp || source) { msg.textContent = 'Li o conteúdo, mas não achei o cabeçalho "Country-Code" do Dicionário. Envie o arquivo do Dicionário.'; return; }
+    var approx = groups.some(function (g) { return g.approx; });
+    msg.textContent = (approx ? 'PDF é leitura aproximada (só funciona bem se a tabela couber na largura da página): confira o resultado; para valer, prefira o link ou o Excel. ' : '') + (others && found.length ? others + ' arquivo(s) sem "Country-Code" usados como Glossário/Documentação.' : '');
+    picker(grasp.map(function (t) { return { name: t.name, hidden: t.hidden }; }));
   }
 
   async function load(files) {
-    var msg = $('msg');
-    try {
-      var found = null;
-      for (var i = 0; i < files.length; i++) {
-        var f = files[i];
-        var tabs = await XlsxReader.read(await f.arrayBuffer(), function (name, n, t) { msg.textContent = f.name + ': lendo ' + n + '/' + t + ' — ' + name; });
-        if (isDictionary(tabs)) found = tabs; else extra(tabs);
-      }
-      if (found) { grasp = found; source = null; chosen = null; }
-      if (!grasp || source) { msg.textContent = 'Nenhuma aba com o cabeçalho "Country-Code" — solte o arquivo do Dicionário.'; return; }
-      msg.textContent = '';
-      picker(grasp.map(function (t) { return { name: t.name, hidden: t.hidden }; }));
-    } catch (e) { msg.textContent = 'Não consegui ler o arquivo: ' + e.message; }
+    var msg = $('msg'), groups = [], failed = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      try {
+        var tabs = await Readers.read(f, function (name, n, t) { msg.textContent = f.name + ': lendo ' + n + '/' + t + ' — ' + name; });
+        groups.push({ tabs: tabs, approx: /\.pdf$/i.test(f.name) });
+      } catch (e) { failed.push(f.name + ': ' + e.message); }
+    }
+    msg.textContent = '';
+    if (groups.length) accept(groups);
+    if (failed.length) msg.textContent += ' Não consegui ler ' + failed.join(' · ');
+    $('file').value = '';
   }
 
   /* ---------- por link (só no Web App do Apps Script) ---------- */
@@ -765,7 +950,12 @@ table.muda td:last-child{white-space:pre-line}
     });
   }
 
-  $('file').addEventListener('change', function () { load(this.files); });
+  $('file').addEventListener('change', function () { load(Array.from(this.files)); });
+  $('pasted').addEventListener('click', function () {
+    var text = $('paste').value;
+    if (!text.trim()) { $('msg').textContent = 'Cole o conteúdo na caixa primeiro.'; return; }
+    accept([{ tabs: Readers.text(text, 'Colado') }]);
+  });
   ['dragover', 'dragleave', 'drop'].forEach(function (ev) {
     $('drop').addEventListener(ev, function (e) {
       e.preventDefault(); this.classList.toggle('over', ev === 'dragover');
@@ -775,7 +965,7 @@ table.muda td:last-child{white-space:pre-line}
   $('q').addEventListener('input', render);
   $('choose').addEventListener('click', function () { picker(available); });
   $('again').addEventListener('click', function () {
-    $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('file').value = '';
+    $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('pastebox').classList.remove('hide'); $('file').value = '';
     $('links').classList.remove('hide');
   });
   $('go').addEventListener('click', compare);

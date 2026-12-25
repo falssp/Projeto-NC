@@ -108,5 +108,5 @@
     }
     return out;
   }
-  root.XlsxReader = { read: read };
+  root.XlsxReader = { read: read, unzip: unzip, text: text };
 })(this);

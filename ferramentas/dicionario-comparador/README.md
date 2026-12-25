@@ -81,3 +81,15 @@ O botão **★ Gerar nosso Dicionário** cria um arquivo novo, sem tocar no orig
 <!-- links:end -->
 
 Versões anteriores: [versoes/](versoes/README.md)
+
+## Formatos que o app lê
+
+| Entrada | Observação |
+|---|---|
+| Link do Google Sheets | pelo Web App; traz cores e riscados |
+| Excel `.xlsx` / `.xlsm` | traz cores e riscados |
+| CSV, TSV, texto ou colado | um arquivo por aba; sem cores |
+| ODS, HTML, Word `.docx` | sem cores; só as tabelas do documento |
+| PDF | leitura aproximada: a tabela precisa caber na largura da página; confira o resultado; PDF escaneado não funciona |
+
+Não lê: `.xls`/`.doc` antigos (salve como `.xlsx`/`.docx`), imagens e link de arquivo do Drive (baixe e solte na área).
