@@ -381,6 +381,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CEP Format**](nc-cep-format/) | Formata CEPs como 01310-100 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cep-format/) |
 | [**NC Doc Mask BR**](nc-doc-mask-br/) | Aplica máscara de CPF ou CNPJ conforme a quantidade de dígitos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-doc-mask-br/) |
 | [**NC Min Max Norm**](nc-min-max-norm/) | Normaliza números para a escala de 0 a 1 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-max-norm/) |
+| [**NC Diff Consecutive**](nc-diff-consecutive/) | Calcula a diferença entre cada número e o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-consecutive/) |
 
 ---
 
@@ -983,6 +984,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cep-format](nc-cep-format/README.md) — NC CEP Format
 - [📁 nc-doc-mask-br](nc-doc-mask-br/README.md) — NC Doc Mask BR
 - [📁 nc-min-max-norm](nc-min-max-norm/README.md) — NC Min Max Norm
+- [📁 nc-diff-consecutive](nc-diff-consecutive/README.md) — NC Diff Consecutive
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
