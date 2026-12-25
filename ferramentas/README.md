@@ -341,6 +341,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Grid Profile**](nc-grid-profile/) | Perfila cada coluna de uma grade: preenchidas, vazias, distintas e numéricas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-grid-profile/) |
 | [**NC Column Compare**](nc-column-compare/) | Compara duas colunas de uma grade linha a linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-column-compare/) |
 | [**NC Quarter Dates**](nc-quarter-dates/) | Mostra início, fim e dias de cada trimestre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quarter-dates/) |
+| [**NC Type Detect**](nc-type-detect/) | Detecta o tipo de cada valor: inteiro, decimal, data, e-mail, URL, booleano ou texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-type-detect/) |
 
 ---
 
@@ -903,6 +904,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-grid-profile](nc-grid-profile/README.md) — NC Grid Profile
 - [📁 nc-column-compare](nc-column-compare/README.md) — NC Column Compare
 - [📁 nc-quarter-dates](nc-quarter-dates/README.md) — NC Quarter Dates
+- [📁 nc-type-detect](nc-type-detect/README.md) — NC Type Detect
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
