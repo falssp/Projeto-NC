@@ -425,6 +425,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Char Limit Check**](nc-char-limit-check/) | Confere se cada linha cabe em um limite de caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-limit-check/) |
 | [**NC MD To WhatsApp**](nc-md-to-whatsapp/) | Converte negrito e itálico do Markdown para o formato do WhatsApp | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-md-to-whatsapp/) |
 | [**NC MD To Plain**](nc-md-to-plain/) | Remove a formatação Markdown e deixa só o texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-md-to-plain/) |
+| [**NC Running Max**](nc-running-max/) | Mostra o maior valor visto até cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-running-max/) |
 
 ---
 
@@ -1073,6 +1074,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-char-limit-check](nc-char-limit-check/README.md) — NC Char Limit Check
 - [📁 nc-md-to-whatsapp](nc-md-to-whatsapp/README.md) — NC MD To WhatsApp
 - [📁 nc-md-to-plain](nc-md-to-plain/README.md) — NC MD To Plain
+- [📁 nc-running-max](nc-running-max/README.md) — NC Running Max
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
