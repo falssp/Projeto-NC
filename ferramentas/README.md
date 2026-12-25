@@ -271,6 +271,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC PP Delta**](nc-pp-delta/) | Mostra a diferença em pontos percentuais entre duas taxas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pp-delta/) |
 | [**NC Duration Sum**](nc-duration-sum/) | Soma durações em formatos mistos (1:30, 45, 2h15) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-duration-sum/) |
 | [**NC Business Day Add**](nc-business-day-add/) | Soma ou subtrai dias úteis de uma data (prazos e SLAs) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-business-day-add/) |
+| [**NC Reach Freq**](nc-reach-freq/) | Calcula frequência média a partir de impressões e alcance | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reach-freq/) |
 
 ---
 
@@ -763,6 +764,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pp-delta](nc-pp-delta/README.md) — NC PP Delta
 - [📁 nc-duration-sum](nc-duration-sum/README.md) — NC Duration Sum
 - [📁 nc-business-day-add](nc-business-day-add/README.md) — NC Business Day Add
+- [📁 nc-reach-freq](nc-reach-freq/README.md) — NC Reach Freq
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
