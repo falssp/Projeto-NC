@@ -4,12 +4,16 @@
 
 # Treinamentos · Verificação: DoubleVerify e IAS
 
-Monitoramento, bloqueio, pre-bid e post-bid. Material interno, sem nomes de cliente, marca, pessoa ou agência; fontes em cada slide.
+Curso completo: do que é a ferramenta à operação e solução de problemas. Material interno, sem nomes de cliente, marca, pessoa ou agência; fontes em cada slide.
 
 ## Arquivos
 
 | Arquivo | Descrição |
 |---|---|
-| [Apresentação](https://falssp.github.io/Projeto-NC/Treinamentos/Verificacao_DV_IAS/) | Deck (6 slides) |
+| [Apresentação](https://falssp.github.io/Projeto-NC/Treinamentos/Verificacao_DV_IAS/) | Deck (30 slides) |
 | [Roteiro](https://falssp.github.io/Projeto-NC/Treinamentos/Verificacao_DV_IAS/roteiro.html) · [Markdown](roteiro.md) | Roteiro do apresentador |
-| [PDF](Apresentacao_v1.pdf) · [PPTX](Apresentacao_v1.pptx) | Para enviar |
+| [PDF](Apresentacao_v2.pdf) · [PPTX](Apresentacao_v2.pptx) | Para enviar |
+
+## Versões anteriores
+
+- v1: [deck](https://falssp.github.io/Projeto-NC/Treinamentos/Verificacao_DV_IAS/index_v1.html) · [roteiro](https://falssp.github.io/Projeto-NC/Treinamentos/Verificacao_DV_IAS/roteiro_v1.html) · [PDF](Apresentacao_v1.pdf) · [PPTX](Apresentacao_v1.pptx)
