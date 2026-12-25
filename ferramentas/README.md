@@ -462,6 +462,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Count Matches**](nc-count-matches/) | Conta quantas linhas contêm cada termo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-matches/) |
 | [**NC Avg Per Day**](nc-avg-per-day/) | Calcula a média diária de um total em um período | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-avg-per-day/) |
 | [**NC Run Rate**](nc-run-rate/) | Projeta o gasto do período com base no ritmo atual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-run-rate/) |
+| [**NC Moving Median**](nc-moving-median/) | Calcula a mediana móvel em janelas de N valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-median/) |
 
 ---
 
@@ -1147,6 +1148,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-count-matches](nc-count-matches/README.md) — NC Count Matches
 - [📁 nc-avg-per-day](nc-avg-per-day/README.md) — NC Avg Per Day
 - [📁 nc-run-rate](nc-run-rate/README.md) — NC Run Rate
+- [📁 nc-moving-median](nc-moving-median/README.md) — NC Moving Median
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
