@@ -297,6 +297,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Greeting Line**](nc-greeting-line/) | Cria saudações personalizadas a partir de uma lista de nomes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-greeting-line/) |
 | [**NC Stars**](nc-stars/) | Transforma notas em estrelas (★★★☆☆) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-stars/) |
 | [**NC ROAS**](nc-roas/) | Calcula ROAS e ROI a partir de receita e custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-roas/) |
+| [**NC Margin Markup**](nc-margin-markup/) | Calcula margem, markup e preço a partir de custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-markup/) |
 
 ---
 
@@ -815,6 +816,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-greeting-line](nc-greeting-line/README.md) — NC Greeting Line
 - [📁 nc-stars](nc-stars/README.md) — NC Stars
 - [📁 nc-roas](nc-roas/README.md) — NC ROAS
+- [📁 nc-margin-markup](nc-margin-markup/README.md) — NC Margin Markup
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
