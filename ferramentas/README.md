@@ -312,6 +312,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Rank Values**](nc-rank-values/) | Mostra a posição de cada valor num ranking, com empates | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rank-values/) |
 | [**NC vCPM**](nc-vcpm/) | Calcula o vCPM a partir do CPM e da viewability | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vcpm/) |
 | [**NC Minutes Template**](nc-minutes-template/) | Monta o esqueleto de uma ata de reunião | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-minutes-template/) |
+| [**NC Recap Email**](nc-recap-email/) | Monta um e-mail de resumo pós-reunião | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-recap-email/) |
 
 ---
 
@@ -845,6 +846,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-rank-values](nc-rank-values/README.md) — NC Rank Values
 - [📁 nc-vcpm](nc-vcpm/README.md) — NC vCPM
 - [📁 nc-minutes-template](nc-minutes-template/README.md) — NC Minutes Template
+- [📁 nc-recap-email](nc-recap-email/README.md) — NC Recap Email
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
