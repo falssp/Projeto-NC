@@ -76,6 +76,18 @@
     button.disabled = false;
   }
 
+  /* no site, o link é aberto no Web App, que lê com o acesso de quem está logado */
+  function openWebApp() {
+    var wa = $('wa').value.trim().split('?')[0], msg = $('msg');
+    if (!/^https:\/\/script\.google\.com\/.+\/(exec|dev)$/.test(wa)) { msg.textContent = 'Cole o endereço do seu Web App (termina em /exec). O guia mostra como criar.'; return; }
+    if (!$('l1').value.trim()) { msg.textContent = 'Cole o link do Dicionário.'; return; }
+    try { localStorage.setItem('dic-webapp', wa); } catch (e) { /* segue sem guardar */ }
+    var query = ['l1', 'l2', 'l3'].filter(function (id) { return $(id).value.trim(); })
+      .map(function (id) { return id + '=' + encodeURIComponent($(id).value.trim()); }).join('&');
+    msg.textContent = '';
+    window.open(wa + '?' + query, '_blank', 'noopener');
+  }
+
   async function compare() {
     var msg = $('msg'), button = $('go');
     var names = Array.from(document.querySelectorAll('#sheets input:checked')).map(function (i) { return available[+i.value].name; });
@@ -216,12 +228,25 @@
   $('choose').addEventListener('click', function () { picker(available); });
   $('again').addEventListener('click', function () {
     $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('file').value = '';
-    if (online) $('links').classList.remove('hide');
+    $('links').classList.remove('hide');
   });
   $('go').addEventListener('click', compare);
   $('all').addEventListener('click', function () { document.querySelectorAll('#sheets input').forEach(function (i) { i.checked = true; }); });
   $('none').addEventListener('click', function () { document.querySelectorAll('#sheets input').forEach(function (i) { i.checked = false; }); });
-  if (online) { $('links').classList.remove('hide'); $('list').addEventListener('click', listTabs); }
+  $('links').classList.remove('hide');
+  if (online) {
+    $('list').addEventListener('click', listTabs);
+    /* links que vieram da página do site */
+    google.script.url.getLocation(function (loc) {
+      var p = loc.parameter || {};
+      ['l1', 'l2', 'l3'].forEach(function (id) { if (p[id]) $(id).value = p[id]; });
+      if (p.l1) listTabs();
+    });
+  } else {
+    $('wabox').classList.remove('hide');
+    try { $('wa').value = localStorage.getItem('dic-webapp') || ''; } catch (e) { /* sem armazenamento: digita de novo */ }
+    $('list').addEventListener('click', openWebApp);
+  }
   $('app').addEventListener('click', function (e) {
     var d = e.target.dataset;
     if (d.view) { current = d.view; render(); }
