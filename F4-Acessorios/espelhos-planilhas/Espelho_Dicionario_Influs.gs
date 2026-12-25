@@ -29,18 +29,25 @@ const PROP = PropertiesService.getScriptProperties();
 
 /* ─────────────── MENU ─────────────── */
 function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('🔄 Espelho')
+  const ui = SpreadsheetApp.getUi();
+  ui.createMenu('🔄 Espelho')
     .addItem('Sincronizar agora', 'sincronizarAgora')
-    .addItem('Instalar gatilho automático', 'instalarGatilho')
-    .addItem('Remover gatilho', 'removerGatilho')
-    .addSeparator()
     .addItem('Ver status', 'statusEspelho')
     .addItem('Abrir log (aba oculta)', 'abrirLog')
     .addSeparator()
-    .addItem('Incluir Influenciador (reserva)', 'reservaAbrirJanela')   // precisa de Reserva_Dicionario_Influs.gs + DialogInfluencer.html
-    .addItem('Reserva: ativar cadastro', 'reservaAtivar')
-    .addItem('Reserva: desativar (volta o espelho)', 'reservaDesativar')
+    .addSubMenu(ui.createMenu('Gatilho automático')
+      .addItem('Instalar', 'instalarGatilho')
+      .addItem('Remover', 'removerGatilho'))
+    .addToUi();
+
+  // precisa de Reserva_Dicionario_Influs.gs + DialogInfluencer.html (opcional)
+  ui.createMenu('🛟 Reserva')
+    .addItem('1. Ativar cadastro (pausa o espelho)', 'reservaAtivar')
+    .addSeparator()
+    .addItem('Incluir Influenciador', 'reservaAbrirJanela')
+    .addItem('Cadastrar rede nova', 'reservaCadastrarRede')
+    .addSeparator()
+    .addItem('2. Desativar (volta o espelho)', 'reservaDesativar')
     .addToUi();
 }
 
