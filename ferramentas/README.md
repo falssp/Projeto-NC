@@ -247,6 +247,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Report Title**](nc-report-title/) | Cria títulos de relatório com o período por extenso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-report-title/) |
 | [**NC Deadline Days**](nc-deadline-days/) | Mostra quantos dias faltam (ou passaram) para cada prazo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-deadline-days/) |
 | [**NC Compact Number**](nc-compact-number/) | Abrevia números grandes: 1.234.567 vira 1,2 mi | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-compact-number/) |
+| [**NC Delta Text**](nc-delta-text/) | Escreve frases de variação para relatórios a partir de métrica, anterior e atual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-delta-text/) |
 
 ---
 
@@ -715,6 +716,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-report-title](nc-report-title/README.md) — NC Report Title
 - [📁 nc-deadline-days](nc-deadline-days/README.md) — NC Deadline Days
 - [📁 nc-compact-number](nc-compact-number/README.md) — NC Compact Number
+- [📁 nc-delta-text](nc-delta-text/README.md) — NC Delta Text
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
