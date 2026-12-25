@@ -84,7 +84,7 @@ async function main() {
     drifts.push(
       `### 🆕 Novas abas na planilha — não mapeadas no F2\n` +
       newTabs.map(t => `- **${t}**`).join('\n') +
-      `\n\n> Verificar se precisam de novo \`config/{id}.json\` em \`F2-Gerador/web/config/\` e entrada em \`PLATFORM_IDS\` no \`engine.js\`.`
+      `\n\n> Verificar se precisam de novo \`config/{id}.json\` em \`F2-Gerador/web/config/\` e entrada em \`config/platforms.json\`.`
     );
   }
 

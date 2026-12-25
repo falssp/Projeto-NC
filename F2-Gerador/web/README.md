@@ -142,7 +142,8 @@ web/
 ├── config/
 │   ├── env.corp.json       # Config ambiente Corp
 │   ├── env.pes.json        # Config ambiente Pessoal
-│   └── lists.json          # Fallback estático de listas
+│   ├── lists.json          # Fallback estático de listas
+│   └── platforms.json      # Lista única de plataformas (ids + ordem da sidebar)
 ├── js/
 │   ├── engine.js           # Lógica principal + fetch GAS
 │   └── download.js         # Exportação CSV e XLSX

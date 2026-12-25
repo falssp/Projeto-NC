@@ -46,6 +46,17 @@
     .btn-secondary:hover { background: #d0e3f5; }
     .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .err { font-size: 13px; color: #c0392b; margin-top: 14px; }
+    .notice { background: #fff8e1; border: 1px solid #f5d77a; color: #7a5b00;
+      border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5;
+      margin-bottom: 22px; text-align: left; }
+    .notice a { color: #7a5b00; font-weight: 600; }
+    .legacy { margin-top: 28px; padding-top: 20px; border-top: 1px dashed var(--border);
+      font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .legacy a { color: var(--muted); font-weight: 600; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 99px; background: #fdecea; color: #b3261e; margin-left: 6px;
+      vertical-align: middle; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -56,6 +67,11 @@
       Ferramenta de geração de strings para Ad Platform (Camphouse → CM360 / DV360).
       Baixe sempre a versão mais recente abaixo.
     </p>
+    <div id="notice" class="notice" hidden>
+      📢 <strong>Mudança em jan/2027:</strong> a partir de <strong>01/01/2027</strong> o ADP
+      passa a ser a planilha em <strong>Google Sheets</strong>. Até lá, siga usando o Excel abaixo.
+      <a id="notice-link" href="#" target="_blank" rel="noopener">Ver o ADP em Sheets</a>
+    </div>
     <div class="meta">
       <span>Versão <strong id="adp-version">—</strong></span>
       <span>Atualizado em <strong id="adp-date">—</strong></span>
@@ -64,29 +80,74 @@
       <a id="adp-btn" class="btn" href="#" download disabled>⬇ Baixar ADP</a>
       <a class="btn-secondary" href="Manual/">📖 Manual de uso</a>
     </div>
+    <div id="legacy" class="legacy" hidden>
+      Precisa do Excel? A última versão em Excel é a <strong id="legacy-ver">—</strong>
+      <span class="tag">desatualizada · usada até 2026</span><br>
+      <a id="legacy-link" href="#" download>⬇ Baixar a versão em Excel (legado)</a>
+    </div>
     <p id="adp-err" class="err" style="display:none;"></p>
   </div>
 
   <script>
     (function () {
-      const btn   = document.getElementById('adp-btn');
-      const verEl = document.getElementById('adp-version');
-      const dtEl  = document.getElementById('adp-date');
-      const errEl = document.getElementById('adp-err');
+      // ADP em Google Sheets: vale a partir de SHEETS_FROM (horário de Brasília).
+      // Para testar: abra a página com ?modo=sheets (ou ?modo=excel).
+      var SHEETS_URL  = 'https://docs.google.com/spreadsheets/d/1F-_mdG2MpR_hogSTTCHsH1xtTxaaUfrT-nBKup79ttI/edit';
+      var SHEETS_FROM = '2027-01-01';
+
+      var btn   = document.getElementById('adp-btn');
+      var verEl = document.getElementById('adp-version');
+      var dtEl  = document.getElementById('adp-date');
+      var errEl = document.getElementById('adp-err');
+      var notice = document.getElementById('notice');
+      var legacy = document.getElementById('legacy');
+
+      function hojeBR() {
+        var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+        return p; // YYYY-MM-DD
+      }
+      var modo = new URLSearchParams(location.search).get('modo');
+      var usaSheets = modo ? modo === 'sheets' : hojeBR() >= SHEETS_FROM;
+
+      document.getElementById('notice-link').href = SHEETS_URL;
 
       fetch('latest.json?nocache=' + Date.now())
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(d => {
-          const href = d.download_url || d.path || d.filename;
-          btn.href = href;
-          btn.setAttribute('download', d.filename);
-          btn.removeAttribute('disabled');
-          verEl.textContent = (d.version || '—') + (function(d){var y=(d.path||'').split('/')[0];return /^\d{4}$/.test(y)?' - '+y:'';})(d);
-          dtEl.textContent  = d.updated  || '—';
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          var excelHref = d.download_url || d.path || d.filename;
+          var y = (d.path || '').split('/')[0];
+          var excelVer = (d.version || '—') + (/^\d{4}$/.test(y) ? ' - ' + y : '');
+
+          if (usaSheets) {
+            // Principal: Google Sheets. Excel vira legado.
+            btn.href = SHEETS_URL;
+            btn.removeAttribute('download');
+            btn.target = '_blank'; btn.rel = 'noopener';
+            btn.textContent = '📄 Abrir ADP (Google Sheets)';
+            btn.removeAttribute('disabled');
+            verEl.textContent = 'Google Sheets';
+            dtEl.textContent  = 'sempre a versão atual';
+            document.getElementById('legacy-ver').textContent = 'v' + excelVer;
+            var a = document.getElementById('legacy-link');
+            a.href = excelHref; a.setAttribute('download', d.filename);
+            legacy.hidden = false;
+          } else {
+            // Até a virada: Excel é o principal, com aviso da mudança.
+            btn.href = excelHref;
+            btn.setAttribute('download', d.filename);
+            btn.removeAttribute('disabled');
+            verEl.textContent = excelVer;
+            dtEl.textContent  = d.updated || '—';
+            notice.hidden = false;
+          }
         })
-        .catch(e => {
+        .catch(function (e) {
           errEl.style.display = 'block';
           errEl.textContent = 'Erro ao carregar versão: ' + e.message;
+          if (usaSheets) { // Sheets não depende do latest.json
+            btn.href = SHEETS_URL; btn.target = '_blank'; btn.removeAttribute('download');
+            btn.textContent = '📄 Abrir ADP (Google Sheets)'; btn.removeAttribute('disabled');
+          }
         });
     })();
   </script>

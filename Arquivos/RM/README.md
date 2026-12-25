@@ -22,7 +22,7 @@ RM/
   Manual/       → manual interativo (manual_rm_stormx.html)
   2025/         → (sem versões — histórico pré-repositório)
   2026/         → versões v1 a v6.1
-  2027/         → (pasta criada — aguardando primeira versão)
+  2027/         → versões v6.1 a v6.1
 ```
 
 ## Como adicionar nova versão

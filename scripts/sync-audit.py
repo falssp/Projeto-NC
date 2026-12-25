@@ -6,7 +6,7 @@ Lógica:
   1. Lê todos os platform JSONs do F2 e coleta as list-keys referenciadas
   2. Chama o GAS listarOpcoes (mesma URL que o F2 usa em produção)
   3. Compara: chave referenciada pelo F2 mas ausente no GAS = drift
-  4. Verifica se o número de plataformas no engine.js bate com os JSONs
+  4. Verifica se config/platforms.json bate com os JSONs de plataforma
   5. Chama o GAS do Dicionário (listarAbas) para detectar novas abas
      na planilha original que ainda não têm JSON no F2
 
@@ -31,7 +31,7 @@ DICIONARIO_URL = env.get('dicionarioGasUrl', '') + '?action=listarAbas'
 # ── 2. Coletar list-keys referenciadas pelos platform JSONs ───────────────────
 platform_files = sorted(
     p for p in CFG_DIR.glob('*.json')
-    if not p.stem.startswith('env') and p.stem != 'lists'
+    if not p.stem.startswith('env') and p.stem not in ('lists', 'platforms')
 )
 
 f2_platforms   = [p.stem for p in platform_files]
@@ -44,12 +44,8 @@ for pf in platform_files:
     platform_keys[pf.stem] = keys
     f2_list_keys |= keys
 
-# ── 3. Verificar PLATFORM_IDS no engine.js ───────────────────────────────────
-engine_src = ENGINE.read_text()
-match = re.search(r'const PLATFORM_IDS\s*=\s*\[(.*?)\]', engine_src, re.DOTALL)
-engine_ids = []
-if match:
-    engine_ids = re.findall(r"'([^']+)'", match.group(1))
+# ── 3. Verificar config/platforms.json (lista de plataformas do F2) ──────────
+engine_ids = json.loads((CFG_DIR / 'platforms.json').read_text())
 
 # ── 4. Chamar GAS listarOpcoes ────────────────────────────────────────────────
 print(f'🔍 Chamando GAS (listarOpcoes): {env["gasUrl"]}')
@@ -116,7 +112,7 @@ if extra_in_gas:
         '\n\n> Podem ser listas de plataformas futuras ou listas legadas. Sem ação urgente.'
     )
 
-## 6c. Platform JSONs vs PLATFORM_IDS no engine.js
+## 6c. Platform JSONs vs config/platforms.json
 json_ids    = set(f2_platforms)
 engine_set  = set(engine_ids)
 only_in_json   = sorted(json_ids - engine_set)
@@ -124,15 +120,15 @@ only_in_engine = sorted(engine_set - json_ids)
 
 if only_in_json:
     drifts.append(
-        '### 🔴 JSONs sem entrada em PLATFORM_IDS (engine.js)\n' +
+        '### 🔴 JSONs fora de config/platforms.json (F2 não carrega)\n' +
         '\n'.join(f'- `{p}`' for p in only_in_json) +
-        '\n\n> Adicionar ao array PLATFORM_IDS em `F2-Gerador/web/js/engine.js`.'
+        '\n\n> Adicionar o id em `F2-Gerador/web/config/platforms.json`.'
     )
 if only_in_engine:
     drifts.append(
-        '### 🔴 IDs em PLATFORM_IDS sem JSON correspondente\n' +
+        '### 🔴 IDs em platforms.json sem JSON correspondente\n' +
         '\n'.join(f'- `{p}`' for p in only_in_engine) +
-        '\n\n> Criar `F2-Gerador/web/config/{id}.json` ou remover do PLATFORM_IDS.'
+        '\n\n> Criar `F2-Gerador/web/config/{id}.json` ou remover de `config/platforms.json`.'
     )
 
 ## 6d. Novas abas na planilha que não têm JSON no F2
@@ -157,7 +153,7 @@ if abas_planilha and not abas_erro:
             '### 🔴 Novas abas na planilha sem JSON correspondente no F2\n' +
             '\n'.join(f'- **{aba}**' for aba in abas_novas) +
             '\n\n> Verificar se precisam de novo `config/{id}.json` em `F2-Gerador/web/config/`'
-            ' e entrada em `PLATFORM_IDS` no `engine.js`.'
+            ' e entrada em `config/platforms.json`.'
             ' Se for intencional, adicionar em `not_in_f2` no `scripts/sync-baseline.json`.'
         )
 

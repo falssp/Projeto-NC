@@ -80,6 +80,6 @@ Quando um drift é detectado e você já atualizou os JSONs do F2:
 - **Google Pmax** e **Twitter-Amplify** estão em `not_in_f2` no baseline e são ignorados pelo audit
 - Para adicionar uma nova plataforma no F2 após ela aparecer na planilha:
   - Criar `F2-Gerador/web/config/{id}.json`
-  - Adicionar o ID em `PLATFORM_IDS` no `engine.js`
+  - Adicionar o ID em `F2-Gerador/web/config/platforms.json`
   - Adicionar a entrada em `scripts/sync-baseline.json`
   - O audit vai parar de reportar aquela aba como nova

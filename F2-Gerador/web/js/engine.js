@@ -12,12 +12,8 @@ let currentRowIndex = 0;
 let ENV = { id: 'corp', label: 'Corp', gasUrl: '' };
 
 // ─── Constants ───────────────────────────────────────────────────────────────
-const PLATFORM_IDS = [
-  'amazon-dsp','compra-direta','dv360-prog','dv360-td',
-  'dv360-yt-auction','dv360-yt-reserva','flashtalking',
-  'google-others','google-pmax','google-search','google-video',
-  'meta','pinterest','tiktok','twitter','twitter-amplify'
-];
+// A lista de plataformas (e a ordem da sidebar) vive em config/platforms.json.
+// Para incluir uma plataforma: criar config/{id}.json e adicionar o id lá.
 
 // ─── Env Detection ────────────────────────────────────────────────────────────
 function detectEnv() {
@@ -41,6 +37,7 @@ async function init() {
   }
 
   // Load fallback lists + all platform configs in parallel (GAS runs in background)
+  const PLATFORM_IDS = await fetch('config/platforms.json').then(r => r.json());
   const results = await Promise.all([
     fetch('config/lists.json').then(r => r.json()),
     ...PLATFORM_IDS.map(id => fetch(`config/${id}.json`).then(r => r.json()))

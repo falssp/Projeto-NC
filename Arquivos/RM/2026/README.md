@@ -6,11 +6,13 @@
 
 Versões da planilha RM StormX geradas em 2026.
 
+<!-- auto:start -->
 | Intervalo | Versões |
 |-----------|---------|
-| v1 – v6.1 | 19 versões |
+| v1 – v6.1 | 17 versões (+ v5.2, só no OneDrive) |
 
 Última versão do ano: `RM_STORMX_2026_v6.1.xlsx`
+<!-- auto:end -->
 
 > `RM_STORMX_2026_v5.2.xlsx` (79 MB) excede o limite do GitHub — mantido apenas no OneDrive.
 

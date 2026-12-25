@@ -15,6 +15,8 @@ Arquivos de configuração JSON por plataforma para o frontend do gerador.
 
 ## Configs por plataforma
 
+> **Para incluir uma plataforma nova:** criar `config/{id}.json` e adicionar o `id` em `platforms.json`. Não há mais lista fixa no `engine.js`; o `sync-audit` avisa (🔴) se um JSON ficar fora do `platforms.json`.
+
 | Arquivo | Plataforma |
 |---------|-----------|
 | `amazon-dsp.json` | Amazon DSP |
@@ -25,13 +27,16 @@ Arquivos de configuração JSON por plataforma para o frontend do gerador.
 | `dv360-yt-reserva.json` | DV360 YouTube Reserva |
 | `flashtalking.json` | Flashtalking |
 | `google-others.json` | Google Others |
+| `google-pmax.json` | Google Performance Max |
 | `google-search.json` | Google Search |
 | `google-video.json` | Google Video |
 | `lists.json` | Listas globais compartilhadas |
+| `platforms.json` | **Lista única de plataformas** do F2 (ids e ordem da sidebar) |
 | `meta.json` | Meta (Facebook/Instagram) |
 | `pinterest.json` | Pinterest |
 | `tiktok.json` | TikTok |
 | `twitter.json` | Twitter / X |
+| `twitter-amplify.json` | Twitter / X Amplify |
 
 <!-- links:start -->
 ---
