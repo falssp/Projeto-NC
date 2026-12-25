@@ -257,6 +257,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Ratio Calc**](nc-ratio-calc/) | Calcula razões e percentuais entre dois valores por linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ratio-calc/) |
 | [**NC Daily Budget**](nc-daily-budget/) | Divide a verba pelos dias do flight e mostra o valor diário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-daily-budget/) |
 | [**NC Daily Needed**](nc-daily-needed/) | Calcula quanto gastar por dia até o fim do flight, a partir de hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-daily-needed/) |
+| [**NC Goal Calc**](nc-goal-calc/) | Relaciona verba, CPA e conversões: calcula o que falta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-goal-calc/) |
 
 ---
 
@@ -735,6 +736,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ratio-calc](nc-ratio-calc/README.md) — NC Ratio Calc
 - [📁 nc-daily-budget](nc-daily-budget/README.md) — NC Daily Budget
 - [📁 nc-daily-needed](nc-daily-needed/README.md) — NC Daily Needed
+- [📁 nc-goal-calc](nc-goal-calc/README.md) — NC Goal Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
