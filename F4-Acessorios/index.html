@@ -2128,6 +2128,14 @@ https://www.tiktok.com/@perfil" style="width:100%;box-sizing:border-box;font-fam
             Use a letra da coluna (ex: <strong>AT</strong>). Deixe em branco para ignorar a aba.
             Só linhas com <strong>Alterar</strong> na coluna A do RM serão processadas.</div>
 
+          <div class="ib">Dica: o <strong>Merge RM → ADP</strong> já faz o <strong>Alterar</strong> com mapeamentos fixos e etapa de revisão. Use o Mapeador para colunas diferentes do padrão.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+            <button class="btn btn-g" onclick="mapLoadPreset()" title="Preenche com o mapeamento padrão (RM v6.0 → ADP v5.2), o mesmo do Merge">📋 Carregar padrão do Merge</button>
+            <button class="btn btn-g" onclick="document.getElementById('map-file-map').click()" title="Lê as colunas COPIAR de um Excel de mapeamento (ex.: mapeamento_RM_ADP_v3.xlsx)">📥 Importar do Excel de mapeamento</button>
+            <input type="file" id="map-file-map" accept=".xlsx" style="display:none" onchange="mapImportXlsx(this.files[0]);this.value=''">
+            <button class="btn btn-g" onclick="mapClearSaved()">🗑 Limpar configuração salva</button>
+          </div>
+
           <div id="map-abas-config"></div>
 
           <div class="ans-sbar" id="map-st2"></div>
@@ -2153,6 +2161,7 @@ https://www.tiktok.com/@perfil" style="width:100%;box-sizing:border-box;font-fam
             <span>🔧</span>
             <span class="fn" id="map-adp-name"></span>
           </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--g600,#4B5563);margin-bottom:10px;cursor:pointer"><input type="checkbox" id="map-opt-hl" checked> Destacar em azul as células alteradas no ADP</label>
           <div class="ans-sbar" id="map-st3"></div>
           <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
             <button class="btn btn-g" onclick="mapGoStep(2)">← Voltar</button>
@@ -5776,7 +5785,9 @@ function mapLoadAdp(f) {
     document.getElementById('map-adp-info').style.display = 'flex';
     document.getElementById('map-adp-name').textContent = f.name;
     document.getElementById('map-btn3').disabled = false;
-    _mapSt('map-st3', 'ok', '✅ ADP carregado: ' + f.name);
+    var faltam = mapDetectedAbas.map(mapDetectAba).filter(function(k) { return !mapAdpWb.Sheets[mapAdpName_(k)]; });
+    if (faltam.length) _mapSt('map-st3', 'warn', '⚠ ADP carregado, mas faltam as abas: ' + faltam.join(', ') + ' — versão diferente?');
+    else _mapSt('map-st3', 'ok', '✅ ADP carregado: ' + f.name);
   };
   r.readAsArrayBuffer(f);
 }
@@ -5811,10 +5822,12 @@ function mapBuildAbasConfig() {
     mapAddRow(sid);
   });
   document.getElementById('map-btn2').disabled = false;
+  mapRestoreSaved();
 }
 
-function mapAddRow(sid) {
+function mapAddRow(sid, rmCol, adpCol) {
   var container = document.getElementById('map-pairs-' + sid);
+  if (!container) return;
   var row = document.createElement('div');
   row.style.cssText = 'display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap';
   row.innerHTML =
@@ -5833,6 +5846,8 @@ function mapAddRow(sid) {
     '</div>' +
     '<button onclick="this.parentNode.remove()" ' +
       'style="background:none;border:none;cursor:pointer;color:var(--g400);font-size:18px;padding:0 4px;line-height:1">✕</button>';
+  if (rmCol) row.querySelector('.map-col-rm').value = rmCol;
+  if (adpCol) row.querySelector('.map-col-adp').value = adpCol;
   container.appendChild(row);
 }
 
@@ -5858,6 +5873,93 @@ function mapGetMappings() {
   return result;
 }
 
+var mapOps = {};
+var MAP_PRESET = {"Google":{"key":["AZ","BF"],"pairs":[["M","K"],["N","L"],["O","M"],["P","N"],["Q","O"],["R","P"],["S","Q"],["T","R"],["W","V"],["X","W"],["Y","X"],["Z","Y"],["AA","Z"],["AB","AA"],["AC","AI"],["AD","AJ"],["AE","AN"],["AF","AP"],["AG","AQ"],["AH","AR"],["AJ","AT"],["AL","AV"],["AM","AG"],["AV","BZ"],["AW","CA"],["BB","DP"]]},"Programmatic":{"key":["BD","BI"],"pairs":[["L","J"],["M","U"],["N","K"],["O","L"],["P","M"],["Q","N"],["R","O"],["S","P"],["V","V"],["W","W"],["X","X"],["Y","Y"],["Z","Z"],["AA","AH"],["AB","AI"],["AC","AP"],["AD","AL"],["AE","AK"],["AF","AM"],["AG","AN"],["AH","AO"],["AI","AQ"],["AK","AT"],["AM","AU"],["AN","AF"],["AY","CD"],["AZ","CE"],["BI","EB"]]},"Youtube":{"key":["AW","BG"],"pairs":[["L","J"],["M","K"],["N","L"],["O","M"],["P","N"],["Q","O"],["R","P"],["U","V"],["V","W"],["W","X"],["X","Y"],["Y","AG"],["Z","AH"],["AA","AO"],["AB","AK"],["AC","AJ"],["AD","AL"],["AE","AM"],["AF","AN"],["AH","AR"],["AJ","AS"],["AK","AE"],["BB","EA"]]},"Meta e Tiktok":{"key":["AX","BH"],"pairs":[["L","V"],["M","I"],["N","J"],["O","L"],["P","Z"],["Q","M"],["R","N"],["S","O"],["T","P"],["U","Q"],["V","R"],["Y","W"],["Z","AA"],["AA","AB"],["AB","AP"],["AC","Y"],["AD","X"],["AE","AD"],["AF","AL"],["AG","AM"],["AH","AO"],["AI","AQ"],["AJ","AR"],["AK","AS"],["AL","AT"],["AM","AX"],["AO","AY"],["AP","AJ"],["BC","DX"]]},"Pinterest, Snapchat e Twitter":{"key":["BC","BD"],"pairs":[["M","U"],["N","I"],["O","J"],["Q","L"],["R","M"],["S","N"],["T","O"],["U","P"],["V","Q"],["Y","V"],["Z","Y"],["AA","Z"],["AB","X"],["AC","W"],["AD","AI"],["AE","AJ"],["AF","AL"],["AG","AM"],["AH","AN"],["AI","AO"],["AJ","AP"],["AK","AQ"],["AL","AT"],["AN","AU"],["AO","AG"],["AY","BY"],["AZ","BZ"],["BG","DS"]]},"Flashtalking":{"key":["AX","AY"],"pairs":[["K","J"],["L","K"],["M","L"],["N","M"],["O","N"],["P","O"],["T","T"],["U","U"],["V","S"],["W","AB"],["X","AC"],["Y","AE"],["Z","AG"],["AA","Q"],["AB","AI"],["AC","AJ"],["AD","AK"],["AG","AN"],["AI","AO"],["AJ","Z"],["AT","BV"],["AU","BW"],["BB","DT"]]}};
+var MAP_LS = 'map_cfg_v1';
+function mapSid(k) { return k.replace(/[^a-z0-9]/gi, '_'); }
+function mapAdpName_(k) { return MAP_RM_TO_ADP_NAME[k] || k; }
+function mapFmt(v) { var t = String(v === undefined || v === null ? '' : v); return t.length > 38 ? t.slice(0, 36) + '…' : t; }
+function mapSetPairs(abaKey, pairs) {
+  var sid = mapSid(abaKey), c = document.getElementById('map-pairs-' + sid);
+  if (!c) return false;
+  c.innerHTML = '';
+  pairs.forEach(function(p) { mapAddRow(sid, p[0], p[1]); });
+  if (!pairs.length) mapAddRow(sid);
+  return true;
+}
+function mapLoadPreset() {
+  var n = 0;
+  mapDetectedAbas.forEach(function(sn) {
+    var k = mapDetectAba(sn), p = MAP_PRESET[mapAdpName_(k)];
+    if (p && mapSetPairs(k, [p.key].concat(p.pairs))) n++;
+  });
+  _mapSt('map-st2', n ? 'ok' : 'warn', n ? '✅ Padrão carregado em ' + n + ' aba(s). A 1ª linha de cada aba é a chave de busca.' : '⚠ Nenhuma aba com padrão disponível.');
+}
+function mapImportXlsx(f) {
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    try {
+      var wb = XLSX.read(new Uint8Array(ev.target.result), {type: 'array'}), n = 0, tot = 0;
+      mapDetectedAbas.forEach(function(sn) {
+        var k = mapDetectAba(sn), want = [k.toLowerCase(), mapAdpName_(k).toLowerCase()];
+        var shn = wb.SheetNames.filter(function(x) { return want.indexOf(x.toLowerCase().trim()) >= 0; })[0];
+        if (!shn) return;
+        var rows = XLSX.utils.sheet_to_json(wb.Sheets[shn], {header: 1, defval: ''});
+        var seen = {}, pairs = [], p0 = MAP_PRESET[mapAdpName_(k)];
+        if (p0) { pairs.push(p0.key); seen[p0.key[0]] = 1; }
+        for (var i = 1; i < rows.length; i++) {
+          var rm = String(rows[i][0] || '').trim().toUpperCase();
+          var def = String(rows[i][7] || '').trim().toUpperCase();
+          var adp = /^[A-Z]{1,3}$/.test(def) ? def : String(rows[i][2] || '').trim().toUpperCase();
+          var acao = String(rows[i][6] || rows[i][4] || '').trim().toUpperCase();
+          if (acao !== 'COPIAR' || !/^[A-Z]{1,3}$/.test(rm) || !/^[A-Z]{1,3}$/.test(adp) || seen[rm]) continue;
+          seen[rm] = 1; pairs.push([rm, adp]);
+        }
+        if (pairs.length && mapSetPairs(k, pairs)) { n++; tot += pairs.length; }
+      });
+      _mapSt('map-st2', n ? 'ok' : 'warn', n ? '✅ Importado de "' + esc(f.name) + '": ' + tot + ' pares em ' + n + ' aba(s). Revise antes de continuar.' : '⚠ Nenhuma aba do arquivo corresponde às abas do RM carregado.');
+    } catch (e) { _mapSt('map-st2', 'err', '❌ Não consegui ler o Excel de mapeamento: ' + esc(e.message)); }
+  };
+  r.readAsArrayBuffer(f);
+}
+function mapSaveCfg(mappings) {
+  try {
+    var o = {};
+    Object.keys(mappings).forEach(function(sn) { o[mappings[sn].abaKey] = mappings[sn].pairs.map(function(p) { return [p.rm, p.adp]; }); });
+    localStorage.setItem(MAP_LS, JSON.stringify(o));
+  } catch (e) {}
+}
+function mapRestoreSaved() {
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem(MAP_LS) || 'null'); } catch (e) {}
+  if (!o) return;
+  var n = 0;
+  mapDetectedAbas.forEach(function(sn) { var k = mapDetectAba(sn); if (o[k] && o[k].length && mapSetPairs(k, o[k])) n++; });
+  if (n) _mapSt('map-st2', 'ok', '✅ Configuração da última vez restaurada em ' + n + ' aba(s).');
+}
+function mapClearSaved() {
+  try { localStorage.removeItem(MAP_LS); } catch (e) {}
+  mapDetectedAbas.forEach(function(sn) { mapSetPairs(mapDetectAba(sn), []); });
+  _mapSt('map-st2', 'ok', 'Configuração salva removida.');
+}
+function mapValidar(mappings) {
+  var av = [];
+  Object.keys(mappings).forEach(function(rmShn) {
+    var cfg = mappings[rmShn], adpShn = mapAdpName_(cfg.abaKey);
+    var rw = mapRmWb.Sheets[rmShn], aw = mapAdpWb && mapAdpWb.Sheets[adpShn];
+    var rc = rw && rw['!ref'] ? XLSX.utils.decode_range(rw['!ref']).e.c : -1;
+    var ac = aw && aw['!ref'] ? XLSX.utils.decode_range(aw['!ref']).e.c : -1;
+    var st = rw ? String((rw[XLSX.utils.encode_cell({r: 0, c: 0})] || {}).v || '').toLowerCase() : '';
+    if (rw && st.indexOf('status') < 0) av.push('RM · ' + rmShn + ': A1 não parece ser "STATUS" ("' + (st || 'vazio') + '") — arquivo/versão diferente?');
+    cfg.pairs.forEach(function(p) {
+      if (p.rmIdx === null || p.rmIdx > rc) av.push('RM · ' + rmShn + ': coluna ' + p.rm + ' não existe (a aba vai até ' + (rc >= 0 ? mapColLetter(rc) : '—') + ')');
+      if (p.adpIdx === null || p.adpIdx > ac) av.push('ADP · ' + adpShn + ': coluna ' + p.adp + ' não existe (a aba vai até ' + (ac >= 0 ? mapColLetter(ac) : '—') + ')');
+    });
+  });
+  return av;
+}
+
 function mapProcessar() {
   var mappings = mapGetMappings();
   var abas = Object.keys(mappings);
@@ -5865,132 +5967,116 @@ function mapProcessar() {
     _mapSt('map-st3', 'err', '⚠ Nenhum mapeamento configurado. Volte e adicione pelo menos uma coluna.');
     return;
   }
-  mapLog = [];
-  var stats = {ok: 0, err: 0, skip: 0};
-  mapResultAdpWb = mapAdpWb;
+  mapLog = []; mapOps = {};
+  mapSaveCfg(mappings);
+  var avisos = mapValidar(mappings);
+  var stats = {ok: 0, err: 0, same: 0, formula: 0};
+  var hl = document.getElementById('map-opt-hl');
+  var fill = (!hl || hl.checked) ? 'U' : undefined;
 
   abas.forEach(function(rmShn) {
     var cfg = mappings[rmShn];
-    var adpShn = MAP_RM_TO_ADP_NAME[cfg.abaKey] || rmShn;
+    var adpShn = mapAdpName_(cfg.abaKey);
     var rmWs = mapRmWb.Sheets[rmShn];
-    var adpWs = mapResultAdpWb.Sheets[adpShn];
+    var adpWs = mapAdpWb.Sheets[adpShn];
     if (!rmWs || !adpWs) {
-      mapLog.push({sht: rmShn, act: 'err', key: '—', reason: 'Aba não encontrada no ADP: ' + adpShn});
-      stats.err++;
-      return;
+      mapLog.push({sht: rmShn, act: 'err', key: '—', reason: 'Aba "' + adpShn + '" não encontrada no ADP'});
+      stats.err++; return;
     }
-    var rmData = XLSX.utils.sheet_to_json(rmWs, {header: 1, defval: ''});
-    // Construir mapa chave ADP: procurar a coluna-chave no ADP
-    // Precisamos encontrar as linhas do ADP para fazer correspondência por Placement ID
-    // Estratégia: usar col A do ADP como chave se não tiver chave explícita
-    // Na verdade: percorrer RM, pegar linhas "Alterar", usar chave da col-chave
-    // Para o mapeador livre, vamos usar correspondência por índice de linha do ADP
-    // MAS o usuário pediu "linhas com status Alterar" — precisamos achar a linha certa no ADP
-    // Solução: a col-chave do ADP é a que contém o Placement ID — mas o usuário não configurou isso
-    // Vamos usar a primeira coluna mapeada como chave de busca no ADP
-    // OU: fazer como o Merge — col-chave é a que o usuário pode indicar opcionalmente
-    // Por ora: busca pelo valor da col-chave RM no ADP (primeira col mapeada como chave)
-
-    // Abordagem simplificada: para cada linha "Alterar" do RM,
-    // encontrar a linha correspondente no ADP pelo valor da primeira coluna mapeada (col RM)
-    // procurando no ADP na coluna ADP correspondente
-    // Se não encontrar → erro
-
-    // Construir índice do ADP pela primeira col adp do primeiro par
-    var keyPair = cfg.pairs[0];
-    var adpData = XLSX.utils.sheet_to_json(adpWs, {header: 1, defval: ''});
-    var adpIndex = {};
-    for (var ri = 1; ri < adpData.length; ri++) {
+    // leitura a partir de A1: o ADP começa na coluna B e deslocava todas as colunas em 1
+    var rmData = mrgSheetRows(rmWs), adpData = mrgSheetRows(adpWs);
+    var keyPair = cfg.pairs[0], adpIndex = {}, dup = {};
+    for (var ri = 14; ri < adpData.length; ri++) {          // dados do ADP começam na linha 15
       var kv = String(adpData[ri][keyPair.adpIdx] || '').trim();
-      if (kv) adpIndex[kv] = ri;
+      if (!kv) continue;
+      if (adpIndex[kv] === undefined) adpIndex[kv] = ri; else dup[kv] = true;
     }
-
     for (var i = 1; i < rmData.length; i++) {
-      var statusRaw = String(rmData[i][0] || '').trim().toLowerCase();
-      if (statusRaw !== 'alterar') continue;
+      if (String(rmData[i][0] || '').trim().toLowerCase() !== 'alterar') continue;
       var keyVal = String(rmData[i][keyPair.rmIdx] || '').trim();
       var adpRow = adpIndex[keyVal];
-      if (adpRow === undefined) {
-        mapLog.push({sht: rmShn, act: 'err', key: keyVal || 'linha ' + (i+1), reason: 'Não encontrado no ADP'});
-        stats.err++;
-        continue;
+      if (!keyVal || adpRow === undefined) {
+        mapLog.push({sht: rmShn, act: 'err', key: keyVal || 'linha ' + (i + 1), reason: keyVal ? 'Não encontrado no ADP' : 'Chave vazia no RM'});
+        stats.err++; continue;
       }
-      // Aplicar todos os pares desta aba
-      cfg.pairs.forEach(function(pair) {
+      var cells = [], fields = [];
+      cfg.pairs.forEach(function(pair, pi) {
+        if (pi === 0) return;                                // a 1ª coluna é só a chave
         var val = rmData[i][pair.rmIdx];
         if (val === undefined || val === '') return;
-        var addr = XLSX.utils.encode_cell({r: adpRow, c: pair.adpIdx});
-        adpWs[addr] = {t: typeof val === 'number' ? 'n' : 's', v: val};
-        // Atualizar ref
-        var rng = XLSX.utils.decode_range(adpWs['!ref'] || 'A1');
-        if (pair.adpIdx > rng.e.c) rng.e.c = pair.adpIdx;
-        if (adpRow > rng.e.r) rng.e.r = adpRow;
-        adpWs['!ref'] = XLSX.utils.encode_range(rng);
+        var old = adpData[adpRow][pair.adpIdx];
+        if (String(old).trim() === String(val).trim()) return;
+        var ac = adpWs[XLSX.utils.encode_cell({r: adpRow, c: pair.adpIdx})];
+        var isF = !!(ac && ac.f);
+        if (isF) stats.formula++;
+        cells.push({c: pair.adpIdx, v: val, fill: fill, kind: 'C'});
+        fields.push({col: pair.adp, old: old, nw: val, f: isF});
       });
-      mapLog.push({sht: rmShn, act: 'ok', key: keyVal, adpRow: adpRow + 1});
+      var note = dup[keyVal] ? 'chave repetida no ADP (usada a 1ª)' : '';
+      if (!cells.length) { mapLog.push({sht: rmShn, act: 'same', key: keyVal, adpRow: adpRow + 1, note: note}); stats.same++; continue; }
+      (mapOps[adpShn] = mapOps[adpShn] || {newRows: [], edits: []}).edits.push({row: adpRow + 1, cells: cells});
+      mapLog.push({sht: rmShn, act: 'ok', key: keyVal, adpRow: adpRow + 1, fields: fields, note: note});
       stats.ok++;
     }
   });
 
-  // Renderizar resultado
+  function card(n, lbl, col, bd) {
+    return '<div style="flex:1;min-width:100px;background:#fff;border:2px solid var(--' + bd + ');border-radius:10px;padding:14px 16px">' +
+      '<div style="font-size:26px;font-weight:700;color:var(--' + col + ')">' + n + '</div><div style="font-size:10.5px;color:var(--g500)">' + lbl + '</div></div>';
+  }
   document.getElementById('map-result-cards').innerHTML =
-    '<div style="flex:1;min-width:100px;background:#fff;border:2px solid var(--ok-b);border-radius:10px;padding:14px 16px">' +
-      '<div style="font-size:26px;font-weight:700;color:var(--ok)">' + stats.ok + '</div>' +
-      '<div style="font-size:10.5px;color:var(--g500)">Linhas atualizadas</div></div>' +
-    (stats.err ? '<div style="flex:1;min-width:100px;background:#fff;border:2px solid var(--err-b);border-radius:10px;padding:14px 16px">' +
-      '<div style="font-size:26px;font-weight:700;color:var(--err)">' + stats.err + '</div>' +
-      '<div style="font-size:10.5px;color:var(--g500)">Erros</div></div>' : '') +
-    '<div style="flex:1;min-width:100px;background:#fff;border:2px solid var(--g200);border-radius:10px;padding:14px 16px">' +
-      '<div style="font-size:26px;font-weight:700;color:var(--g500)">' + stats.skip + '</div>' +
-      '<div style="font-size:10.5px;color:var(--g500)">Ignoradas</div></div>';
+    card(stats.ok, 'Linhas atualizadas', 'ok', 'ok-b') + (stats.same ? card(stats.same, 'Já iguais (sem mudança)', 'g500', 'g200') : '') +
+    (stats.formula ? card(stats.formula, 'Fórmulas substituídas', 'warn', 'warn-b') : '') + (stats.err ? card(stats.err, 'Erros', 'err', 'err-b') : '');
 
   var grouped = {}, order = [];
-  mapLog.forEach(function(r) {
-    if (!grouped[r.sht]) { grouped[r.sht] = []; order.push(r.sht); }
-    grouped[r.sht].push(r);
-  });
+  mapLog.forEach(function(r) { if (!grouped[r.sht]) { grouped[r.sht] = []; order.push(r.sht); } grouped[r.sht].push(r); });
+  var th = 'padding:7px 12px;text-align:left;font-size:10px;color:var(--g500);background:var(--g50);border-bottom:1px solid var(--g200)';
   var html = '';
   order.forEach(function(sht) {
     var sr = grouped[sht];
     html += '<div style="margin-bottom:12px;border-radius:9px;border:1px solid var(--g200);background:#fff;overflow:hidden">' +
       '<div style="background:var(--g50);padding:8px 14px;border-bottom:1px solid var(--g200);font-size:11px;font-weight:600">' + esc(sht) + ' — ' + sr.length + ' linha(s)</div>' +
-      '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">' +
-      '<thead><tr><th style="padding:7px 12px;text-align:left;font-size:10px;color:var(--g500);background:var(--g50);border-bottom:1px solid var(--g200)">Chave</th>' +
-      '<th style="padding:7px 12px;text-align:left;font-size:10px;color:var(--g500);background:var(--g50);border-bottom:1px solid var(--g200)">Linha ADP</th>' +
-      '<th style="padding:7px 12px;text-align:left;font-size:10px;color:var(--g500);background:var(--g50);border-bottom:1px solid var(--g200)">Status</th></tr></thead><tbody>';
+      '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>' +
+      '<th style="' + th + '">Chave</th><th style="' + th + '">Linha ADP</th><th style="' + th + '">Status</th><th style="' + th + '">Campos alterados (antes → depois)</th></tr></thead><tbody>';
     sr.forEach(function(r) {
       var badge = r.act === 'ok'
         ? '<span style="background:var(--ok-b);color:var(--ok);padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:600">✓ Atualizado</span>'
+        : r.act === 'same'
+        ? '<span style="background:var(--g100);color:var(--g500);padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:600">= Já igual</span>'
         : '<span style="background:var(--err-b);color:var(--err);padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:600">✗ ' + esc(r.reason || 'Erro') + '</span>';
-      html += '<tr><td style="padding:7px 12px;border-bottom:1px solid var(--g100);font-family:var(--mo);font-size:11px">' + esc(r.key) + '</td>' +
-        '<td style="padding:7px 12px;border-bottom:1px solid var(--g100);color:var(--g500)">' + (r.adpRow || '—') + '</td>' +
-        '<td style="padding:7px 12px;border-bottom:1px solid var(--g100)">' + badge + '</td></tr>';
+      var det = (r.fields || []).map(function(f) {
+        return '<div style="font-size:11px;line-height:1.6"><b style="font-family:var(--mo);color:var(--ul)">' + esc(f.col) + '</b> ' +
+          '<span style="color:var(--g500);text-decoration:line-through">' + esc(mapFmt(f.old) || '(vazio)') + '</span> → ' + esc(mapFmt(f.nw)) +
+          (f.f ? ' <span style="color:var(--warn)" title="Esta célula tinha fórmula no ADP; o valor do RM a substitui">⚠ fórmula</span>' : '') + '</div>';
+      }).join('') + (r.note ? '<div style="font-size:10.5px;color:var(--warn)">⚠ ' + esc(r.note) + '</div>' : '');
+      html += '<tr><td style="padding:7px 12px;border-bottom:1px solid var(--g100);font-family:var(--mo);font-size:11px;vertical-align:top">' + esc(r.key) + '</td>' +
+        '<td style="padding:7px 12px;border-bottom:1px solid var(--g100);color:var(--g500);vertical-align:top">' + (r.adpRow || '—') + '</td>' +
+        '<td style="padding:7px 12px;border-bottom:1px solid var(--g100);vertical-align:top">' + badge + '</td>' +
+        '<td style="padding:7px 12px;border-bottom:1px solid var(--g100)">' + det + '</td></tr>';
     });
     html += '</tbody></table></div></div>';
   });
-  document.getElementById('map-result-table').innerHTML = html || '<div style="color:var(--g500);font-size:13px;padding:20px">Nenhuma linha processada.</div>';
-
+  if (avisos.length) html = '<div style="background:var(--warn-b);border:1px solid #e0c070;color:var(--warn);border-radius:8px;padding:9px 13px;font-size:12px;line-height:1.6;margin-bottom:12px"><b>⚠ Confira as versões dos arquivos:</b><br>' +
+    avisos.slice(0, 12).map(esc).join('<br>') + (avisos.length > 12 ? '<br>… e mais ' + (avisos.length - 12) : '') + '</div>' + html;
+  document.getElementById('map-result-table').innerHTML = html || '<div style="color:var(--g500);font-size:13px;padding:20px">Nenhuma linha com "Alterar" no RM.</div>';
   document.getElementById('map-btn-download').disabled = stats.ok === 0;
-  _mapSt('map-st4', stats.err > 0 ? 'warn' : 'ok',
-    (stats.ok > 0 ? '✅ ' + stats.ok + ' linha(s) atualizada(s).' : '') +
-    (stats.err > 0 ? ' ⚠ ' + stats.err + ' erro(s).' : ''));
+  _mapSt('map-st4', (stats.err > 0 || avisos.length) ? 'warn' : 'ok',
+    (stats.ok > 0 ? '✅ ' + stats.ok + ' linha(s) atualizada(s).' : 'Nada para atualizar.') + (stats.err > 0 ? ' ⚠ ' + stats.err + ' erro(s).' : ''));
   mapGoStep(4);
 }
 
+// Download: patch direto no XML (preserva estilos, fórmulas, validações e formatação condicional)
 function mapDownload() {
-  if (!mapResultAdpWb || !mapAdpBytes) return;
-  var modifiedSheets = [];
-  var mappings = mapGetMappings();
-  Object.keys(mappings).forEach(function(sn) {
-    var adpShn = MAP_RM_TO_ADP_NAME[mappings[sn].abaKey] || sn;
-    modifiedSheets.push(adpShn);
-  });
-  _mrgPatchAndDownload(mapAdpBytes, mapResultAdpWb, modifiedSheets,
-    mapAdpName.replace(/\.xlsx?$/i, '') + '_MAPEADO.xlsx');
+  if (!mapAdpBytes || !Object.keys(mapOps).length) return;
+  var filename = mapAdpName.replace(/\.xlsx?$/i, '') + '_MAPEADO.xlsx';
+  mrgPatchXlsx(mapAdpBytes, mapOps, {keepFormulaR: false}).then(function(r) {
+    return r.zip.generateAsync({type: 'blob', compression: 'DEFLATE', compressionOptions: {level: 6}});
+  }).then(function(blob) { mrgDownloadBlob(blob, filename); })
+    .catch(function(e) { _mapSt('map-st4', 'err', '❌ Erro ao gerar arquivo: ' + esc(e.message)); });
 }
 
 function mapReset() {
-  mapRmWb = null; mapAdpWb = null; mapResultAdpWb = null;
+  mapRmWb = null; mapAdpWb = null; mapResultAdpWb = null; mapOps = {};
   mapRmBytes = null; mapAdpBytes = null;
   mapRmName = ''; mapAdpName = '';
   mapDetectedAbas = []; mapLog = [];

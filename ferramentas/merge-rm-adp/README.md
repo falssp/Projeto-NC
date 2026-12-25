@@ -17,7 +17,8 @@ Funciona 100% no navegador — nenhum dado sai do computador. Requer arquivos `.
 ```
 ferramentas/merge-rm-adp/
 ├── index.html                    ← Ferramenta completa (HTML + CSS + JS em arquivo único)
-├── mapeamento_RM_ADP_v3.xlsx     ← Referência dos mapeamentos coluna a coluna (RM v6.0 → ADP v5.2)
+├── mapeamento_RM_ADP_v3.xlsx     ← Referência dos mapeamentos coluna a coluna (RM v6.0 → ADP v5.2), conferida com os arquivos reais
+├── mapeamento_RM_ADP_v2.xlsx     ← Versão anterior (mantida; letras do RM/ADP desatualizadas — use a v3)
 └── README.md
 ```
 
@@ -109,4 +110,5 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Merge 
 
 - [index.html](https://falssp.github.io/Projeto-NC/ferramentas/merge-rm-adp/)
 - [mapeamento_RM_ADP_v3.xlsx](mapeamento_RM_ADP_v3.xlsx)
+- [mapeamento_RM_ADP_v2.xlsx](mapeamento_RM_ADP_v2.xlsx)
 <!-- links:end -->

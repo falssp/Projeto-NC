@@ -17,7 +17,8 @@ Referências e documentação de plataforma do ano de 2026.
 | `Unilever_CronogramaMidia_V2.7_Blank.xlsm` | Cronograma de mídia Unilever v2.7 |
 | `Unilever_CronogramaMidia_V2.7_Blank_1.xlsm` | Cronograma de mídia v2.7 (rev. 1) |
 | `Unilever_CronogramaMidia_V2.7_Blank_1.1.xlsm` | Cronograma de mídia v2.7 (rev. 1.1) |
-| `mapeamento_RM_ADP.xlsx` | Mapeamento de campos RM ↔ ADP |
+| `mapeamento_RM_ADP.xlsx` | Mapeamento de campos RM ↔ ADP (versão antiga — letras desatualizadas) |
+| `mapeamento_RM_ADP_v3.xlsx` | Mapeamento RM v6.0 ↔ ADP v5.2, conferido coluna a coluna com os arquivos reais |
 | `_UL_Atualizaes_2026.msg` | E-mail com atualizações Unilever 2026 |
 
 <!-- links:start -->
@@ -33,6 +34,7 @@ Referências e documentação de plataforma do ano de 2026.
 - [Guia_de_Preenchimento_e_Padronizacao_Base_de_Midia_2026.xlsx](Guia_de_Preenchimento_e_Padronizacao_Base_de_Midia_2026.xlsx)
 - [index.html](https://falssp.github.io/Projeto-NC/Arquivos/Geral/2026/)
 - [mapeamento_RM_ADP.xlsx](mapeamento_RM_ADP.xlsx)
+- [mapeamento_RM_ADP_v3.xlsx](mapeamento_RM_ADP_v3.xlsx)
 - [TreinamentoTaxonomia_RROI_271026.pptx](TreinamentoTaxonomia_RROI_271026.pptx)
 - [UL_Campos_do_Galileo_x_Freetext_2026_-_Freetext.pdf](UL_Campos_do_Galileo_x_Freetext_2026_-_Freetext.pdf)
 - [UL_Campos_do_Galileo_x_Freetext_2026_-_Galileo.pdf](UL_Campos_do_Galileo_x_Freetext_2026_-_Galileo.pdf)
