@@ -402,6 +402,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Unit Price Compare**](nc-unit-price-compare/) | Compara preço por unidade e aponta a opção mais barata | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unit-price-compare/) |
 | [**NC Moving Sum**](nc-moving-sum/) | Calcula a soma móvel em janelas de N valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-sum/) |
 | [**NC Cumulative Percent**](nc-cumulative-percent/) | Mostra o percentual de cada valor e o acumulado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cumulative-percent/) |
+| [**NC Next Weekday**](nc-next-weekday/) | Acha a próxima ocorrência de um dia da semana a partir de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-next-weekday/) |
 
 ---
 
@@ -1027,6 +1028,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-unit-price-compare](nc-unit-price-compare/README.md) — NC Unit Price Compare
 - [📁 nc-moving-sum](nc-moving-sum/README.md) — NC Moving Sum
 - [📁 nc-cumulative-percent](nc-cumulative-percent/README.md) — NC Cumulative Percent
+- [📁 nc-next-weekday](nc-next-weekday/README.md) — NC Next Weekday
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
