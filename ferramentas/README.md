@@ -304,6 +304,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Aging**](nc-aging/) | Classifica itens por idade (dias desde a abertura) em faixas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-aging/) |
 | [**NC Threshold Flag**](nc-threshold-flag/) | Marca valores abaixo do mínimo ou acima do máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-threshold-flag/) |
 | [**NC Bucket Histogram**](nc-bucket-histogram/) | Agrupa números em faixas e mostra a contagem de cada uma | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bucket-histogram/) |
+| [**NC Percentiles**](nc-percentiles/) | Calcula percentis (P50, P90, P95...) de uma lista de números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percentiles/) |
 
 ---
 
@@ -829,6 +830,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-aging](nc-aging/README.md) — NC Aging
 - [📁 nc-threshold-flag](nc-threshold-flag/README.md) — NC Threshold Flag
 - [📁 nc-bucket-histogram](nc-bucket-histogram/README.md) — NC Bucket Histogram
+- [📁 nc-percentiles](nc-percentiles/README.md) — NC Percentiles
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
