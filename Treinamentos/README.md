@@ -35,6 +35,11 @@ Treinamentos/
 ├── QA_Trafficking/               ← QA de trafficking
 ├── Pacing_Otimizacao_DSP/        ← Pacing e otimização em DSP
 ├── CTV_Mensuracao/               ← CTV: entrega e mensuração
+├── Plataforma_DV360/             ← Display & Video 360
+├── Plataforma_GoogleAds/         ← Google Ads
+├── Plataforma_YouTube/           ← YouTube Ads
+├── Plataforma_GA4/               ← Google Analytics 4
+├── Plataforma_GTM/               ← Google Tag Manager
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -78,6 +83,11 @@ Treinamentos/
 | QA de trafficking | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/QA_Trafficking/) |
 | Pacing e otimização em DSP | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Pacing_Otimizacao_DSP/) |
 | CTV: entrega e mensuração | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/CTV_Mensuracao/) |
+| Display & Video 360 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_DV360/) |
+| Google Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_GoogleAds/) |
+| YouTube Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_YouTube/) |
+| Google Analytics 4 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_GA4/) |
+| Google Tag Manager | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_GTM/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -119,6 +129,11 @@ Treinamentos/
 - [📁 QA_Trafficking](QA_Trafficking/README.md) — QA de trafficking
 - [📁 Pacing_Otimizacao_DSP](Pacing_Otimizacao_DSP/README.md) — Pacing e otimização em DSP
 - [📁 CTV_Mensuracao](CTV_Mensuracao/README.md) — CTV: entrega e mensuração
+- [📁 Plataforma_DV360](Plataforma_DV360/README.md) — Display & Video 360
+- [📁 Plataforma_GoogleAds](Plataforma_GoogleAds/README.md) — Google Ads
+- [📁 Plataforma_YouTube](Plataforma_YouTube/README.md) — YouTube Ads
+- [📁 Plataforma_GA4](Plataforma_GA4/README.md) — Google Analytics 4
+- [📁 Plataforma_GTM](Plataforma_GTM/README.md) — Google Tag Manager
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
