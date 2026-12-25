@@ -329,6 +329,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Max CPC**](nc-max-cpc/) | Calcula o CPC máximo para bater um CPA alvo, dada a taxa de conversão | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-max-cpc/) |
 | [**NC Breakeven ROAS**](nc-breakeven-roas/) | Calcula o ROAS de equilíbrio a partir da margem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-breakeven-roas/) |
 | [**NC Weekly Rollup**](nc-weekly-rollup/) | Soma valores por semana (segunda a domingo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekly-rollup/) |
+| [**NC Monthly Rollup**](nc-monthly-rollup/) | Soma valores por mês e mostra a média por lançamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-monthly-rollup/) |
 
 ---
 
@@ -879,6 +880,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-max-cpc](nc-max-cpc/README.md) — NC Max CPC
 - [📁 nc-breakeven-roas](nc-breakeven-roas/README.md) — NC Breakeven ROAS
 - [📁 nc-weekly-rollup](nc-weekly-rollup/README.md) — NC Weekly Rollup
+- [📁 nc-monthly-rollup](nc-monthly-rollup/README.md) — NC Monthly Rollup
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
