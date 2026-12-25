@@ -379,6 +379,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Initials**](nc-initials/) | Gera as iniciais de nomes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials/) |
 | [**NC Phone Format BR**](nc-phone-format-br/) | Formata telefones brasileiros como (11) 91234-5678 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-phone-format-br/) |
 | [**NC CEP Format**](nc-cep-format/) | Formata CEPs como 01310-100 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cep-format/) |
+| [**NC Doc Mask BR**](nc-doc-mask-br/) | Aplica máscara de CPF ou CNPJ conforme a quantidade de dígitos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-doc-mask-br/) |
 
 ---
 
@@ -979,6 +980,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-initials](nc-initials/README.md) — NC Initials
 - [📁 nc-phone-format-br](nc-phone-format-br/README.md) — NC Phone Format BR
 - [📁 nc-cep-format](nc-cep-format/README.md) — NC CEP Format
+- [📁 nc-doc-mask-br](nc-doc-mask-br/README.md) — NC Doc Mask BR
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
