@@ -239,6 +239,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Flight Check**](nc-flight-check/) | Valida períodos de veiculação e aponta sobreposições | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-flight-check/) |
 | [**NC UTM Required Check**](nc-utm-required-check/) | Confere se as URLs têm os parâmetros UTM obrigatórios e https | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-utm-required-check/) |
 | [**NC Discrepancy**](nc-discrepancy/) | Calcula a discrepância entre duas fontes de contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-discrepancy/) |
+| [**NC Gross Net**](nc-gross-net/) | Converte valor líquido em bruto e vice-versa com imposto ou taxa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-gross-net/) |
 
 ---
 
@@ -699,6 +700,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-flight-check](nc-flight-check/README.md) — NC Flight Check
 - [📁 nc-utm-required-check](nc-utm-required-check/README.md) — NC UTM Required Check
 - [📁 nc-discrepancy](nc-discrepancy/README.md) — NC Discrepancy
+- [📁 nc-gross-net](nc-gross-net/README.md) — NC Gross Net
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
