@@ -405,6 +405,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Next Weekday**](nc-next-weekday/) | Acha a próxima ocorrência de um dia da semana a partir de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-next-weekday/) |
 | [**NC Time Range Text**](nc-time-range-text/) | Escreve intervalos de horário por extenso (das 14h às 15h30) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-range-text/) |
 | [**NC Hour Text**](nc-hour-text/) | Converte horários 14:30 em 14h30 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hour-text/) |
+| [**NC Weekday Name**](nc-weekday-name/) | Escreve o dia da semana de cada data por extenso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-name/) |
 
 ---
 
@@ -1033,6 +1034,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-next-weekday](nc-next-weekday/README.md) — NC Next Weekday
 - [📁 nc-time-range-text](nc-time-range-text/README.md) — NC Time Range Text
 - [📁 nc-hour-text](nc-hour-text/README.md) — NC Hour Text
+- [📁 nc-weekday-name](nc-weekday-name/README.md) — NC Weekday Name
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
