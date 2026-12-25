@@ -9,7 +9,7 @@ Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocult
 |---|---|---|
 | `SYNC_ORIGINAL.gs` (v8) | Apps Script da planilha pessoal "[UL] Inclusão Campaign Local" (1SfrPlVw…); menu **🔄 Sync Campaign Local**, trigger a cada 6h | 1dZ-TiUc… → 1SfrPlVw… |
 | `IDS_UNILEVER_CHEFE_SYNC.gs` (v4) | Apps Script da planilha pessoal "IDs da Unilever" (1kcW8wlR…); menu **🔄 Sync IDs Unilever**, verificação a cada 5 min | 17reFaVI… → 1kcW8wlR… |
-| `IDs_sem_AdServer/ID_SX_e_AMZ.gs` (v3) + `IDs_sem_AdServer/SYNC_IDs.gs` (v2) | mesmo projeto Apps Script da planilha pessoal "IDs da Unilever sem Ad Server" (1WZf3wii…) | 1qHDQx4r… → 1WZf3wii… |
+| `IDs_sem_AdServer/ID_SX_e_AMZ.gs` (v3, b4: plataformas validadas e proteção de aba iguais à Original) + `IDs_sem_AdServer/SYNC_IDs.gs` (v2) | mesmo projeto Apps Script da planilha pessoal "IDs da Unilever sem Ad Server" (1WZf3wii…) | 1qHDQx4r… → 1WZf3wii… |
 | `Sync_Dicionario_Grasp.gs` | projeto "[UL] Dicionário \| Grasp 2026 — Sync" (substitui o código; mantém `doGet listarAbas` do sync-audit) | 17vc4UfM… → 1EpIBzL9… |
 | `BackupPPT.gs` (v2) | **mesmo projeto do HUB**, como arquivo separado (não substitui o `HUB.gs`); menu **🎞️ Backup PPT** | PPT 1qVFFA5i… → cópia pessoal 1YLvJBiA… + fallback Drive 1Cqc… |
 | `HUB.gs` | projeto "StormX \| HUB Consolidado" (substitui o código) | — |

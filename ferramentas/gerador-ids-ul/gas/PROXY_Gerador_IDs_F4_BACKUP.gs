@@ -56,7 +56,10 @@ function doGet(e) {
         sufixo:    String(data[i][1] || ""),
         tamanho:   parseInt(data[i][2]) || 6,
         ultimo:    parseInt(data[i][3]) || 0,
-        configRow: i + 1
+        configRow: i + 1,
+        // mesmas chaves da versão original (quem ler "suffix"/"size" continua funcionando)
+        suffix:    String(data[i][1] || "").trim(),
+        size:      parseInt(data[i][2]) || 5
       };
     }
     return jsonOut({ ok: true, contadores: contadores });

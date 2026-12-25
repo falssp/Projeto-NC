@@ -104,6 +104,7 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Gerado
 ## Código do proxy (Apps Script)
 
 - [PROXY_Gerador_IDs_F4_BACKUP.gs](gas/PROXY_Gerador_IDs_F4_BACKUP.gs) (v4) — Web App que gera os IDs (ORIGINAL + chefe + BACKUP) e preenche Ad Names. Para atualizar mantendo a URL: Implantar → Gerenciar implantações → ✏ → Nova versão.
+- v4: `?action=contadores` devolve também as chaves `suffix`/`size` do original (além de `sufixo`/`tamanho`).
 - v4: corrige a gravação no chefe quando o lote alterna SX e AMZ; garante linhas antes de gravar; falha no BACKUP não derruba a geração (vem em `avisos`); `fillAdNames` grava em blocos.
 
 <!-- links:start -->

@@ -87,7 +87,7 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Ad Nam
 
 ## Código do proxy (Apps Script)
 
-- [PROXY_IDs_sem_AdServer.gs](gas/PROXY_IDs_sem_AdServer.gs) (v4) — Web App ligado à planilha do chefe (GET lista abas/CSV; POST grava a coluna D). Para atualizar mantendo a URL: Implantar → Gerenciar implantações → ✏ → Nova versão.
+- [PROXY_IDs_sem_AdServer.gs](gas/PROXY_IDs_sem_AdServer.gs) (v4) — Web App que abre a planilha do chefe sempre por ID, como o original (funciona em qualquer projeto) (GET lista abas/CSV; POST grava a coluna D). Para atualizar mantendo a URL: Implantar → Gerenciar implantações → ✏ → Nova versão.
 - v4: POST com trava, gravação em blocos, ignora linha < 2 (cabeçalho) e texto com "=" não vira fórmula.
 
 <!-- links:start -->
