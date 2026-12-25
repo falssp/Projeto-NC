@@ -342,6 +342,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Column Compare**](nc-column-compare/) | Compara duas colunas de uma grade linha a linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-column-compare/) |
 | [**NC Quarter Dates**](nc-quarter-dates/) | Mostra início, fim e dias de cada trimestre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quarter-dates/) |
 | [**NC Type Detect**](nc-type-detect/) | Detecta o tipo de cada valor: inteiro, decimal, data, e-mail, URL, booleano ou texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-type-detect/) |
+| [**NC QA Format**](nc-qa-format/) | Formata perguntas e respostas (P: e R:) em blocos numerados | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-qa-format/) |
 
 ---
 
@@ -905,6 +906,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-column-compare](nc-column-compare/README.md) — NC Column Compare
 - [📁 nc-quarter-dates](nc-quarter-dates/README.md) — NC Quarter Dates
 - [📁 nc-type-detect](nc-type-detect/README.md) — NC Type Detect
+- [📁 nc-qa-format](nc-qa-format/README.md) — NC QA Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
