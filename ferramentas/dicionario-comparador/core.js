@@ -303,6 +303,49 @@
     return wb;
   }
 
+  /* foto dos valores por aba, gravada na aba "Base" do nosso Dicionário para comparar depois */
+  var BASE = ['Aba', 'Campo', 'Nome', 'Sigla'];
+  function snapshot(a) {
+    var out = [];
+    a.tabs.forEach(function (t) {
+      t.fields.forEach(function (f) { f.values.forEach(function (r) { out.push([t.name, label(f), r[0] || '', r[1] || '']); }); });
+    });
+    return out;
+  }
+  /* o que entrou, saiu ou trocou de sigla entre a Base antiga e a leitura de agora */
+  function changes(before, now) {
+    function index(rows) {
+      var m = new Map();
+      rows.forEach(function (r) {
+        var tab = r[0] || '', field = r[1] || '', id = tab + '\u0001' + field, name = norm([r[2] || '']);
+        if (!m.has(tab)) m.set(tab, new Map());
+        var fields = m.get(tab);
+        if (!fields.has(id)) fields.set(id, { field: field, names: new Map() });
+        var names = fields.get(id).names;
+        if (!names.has(name)) names.set(name, new Map());
+        names.get(name).set(norm([r[3] || '']), [r[2] || '', r[3] || '']);
+      });
+      return m;
+    }
+    var old = index(before), cur = index(now), out = [];
+    var text = function (map) { return Array.from(map.values()).map(function (r) { return r.filter(Boolean).join(' = '); }).join(' / '); };
+    old.forEach(function (_, tab) { if (!cur.has(tab)) out.push([tab, '', 'Aba não veio nesta leitura', '', '']); });
+    cur.forEach(function (fields, tab) {
+      if (!old.has(tab)) { out.push([tab, '', 'Aba nova', '', '']); return; }
+      var was = old.get(tab);
+      new Set(Array.from(was.keys()).concat(Array.from(fields.keys()))).forEach(function (id) {
+        var a = was.get(id), b = fields.get(id), field = (a || b).field;
+        var an = a ? a.names : new Map(), bn = b ? b.names : new Map();
+        bn.forEach(function (siglas, name) {
+          if (!an.has(name)) out.push([tab, field, 'Entrou', '', text(siglas)]);
+          else if (Array.from(siglas.keys()).sort().join() !== Array.from(an.get(name).keys()).sort().join()) out.push([tab, field, 'Sigla mudou', text(an.get(name)), text(siglas)]);
+        });
+        an.forEach(function (siglas, name) { if (!bn.has(name)) out.push([tab, field, 'Saiu', text(siglas), '']); });
+      });
+    });
+    return out;
+  }
+
   /* o "nosso" Dicionário: o que é comum numa aba só, e em cada aba só o que é dela */
   function buildDictionary(ExcelJS, a) {
     var wb = new ExcelJS.Workbook(), total = a.total;
@@ -324,9 +367,10 @@
     a.tabs.forEach(function (t) { t.structures.forEach(function (s) { lines.push([t.name, s.level, s.formula]); }); });
     tableSheet(wb, 'Estruturas', ['Aba', 'Nível', 'Estrutura'], lines, [34, 34, 180]);
     tableSheet(wb, 'Grafias', ['Campo', 'Caso', 'Grafia', 'Uso', 'Abas'], a.variants, [44, 8, 60, 14, 90]);
+    tableSheet(wb, 'Base', BASE, snapshot(a), [34, 44, 60, 24]);
     return wb;
   }
 
-  var api = { buildDictionary: buildDictionary, HOWTO: HOWTO, norm: norm, label: label, analyze: analyze, buildWorkbook: buildWorkbook, parseGlossary: parseGlossary, colorName: colorName, where: where, SCOPE: SCOPE };
+  var api = { snapshot: snapshot, changes: changes, buildDictionary: buildDictionary, HOWTO: HOWTO, norm: norm, label: label, analyze: analyze, buildWorkbook: buildWorkbook, parseGlossary: parseGlossary, colorName: colorName, where: where, SCOPE: SCOPE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GraspCore = api;
 })(this);

@@ -1,11 +1,11 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var C = GraspCore, grasp = null, glossary = [], docs = [], A = null, current = 'resumo';
+  var C = GraspCore, grasp = null, glossary = [], docs = [], A = null, current = 'resumo', previous = null;
   /* available: abas do Dicionário; source: id da planilha quando vem por link */
   var available = [], source = null, chosen = null;
   var online = typeof google !== 'undefined' && !!(google.script && google.script.run);
-  var VIEWS = [['resumo', 'Resumo'], ['igual', 'Iguais'], ['dif', 'Diferentes'], ['unico', 'Só em uma aba'], ['muda', 'O que muda'], ['graf', 'Grafias'], ['conf', 'Conferir'], ['estr', 'Estruturas'], ['glos', 'Glossário'], ['rel', 'Relações']];
+  var VIEWS = [['resumo', 'Resumo'], ['igual', 'Iguais'], ['dif', 'Diferentes'], ['unico', 'Só em uma aba'], ['muda', 'O que muda'], ['novo', 'Desde a última vez'], ['graf', 'Grafias'], ['conf', 'Conferir'], ['estr', 'Estruturas'], ['glos', 'Glossário'], ['rel', 'Relações']];
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function chip(c) { return '<span class="chip" style="background:' + (/^#[0-9a-f]{6}$/.test(c) ? c : '#fff') + '"></span>'; }
@@ -153,6 +153,17 @@
       lines.map(function (l, r) { return '<tr>' + l.map(function (v, i) { return '<td>' + (colors && i === 0 ? chip(colors[r]) : '') + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' };
   }
 
+  async function readPrevious(file) {
+    var msg = $('msg');
+    try {
+      var tabs = await XlsxReader.read(await file.arrayBuffer());
+      var base = tabs.filter(function (t) { return t.name === 'Base'; })[0];
+      if (!base) { msg.textContent = 'Esse arquivo não tem a aba "Base". Use um nosso Dicionário gerado a partir de agora.'; return; }
+      previous = { name: file.name, rows: base.rows.slice(1).filter(function (r) { return r.length; }).map(function (r) { return [0, 1, 2, 3].map(function (i) { return r[i] || ''; }); }) };
+      msg.textContent = ''; render();
+    } catch (e) { msg.textContent = 'Não consegui ler o arquivo: ' + e.message; }
+  }
+
   function howto() { return C.HOWTO.map(esc).join('<br>'); }
 
   function view() {
@@ -175,6 +186,14 @@
       var m = table(['Campo', 'Versões', 'O que muda'], diffs.map(function (f) { return [C.label(f), f.groups.length, f.diff.split(' | ').join('\n')]; }), diffs.map(function (f) { return f.color; }));
       m.html = '<p class="note">' + howto() + '</p>' + m.html.replace('<table>', '<table class="muda">');
       return m;
+    }
+    if (current === 'novo') {
+      var pick = '<p class="note">Escolha um "nosso Dicionário" gerado antes para ver o que entrou, saiu ou mudou de sigla desde então.<br><input id="prev" type="file" accept=".xlsx">' + (previous ? ' Comparando com <b>' + esc(previous.name) + '</b>.' : '') + '</p>';
+      if (!previous) return { head: [], lines: [], html: pick };
+      var rows = C.changes(previous.rows, C.snapshot(A)).filter(hit);
+      var n = table(['Aba', 'Campo', 'O que aconteceu', 'Antes', 'Agora'], rows);
+      n.html = pick + (rows.length ? n.html : '<p class="note">Nada mudou.</p>');
+      return n;
     }
     if (current === 'graf') {
       var g = table(['Campo', 'Caso', 'Grafia', 'Uso', 'Abas'], A.variants.filter(hit));
@@ -244,6 +263,7 @@
       if (ev === 'drop') load(e.dataTransfer.files);
     });
   });
+  $('view').addEventListener('change', function (e) { if (e.target.id === 'prev' && e.target.files[0]) readPrevious(e.target.files[0]); });
   $('q').addEventListener('input', render);
   $('choose').addEventListener('click', function () { picker(available); });
   $('again').addEventListener('click', function () {

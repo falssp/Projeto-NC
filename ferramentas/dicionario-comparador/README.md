@@ -82,6 +82,10 @@ O botão **★ Gerar nosso Dicionário** cria um arquivo novo, sem tocar no orig
 
 Versões anteriores: [versoes/](versoes/README.md)
 
+## Desde a última vez
+
+A aba **Desde a última vez** compara a leitura de agora com um **nosso Dicionário** gerado antes: o que entrou, saiu ou mudou de sigla, por aba. A comparação usa a aba **Base** desse arquivo (arquivos gerados antes dela não servem). Maiúscula e acento não contam.
+
 ## Formatos que o app lê
 
 | Entrada | Observação |
