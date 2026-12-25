@@ -682,6 +682,8 @@ function computeFormulas(platform, rowData) {
   const { formulas } = platform;
 
   for (const [level, fml] of Object.entries(formulas)) {
+    // Nível sem fórmula (ex.: Google Search não tem Ad Name — o campo é livre): não calcula
+    if (!fml || (!fml.pattern && fml.type !== 'ihamp')) continue;
     let name = '';
 
     if (fml.type === 'ihamp') {
