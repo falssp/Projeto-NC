@@ -273,6 +273,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Business Day Add**](nc-business-day-add/) | Soma ou subtrai dias úteis de uma data (prazos e SLAs) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-business-day-add/) |
 | [**NC Reach Freq**](nc-reach-freq/) | Calcula frequência média a partir de impressões e alcance | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reach-freq/) |
 | [**NC Bid Adjust**](nc-bid-adjust/) | Aplica ajuste percentual em lances, com mínimo e máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bid-adjust/) |
+| [**NC Normalize Weights**](nc-normalize-weights/) | Converte pesos em percentuais que somam exatamente 100% | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-normalize-weights/) |
 
 ---
 
@@ -767,6 +768,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-business-day-add](nc-business-day-add/README.md) — NC Business Day Add
 - [📁 nc-reach-freq](nc-reach-freq/README.md) — NC Reach Freq
 - [📁 nc-bid-adjust](nc-bid-adjust/README.md) — NC Bid Adjust
+- [📁 nc-normalize-weights](nc-normalize-weights/README.md) — NC Normalize Weights
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
