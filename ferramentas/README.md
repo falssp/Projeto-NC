@@ -345,6 +345,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC QA Format**](nc-qa-format/) | Formata perguntas e respostas (P: e R:) em blocos numerados | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-qa-format/) |
 | [**NC Before After**](nc-before-after/) | Formata pares antes e depois como lista de mudanças | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-before-after/) |
 | [**NC Pros Cons**](nc-pros-cons/) | Separa prós (+) e contras (−) em duas listas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pros-cons/) |
+| [**NC SWOT Format**](nc-swot-format/) | Organiza itens de uma matriz SWOT em quatro grupos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-swot-format/) |
 
 ---
 
@@ -911,6 +912,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-qa-format](nc-qa-format/README.md) — NC QA Format
 - [📁 nc-before-after](nc-before-after/README.md) — NC Before After
 - [📁 nc-pros-cons](nc-pros-cons/README.md) — NC Pros Cons
+- [📁 nc-swot-format](nc-swot-format/README.md) — NC SWOT Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
