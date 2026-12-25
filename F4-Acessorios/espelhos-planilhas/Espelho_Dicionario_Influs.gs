@@ -322,7 +322,7 @@ function _aviso(opts, msg) { if (opts && opts.ui) _ui(msg); else Logger.log(msg)
 const LOG_ABA = '_Log_Espelho';
 const LOG_COLS = ['Quando', 'Status', 'Atualizadas', 'Sem mudança', 'Removidas', 'Erros', 'Mensagem'];
 const LOG_N = LOG_COLS.length;
-const LOG_LARG = [150, 105, 115, 125, 105, 70, 700];
+const LOG_LARG = [150, 105, 115, 125, 105, 70, 670]; // soma 1340 px: ocupa a tela sem barra de rolagem
 const LOG_MAX = 300; // linhas de histórico
 
 function _statusLog(msg) {
