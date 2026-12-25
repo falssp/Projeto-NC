@@ -398,6 +398,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Markdown Links**](nc-markdown-links/) | Converte linhas texto | url em links Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markdown-links/) |
 | [**NC HTML List**](nc-html-list/) | Converte linhas em lista HTML (ul ou ol) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-html-list/) |
 | [**NC Quote Lines**](nc-quote-lines/) | Coloca cada linha como citação (> ) ou remove a citação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quote-lines/) |
+| [**NC Dedupe Consecutive**](nc-dedupe-consecutive/) | Remove linhas repetidas que aparecem em sequência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-consecutive/) |
 
 ---
 
@@ -1017,6 +1018,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-markdown-links](nc-markdown-links/README.md) — NC Markdown Links
 - [📁 nc-html-list](nc-html-list/README.md) — NC HTML List
 - [📁 nc-quote-lines](nc-quote-lines/README.md) — NC Quote Lines
+- [📁 nc-dedupe-consecutive](nc-dedupe-consecutive/README.md) — NC Dedupe Consecutive
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
