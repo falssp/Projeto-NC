@@ -318,6 +318,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Emoji Bullets**](nc-emoji-bullets/) | Coloca marcadores com emoji no começo de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-emoji-bullets/) |
 | [**NC Countdown Text**](nc-countdown-text/) | Escreve frases de contagem regressiva para eventos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-countdown-text/) |
 | [**NC Medals**](nc-medals/) | Ranqueia itens com medalhas para os três primeiros | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-medals/) |
+| [**NC Trend Arrow**](nc-trend-arrow/) | Mostra setas de tendência com cor de bom ou ruim | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trend-arrow/) |
 
 ---
 
@@ -857,6 +858,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-emoji-bullets](nc-emoji-bullets/README.md) — NC Emoji Bullets
 - [📁 nc-countdown-text](nc-countdown-text/README.md) — NC Countdown Text
 - [📁 nc-medals](nc-medals/README.md) — NC Medals
+- [📁 nc-trend-arrow](nc-trend-arrow/README.md) — NC Trend Arrow
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
