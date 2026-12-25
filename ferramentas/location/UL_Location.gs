@@ -19,34 +19,63 @@ const CFG = {
 };
 
 // ------------------------------------------------------------
-// HUB de logs
+// HUB de logs — mesmo padrão das outras plataformas:
+// 1 linha nova no topo da aba "Location" E da aba "Geral" (o painel Saúde lê o Geral),
+// 100 linhas de histórico em cada.
 // ------------------------------------------------------------
-const HUB_ID  = '1LSsbKWvRxidKm84NC2x7ekd7GzGW01nk6EenTO3-kYA';
-const HUB_ABA = 'Location';
+const HUB_ID    = '1LSsbKWvRxidKm84NC2x7ekd7GzGW01nk6EenTO3-kYA';
+const HUB_ABA   = 'Location';
+const HUB_PLANO = 'Location (Taxonomy)';           // = nome do plano em PLANOS (HUB.gs)
+const HUB_MAX_LINHAS = 100;
+const JSON_GITHUB_URL = 'https://github.com/falssp/Projeto-NC/blob/main/ferramentas/location/location.json';
 
-function logHub_(status, alteracoes, execucoes) {
+// Mínimos aceitáveis: abaixo disso o JSON NÃO é publicado (evita o GitHub Actions
+// commitar uma base vazia se alguém renomear/apagar uma aba).
+const MINIMOS = { nacional: 1, regiao: 5, estado: 27, cidade: 5000 };
+
+function logHub_(status, alteracoes) {
+  const lock = LockService.getScriptLock();
   try {
-    const hub  = SpreadsheetApp.openById(HUB_ID);
-    const aba  = hub.getSheetByName(HUB_ABA);
-    if (!aba) return;
-    const url  = ScriptApp.getService().getUrl();
+    lock.waitLock(10000);
+    const hub   = SpreadsheetApp.openById(HUB_ID);
+    const prop  = PropertiesService.getScriptProperties();
+    const exec  = Number(prop.getProperty('hub_execs') || 0) + 1;
+    prop.setProperty('hub_execs', String(exec));
+    const url   = ScriptApp.getService().getUrl() || '';
     const agora = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm:ss');
-    // Mantém só as 10 últimas execuções (além do cabeçalho)
-    const linhas = aba.getLastRow();
-    if (linhas >= 11) aba.deleteRow(2);
-    aba.insertRowAfter(1);
-    aba.getRange(2, 1, 1, 7).setValues([[
-      'Location (Taxonomy)',
-      agora,
-      status,
-      url,
-      'GitHub → location.json',
-      alteracoes,
-      execucoes
-    ]]);
-  } catch(err) {
+    const linha = [HUB_PLANO, agora, status, 'ABRIR', 'ABRIR', alteracoes, exec];
+
+    [HUB_ABA, 'Geral'].forEach(function (nome) {
+      const sh = hub.getSheetByName(nome);
+      if (!sh) return;
+      const tinhaDados = sh.getLastRow() > 1;
+      sh.insertRowsAfter(1, 1);
+      const r = sh.getRange(2, 1, 1, 7);
+      if (tinhaDados) sh.getRange(3, 1, 1, 7).copyTo(r, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false); // herda o formato das linhas de dados
+      r.setValues([linha]);
+      if (url) sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(url).build());
+      sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(JSON_GITHUB_URL).build());
+      const extra = sh.getLastRow() - (HUB_MAX_LINHAS + 1);
+      if (extra > 0) sh.deleteRows(HUB_MAX_LINHAS + 2, extra);
+    });
+  } catch (err) {
     console.warn('logHub_ falhou: ' + err);
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
   }
+}
+
+// Conta os itens e confere os mínimos. Devolve { total, problemas[] }
+function conferirDados_(dados) {
+  const n = {
+    nacional: (dados.nacional || []).length,
+    regiao:   (dados['região'] || []).length,
+    estado:   (dados.estado || []).length,
+    cidade:   (dados.cidade || []).length,
+  };
+  const problemas = Object.keys(MINIMOS).filter(function (k) { return n[k] < MINIMOS[k]; })
+    .map(function (k) { return k + ': ' + n[k] + ' (mín. ' + MINIMOS[k] + ')'; });
+  return { total: n.nacional + n.regiao + n.estado + n.cidade, problemas: problemas };
 }
 
 // ------------------------------------------------------------
@@ -56,18 +85,22 @@ function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || '';
 
   if (action === 'json') {
-    let dados, status = '✅ OK — SINCRONIZADA', total = 0;
+    let dados;
     try {
       dados = getDados_();
-      total = (dados.nacional||[]).length + (dados.região||[]).length +
-              (dados.estado||[]).length  + (dados.cidade||[]).length;
-    } catch(err) {
-      status = '❌ Erro ao ler planilha: ' + err;
-      logHub_(status, 0, 1);
-      return ContentService.createTextOutput(JSON.stringify({erro: String(err)}))
+    } catch (err) {
+      logHub_('❌ ERRO — ao ler a planilha: ' + String(err).substring(0, 120), 0);
+      return ContentService.createTextOutput(JSON.stringify({ erro: String(err) }))
         .setMimeType(ContentService.MimeType.JSON);
     }
-    logHub_(status, total, 1);
+    const conf = conferirDados_(dados);
+    if (conf.problemas.length) {
+      // não publica base incompleta: o workflow falha na validação e o location.json anterior é mantido
+      logHub_('❌ ERRO — base incompleta, não publicada (' + conf.problemas.join('; ') + ')', conf.total);
+      return ContentService.createTextOutput(JSON.stringify({ erro: 'base incompleta', detalhe: conf.problemas }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    logHub_('✅ OK — SINCRONIZADA', conf.total);
     return ContentService
       .createTextOutput(JSON.stringify(dados))
       .setMimeType(ContentService.MimeType.JSON);
@@ -140,6 +173,7 @@ function onOpen() {
     .createMenu('📍 UL Location')
     .addItem('Abrir ferramenta', 'abrirApp_')
     .addItem('Ver URL do Web App', 'verUrl_')
+    .addItem('Testar base e registrar no HUB', 'testarBase')
     .addToUi();
 }
 
@@ -153,4 +187,15 @@ function abrirApp_() {
 
 function verUrl_() {
   SpreadsheetApp.getUi().alert('URL do Web App:\n\n' + ScriptApp.getService().getUrl());
+}
+
+// Menu: confere a base (mínimos) e registra o resultado no HUB, sem publicar nada
+function testarBase() {
+  const dados = getDados_();
+  const conf = conferirDados_(dados);
+  const ok = !conf.problemas.length;
+  logHub_(ok ? '✅ OK — TESTE MANUAL' : '❌ ERRO — base incompleta (' + conf.problemas.join('; ') + ')', conf.total);
+  SpreadsheetApp.getUi().alert(ok
+    ? '✅ Base OK: ' + conf.total + ' itens (' + (dados.cidade || []).length + ' cidades, ' + (dados.iata || []).length + ' IATA).'
+    : '❌ Base incompleta:\n' + conf.problemas.join('\n'));
 }
