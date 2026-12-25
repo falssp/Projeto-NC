@@ -386,6 +386,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date Min Max**](nc-date-min-max/) | Acha a primeira data, a última e o intervalo entre elas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-min-max/) |
 | [**NC Count By Value**](nc-count-by-value/) | Conta quantas vezes cada valor aparece | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-by-value/) |
 | [**NC Numbers Sort**](nc-numbers-sort/) | Ordena números do menor para o maior, ou o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-numbers-sort/) |
+| [**NC Clamp**](nc-clamp/) | Limita números a um mínimo e a um máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clamp/) |
 
 ---
 
@@ -995,6 +996,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-min-max](nc-date-min-max/README.md) — NC Date Min Max
 - [📁 nc-count-by-value](nc-count-by-value/README.md) — NC Count By Value
 - [📁 nc-numbers-sort](nc-numbers-sort/README.md) — NC Numbers Sort
+- [📁 nc-clamp](nc-clamp/README.md) — NC Clamp
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
