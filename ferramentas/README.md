@@ -303,6 +303,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC SLA Deadline**](nc-sla-deadline/) | Calcula o prazo de um SLA em horas úteis | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sla-deadline/) |
 | [**NC Aging**](nc-aging/) | Classifica itens por idade (dias desde a abertura) em faixas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-aging/) |
 | [**NC Threshold Flag**](nc-threshold-flag/) | Marca valores abaixo do mínimo ou acima do máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-threshold-flag/) |
+| [**NC Bucket Histogram**](nc-bucket-histogram/) | Agrupa números em faixas e mostra a contagem de cada uma | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bucket-histogram/) |
 
 ---
 
@@ -827,6 +828,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sla-deadline](nc-sla-deadline/README.md) — NC SLA Deadline
 - [📁 nc-aging](nc-aging/README.md) — NC Aging
 - [📁 nc-threshold-flag](nc-threshold-flag/README.md) — NC Threshold Flag
+- [📁 nc-bucket-histogram](nc-bucket-histogram/README.md) — NC Bucket Histogram
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
