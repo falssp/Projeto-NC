@@ -12,4 +12,4 @@ Curso completo: do que é a ferramenta à operação e solução de problemas. M
 |---|---|
 | [Apresentação](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Reddit_Ads/) | Deck (26 slides) |
 | [Roteiro](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Reddit_Ads/roteiro.html) · [Markdown](roteiro.md) | Roteiro do apresentador |
-| [PDF](Apresentacao_v1.pdf) · [PPTX](Apresentacao_v1.pptx) | Para enviar |
+| [PDF](Apresentacao_v2.pdf) · [PPTX](Apresentacao_v2.pptx) | Para enviar |
