@@ -262,6 +262,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Month Workdays**](nc-month-workdays/) | Conta dias úteis, sábados e domingos de cada mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-workdays/) |
 | [**NC Flight Months**](nc-flight-months/) | Divide a verba de um flight por mês, proporcional aos dias | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-flight-months/) |
 | [**NC Agenda**](nc-agenda/) | Monta horários de uma pauta a partir da duração de cada item | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-agenda/) |
+| [**NC Money Format**](nc-money-format/) | Formata valores como moeda para relatórios | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-money-format/) |
 
 ---
 
@@ -745,6 +746,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-month-workdays](nc-month-workdays/README.md) — NC Month Workdays
 - [📁 nc-flight-months](nc-flight-months/README.md) — NC Flight Months
 - [📁 nc-agenda](nc-agenda/README.md) — NC Agenda
+- [📁 nc-money-format](nc-money-format/README.md) — NC Money Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
