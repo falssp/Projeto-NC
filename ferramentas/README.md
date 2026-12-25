@@ -275,6 +275,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bid Adjust**](nc-bid-adjust/) | Aplica ajuste percentual em lances, com mínimo e máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bid-adjust/) |
 | [**NC Normalize Weights**](nc-normalize-weights/) | Converte pesos em percentuais que somam exatamente 100% | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-normalize-weights/) |
 | [**NC Moving Average**](nc-moving-average/) | Calcula média móvel de uma série de números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-average/) |
+| [**NC Pareto**](nc-pareto/) | Classifica itens em A, B e C pela participação acumulada (Pareto) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pareto/) |
 
 ---
 
@@ -771,6 +772,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bid-adjust](nc-bid-adjust/README.md) — NC Bid Adjust
 - [📁 nc-normalize-weights](nc-normalize-weights/README.md) — NC Normalize Weights
 - [📁 nc-moving-average](nc-moving-average/README.md) — NC Moving Average
+- [📁 nc-pareto](nc-pareto/README.md) — NC Pareto
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
