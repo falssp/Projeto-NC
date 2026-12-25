@@ -398,6 +398,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CAGR**](nc-cagr/) | Calcula a taxa de crescimento composta (CAGR) entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cagr/) |
 | [**NC Payback**](nc-payback/) | Calcula em quantos períodos um investimento se paga | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-payback/) |
 | [**NC NPV**](nc-npv/) | Calcula o valor presente líquido (VPL) de um fluxo de caixa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-npv/) |
+| [**NC Rule Of Three**](nc-rule-of-three/) | Resolve regra de três simples | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rule-of-three/) |
 
 ---
 
@@ -1019,6 +1020,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cagr](nc-cagr/README.md) — NC CAGR
 - [📁 nc-payback](nc-payback/README.md) — NC Payback
 - [📁 nc-npv](nc-npv/README.md) — NC NPV
+- [📁 nc-rule-of-three](nc-rule-of-three/README.md) — NC Rule Of Three
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
