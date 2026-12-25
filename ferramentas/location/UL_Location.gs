@@ -106,8 +106,11 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 
+  // o arquivo HTML do projeto chama "UL_Location" (aceita também "Index")
+  let nomeHtml = 'UL_Location';
+  try { HtmlService.createHtmlOutputFromFile(nomeHtml); } catch (err) { nomeHtml = 'Index'; }
   return HtmlService
-    .createHtmlOutputFromFile('Index')
+    .createHtmlOutputFromFile(nomeHtml)
     .setTitle('UL · Taxonomia Location')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
