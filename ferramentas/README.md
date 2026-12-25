@@ -252,6 +252,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC RAG Status**](nc-rag-status/) | Classifica atingimento de meta em verde, amarelo ou vermelho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rag-status/) |
 | [**NC Progress Bar**](nc-progress-bar/) | Desenha barras de progresso em texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-progress-bar/) |
 | [**NC Action Items**](nc-action-items/) | Extrai ações, responsáveis e prazos de notas de reunião | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-action-items/) |
+| [**NC Outliers**](nc-outliers/) | Aponta valores fora do padrão numa lista de números (método IQR) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-outliers/) |
 
 ---
 
@@ -725,6 +726,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-rag-status](nc-rag-status/README.md) — NC RAG Status
 - [📁 nc-progress-bar](nc-progress-bar/README.md) — NC Progress Bar
 - [📁 nc-action-items](nc-action-items/README.md) — NC Action Items
+- [📁 nc-outliers](nc-outliers/README.md) — NC Outliers
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
