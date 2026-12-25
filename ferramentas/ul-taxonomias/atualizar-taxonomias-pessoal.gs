@@ -1,6 +1,6 @@
 /**
  * DICIONÁRIO DE TAXONOMIAS UL — Pessoal
- * - Sem menu visível — tudo via trigger diário (só commita no GitHub se o glossário mudou)
+ * - Sem menu visível — tudo via trigger diário (commit só se mudou)
  * - Planilha protegida contra edição
  * - Lê dados via openById e commita no GitHub
  *
@@ -18,7 +18,7 @@ function _token() {
   if (!t) throw new Error('Token do GitHub não configurado: crie a propriedade de script GITHUB_TOKEN.');
   return t;
 }
-const SOURCE_ID    = '1qIJIAz8UnYxHsRk1I5eRl1S9oPbewJhi7l7PjDnvgs0';
+const SOURCE_ID    = '1qIJIAz8UnYxHsRk1I5eRl1S9oPbewJhi7l7PjDnvgs0'; // [UL] Glossário 2026 (oficial)
 const ABA          = 'Galileo e Freetext';
 
 const TARGETS = [
@@ -120,7 +120,8 @@ function lerAba() {
   try {
     ss = SpreadsheetApp.openById(SOURCE_ID);
   } catch(e) {
-    throw new Error('Sem acesso à planilha original: ' + e.message);
+    Logger.log('Origem inacessível, usando esta planilha (cópia): ' + e.message);
+    ss = SpreadsheetApp.getActiveSpreadsheet();
   }
 
   const aba = ss.getSheetByName(ABA);
