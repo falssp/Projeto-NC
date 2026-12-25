@@ -451,6 +451,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC And Symbol**](nc-and-symbol/) | Troca & por "e" (ou "and") e vice-versa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-and-symbol/) |
 | [**NC Share Of Two**](nc-share-of-two/) | Mostra a participação percentual de cada um de dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-share-of-two/) |
 | [**NC Split Pct**](nc-split-pct/) | Divide um valor em duas partes por percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-pct/) |
+| [**NC Weeks Between**](nc-weeks-between/) | Calcula semanas entre duas datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weeks-between/) |
 
 ---
 
@@ -1125,6 +1126,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-and-symbol](nc-and-symbol/README.md) — NC And Symbol
 - [📁 nc-share-of-two](nc-share-of-two/README.md) — NC Share Of Two
 - [📁 nc-split-pct](nc-split-pct/README.md) — NC Split Pct
+- [📁 nc-weeks-between](nc-weeks-between/README.md) — NC Weeks Between
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
