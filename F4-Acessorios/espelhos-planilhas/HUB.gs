@@ -123,6 +123,7 @@ function _criarAbasFaltantes() {
       noGeral.push(p.plano);
     }
   });
+  if (criadas.length) ordenarAbas();
   return criadas;
 }
 
@@ -164,7 +165,7 @@ function _estadoPlanos() {
 function atualizarPainelSaude() {
   const hub = SpreadsheetApp.getActiveSpreadsheet();
   let sh = hub.getSheetByName(ABA_SAUDE);
-  if (!sh) sh = hub.insertSheet(ABA_SAUDE);
+  if (!sh) { sh = hub.insertSheet(ABA_SAUDE); ordenarAbas(); }
   const est = _estadoPlanos();
   const linhas = est.map(e => [e.plano, e.situacao, e.data || '—', e.horas === null ? '—' : Math.round(e.horas * 10) / 10, e.limiteH, e.status]);
   sh.clear();
@@ -222,6 +223,7 @@ function onOpen() {
     .addItem('🩺 Atualizar painel de saúde', 'atualizarPainelSaude')
     .addItem('↔️ Ajustar larguras (todas as abas)', 'ajustarTodasAsAbas')
     .addItem('🧹 Corrigir formato dos logs', 'corrigirLogsMenu')
+    .addItem('🔠 Ordenar abas (Referência, Geral, Saúde, A→Z)', 'ordenarAbas')
     .addSeparator()
     .addItem('🔄 Fazer tudo (abas + Referência + larguras)', 'rotinaCompleta')
     .addToUi();
@@ -255,6 +257,7 @@ function rotinaCompleta() {
   _retry(criarOuAtualizarReferencia);
   _retry(ajustarTodasAsAbas);
   _retry(atualizarPainelSaude);
+  ordenarAbas();            // Saúde pode ter sido criada agora
   instalarGatilhoSaude();   // alerta por e-mail liga junto, sem passo avulso
   SpreadsheetApp.getUi().alert('✅ Pronto! Referência atualizada e larguras ajustadas em todas as abas.');
 }
@@ -380,6 +383,33 @@ function _aplicarLargurasFix(sh) {
 // ─────────────────────────────────────────────────
 const CAB_LOG = ['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES'];
 
+// ─────────────────────────────────────────────────
+//  ORDEM DAS ABAS: Referência, Geral, Saúde, depois as demais em ordem alfabética
+//  (sem acento / sem maiúscula), e a _lock (oculta) por último.
+//  O Sync_Dicionario_Grasp usa a mesma regra em _reordenarAbasHub.
+// ─────────────────────────────────────────────────
+const ABAS_FIXAS_INICIO = ['Referência', 'Geral', 'Saúde'];
+
+function _chaveAba(n) {
+  return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function ordenarAbas() {
+  const hub = SpreadsheetApp.getActiveSpreadsheet();
+  const nomes = hub.getSheets().map(s => s.getName());
+  const resto = nomes
+    .filter(n => ABAS_FIXAS_INICIO.indexOf(n) < 0 && ABAS_OCULTAS.indexOf(n) < 0)
+    .sort((a, b) => { const x = _chaveAba(a), y = _chaveAba(b); return x < y ? -1 : x > y ? 1 : 0; });
+  let pos = 1;
+  ABAS_FIXAS_INICIO.concat(resto).concat(ABAS_OCULTAS).forEach(nome => {
+    const sh = hub.getSheetByName(nome);
+    if (!sh) return;
+    try { hub.setActiveSheet(sh); hub.moveActiveSheet(pos); pos++; } catch (e) {}
+  });
+  const ref = hub.getSheetByName('Referência');
+  if (ref) { try { hub.setActiveSheet(ref); } catch (e) {} }
+}
+
 function corrigirLogsMenu() {
   const r = normalizarLogs();
   SpreadsheetApp.getUi().alert('🧹 Logs corrigidos\n\n' + r.join('\n'));
@@ -417,6 +447,11 @@ function _normalizarAbaLog(sh, ehGeral) {
     .setVerticalAlignment('middle').setHorizontalAlignment('center').setWrap(false);
   sh.setFrozenRows(1);
   sh.setHiddenGridlines(true);
+
+  // tamanho padrão: 7 colunas e sem linhas vazias sobrando (algumas abas estavam com 1000 linhas / 26 colunas)
+  const alvoLin = Math.max(sh.getLastRow(), 2);
+  if (sh.getMaxRows() > alvoLin) sh.deleteRows(alvoLin + 1, sh.getMaxRows() - alvoLin);
+  if (sh.getMaxColumns() > COLS) sh.deleteColumns(COLS + 1, sh.getMaxColumns() - COLS);
 
   const n = sh.getLastRow() - 1;
   if (n < 1) return msg + 'sem linhas';
@@ -503,6 +538,7 @@ function ajustarTodasAsAbas() {
     _aplicarLargurasFix(sh);
 
   });
+  ordenarAbas();
   normalizarLogs();   // formato padrão das linhas, links ABRIR e cabeçalhos de todas as abas de log
   SpreadsheetApp.flush();
 }

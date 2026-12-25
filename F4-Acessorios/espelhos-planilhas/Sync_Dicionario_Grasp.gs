@@ -616,10 +616,15 @@ function _hubUnlock(hub) {
   if (sh) sh.getRange('A1').clearContent();
 }
 
+// Mesma regra do HUB.gs (ordenarAbas): Referência, Geral, Saúde, demais A→Z (sem acento), _lock por último
 function _reordenarAbasHub(hub) {
-  const ordem = HUB_ORDEM.concat(['_lock']);
+  const fixas = ['Referência', 'Geral', 'Saúde'];
+  const chave = n => String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const resto = hub.getSheets().map(s => s.getName())
+    .filter(n => fixas.indexOf(n) < 0 && n !== '_lock')
+    .sort((a, b) => { const x = chave(a), y = chave(b); return x < y ? -1 : x > y ? 1 : 0; });
   let pos = 1;
-  ordem.forEach(nome => {
+  fixas.concat(resto).concat(['_lock']).forEach(nome => {
     const sh = hub.getSheetByName(nome);
     if (sh) {
       try { hub.setActiveSheet(sh); hub.moveActiveSheet(pos); pos++; } catch (e) {}
@@ -637,10 +642,7 @@ function _getOrCreateHubSheet(hub, nome) {
 }
 
 function _posicionarAba(hub, sh, nome) {
-  const idx = HUB_ORDEM.indexOf(nome);
-  if (idx >= 0) {
-    try { hub.setActiveSheet(sh); hub.moveActiveSheet(idx + 1); } catch (e) {}
-  }
+  _reordenarAbasHub(hub);
 }
 
 function _atualizarHubGeral(hub, status, origemUrl, destinoUrl) {
