@@ -70,6 +70,14 @@ Treinamentos/
 ├── Sheets_Excel_AdOps/           ← Sheets e Excel para AdOps
 ├── Audiencia_Brand_Lift/         ← Audiência e Brand Lift
 ├── Fraude_IVT/                   ← Fraude e tráfego inválido (IVT)
+├── AdTech_do_Zero/               ← Ad tech do zero
+├── Briefing_ao_Relatorio/        ← Do briefing ao relatório
+├── HTML5_Rich_Media/             ← HTML5 e rich media
+├── Dados_1P_Clean_Rooms/         ← Dados 1P, CDP e clean rooms
+├── SQL_BigQuery_AdOps/           ← SQL e BigQuery para AdOps
+├── Apps_Script_AdOps/            ← Apps Script para AdOps
+├── Relatorios_Resultados/        ← Relatórios e apresentação de resultados
+├── Publicidade_em_Games/         ← Publicidade em games
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -148,6 +156,14 @@ Treinamentos/
 | Sheets e Excel para AdOps | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Sheets_Excel_AdOps/) |
 | Audiência e Brand Lift | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audiencia_Brand_Lift/) |
 | Fraude e tráfego inválido (IVT) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Fraude_IVT/) |
+| Ad tech do zero | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/AdTech_do_Zero/) |
+| Do briefing ao relatório | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Briefing_ao_Relatorio/) |
+| HTML5 e rich media | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/HTML5_Rich_Media/) |
+| Dados 1P, CDP e clean rooms | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Dados_1P_Clean_Rooms/) |
+| SQL e BigQuery para AdOps | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/SQL_BigQuery_AdOps/) |
+| Apps Script para AdOps | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Apps_Script_AdOps/) |
+| Relatórios e apresentação de resultados | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Relatorios_Resultados/) |
+| Publicidade em games | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Publicidade_em_Games/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -224,6 +240,14 @@ Treinamentos/
 - [📁 Sheets_Excel_AdOps](Sheets_Excel_AdOps/README.md) — Sheets e Excel para AdOps
 - [📁 Audiencia_Brand_Lift](Audiencia_Brand_Lift/README.md) — Audiência e Brand Lift
 - [📁 Fraude_IVT](Fraude_IVT/README.md) — Fraude e tráfego inválido (IVT)
+- [📁 AdTech_do_Zero](AdTech_do_Zero/README.md) — Ad tech do zero
+- [📁 Briefing_ao_Relatorio](Briefing_ao_Relatorio/README.md) — Do briefing ao relatório
+- [📁 HTML5_Rich_Media](HTML5_Rich_Media/README.md) — HTML5 e rich media
+- [📁 Dados_1P_Clean_Rooms](Dados_1P_Clean_Rooms/README.md) — Dados 1P, CDP e clean rooms
+- [📁 SQL_BigQuery_AdOps](SQL_BigQuery_AdOps/README.md) — SQL e BigQuery para AdOps
+- [📁 Apps_Script_AdOps](Apps_Script_AdOps/README.md) — Apps Script para AdOps
+- [📁 Relatorios_Resultados](Relatorios_Resultados/README.md) — Relatórios e apresentação de resultados
+- [📁 Publicidade_em_Games](Publicidade_em_Games/README.md) — Publicidade em games
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
