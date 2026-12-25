@@ -465,6 +465,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Moving Median**](nc-moving-median/) | Calcula a mediana móvel em janelas de N valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-median/) |
 | [**NC EWMA**](nc-ewma/) | Suaviza uma série com média móvel exponencial | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ewma/) |
 | [**NC Lag Values**](nc-lag-values/) | Desloca uma série N linhas para baixo (valor anterior ao lado) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lag-values/) |
+| [**NC Lines To JSON Array**](nc-lines-to-json-array/) | Converte linhas em um array JSON de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lines-to-json-array/) |
 
 ---
 
@@ -1153,6 +1154,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-moving-median](nc-moving-median/README.md) — NC Moving Median
 - [📁 nc-ewma](nc-ewma/README.md) — NC EWMA
 - [📁 nc-lag-values](nc-lag-values/README.md) — NC Lag Values
+- [📁 nc-lines-to-json-array](nc-lines-to-json-array/README.md) — NC Lines To JSON Array
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
