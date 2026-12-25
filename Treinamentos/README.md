@@ -27,7 +27,14 @@ Treinamentos/
 ├── UL_Operacao/                  ← Operação Unilever
 ├── VAST_VPAID/                   ← VAST vs VPAID
 ├── Playbook_Tag_DSP/             ← Playbook tag rejeitada em DSP
-└── Mapa_Plataformas_Tracking/    ← Mapa de plataformas e formatos × tracking de terceiros (A–Z)
+├── Mapa_Plataformas_Tracking/    ← Mapa de plataformas e formatos × tracking de terceiros (A–Z)
+├── Discrepancia_Numeros/         ← Discrepância de números
+├── Floodlight_Atribuicao/        ← Floodlight, conversões e atribuição
+├── UTM_GA4/                      ← UTM e GA4
+├── Privacidade_Consentimento/    ← Privacidade e consentimento
+├── QA_Trafficking/               ← QA de trafficking
+├── Pacing_Otimizacao_DSP/        ← Pacing e otimização em DSP
+└── CTV_Mensuracao/               ← CTV: entrega e mensuração
 ```
 
 ## Treinamentos disponíveis
@@ -54,6 +61,13 @@ Treinamentos/
 | Audience Type × Audience Party | Out/2026 | Guia de referência | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Audience_Type_Party/index.html) |
 | CM360 × Flashtalking/Innovid | Nov/2026 | Guia + Deck boardroom | [Pasta](CM360xFTIN/README.md) |
 | Dashboards para AdOps | Dez/2026 | Deck interno (só apresentar) | — |
+| Discrepância de números | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Discrepancia_Numeros/) |
+| Floodlight, conversões e atribuição | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Floodlight_Atribuicao/) |
+| UTM e GA4 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/UTM_GA4/) |
+| Privacidade e consentimento | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Privacidade_Consentimento/) |
+| QA de trafficking | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/QA_Trafficking/) |
+| Pacing e otimização em DSP | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Pacing_Otimizacao_DSP/) |
+| CTV: entrega e mensuração | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/CTV_Mensuracao/) |
 
 <!-- links:start -->
 ---
@@ -78,6 +92,13 @@ Treinamentos/
 - [📁 VAST_VPAID](VAST_VPAID/README.md) — Treinamentos · VAST vs VPAID
 - [📁 Playbook_Tag_DSP](Playbook_Tag_DSP/README.md) — Playbook · tag rejeitada em DSP
 - [📁 Mapa_Plataformas_Tracking](Mapa_Plataformas_Tracking/README.md) — Mapa de plataformas e formatos × tracking (A–Z)
+- [📁 Discrepancia_Numeros](Discrepancia_Numeros/README.md) — Discrepância de números
+- [📁 Floodlight_Atribuicao](Floodlight_Atribuicao/README.md) — Floodlight, conversões e atribuição
+- [📁 UTM_GA4](UTM_GA4/README.md) — UTM e GA4
+- [📁 Privacidade_Consentimento](Privacidade_Consentimento/README.md) — Privacidade e consentimento
+- [📁 QA_Trafficking](QA_Trafficking/README.md) — QA de trafficking
+- [📁 Pacing_Otimizacao_DSP](Pacing_Otimizacao_DSP/README.md) — Pacing e otimização em DSP
+- [📁 CTV_Mensuracao](CTV_Mensuracao/README.md) — CTV: entrega e mensuração
 
 ### Arquivos
 
