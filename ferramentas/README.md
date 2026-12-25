@@ -459,6 +459,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Emoji Numbers**](nc-emoji-numbers/) | Troca dígitos por emojis numéricos (1️⃣ 2️⃣ 3️⃣) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-emoji-numbers/) |
 | [**NC First Sentence**](nc-first-sentence/) | Extrai a primeira frase de cada texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-sentence/) |
 | [**NC Sum If Contains**](nc-sum-if-contains/) | Soma os valores das linhas que contêm um texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-if-contains/) |
+| [**NC Count Matches**](nc-count-matches/) | Conta quantas linhas contêm cada termo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-matches/) |
 
 ---
 
@@ -1141,6 +1142,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-emoji-numbers](nc-emoji-numbers/README.md) — NC Emoji Numbers
 - [📁 nc-first-sentence](nc-first-sentence/README.md) — NC First Sentence
 - [📁 nc-sum-if-contains](nc-sum-if-contains/README.md) — NC Sum If Contains
+- [📁 nc-count-matches](nc-count-matches/README.md) — NC Count Matches
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
