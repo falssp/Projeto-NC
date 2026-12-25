@@ -442,6 +442,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CPC From CPM**](nc-cpc-from-cpm/) | Converte CPM e CTR em CPC efetivo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpc-from-cpm/) |
 | [**NC Days To Spend**](nc-days-to-spend/) | Calcula em quantos dias um orçamento acaba dado o gasto diário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-to-spend/) |
 | [**NC CVR Calc**](nc-cvr-calc/) | Calcula taxa de conversão a partir de conversões e cliques (ou sessões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cvr-calc/) |
+| [**NC AOV Calc**](nc-aov-calc/) | Calcula ticket médio (receita ÷ pedidos) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-aov-calc/) |
 
 ---
 
@@ -1107,6 +1108,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cpc-from-cpm](nc-cpc-from-cpm/README.md) — NC CPC From CPM
 - [📁 nc-days-to-spend](nc-days-to-spend/README.md) — NC Days To Spend
 - [📁 nc-cvr-calc](nc-cvr-calc/README.md) — NC CVR Calc
+- [📁 nc-aov-calc](nc-aov-calc/README.md) — NC AOV Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
