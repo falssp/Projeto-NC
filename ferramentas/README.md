@@ -338,6 +338,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Compound**](nc-compound/) | Calcula montante com juros compostos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-compound/) |
 | [**NC Placeholder Check**](nc-placeholder-check/) | Acha células vazias ou preenchidas com marcadores como N/A, TBD e - | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-placeholder-check/) |
 | [**NC Date Validate**](nc-date-validate/) | Valida datas e converte para AAAA-MM-DD, avisando de ambiguidades | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-validate/) |
+| [**NC Grid Profile**](nc-grid-profile/) | Perfila cada coluna de uma grade: preenchidas, vazias, distintas e numéricas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-grid-profile/) |
 
 ---
 
@@ -897,6 +898,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-compound](nc-compound/README.md) — NC Compound
 - [📁 nc-placeholder-check](nc-placeholder-check/README.md) — NC Placeholder Check
 - [📁 nc-date-validate](nc-date-validate/README.md) — NC Date Validate
+- [📁 nc-grid-profile](nc-grid-profile/README.md) — NC Grid Profile
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
