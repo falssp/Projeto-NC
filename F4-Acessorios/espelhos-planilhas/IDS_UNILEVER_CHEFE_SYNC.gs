@@ -353,15 +353,39 @@ function _logHub(status, nAbas, nAlteracoes) {
     const exec = Number(PROP.getProperty('hub_execs') || 0) + 1;
     PROP.setProperty('hub_execs', String(exec));
     const linha = [PLANO_HUB, agora, status, 'ABRIR', 'ABRIR', nAlteracoes, exec];
+    const origemUrl = 'https://docs.google.com/spreadsheets/d/' + ORIGEM_ID;
+    let destinoUrl = '';
+    try { destinoUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl(); } catch (e) {}
     [ABA_HUB, 'Geral'].forEach(function (nome) {
       const sh = hub.getSheetByName(nome);
       if (!sh) return;
-      sh.insertRowsAfter(1, 1);
-      sh.getRange(2, 1, 1, 7).setValues([linha]);
-      const extra = sh.getLastRow() - 101;
-      if (extra > 0) sh.deleteRows(102, extra);
+      _hubEscreverLinha(sh, linha, origemUrl, destinoUrl, 100);
     });
   } catch (e) { Logger.log('HUB: ' + e.message); }
+}
+
+/* Grava 1 linha no topo de uma aba de log do HUB já no formato padrão.
+   (insertRowsAfter copia o formato do cabeçalho; aqui o formato é refeito explicitamente) */
+function _hubEscreverLinha(sh, linha, origemUrl, destinoUrl, maxLinhas) {
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, 7).setValues([['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES']])
+      .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.setFrozenRows(1);
+  }
+  sh.insertRowsAfter(1, 1);
+  const status = String(linha[2]);
+  const cor = status.indexOf('❌') === 0 ? '#ffebee' : status.indexOf('⚠') === 0 ? '#fff8e1' : '#f0f4ff';
+  sh.getRange(2, 1, 1, 7).setValues([linha])
+    .setBackground(cor).setFontColor('#212121').setFontWeight('normal').setFontStyle('normal').setFontLine('none').setFontSize(10)
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(false);
+  sh.getRange(2, 2).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+  sh.getRange(2, 4, 1, 2).setHorizontalAlignment('center');
+  sh.getRange(2, 6, 1, 2).setHorizontalAlignment('center').setFontColor('#1a237e').setFontWeight('bold');
+  if (origemUrl)  sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(origemUrl).build());
+  if (destinoUrl) sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(destinoUrl).build());
+  sh.setRowHeight(2, 28);
+  const extra = sh.getLastRow() - (maxLinhas + 1);
+  if (extra > 0) sh.deleteRows(maxLinhas + 2, extra);
 }
 
 /* ─────────────── UTIL ─────────────── */

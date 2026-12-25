@@ -91,6 +91,6 @@ Planilha → Extensões → Apps Script → `atualizarTaxonomias` → Executar
 
 ## Planilha pessoal
 
-O script `atualizar-taxonomias-pessoal.gs` copia a aba `Galileo e Freetext` da planilha oficial para a pessoal a cada execução (só quando mudou). Isso substitui o `IMPORTRANGE` que ficava na A1. Token do GitHub em Propriedades do script (`GITHUB_TOKEN`). `atualizarTaxonomiasForcado()` publica na hora.
+O script `atualizar-taxonomias-pessoal.gs` copia a aba `Galileo e Freetext` da planilha oficial para a pessoal a cada execução (só quando mudou). Isso substitui o `IMPORTRANGE` que ficava na A1. Token do GitHub em Propriedades do script (`GITHUB_TOKEN`). `atualizarTaxonomiasForcado()` publica na hora. Cada execução registra uma linha no HUB (aba **Glossário 2026** + Geral): `✅ OK — SINCRONIZADA` quando publicou, `✅ SEM ALTERAÇÃO` quando nada mudou, `❌ ERRO — …` em falha; sem isso o painel Saúde mostra o plano como PARADO.
 
 O HTML é publicado só no `Projeto-NC` (`ferramentas/ul-taxonomias/taxonomias-ul.html`); o repo `nc-tool` não é mais usado. O token precisa de Contents: Read and write nesse repo.

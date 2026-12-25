@@ -195,7 +195,7 @@ function _pptRegistrarLog(dataHora, status, alteracoes, origemUrl, destinoUrl) {
     const prop = PropertiesService.getScriptProperties();
     const exec = Number(prop.getProperty("ppt_execs") || 0) + 1;
     prop.setProperty("ppt_execs", String(exec));
-    const linha = [PPT.PLATAFORMA, _pptFormatarData(dataHora), status, '', '', alteracoes, exec];
+    const linha = [PPT.PLATAFORMA, _pptFormatarData(dataHora), status, 'ABRIR', 'ABRIR', alteracoes, exec];
 
     [PPT.ABA_PROPRIA, PPT.ABA_GERAL].forEach(function (nome) {
       let sh = hub.getSheetByName(nome);
@@ -206,16 +206,7 @@ function _pptRegistrarLog(dataHora, status, alteracoes, origemUrl, destinoUrl) {
         sh.setFrozenRows(1);
       }
       if (!sh) return;
-      const tinhaDados = sh.getLastRow() > 1;
-      sh.insertRowsAfter(1, 1);
-      const r = sh.getRange(2, 1, 1, PPT.TOTAL_COLS);
-      if (tinhaDados) sh.getRange(3, 1, 1, PPT.TOTAL_COLS).copyTo(r, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false); // herda o formato das linhas de dados, não o do cabeçalho
-      r.setValues([linha]);
-      sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(origemUrl || PPT.ORIGEM_URL).build());
-      sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(destinoUrl || PPT.DESTINO_A_URL).build());
-      _pptAplicarCor(sh, 2, status);
-      const extra = sh.getLastRow() - (PPT.MAX_LINHAS + 1);
-      if (extra > 0) sh.deleteRows(PPT.MAX_LINHAS + 2, extra);
+      _hubEscreverLinha(sh, linha, origemUrl || PPT.ORIGEM_URL, destinoUrl || PPT.DESTINO_A_URL, PPT.MAX_LINHAS);
     });
   } catch (e) {
     Logger.log("PPT Backup — erro ao registrar log: " + e.message);
@@ -232,4 +223,28 @@ function _pptAplicarCor(aba, linhaNum, status) {
 
 function _pptFormatarData(data) {
   return Utilities.formatDate(data, PPT.TZ, "dd/MM/yyyy HH:mm:ss");
+}
+
+/* Grava 1 linha no topo de uma aba de log do HUB já no formato padrão.
+   (insertRowsAfter copia o formato do cabeçalho; aqui o formato é refeito explicitamente) */
+function _hubEscreverLinha(sh, linha, origemUrl, destinoUrl, maxLinhas) {
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, 7).setValues([['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES']])
+      .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.setFrozenRows(1);
+  }
+  sh.insertRowsAfter(1, 1);
+  const status = String(linha[2]);
+  const cor = status.indexOf('❌') === 0 ? '#ffebee' : status.indexOf('⚠') === 0 ? '#fff8e1' : '#f0f4ff';
+  sh.getRange(2, 1, 1, 7).setValues([linha])
+    .setBackground(cor).setFontColor('#212121').setFontWeight('normal').setFontStyle('normal').setFontLine('none').setFontSize(10)
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(false);
+  sh.getRange(2, 2).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+  sh.getRange(2, 4, 1, 2).setHorizontalAlignment('center');
+  sh.getRange(2, 6, 1, 2).setHorizontalAlignment('center').setFontColor('#1a237e').setFontWeight('bold');
+  if (origemUrl)  sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(origemUrl).build());
+  if (destinoUrl) sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(destinoUrl).build());
+  sh.setRowHeight(2, 28);
+  const extra = sh.getLastRow() - (maxLinhas + 1);
+  if (extra > 0) sh.deleteRows(maxLinhas + 2, extra);
 }

@@ -86,6 +86,55 @@ function doGet() {
   }
 }
 
+// ── LOG NO HUB (aba "Glossário 2026" + Geral) ─────────────────
+// O painel Saúde do HUB lê o Geral: sem esta linha o plano aparece como PARADO.
+const HUB_ID    = '1LSsbKWvRxidKm84NC2x7ekd7GzGW01nk6EenTO3-kYA';
+const PLANO_HUB = 'Glossário 2026';   // = nome do plano em PLANOS (HUB.gs)
+const ABA_HUB   = 'Glossário 2026';
+
+function _logHub(status, nAlteracoes) {
+  try {
+    const hub   = SpreadsheetApp.openById(HUB_ID);
+    const prop  = PropertiesService.getScriptProperties();
+    const exec  = Number(prop.getProperty('hub_execs') || 0) + 1;
+    prop.setProperty('hub_execs', String(exec));
+    const agora = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm:ss');
+    const linha = [PLANO_HUB, agora, status, 'ABRIR', 'ABRIR', nAlteracoes, exec];
+    const origemUrl = 'https://docs.google.com/spreadsheets/d/' + SOURCE_ID;
+    let destinoUrl = '';
+    try { destinoUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl(); } catch (e) {}
+    [ABA_HUB, 'Geral'].forEach(function (nome) {
+      const sh = hub.getSheetByName(nome);
+      if (!sh) return;
+      _hubEscreverLinha(sh, linha, origemUrl, destinoUrl, 100);
+    });
+  } catch (e) { Logger.log('HUB: ' + e.message); }
+}
+
+/* Grava 1 linha no topo de uma aba de log do HUB já no formato padrão.
+   (insertRowsAfter copia o formato do cabeçalho; aqui o formato é refeito explicitamente) */
+function _hubEscreverLinha(sh, linha, origemUrl, destinoUrl, maxLinhas) {
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, 7).setValues([['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES']])
+      .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.setFrozenRows(1);
+  }
+  sh.insertRowsAfter(1, 1);
+  const status = String(linha[2]);
+  const cor = status.indexOf('❌') === 0 ? '#ffebee' : status.indexOf('⚠') === 0 ? '#fff8e1' : '#f0f4ff';
+  sh.getRange(2, 1, 1, 7).setValues([linha])
+    .setBackground(cor).setFontColor('#212121').setFontWeight('normal').setFontStyle('normal').setFontLine('none').setFontSize(10)
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(false);
+  sh.getRange(2, 2).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+  sh.getRange(2, 4, 1, 2).setHorizontalAlignment('center');
+  sh.getRange(2, 6, 1, 2).setHorizontalAlignment('center').setFontColor('#1a237e').setFontWeight('bold');
+  if (origemUrl)  sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(origemUrl).build());
+  if (destinoUrl) sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(destinoUrl).build());
+  sh.setRowHeight(2, 28);
+  const extra = sh.getLastRow() - (maxLinhas + 1);
+  if (extra > 0) sh.deleteRows(maxLinhas + 2, extra);
+}
+
 // ── ATUALIZAR (chamada pelo trigger ou manualmente) ───────────
 function atualizarTaxonomiasForcado() { atualizarTaxonomias(true); }
 
@@ -99,12 +148,18 @@ function atualizarTaxonomias(forcar) {
 
     const prop = PropertiesService.getScriptProperties();
     const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(dados), Utilities.Charset.UTF_8));
-    if (!forcar && prop.getProperty('ultimo_hash') === hash) { Logger.log('Sem mudança no glossário — nada a commitar.'); return; }
+    if (!forcar && prop.getProperty('ultimo_hash') === hash) {
+      Logger.log('Sem mudança no glossário — nada a commitar.');
+      _logHub('✅ SEM ALTERAÇÃO', 0);
+      return;
+    }
     TARGETS.forEach(t => commitGitHub(t.owner, t.repo, t.path, htmlFinal));
     prop.setProperty('ultimo_hash', hash);
     Logger.log('✓ Dicionário atualizado em ' + new Date().toISOString());
+    _logHub('✅ OK — SINCRONIZADA', 1);
   } catch(e) {
     Logger.log('ERRO: ' + e.message + '\n' + e.stack);
+    _logHub('❌ ERRO — ' + e.message, 0);
     // Envia email de erro para o dono do script
     MailApp.sendEmail(
       Session.getEffectiveUser().getEmail(),
