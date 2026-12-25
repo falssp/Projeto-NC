@@ -233,6 +233,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CRC32**](nc-crc32/) | Calcula o CRC32 de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-crc32/) |
 | [**NC Column Swap**](nc-column-swap/) | Troca duas colunas de lugar numa grade delimitada | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-column-swap/) |
 | [**NC Pacing Calc**](nc-pacing-calc/) | Calcula pacing de verba: gasto vs tempo decorrido, com projeção | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pacing-calc/) |
+| [**NC KPI Calc**](nc-kpi-calc/) | Calcula CTR, CPC, CPM e CPA a partir dos totais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kpi-calc/) |
 
 ---
 
@@ -687,6 +688,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-crc32](nc-crc32/README.md) — NC CRC32
 - [📁 nc-column-swap](nc-column-swap/README.md) — NC Column Swap
 - [📁 nc-pacing-calc](nc-pacing-calc/README.md) — NC Pacing Calc
+- [📁 nc-kpi-calc](nc-kpi-calc/README.md) — NC KPI Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
