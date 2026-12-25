@@ -391,6 +391,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC GCD LCM**](nc-gcd-lcm/) | Calcula o MDC e o MMC de uma lista de inteiros | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-gcd-lcm/) |
 | [**NC Slug To Title**](nc-slug-to-title/) | Transforma slugs e nomes com _ ou - em títulos legíveis | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-slug-to-title/) |
 | [**NC Bold Keywords**](nc-bold-keywords/) | Coloca palavras-chave em negrito (Markdown) dentro de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bold-keywords/) |
+| [**NC Line Numbers**](nc-line-numbers/) | Adiciona número no começo de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-line-numbers/) |
 
 ---
 
@@ -1005,6 +1006,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-gcd-lcm](nc-gcd-lcm/README.md) — NC GCD LCM
 - [📁 nc-slug-to-title](nc-slug-to-title/README.md) — NC Slug To Title
 - [📁 nc-bold-keywords](nc-bold-keywords/README.md) — NC Bold Keywords
+- [📁 nc-line-numbers](nc-line-numbers/README.md) — NC Line Numbers
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
