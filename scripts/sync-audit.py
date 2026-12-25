@@ -88,7 +88,8 @@ else:
     print('⚠️  dicionarioGasUrl não configurado em env.corp.json — pulando verificação de abas')
 
 # ── 6. Comparações ────────────────────────────────────────────────────────────
-drifts = []
+drifts = []   # críticos (🔴): fazem o job falhar e abrem issue
+infos  = []   # informativos (🟡): só aparecem no log/relatório, nunca falham o job
 
 ## 6a. Chaves referenciadas no F2 mas ausentes no GAS
 missing_in_gas = sorted(f2_list_keys - gas_keys)
@@ -109,7 +110,7 @@ if missing_in_gas:
 ## 6b. Chaves no GAS não referenciadas por nenhum JSON do F2 (informativo)
 extra_in_gas = sorted(gas_keys - f2_list_keys)
 if extra_in_gas:
-    drifts.append(
+    infos.append(
         '### 🟡 Chaves no GAS não usadas por nenhuma plataforma do F2 (informativo)\n' +
         '\n'.join(f'- `{k}`' for k in extra_in_gas) +
         '\n\n> Podem ser listas de plataformas futuras ou listas legadas. Sem ação urgente.'
@@ -172,12 +173,15 @@ if abas_planilha:
 
 if not drifts:
     print('\n✅ Nenhum drift crítico. F2 e GAS estão em sync.')
+    if infos:
+        print('\nℹ️  Informativo (não falha o job):\n\n' + '\n\n'.join(infos))
     sys.exit(0)
 
 from datetime import date
 report = '\n\n---\n\n'.join([
-    f'## ⚠️ Sync Audit — Drift F2 ↔ GAS\n**Data:** {date.today()}  |  **Itens:** {len(drifts)}',
+    f'## ⚠️ Sync Audit — Drift F2 ↔ GAS\n**Data:** {date.today()}  |  **Críticos:** {len(drifts)}',
     *drifts,
+    *infos,
     f'**GAS (listas):** `{env["gasUrl"]}`\n'
     f'**GAS (abas):** `{env.get("dicionarioGasUrl", "não configurado")}`\n'
     f'**F2 configs:** `F2-Gerador/web/config/`'

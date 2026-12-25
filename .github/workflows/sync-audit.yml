@@ -38,10 +38,18 @@ jobs:
           BODY=$(cat /tmp/sync-drift-report.md 2>/dev/null || echo "Drift detectado — ver log da Action para detalhes.")
           DATE=$(date +%Y-%m-%d)
 
-          gh issue create \
-            --title "⚠️ Sync Audit: Drift F2 ↔ GAS detectado ($DATE)" \
-            --body "$BODY" \
-            --label "sync-audit"
+          # Se já existe issue aberta do audit, comenta nela (evita uma issue nova por semana)
+          OPEN=$(gh issue list --label "sync-audit" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$OPEN" ]; then
+            gh issue comment "$OPEN" --body "**Nova execução em $DATE — drift continua:**
+
+$BODY"
+          else
+            gh issue create \
+              --title "⚠️ Sync Audit: Drift F2 ↔ GAS detectado ($DATE)" \
+              --body "$BODY" \
+              --label "sync-audit"
+          fi
 
       - name: Falhar se drift crítico
         if: steps.audit.outcome == 'failure'

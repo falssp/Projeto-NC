@@ -47,7 +47,8 @@ O GitHub Action `sync-audit.yml` roda toda segunda-feira e detecta drift entre a
 A partir da próxima segunda-feira às 09h, o audit roda automaticamente.
 
 - Se tudo estiver em sync: o workflow fica verde, sem barulho
-- Se houver drift: o workflow fica vermelho **e cria um Issue** com o relatório detalhado
+- Se houver drift **crítico (🔴)**: o workflow fica vermelho **e cria um Issue** com o relatório detalhado. Se já existir um Issue aberto do audit, ele **comenta nele** em vez de abrir outro (feche o Issue quando o drift for resolvido)
+- Itens **informativos (🟡)**, como chaves extras no GAS, aparecem só no log e no relatório: **não** deixam o workflow vermelho nem abrem Issue
 
 ---
 
