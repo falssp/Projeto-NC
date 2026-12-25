@@ -438,6 +438,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Extract Brackets**](nc-extract-brackets/) | Extrai o que está entre colchetes ou parênteses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-brackets/) |
 | [**NC Words Per Line**](nc-words-per-line/) | Conta palavras e caracteres de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-words-per-line/) |
 | [**NC Words Flip**](nc-words-flip/) | Inverte a ordem das palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-words-flip/) |
+| [**NC eCPM From CPC**](nc-ecpm-from-cpc/) | Converte CPC e CTR em eCPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ecpm-from-cpc/) |
 
 ---
 
@@ -1099,6 +1100,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-extract-brackets](nc-extract-brackets/README.md) — NC Extract Brackets
 - [📁 nc-words-per-line](nc-words-per-line/README.md) — NC Words Per Line
 - [📁 nc-words-flip](nc-words-flip/README.md) — NC Words Flip
+- [📁 nc-ecpm-from-cpc](nc-ecpm-from-cpc/README.md) — NC eCPM From CPC
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
