@@ -368,6 +368,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Days Until**](nc-days-until/) | Conta os dias entre hoje e cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-until/) |
 | [**NC Age Years**](nc-age-years/) | Calcula anos completos entre cada data e hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-age-years/) |
 | [**NC Week Number**](nc-week-number/) | Mostra a semana ISO e o dia da semana de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-week-number/) |
+| [**NC Day Of Year**](nc-day-of-year/) | Mostra o dia do ano e quantos dias faltam para o fim | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-day-of-year/) |
 
 ---
 
@@ -957,6 +958,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-days-until](nc-days-until/README.md) — NC Days Until
 - [📁 nc-age-years](nc-age-years/README.md) — NC Age Years
 - [📁 nc-week-number](nc-week-number/README.md) — NC Week Number
+- [📁 nc-day-of-year](nc-day-of-year/README.md) — NC Day Of Year
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
