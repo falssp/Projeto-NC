@@ -58,6 +58,12 @@ Treinamentos/
 ├── Criativo_Dinamico_DCO/        ← Criativo Dinâmico (DCO)
 ├── Marketing_de_Influencia/      ← Marketing de Influência
 ├── Apps_e_MMP/                   ← Apps: Mídia e Atribuição
+├── Plataforma_SA360/             ← Search Ads 360
+├── Plataforma_Criteo/            ← Criteo
+├── Plataforma_Taboola/           ← Taboola (Realize)
+├── Plataforma_Teads/             ← Teads (e Outbrain)
+├── Plataforma_Apple_Ads/         ← Apple Ads
+├── Plataforma_Amazon_Sponsored/  ← Amazon Sponsored Ads
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -124,6 +130,12 @@ Treinamentos/
 | Criativo Dinâmico (DCO) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Criativo_Dinamico_DCO/) |
 | Marketing de Influência | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Marketing_de_Influencia/) |
 | Apps: Mídia e Atribuição | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Apps_e_MMP/) |
+| Search Ads 360 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_SA360/) |
+| Criteo | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Criteo/) |
+| Taboola (Realize) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Taboola/) |
+| Teads (e Outbrain) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Teads/) |
+| Apple Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Apple_Ads/) |
+| Amazon Sponsored Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Amazon_Sponsored/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -188,6 +200,12 @@ Treinamentos/
 - [📁 Criativo_Dinamico_DCO](Criativo_Dinamico_DCO/README.md) — Criativo Dinâmico (DCO)
 - [📁 Marketing_de_Influencia](Marketing_de_Influencia/README.md) — Marketing de Influência
 - [📁 Apps_e_MMP](Apps_e_MMP/README.md) — Apps: Mídia e Atribuição
+- [📁 Plataforma_SA360](Plataforma_SA360/README.md) — Search Ads 360
+- [📁 Plataforma_Criteo](Plataforma_Criteo/README.md) — Criteo
+- [📁 Plataforma_Taboola](Plataforma_Taboola/README.md) — Taboola (Realize)
+- [📁 Plataforma_Teads](Plataforma_Teads/README.md) — Teads (e Outbrain)
+- [📁 Plataforma_Apple_Ads](Plataforma_Apple_Ads/README.md) — Apple Ads
+- [📁 Plataforma_Amazon_Sponsored](Plataforma_Amazon_Sponsored/README.md) — Amazon Sponsored Ads
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
