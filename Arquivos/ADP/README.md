@@ -23,8 +23,8 @@ ADP/
   latest.json   → aponta para a versão mais recente (atualizado pelo GitHub Actions)
   Manual/       → manual interativo (manual_adp_stormx.html)
   2025/         → versões v12.4 a v15.8
-  2026/         → versões v1.0 a v5.9
-  2027/         → (pasta criada — aguardando primeira versão)
+  2026/         → versões v1.0 a v6.1 (v6.1 = última em Excel)
+  2027/         → (pasta criada — a partir de jan/2027 o ADP passa a ser o Google Sheets)
 ```
 
 ## Como adicionar nova versão
