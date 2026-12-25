@@ -48,6 +48,8 @@ Cole no projeto do Sync → menu **🔄 Dicionário Sync → Resetar Histórico 
 Cole e rode **🛠️ HUB → Fazer tudo**. Isso cria as abas de log que faltam, registra os planos no Geral, atualiza a Referência, ajusta larguras, monta o painel **Saúde** e liga o gatilho horário que manda e-mail (1/dia por plano) quando um plano para de rodar ou dá erro.
 A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviço Planilhas.
 
+**Formato dos logs (Geral + abas de plano).** Todo script que grava no HUB (os 4 espelhos, `Sync_Dicionario_Grasp`, `BackupPPT`, `UL_Location`, Glossário) usa o mesmo `_hubEscreverLinha`: a linha nova entra no topo **já no formato padrão** (fundo claro, ❌ vermelho, ⚠ amarelo, data formatada, ABRIR com link, números centralizados em azul) — antes ela herdava o azul escuro do cabeçalho e perdia os links. O `HUB.gs` tem `normalizarLogs()`, que refaz o formato, os links ABRIR e o cabeçalho de todas as abas de log (e cria o cabeçalho em aba vazia); roda no **Fazer tudo**, em **↔️ Ajustar larguras**, em **🧹 Corrigir formato dos logs** e de hora em hora junto com o painel Saúde.
+
 ## Dicionário de Influs (Influencer Name)
 - `Espelho_Dicionario_Influs.gs` — cola na planilha pessoal (1fbM3XJf…); origem 1fWfXCc0…; gatilho a cada 5 min. Mesmo motor dos demais (integridade, HUB, orçamento de tempo).
 - `ferramentas/extrator-influs/gas/Api_Dicionario_Influs.gs` — API somente-leitura (cole no projeto já publicado e **publique nova versão**: Implantar → Gerenciar implantações → editar → Nova versão, para manter a mesma URL). Novo: `?action=status` e `detalhes` (aba e linha) nas duplicatas.

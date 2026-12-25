@@ -184,6 +184,7 @@ function atualizarPainelSaude() {
 
 // Roda de hora em hora: atualiza o painel e manda 1 e-mail por dia por plano com problema
 function verificarSaudeHub() {
+  try { normalizarLogs(); } catch (e) { Logger.log('normalizarLogs: ' + e.message); }   // linhas novas dos scripts nascem certas; isto é só a rede de segurança
   const est = atualizarPainelSaude();
   const prop = PropertiesService.getScriptProperties();
   const agora = Date.now();
@@ -220,6 +221,7 @@ function onOpen() {
     .addItem('📋 Atualizar aba Referência', 'criarOuAtualizarReferencia')
     .addItem('🩺 Atualizar painel de saúde', 'atualizarPainelSaude')
     .addItem('↔️ Ajustar larguras (todas as abas)', 'ajustarTodasAsAbas')
+    .addItem('🧹 Corrigir formato dos logs', 'corrigirLogsMenu')
     .addSeparator()
     .addItem('🔄 Fazer tudo (abas + Referência + larguras)', 'rotinaCompleta')
     .addToUi();
@@ -370,6 +372,105 @@ function _aplicarLargurasFix(sh) {
 }
 
 // ─────────────────────────────────────────────────
+//  FORMATO PADRÃO DOS LOGS (Geral + 1 aba por plano)
+//  Os scripts de backup inserem a linha nova no topo; o Sheets copia o formato
+//  da linha 1 (cabeçalho azul) para ela. Aqui o formato é refeito do zero:
+//  fundo claro (alterna por plataforma no Geral), ❌ vermelho, ⚠ amarelo,
+//  datas formatadas, ABRIR com link, números centralizados em azul.
+// ─────────────────────────────────────────────────
+const CAB_LOG = ['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES'];
+
+function corrigirLogsMenu() {
+  const r = normalizarLogs();
+  SpreadsheetApp.getUi().alert('🧹 Logs corrigidos\n\n' + r.join('\n'));
+}
+
+function normalizarLogs() {
+  const hub = SpreadsheetApp.getActiveSpreadsheet();
+  const rel = [];
+  ABAS_LOG.forEach(nome => {
+    const sh = hub.getSheetByName(nome);
+    if (!sh) { rel.push(nome + ': aba não existe'); return; }
+    try { rel.push(nome + ': ' + _normalizarAbaLog(sh, nome === 'Geral')); }
+    catch (e) { rel.push(nome + ': ERRO ' + e.message); }
+  });
+  return rel;
+}
+
+function _corLinhaLog(status, base) {
+  const st = String(status);
+  if (st.indexOf('❌') === 0) return '#ffebee';
+  if (st.indexOf('⚠') === 0) return '#fff8e1';
+  return base;
+}
+
+function _normalizarAbaLog(sh, ehGeral) {
+  const COLS = 7;
+  if (sh.getMaxColumns() < COLS) sh.insertColumnsAfter(sh.getMaxColumns(), COLS - sh.getMaxColumns());
+
+  // cabeçalho (a aba pode ter sido criada vazia por fora)
+  let msg = '';
+  if (sh.getLastRow() === 0) { sh.getRange(1, 1, 1, COLS).setValues([CAB_LOG]); msg = 'cabeçalho criado, '; }
+  sh.setRowHeight(1, 36);
+  sh.getRange(1, 1, 1, COLS)
+    .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(11)
+    .setVerticalAlignment('middle').setHorizontalAlignment('center').setWrap(false);
+  sh.setFrozenRows(1);
+  sh.setHiddenGridlines(true);
+
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return msg + 'sem linhas';
+
+  const vals = sh.getRange(2, 1, n, COLS).getValues();
+  const rtD  = sh.getRange(2, 4, n, 1).getRichTextValues();
+  const rtE  = sh.getRange(2, 5, n, 1).getRichTextValues();
+
+  // fundo: Geral alterna por bloco de plataforma; abas de plano usam um tom único
+  let bloco = false, atual = null;
+  const fundos = vals.map(r => {
+    if (ehGeral && r[0] !== atual) { atual = r[0]; bloco = !bloco; }
+    const base = ehGeral ? (bloco ? '#f0f4ff' : '#ffffff') : '#f0f4ff';
+    const c = _corLinhaLog(r[2], base);
+    return [c, c, c, c, c, c, c];
+  });
+  const todo = sh.getRange(2, 1, n, COLS);
+  todo.setBackgrounds(fundos)
+    .setFontColor('#212121').setFontWeight('normal').setFontStyle('normal').setFontSize(10)
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(false);
+  sh.getRange(2, 1, n, 3).setFontLine('none');
+  sh.getRange(2, 6, n, 2).setFontLine('none');
+  sh.getRange(2, 2, n, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+  sh.getRange(2, 4, n, 2).setHorizontalAlignment('center');
+  sh.getRange(2, 6, n, 2).setHorizontalAlignment('center').setFontColor('#1a237e').setFontWeight('bold');
+  sh.setRowHeights(2, n, 28);
+
+  // ABRIR com link: refaz só onde falta (texto "ABRIR" sem link, ou URL solta)
+  let refeitos = 0;
+  const abaNome = sh.getName();
+  const refazer = (rt, col, i) => {
+    const cel = rt[i][0];
+    if (cel.getLinkUrl()) return cel;
+    const t = String(vals[i][col] || '').trim();
+    let url = '';
+    if (/^https?:\/\//.test(t)) url = t;
+    else if (t === 'ABRIR') {
+      const p = PLANOS.filter(x => x.plano === vals[i][0])[0] || PLANOS.filter(x => x.aba === abaNome)[0];
+      url = p ? (col === 3 ? p.origem : p.destino) : '';
+    }
+    if (!url) return cel;
+    refeitos++;
+    return SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(url).build();
+  };
+  const novoD = vals.map((_, i) => [refazer(rtD, 3, i)]);
+  const novoE = vals.map((_, i) => [refazer(rtE, 4, i)]);
+  if (refeitos) {
+    sh.getRange(2, 4, n, 1).setRichTextValues(novoD);
+    sh.getRange(2, 5, n, 1).setRichTextValues(novoE);
+  }
+  return msg + n + ' linha(s) padronizadas' + (refeitos ? ', ' + refeitos + ' link(s) refeito(s)' : '');
+}
+
+// ─────────────────────────────────────────────────
 //  AJUSTAR TODAS AS ABAS
 // ─────────────────────────────────────────────────
 function ajustarTodasAsAbas() {
@@ -402,5 +503,6 @@ function ajustarTodasAsAbas() {
     _aplicarLargurasFix(sh);
 
   });
+  normalizarLogs();   // formato padrão das linhas, links ABRIR e cabeçalhos de todas as abas de log
   SpreadsheetApp.flush();
 }

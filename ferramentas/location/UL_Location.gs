@@ -48,15 +48,7 @@ function logHub_(status, alteracoes) {
     [HUB_ABA, 'Geral'].forEach(function (nome) {
       const sh = hub.getSheetByName(nome);
       if (!sh) return;
-      const tinhaDados = sh.getLastRow() > 1;
-      sh.insertRowsAfter(1, 1);
-      const r = sh.getRange(2, 1, 1, 7);
-      if (tinhaDados) sh.getRange(3, 1, 1, 7).copyTo(r, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false); // herda o formato das linhas de dados
-      r.setValues([linha]);
-      if (url) sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(url).build());
-      sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(JSON_GITHUB_URL).build());
-      const extra = sh.getLastRow() - (HUB_MAX_LINHAS + 1);
-      if (extra > 0) sh.deleteRows(HUB_MAX_LINHAS + 2, extra);
+      _hubEscreverLinha(sh, linha, url, JSON_GITHUB_URL, HUB_MAX_LINHAS);
     });
   } catch (err) {
     console.warn('logHub_ falhou: ' + err);
@@ -203,4 +195,28 @@ function testarBase() {
   SpreadsheetApp.getUi().alert(ok
     ? '✅ Base OK: ' + conf.total + ' itens (' + (dados.cidade || []).length + ' cidades, ' + (dados.iata || []).length + ' IATA).'
     : '❌ Base incompleta:\n' + conf.problemas.join('\n'));
+}
+
+/* Grava 1 linha no topo de uma aba de log do HUB já no formato padrão.
+   (insertRowsAfter copia o formato do cabeçalho; aqui o formato é refeito explicitamente) */
+function _hubEscreverLinha(sh, linha, origemUrl, destinoUrl, maxLinhas) {
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, 7).setValues([['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES']])
+      .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.setFrozenRows(1);
+  }
+  sh.insertRowsAfter(1, 1);
+  const status = String(linha[2]);
+  const cor = status.indexOf('❌') === 0 ? '#ffebee' : status.indexOf('⚠') === 0 ? '#fff8e1' : '#f0f4ff';
+  sh.getRange(2, 1, 1, 7).setValues([linha])
+    .setBackground(cor).setFontColor('#212121').setFontWeight('normal').setFontStyle('normal').setFontLine('none').setFontSize(10)
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(false);
+  sh.getRange(2, 2).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+  sh.getRange(2, 4, 1, 2).setHorizontalAlignment('center');
+  sh.getRange(2, 6, 1, 2).setHorizontalAlignment('center').setFontColor('#1a237e').setFontWeight('bold');
+  if (origemUrl)  sh.getRange(2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(origemUrl).build());
+  if (destinoUrl) sh.getRange(2, 5).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(destinoUrl).build());
+  sh.setRowHeight(2, 28);
+  const extra = sh.getLastRow() - (maxLinhas + 1);
+  if (extra > 0) sh.deleteRows(maxLinhas + 2, extra);
 }
