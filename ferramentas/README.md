@@ -395,6 +395,7 @@ Rodam 100% no browser, sem configuração.
 | [**Contador ADP**](contador-adp/) | Conta linhas por aba e plataforma em planilhas ADP | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/contador-adp/) |
 | [**Creative Taxonomy**](creative-taxonomy/) | Gera taxonomia de criativos (Plataforma + Brainsuite) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/creative-taxonomy/creative-taxonomy.html) |
 | [**Cruzador de IDs**](cruzador-ids/) | Cruza IDs ADP × RM e aponta divergências | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/cruzador-ids/) |
+| [**Dicionário Comparador**](dicionario-comparador/) | Compara as abas do Dicionário: iguais × diferentes, estruturas e exportação | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dicionario-comparador/) |
 | [**Extractor de Fórmulas**](extractor-formulas/) | Extrai e deduplica fórmulas de planilhas .xlsx/.xlsm por aba | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/extractor-formulas/) |
 | [**Extrator de Links de Influencer**](link-extrator/) | Extrai links de perfil de influencers de planilhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/link-extrator/) |
 | [**Galileo IDs**](galileo-ids/) | Browser interativo de IDs e abreviações do sistema Galileo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/galileo-ids/) |
@@ -559,6 +560,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 decodificador-vast-url](decodificador-vast-url/README.md) — Decodificador de VAST URL
 - [📁 detector-discrepancia](detector-discrepancia/README.md) — Detector de Discrepância
 - [📁 devsecops-ref](devsecops-ref/README.md) — DevSecOps — Referência
+- [📁 dicionario-comparador](dicionario-comparador/README.md) — Dicionário Comparador
 - [📁 dict-cross](dict-cross/README.md) — Dict Cross
 - [📁 discrepancia](discrepancia/README.md) — Troubleshooter de Discrepância
 - [📁 excel-reference](excel-reference/README.md) — Excel Reference — NC Tool · Unilever BR
