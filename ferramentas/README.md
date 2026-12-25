@@ -291,6 +291,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Mailto Link**](nc-mailto-link/) | Monta um link mailto com destinatários, assunto e corpo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mailto-link/) |
 | [**NC WA Link**](nc-wa-link/) | Gera links de WhatsApp (wa.me) com mensagem pronta | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wa-link/) |
 | [**NC URL Display**](nc-url-display/) | Deixa URLs limpas para exibir (sem https, www e barra final) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-display/) |
+| [**NC Link Builder**](nc-link-builder/) | Monta links em Markdown ou HTML a partir de texto e URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-link-builder/) |
 
 ---
 
@@ -803,6 +804,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-mailto-link](nc-mailto-link/README.md) — NC Mailto Link
 - [📁 nc-wa-link](nc-wa-link/README.md) — NC WA Link
 - [📁 nc-url-display](nc-url-display/README.md) — NC URL Display
+- [📁 nc-link-builder](nc-link-builder/README.md) — NC Link Builder
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
