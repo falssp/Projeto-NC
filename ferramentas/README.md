@@ -336,6 +336,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percent Of**](nc-percent-of/) | Calcula X% de um valor, com acréscimo ou desconto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of/) |
 | [**NC Discount**](nc-discount/) | Calcula preço final com desconto ou o desconto entre dois preços | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-discount/) |
 | [**NC Compound**](nc-compound/) | Calcula montante com juros compostos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-compound/) |
+| [**NC Placeholder Check**](nc-placeholder-check/) | Acha células vazias ou preenchidas com marcadores como N/A, TBD e - | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-placeholder-check/) |
 
 ---
 
@@ -893,6 +894,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percent-of](nc-percent-of/README.md) — NC Percent Of
 - [📁 nc-discount](nc-discount/README.md) — NC Discount
 - [📁 nc-compound](nc-compound/README.md) — NC Compound
+- [📁 nc-placeholder-check](nc-placeholder-check/README.md) — NC Placeholder Check
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
