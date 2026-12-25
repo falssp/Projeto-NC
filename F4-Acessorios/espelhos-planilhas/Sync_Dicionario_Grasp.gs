@@ -153,11 +153,14 @@ function syncBlocoHash() {
 
     ordenarAbasAlfabetica(destino);
     aplicarVisibilidade(origemSheets, destino);
+    const difs = pendentes ? [] : verificarIntegridade(origem, destino);
+    difs.forEach(d => props.deleteProperty('hash_' + d.split(':')[0])); // recopia na próxima execução
     gravarHistorico(monitor, props);
     formatarMonitoramento(monitor);
 
     // ---- HUB: status geral consolidado ----
-    var statusGeral = Object.values(_buffer).some(b => b.status.indexOf('ERRO') !== -1) ? '❌ ERRO'
+    var statusGeral = difs.length ? '⚠ DIFERENÇA: ' + difs.slice(0, 2).join(' | ')
+      : Object.values(_buffer).some(b => b.status.indexOf('ERRO') !== -1) ? '❌ ERRO'
       : Object.values(_buffer).some(b => b.status.indexOf('SINCRONIZADA') !== -1) ? '✅ OK — SINCRONIZADA'
       : '✅ SEM ALTERAÇÃO';
 
@@ -187,6 +190,23 @@ function syncBlocoHash() {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Compara estrutura origem × destino (abas, tamanho, ocultas, dados). Devolve a lista de diferenças.
+function verificarIntegridade(origem, destino) {
+  const difs = [];
+  const nomes = origem.getSheets().map(s => s.getName());
+  origem.getSheets().forEach(so => {
+    const sd = destino.getSheetByName(so.getName());
+    if (!sd) { difs.push(so.getName() + ': aba ausente'); return; }
+    if (so.getMaxRows() !== sd.getMaxRows() || so.getMaxColumns() !== sd.getMaxColumns()) difs.push(so.getName() + ': tamanho');
+    if (so.isSheetHidden() !== sd.isSheetHidden()) difs.push(so.getName() + ': visibilidade');
+    if (so.getLastRow() !== sd.getLastRow() || so.getLastColumn() !== sd.getLastColumn()) difs.push(so.getName() + ': dados');
+  });
+  destino.getSheets().forEach(s => {
+    if (s.getName() !== 'MONITORAMENTO' && nomes.indexOf(s.getName()) < 0) difs.push(s.getName() + ': sobra no destino');
+  });
+  return difs;
 }
 
 // Abas ocultas na origem ficam ocultas no destino (e vice-versa). Nunca deixa o arquivo sem aba visível.

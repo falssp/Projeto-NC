@@ -36,27 +36,27 @@ const HUB_URL = 'https://docs.google.com/spreadsheets/d/';
 const PLANOS = [
   { plano: 'Geral', aba: '', origem: '', destino: '', trigger: '—',
      obs: 'Aba consolidada (log de todas as plataformas)' },
-  { plano: 'Campaign Local', aba: 'Campaign Local',
+  { plano: 'Campaign Local', limiteH: 26, aba: 'Campaign Local',
      origem: HUB_URL + '1dZ-TiUcFgjdc45Fpc9frztG1Bqsi9e0F0aAHQzXoHjw',
      destino: HUB_URL + '1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc/edit?gid=397344097',
      trigger: 'Diário (+ anual / semanal conforme aba)', obs: '—' },
-  { plano: 'Campaign Local Pessoal', aba: 'Campaign Local Pessoal',
+  { plano: 'Campaign Local Pessoal', limiteH: 8, aba: 'Campaign Local Pessoal',
      origem: '',
      destino: HUB_URL + '1SfrPlVwEhRw2IAtAOCVv_Itx-znz4XB3I25FoUbFdcc/edit?gid=397344097',
      trigger: 'A cada 6h', obs: 'Cópia pessoal da Campaign Local' },
-  { plano: 'Dicionário - Grasp 2026', aba: 'Dicionário - Grasp 2026',
+  { plano: 'Dicionário - Grasp 2026', limiteH: 26, aba: 'Dicionário - Grasp 2026',
      origem: HUB_URL + '17vc4UfMz-o2Oz0unAnJlErhHd_2n34tvlFxFnPgTIok',
      destino: HUB_URL + '1EpIBzL99_Dh03MySNE-hHiToeN4HiN5yeHSf6XLEEBw/edit?gid=152563975',
      trigger: 'Semanal (segunda 9h) + manual', obs: '—' },
-  { plano: 'IDs da Unilever - Chefe', aba: 'IDs da Unilever - Chefe',
+  { plano: 'IDs da Unilever - Chefe', limiteH: 26, aba: 'IDs da Unilever - Chefe',
      origem: HUB_URL + '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s',
      destino: HUB_URL + '1kcW8wlRXFua9RV24BI7c7FqbsMN-90ywxq7VCmQoQXI/edit?gid=1885166653',
      trigger: 'A cada hora (fallback)', obs: '—' },
-  { plano: 'IDs da Unilever sem Ad Server', aba: 'IDs da Unilever sem Ad Server',
+  { plano: 'IDs da Unilever sem Ad Server', limiteH: 26, aba: 'IDs da Unilever sem Ad Server',
      origem: HUB_URL + '1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc',
      destino: HUB_URL + '1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o/edit?gid=1272417989',
      trigger: 'A cada hora (fallback)', obs: 'Adicionado em 13/06 — confirmar origem/destino' },
-  { plano: 'Influencer Name', aba: 'Influencer Name',
+  { plano: 'Influencer Name', limiteH: 26, aba: 'Influencer Name',
      origem: HUB_URL + '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg',
      destino: HUB_URL + '1fbM3XJfe212P8i-iFaUkbb0tom4FN6kp02ReT8tUoZA/edit?gid=1867246301',
      trigger: 'Espelho automático a cada 5 min (pessoal ← corp)',
@@ -77,7 +77,7 @@ const PLANOS = [
      origem: 'https://docs.google.com/presentation/d/1qVFFA5ijilJBw4eapPBMe2GMnP0W8Kwx/edit',
      destino: 'https://docs.google.com/presentation/d/1YLvJBiATGLoTRV1TYcFtao7t8cFQwqW0_WLENJ63u9c/edit',
      trigger: 'Mensal + manual', obs: 'Backup PPT: tenta cópia pessoal, fallback Drive' },
-  { plano: 'Location (Taxonomy)', aba: 'Location',
+  { plano: 'Location (Taxonomy)', limiteH: 50, aba: 'Location',
      origem: 'https://script.google.com/macros/s/AKfycbxSadtiYgYohvVsFYNgpWEb0M5Pz9QA3igXIvpL97BY4BADd2l5Zc2Zyrpzr2UfvKkc7g/exec',
      destino: HUB_URL + '1KngK88Y8CebqnrBavAFmwiUCKEqsv4_2tSMxpN3oEJE',
      trigger: 'Diário 6h UTC (GitHub Actions)',
@@ -125,6 +125,89 @@ function _criarAbasFaltantes() {
   return criadas;
 }
 
+
+// ─────────────────────────────────────────────────
+//  SAÚDE — painel + alerta por e-mail quando um plano para de rodar
+//  limiteH (em PLANOS) = horas máximas sem registro no Geral
+// ─────────────────────────────────────────────────
+const ABA_SAUDE = 'Saúde';
+
+function _parseData(v) {
+  if (v instanceof Date) return v;
+  const m = String(v).match(/(\d{2})\/(\d{2})\/(\d{4})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+  return m ? new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0)) : null;
+}
+
+function _estadoPlanos() {
+  const hub = SpreadsheetApp.getActiveSpreadsheet();
+  const geral = hub.getSheetByName('Geral');
+  const ult = {};
+  if (geral && geral.getLastRow() > 1) {
+    geral.getRange(2, 1, geral.getLastRow() - 1, 3).getValues().forEach(r => {
+      const d = _parseData(r[1]);
+      if (!d || String(r[2]).indexOf('🆕') === 0) return;
+      if (!ult[r[0]] || d > ult[r[0]].data) ult[r[0]] = { data: d, status: String(r[2]) };
+    });
+  }
+  const agora = new Date();
+  return PLANOS.filter(p => p.limiteH).map(p => {
+    const u = ult[p.plano];
+    const horas = u ? (agora - u.data) / 3600000 : null;
+    const erro = u && /ERRO|DIFEREN/.test(u.status);
+    const parado = horas === null || horas > p.limiteH;
+    return { plano: p.plano, limiteH: p.limiteH, data: u ? u.data : null, status: u ? u.status : '— sem registro —',
+             horas: horas, situacao: erro ? '🔴 COM ERRO' : parado ? '🟠 PARADO' : '🟢 OK' };
+  });
+}
+
+function atualizarPainelSaude() {
+  const hub = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = hub.getSheetByName(ABA_SAUDE);
+  if (!sh) sh = hub.insertSheet(ABA_SAUDE);
+  const est = _estadoPlanos();
+  const linhas = est.map(e => [e.plano, e.situacao, e.data || '—', e.horas === null ? '—' : Math.round(e.horas * 10) / 10, e.limiteH, e.status]);
+  sh.clear();
+  sh.getRange(1, 1, 1, 6).setValues([['PLANO', 'SITUAÇÃO', 'ÚLTIMO REGISTRO', 'HORAS SEM RODAR', 'LIMITE (h)', 'ÚLTIMO STATUS']])
+    .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  if (linhas.length) {
+    sh.getRange(2, 1, linhas.length, 6).setValues(linhas).setVerticalAlignment('middle');
+    sh.getRange(2, 3, linhas.length, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+    sh.getRange(2, 2, linhas.length, 4).setHorizontalAlignment('center');
+  }
+  sh.setFrozenRows(1); sh.setHiddenGridlines(true);
+  [260, 130, 170, 150, 100, 360].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  if (sh.getMaxRows() > linhas.length + 1) sh.deleteRows(linhas.length + 2, sh.getMaxRows() - linhas.length - 1);
+  if (sh.getMaxColumns() > 6) sh.deleteColumns(7, sh.getMaxColumns() - 6);
+  return est;
+}
+
+// Roda de hora em hora: atualiza o painel e manda 1 e-mail por dia por plano com problema
+function verificarSaudeHub() {
+  const est = atualizarPainelSaude();
+  const prop = PropertiesService.getScriptProperties();
+  const agora = Date.now();
+  const problemas = est.filter(e => e.situacao !== '🟢 OK').filter(e => {
+    const k = 'alerta_' + e.plano;
+    if (agora - Number(prop.getProperty(k) || 0) < 24 * 3600 * 1000) return false;
+    prop.setProperty(k, String(agora));
+    return true;
+  });
+  est.filter(e => e.situacao === '🟢 OK').forEach(e => prop.deleteProperty('alerta_' + e.plano));
+  if (!problemas.length) return;
+  const corpo = problemas.map(e => e.situacao + ' ' + e.plano + ' — último registro: ' +
+    (e.data ? Utilities.formatDate(e.data, 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm') : 'nunca') +
+    ' (limite ' + e.limiteH + 'h) — ' + e.status).join('\n');
+  try {
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '⚠ HUB: ' + problemas.length + ' plano(s) com problema',
+      corpo + '\n\nPainel: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  } catch (e) { Logger.log('E-mail: ' + e.message); }
+}
+
+function instalarGatilhoSaude() {
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'verificarSaudeHub') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('verificarSaudeHub').timeBased().everyHours(1).create();
+}
+
 // ─────────────────────────────────────────────────
 //  ONOPEN — roda automaticamente ao abrir o HUB
 // ─────────────────────────────────────────────────
@@ -134,6 +217,7 @@ function onOpen() {
   ui.createMenu('🛠️ HUB')
     .addItem('➕ Criar abas faltantes + Geral', 'criarAbasFaltantes')
     .addItem('📋 Atualizar aba Referência', 'criarOuAtualizarReferencia')
+    .addItem('🩺 Atualizar painel de saúde', 'atualizarPainelSaude')
     .addItem('↔️ Ajustar larguras (todas as abas)', 'ajustarTodasAsAbas')
     .addSeparator()
     .addItem('🔄 Fazer tudo (abas + Referência + larguras)', 'rotinaCompleta')
@@ -167,6 +251,8 @@ function rotinaCompleta() {
   _retry(criarAbasFaltantes);
   _retry(criarOuAtualizarReferencia);
   _retry(ajustarTodasAsAbas);
+  _retry(atualizarPainelSaude);
+  instalarGatilhoSaude();   // alerta por e-mail liga junto, sem passo avulso
   SpreadsheetApp.getUi().alert('✅ Pronto! Referência atualizada e larguras ajustadas em todas as abas.');
 }
 

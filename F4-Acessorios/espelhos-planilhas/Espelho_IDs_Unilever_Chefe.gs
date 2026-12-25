@@ -120,9 +120,12 @@ function _sincronizar(opts) {
     ABAS_LOCAIS.forEach(function (n) { const l = destino.getSheetByName(n); if (l && primeiraVisivel) l.hideSheet(); });
     SpreadsheetApp.flush();
 
+    const difs = pendentes ? [] : _verificarIntegridade(origem, destino);
+    difs.forEach(function (d) { delete novos[d.split(':')[0]]; });   // recopia essas abas na próxima execução
+    if (difs.length) PROP.setProperty('forcar_prox', '1');
     PROP.setProperty('hashes', JSON.stringify(novos));
     if (full && !erros.length && !pendentes) PROP.setProperty('ultimo_full', String(Date.now()));
-    if (!pendentes) PROP.deleteProperty('forcar_prox');
+    if (!pendentes && !difs.length) PROP.deleteProperty('forcar_prox');
     PROP.setProperty('ultima_exec', new Date().toISOString());
     PROP.setProperty('ultimo_resumo', JSON.stringify({ atualizadas: atualizadas, iguais: iguais, removidas: removidas, erros: erros.length, pendentes: pendentes }));
 
@@ -131,8 +134,9 @@ function _sincronizar(opts) {
       _log('Sync' + (full ? ' completo' : '') + ': ' + atualizadas + ' atualizada(s), ' + iguais + ' sem mudança, ' + removidas + ' removida(s), ' + erros.length + ' erro(s)' + (pendentes ? ', ' + pendentes + ' pendente(s) p/ próxima execução' : '') + (erros.length ? ' — ' + erros.join(' | ') : ''), destino);
     }
 
-    if (atualizadas || removidas || erros.length || full) {
-      _logHub(erros.length ? '❌ ERRO — ' + erros[0]
+    if (atualizadas || removidas || erros.length || difs.length || full) {
+      _logHub(difs.length ? '⚠ DIFERENÇA — ' + difs.slice(0, 2).join(' | ')
+              : erros.length ? '❌ ERRO — ' + erros[0]
               : (atualizadas || removidas) ? '✅ OK — SINCRONIZADA' + (pendentes ? ' (parcial)' : '')
               : '✅ SEM ALTERAÇÃO', abas.length, atualizadas + removidas);
     }
@@ -254,6 +258,24 @@ function statusEspelho() {
       'Origem: ' + ORIGEM_ID);
 }
 
+
+
+/* Compara estrutura origem × destino (abas, linhas, colunas, ocultas). Devolve lista de diferenças. */
+function _verificarIntegridade(origem, destino) {
+  const difs = [];
+  origem.getSheets().forEach(function (so) {
+    const sd = destino.getSheetByName(so.getName());
+    if (!sd) { difs.push(so.getName() + ': aba ausente'); return; }
+    if (so.getMaxRows() !== sd.getMaxRows() || so.getMaxColumns() !== sd.getMaxColumns()) difs.push(so.getName() + ': tamanho');
+    if (so.isSheetHidden() !== sd.isSheetHidden()) difs.push(so.getName() + ': visibilidade');
+    if (so.getLastRow() !== sd.getLastRow() || so.getLastColumn() !== sd.getLastColumn()) difs.push(so.getName() + ': dados');
+  });
+  const nomes = origem.getSheets().map(function (s) { return s.getName(); });
+  destino.getSheets().forEach(function (s) {
+    if (nomes.indexOf(s.getName()) < 0 && ABAS_LOCAIS.indexOf(s.getName()) < 0) difs.push(s.getName() + ': sobra no destino');
+  });
+  return difs;
+}
 
 /* ─────────────── LOG NO HUB (nunca derruba a sincronização) ─────────────── */
 function _logHub(status, nAbas, nAlteracoes) {
