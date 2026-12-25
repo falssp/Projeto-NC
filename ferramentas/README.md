@@ -293,6 +293,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC URL Display**](nc-url-display/) | Deixa URLs limpas para exibir (sem https, www e barra final) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-display/) |
 | [**NC Link Builder**](nc-link-builder/) | Monta links em Markdown ou HTML a partir de texto e URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-link-builder/) |
 | [**NC ASCII Table**](nc-ascii-table/) | Desenha uma tabela em texto alinhado para e-mails e chats | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ascii-table/) |
+| [**NC Name Parts**](nc-name-parts/) | Separa primeiro nome, último sobrenome e iniciais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-name-parts/) |
 
 ---
 
@@ -807,6 +808,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-url-display](nc-url-display/README.md) — NC URL Display
 - [📁 nc-link-builder](nc-link-builder/README.md) — NC Link Builder
 - [📁 nc-ascii-table](nc-ascii-table/README.md) — NC ASCII Table
+- [📁 nc-name-parts](nc-name-parts/README.md) — NC Name Parts
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
