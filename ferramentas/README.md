@@ -410,6 +410,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Stamp Lines**](nc-stamp-lines/) | Coloca a data de hoje no começo de cada linha (log de anotações) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-stamp-lines/) |
 | [**NC Numbered To Bullets**](nc-numbered-to-bullets/) | Troca numeração (1., 2) por marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-numbered-to-bullets/) |
 | [**NC Trim Punct**](nc-trim-punct/) | Remove pontuação do fim das linhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-punct/) |
+| [**NC CSV To Bullets**](nc-csv-to-bullets/) | Transforma cada linha com itens separados por vírgula em uma lista de marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-csv-to-bullets/) |
 
 ---
 
@@ -1043,6 +1044,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-stamp-lines](nc-stamp-lines/README.md) — NC Stamp Lines
 - [📁 nc-numbered-to-bullets](nc-numbered-to-bullets/README.md) — NC Numbered To Bullets
 - [📁 nc-trim-punct](nc-trim-punct/README.md) — NC Trim Punct
+- [📁 nc-csv-to-bullets](nc-csv-to-bullets/README.md) — NC CSV To Bullets
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
