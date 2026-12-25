@@ -241,6 +241,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Discrepancy**](nc-discrepancy/) | Calcula a discrepância entre duas fontes de contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-discrepancy/) |
 | [**NC Gross Net**](nc-gross-net/) | Converte valor líquido em bruto e vice-versa com imposto ou taxa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-gross-net/) |
 | [**NC FX Convert**](nc-fx-convert/) | Converte valores com uma cotação informada por você | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fx-convert/) |
+| [**NC Budget To Imps**](nc-budget-to-imps/) | Estima impressões e cliques a partir de verba e CPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-budget-to-imps/) |
 
 ---
 
@@ -703,6 +704,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-discrepancy](nc-discrepancy/README.md) — NC Discrepancy
 - [📁 nc-gross-net](nc-gross-net/README.md) — NC Gross Net
 - [📁 nc-fx-convert](nc-fx-convert/README.md) — NC FX Convert
+- [📁 nc-budget-to-imps](nc-budget-to-imps/README.md) — NC Budget To Imps
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
