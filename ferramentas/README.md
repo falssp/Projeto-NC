@@ -456,6 +456,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Days Since**](nc-days-since/) | Conta dias desde cada data até hoje | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-since/) |
 | [**NC Missing Numbers**](nc-missing-numbers/) | Acha números faltando em uma sequência de inteiros | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-missing-numbers/) |
 | [**NC Wrap Words**](nc-wrap-words/) | Quebra cada linha a cada N palavras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-words/) |
+| [**NC Emoji Numbers**](nc-emoji-numbers/) | Troca dígitos por emojis numéricos (1️⃣ 2️⃣ 3️⃣) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-emoji-numbers/) |
 
 ---
 
@@ -1135,6 +1136,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-days-since](nc-days-since/README.md) — NC Days Since
 - [📁 nc-missing-numbers](nc-missing-numbers/README.md) — NC Missing Numbers
 - [📁 nc-wrap-words](nc-wrap-words/README.md) — NC Wrap Words
+- [📁 nc-emoji-numbers](nc-emoji-numbers/README.md) — NC Emoji Numbers
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
