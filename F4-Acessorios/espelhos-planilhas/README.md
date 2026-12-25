@@ -13,3 +13,6 @@ Registra o resultado na aba do plano e no Geral do HUB.
 | `HUB.gs` | — | HUB Consolidado (Referência, abas de log, Geral) |
 
 Instalar: colar no Apps Script da planilha de destino → menu 🔄 Espelho → Instalar gatilho → Sincronizar agora.
+
+## Dicionário Grasp
+O sync do Grasp já existe (projeto "[UL] Dicionário | Grasp 2026 — Sync", com `doGet listarAbas` usado pelo sync-audit). Use `Sync_Dicionario_Grasp.gs` (versão ajustada do código atual) e **não** instale `Espelho_Dicionario_Grasp.gs` junto: os dois sincronizariam o mesmo destino.
