@@ -466,6 +466,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC EWMA**](nc-ewma/) | Suaviza uma série com média móvel exponencial | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ewma/) |
 | [**NC Lag Values**](nc-lag-values/) | Desloca uma série N linhas para baixo (valor anterior ao lado) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lag-values/) |
 | [**NC Lines To JSON Array**](nc-lines-to-json-array/) | Converte linhas em um array JSON de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lines-to-json-array/) |
+| [**NC JSON Array To Lines**](nc-json-array-to-lines/) | Converte um array JSON em uma linha por item | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-array-to-lines/) |
 
 ---
 
@@ -1155,6 +1156,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ewma](nc-ewma/README.md) — NC EWMA
 - [📁 nc-lag-values](nc-lag-values/README.md) — NC Lag Values
 - [📁 nc-lines-to-json-array](nc-lines-to-json-array/README.md) — NC Lines To JSON Array
+- [📁 nc-json-array-to-lines](nc-json-array-to-lines/README.md) — NC JSON Array To Lines
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
