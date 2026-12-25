@@ -13,38 +13,21 @@ Dashboard para visualizar e monitorar os dados da planilha **[UL] Inclusão Camp
 - **Filtros**: Brand Name, Agência, Responsável, Ano, Novo Campaign, status do CN Code, duplicatas, busca livre
 - **Tabela completa** com todas as colunas da planilha
 
-## Como configurar (sem criar nada extra)
+## Como funciona
 
-### 1. Compartilhar a planilha
+O dashboard lê os dados de um **Web App** (`WEBAPP_CN.gs`) instalado no Apps Script da planilha **pessoal** "[UL] Inclusão Campaign Local". O Web App lê direto da **CORP original** (abas 2025 em diante; 2024 fica de fora por ter estrutura diferente). Se a original estiver inacessível, ele lê a própria planilha pessoal, que é uma cópia da original (mantida pelo `SYNC_ORIGINAL.gs`).
 
-A planilha **[UL] Inclusão Campaign Local** precisa estar compartilhada como **"qualquer pessoa com o link pode visualizar"** (ou acesso mais amplo).
+A URL do Web App fica na variável `WEBAPP_URL` do `index.html`.
 
-### 2. Pegar o ID da planilha
+## Atualizar o código do Web App (mantendo a mesma URL)
 
-Abra a planilha no Google Sheets. O ID está na URL:
+1. Cole o `WEBAPP_CN.gs` no Apps Script da planilha pessoal e salve.
+2. **Implantar → Gerenciar implantações → ✏ → Versão: Nova versão → Implantar.**
+3. Teste: abra a URL do Web App com `?diag=1` — mostra de qual planilha está lendo e as linhas de cada aba.
 
-```
-https://docs.google.com/spreadsheets/d/ESTE_TRECHO_É_O_ID/edit
-```
+Primeira implantação: **Implantar → Nova implantação → App da Web**, executar como **Eu** e acesso **Qualquer pessoa**; cole a URL gerada em `WEBAPP_URL`.
 
-### 3. Colar o ID no dashboard
-
-Abra `index.html` e substitua na linha:
-
-```js
-var SHEET_ID = 'COLE_AQUI_O_ID_DA_PLANILHA';
-```
-
-pelo ID copiado acima.
-
-### 4. Fazer commit e push
-
-O dashboard estará disponível em:
-`https://falssp.github.io/Projeto-NC/ferramentas/dashboard-cn/`
-
-## Como funciona (sem Web App)
-
-O dashboard usa o endpoint **Google Visualization API (gviz)** embutido em toda planilha do Google Sheets — sem precisar de API key, OAuth ou Apps Script. Ele lê as abas de ano (2026, 2027…) diretamente via JSONP.
+Versão anterior do arquivo: `versoes-antigas/WEBAPP_CN_v1.gs`.
 
 ## Lógica de duplicatas
 
@@ -64,6 +47,7 @@ A comparação usa: Data de Inclusão, Novo Campaign Local, DE/PARA Campaign Loc
 
 - [index.html](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-cn/)
 - [WEBAPP_CN.gs](WEBAPP_CN.gs)
+- [versoes-antigas/WEBAPP_CN_v1.gs](versoes-antigas/WEBAPP_CN_v1.gs)
 
 🔗 [Abrir no navegador](https://falssp.github.io/Projeto-NC/ferramentas/dashboard-cn/)
 <!-- links:end -->

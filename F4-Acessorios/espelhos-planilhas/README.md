@@ -6,14 +6,17 @@ Depois de cada cópia há **verificação de integridade** (abas, tamanho, ocult
 
 | Arquivo | Onde colar | Origem → destino |
 |---|---|---|
-| `Espelho_Campaign_Local.gs` | Apps Script da planilha pessoal (1SfrPlVw…) | 1dZ-TiUc… → 1SfrPlVw… |
+| `SYNC_ORIGINAL.gs` (v7) | Apps Script da planilha pessoal "[UL] Inclusão Campaign Local" (1SfrPlVw…); menu **🔄 Sync Campaign Local**, trigger a cada 6h | 1dZ-TiUc… → 1SfrPlVw… |
 | `Espelho_IDs_Unilever_Chefe.gs` | planilha pessoal 1kcW8wlR… | 17reFaVI… → 1kcW8wlR… |
 | `Espelho_IDs_Unilever_sem_AdServer.gs` | planilha pessoal 1WZf3wii… | 1qHDQx4r… → 1WZf3wii… |
 | `Sync_Dicionario_Grasp.gs` | projeto "[UL] Dicionário \| Grasp 2026 — Sync" (substitui o código; mantém `doGet listarAbas` do sync-audit) | 17vc4UfM… → 1EpIBzL9… |
 | `HUB.gs` | projeto "StormX \| HUB Consolidado" (substitui o código) | — |
 | ~~`Espelho_Dicionario_Grasp`~~ | **não usar** (duplicaria o Sync do Grasp) | — |
 
-## Instalar (espelhos)
+## Instalar (Campaign Local pessoal — `SYNC_ORIGINAL.gs`)
+Cole no Apps Script da planilha pessoal, salve, rode **🔄 Sync Campaign Local → ▶ Sincronizar tudo agora** (autorize) e depois **⏱ Ativar trigger automático (6h)**. Só recopia as abas que mudaram; 1x/dia recopia tudo. Restos da v6 (`__temp_sync__`, `__nova__…`) são limpos sozinhos. (`legado/Espelho_Campaign_Local.gs` fazia o mesmo trabalho; não instale os dois.)
+
+## Instalar (demais espelhos)
 1. Cole o arquivo no Apps Script da planilha de destino e salve.
 2. Menu **🔄 Espelho → Instalar gatilho automático** (autorize com a conta que lê a origem).
 3. **Sincronizar agora**. A primeira execução apaga as sobras e recria abas que faltam.
