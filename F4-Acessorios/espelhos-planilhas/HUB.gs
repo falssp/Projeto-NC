@@ -177,6 +177,21 @@ function atualizarPainelSaude() {
     sh.getRange(2, 2, linhas.length, 4).setHorizontalAlignment('center');
   }
   sh.setFrozenRows(1); sh.setHiddenGridlines(true);
+  // mesmo visual das abas de log: cabeçalho 36px/11pt, linhas 28px/10pt, fundo claro, 🔴 vermelho / 🟠 amarelo
+  sh.setRowHeight(1, 36);
+  sh.getRange(1, 1, 1, 6).setFontSize(11).setVerticalAlignment('middle').setWrap(false);
+  if (linhas.length) {
+    const fundos = linhas.map(l => {
+      const c = String(l[1]).indexOf('🔴') === 0 ? '#ffebee' : String(l[1]).indexOf('🟠') === 0 ? '#fff8e1' : '#f0f4ff';
+      return [c, c, c, c, c, c];
+    });
+    sh.getRange(2, 1, linhas.length, 6).setBackgrounds(fundos).setFontColor('#212121').setFontSize(10)
+      .setFontWeight('normal').setVerticalAlignment('middle').setWrap(false);
+    sh.getRange(2, 1, linhas.length, 1).setHorizontalAlignment('left');
+    sh.getRange(2, 6, linhas.length, 1).setHorizontalAlignment('left');
+    sh.getRange(2, 4, linhas.length, 2).setFontColor('#1a237e').setFontWeight('bold');
+    sh.setRowHeights(2, linhas.length, 28);
+  }
   [260, 130, 170, 150, 100, 360].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   if (sh.getMaxRows() > linhas.length + 1) sh.deleteRows(linhas.length + 2, sh.getMaxRows() - linhas.length - 1);
   if (sh.getMaxColumns() > 6) sh.deleteColumns(7, sh.getMaxColumns() - 6);
@@ -381,6 +396,7 @@ function _aplicarLargurasFix(sh) {
 //  fundo claro (alterna por plataforma no Geral), ❌ vermelho, ⚠ amarelo,
 //  datas formatadas, ABRIR com link, números centralizados em azul.
 // ─────────────────────────────────────────────────
+const LOCATION_JSON_URL = 'https://github.com/falssp/Projeto-NC/blob/main/ferramentas/location/location.json';
 const CAB_LOG = ['PLATAFORMA', 'ATUALIZADO EM', 'STATUS', 'ORIGEM', 'DESTINO', 'ALTERAÇÕES', 'EXECUÇÕES'];
 
 // ─────────────────────────────────────────────────
@@ -484,15 +500,17 @@ function _normalizarAbaLog(sh, ehGeral) {
   const abaNome = sh.getName();
   const refazer = (rt, col, i) => {
     const cel = rt[i][0];
-    if (cel.getLinkUrl()) return cel;
     const t = String(vals[i][col] || '').trim();
-    let url = '';
-    if (/^https?:\/\//.test(t)) url = t;
-    else if (t === 'ABRIR') {
-      const p = PLANOS.filter(x => x.plano === vals[i][0])[0] || PLANOS.filter(x => x.aba === abaNome)[0];
-      url = p ? (col === 3 ? p.origem : p.destino) : '';
+    let url = cel.getLinkUrl() || '';
+    if (!url) {
+      if (/^https?:\/\//.test(t)) url = t;
+      else if (/location\.json/i.test(t)) url = LOCATION_JSON_URL;
+      else if (t === 'ABRIR') {
+        const p = PLANOS.filter(x => x.plano === vals[i][0])[0] || PLANOS.filter(x => x.aba === abaNome)[0];
+        url = p ? (col === 3 ? p.origem : p.destino) : '';
+      }
     }
-    if (!url) return cel;
+    if (!url || (t === 'ABRIR' && cel.getLinkUrl())) return cel;   // já está certo
     refeitos++;
     return SpreadsheetApp.newRichTextValue().setText('ABRIR').setLinkUrl(url).build();
   };
