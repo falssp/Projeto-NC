@@ -354,6 +354,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Mentions Tags**](nc-mentions-tags/) | Extrai @menções e #hashtags de um texto, com contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mentions-tags/) |
 | [**NC Extract Contacts**](nc-extract-contacts/) | Extrai e-mails e URLs de um texto livre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-contacts/) |
 | [**NC Redact Contacts**](nc-redact-contacts/) | Mascara e-mails e telefones antes de compartilhar um texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-redact-contacts/) |
+| [**NC Time Ago**](nc-time-ago/) | Escreve datas de forma relativa: há 3 dias, há 2 meses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-time-ago/) |
 
 ---
 
@@ -929,6 +930,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-mentions-tags](nc-mentions-tags/README.md) — NC Mentions Tags
 - [📁 nc-extract-contacts](nc-extract-contacts/README.md) — NC Extract Contacts
 - [📁 nc-redact-contacts](nc-redact-contacts/README.md) — NC Redact Contacts
+- [📁 nc-time-ago](nc-time-ago/README.md) — NC Time Ago
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
