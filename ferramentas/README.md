@@ -281,6 +281,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Linear Forecast**](nc-linear-forecast/) | Projeta os próximos períodos de uma série por tendência linear | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-linear-forecast/) |
 | [**NC Weekday Count**](nc-weekday-count/) | Conta quantas datas caem em cada dia da semana | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-count/) |
 | [**NC Date Histogram**](nc-date-histogram/) | Conta datas por mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-histogram/) |
+| [**NC Date Gaps**](nc-date-gaps/) | Acha os dias que faltam numa lista de datas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-gaps/) |
 
 ---
 
@@ -783,6 +784,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-linear-forecast](nc-linear-forecast/README.md) — NC Linear Forecast
 - [📁 nc-weekday-count](nc-weekday-count/README.md) — NC Weekday Count
 - [📁 nc-date-histogram](nc-date-histogram/README.md) — NC Date Histogram
+- [📁 nc-date-gaps](nc-date-gaps/README.md) — NC Date Gaps
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
