@@ -396,6 +396,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Split To Lines**](nc-split-to-lines/) | Quebra cada linha em várias, usando um separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-to-lines/) |
 | [**NC Status Emoji**](nc-status-emoji/) | Troca palavras de status por emoji (ok, atenção, erro...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-status-emoji/) |
 | [**NC CAGR**](nc-cagr/) | Calcula a taxa de crescimento composta (CAGR) entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cagr/) |
+| [**NC Payback**](nc-payback/) | Calcula em quantos períodos um investimento se paga | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-payback/) |
 
 ---
 
@@ -1015,6 +1016,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-split-to-lines](nc-split-to-lines/README.md) — NC Split To Lines
 - [📁 nc-status-emoji](nc-status-emoji/README.md) — NC Status Emoji
 - [📁 nc-cagr](nc-cagr/README.md) — NC CAGR
+- [📁 nc-payback](nc-payback/README.md) — NC Payback
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
