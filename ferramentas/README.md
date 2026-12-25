@@ -270,6 +270,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Top N Summary**](nc-top-n-summary/) | Escreve uma frase com os N maiores itens e suas participações | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-top-n-summary/) |
 | [**NC PP Delta**](nc-pp-delta/) | Mostra a diferença em pontos percentuais entre duas taxas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pp-delta/) |
 | [**NC Duration Sum**](nc-duration-sum/) | Soma durações em formatos mistos (1:30, 45, 2h15) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-duration-sum/) |
+| [**NC Business Day Add**](nc-business-day-add/) | Soma ou subtrai dias úteis de uma data (prazos e SLAs) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-business-day-add/) |
 
 ---
 
@@ -761,6 +762,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-top-n-summary](nc-top-n-summary/README.md) — NC Top N Summary
 - [📁 nc-pp-delta](nc-pp-delta/README.md) — NC PP Delta
 - [📁 nc-duration-sum](nc-duration-sum/README.md) — NC Duration Sum
+- [📁 nc-business-day-add](nc-business-day-add/README.md) — NC Business Day Add
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
