@@ -43,15 +43,16 @@ const PROP = PropertiesService.getScriptProperties();
 // --------------- MENU ---------------------------------------
 
 function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('🔄 Sync IDs Unilever')
-    .addItem('▶ Sincronizar agora',                                     'sincronizarAgora')
+  const ui = SpreadsheetApp.getUi();
+  ui.createMenu('🔄 Sync IDs Unilever')
+    .addItem('▶ Sincronizar agora',                  'sincronizarAgora')
+    .addItem('ℹ Ver status',                         'verStatus')
+    .addItem('📋 Ver abas que serão sincronizadas',  'verAbasSync')
+    .addItem('📜 Abrir log (aba oculta)',            'abrirLog')
     .addSeparator()
-    .addItem('⏱ Ativar verificação automática (' + INTERVALO_MIN + ' min)', 'instalarTrigger')
-    .addItem('⏹ Desativar verificação automática',                      'removerTrigger')
-    .addItem('ℹ Ver status',                                            'verStatus')
-    .addItem('📋 Ver abas que serão sincronizadas',                     'verAbasSync')
-    .addItem('📜 Abrir log (aba oculta)',                               'abrirLog')
+    .addSubMenu(ui.createMenu('⏱ Verificação automática')
+      .addItem('Ativar (a cada ' + INTERVALO_MIN + ' min)', 'instalarTrigger')
+      .addItem('Desativar',                                  'removerTrigger'))
     .addToUi();
   _ativarAbaIDs(SpreadsheetApp.getActiveSpreadsheet());
 }
