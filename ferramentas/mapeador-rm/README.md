@@ -34,10 +34,13 @@ ferramentas/mapeador-rm/
 | Funcionalidade | Detalhe |
 |---|---|
 | Upload RM/ADP | Drag-and-drop de arquivos .xlsx |
-| Detecção automática de abas | Reconhece Google, Programmatic, Youtube, Meta e Tiktok, Pinterest Snapchat e Twitter, Flashtalking |
+| Detecção automática de abas | Reconhece Google, Programmatic, Youtube, Meta e Tiktok, Pinterest, Snapchat e Twitter, Flashtalking |
 | Mapeamento configurável | N pares RM col → ADP col por aba; adicione quantos pares precisar |
-| Correspondência por chave | Linhas são correspondidas pelo valor da primeira coluna-chave configurada |
-| Patch ZIP-level | Preserva estilos e formatação do Excel original — apenas os dados são alterados |
+| Correspondência por chave | Linhas com `Alterar` no RM são casadas com o ADP pelo valor da 1ª coluna do mapeamento (busca a partir da linha 15 do ADP) |
+| Antes → depois | A tabela de resultado mostra cada campo alterado; linhas já iguais ao RM não são gravadas |
+| Destaque | Células alteradas ficam em azul no ADP (opção no passo 3) |
+| Aviso de fórmula | Se a célula de destino tinha fórmula, o resultado avisa (`⚠ fórmula`) antes do download |
+| Patch direto no XML | Preserva estilos, bordas, fórmulas, dropdowns e formatação condicional do ADP — só as células mapeadas mudam |
 | 100% offline | Nenhum dado sai do browser; sem dependências de rede além dos CDNs de carregamento |
 
 ---
@@ -49,16 +52,24 @@ O RM usa nomes de aba diferentes do ADP em dois casos:
 | Nome no RM | Nome no ADP |
 |---|---|
 | YouTube | Youtube |
-| Pinterest, Snapchat e X | Pinterest Snapchat e Twitter |
+| Pinterest, Snapchat e X | Pinterest, Snapchat e Twitter |
 
 A ferramenta converte automaticamente.
+
+---
+
+## Cuidados
+
+- O arquivo baixado é recalculado ao abrir no Excel (pode pedir para salvar ao fechar).
+- A busca da chave no ADP começa na linha 15 (cabeçalho do modelo UNCC na linha 14).
+- Os arquivos originais nunca são alterados — sai um arquivo novo `…_MAPEADO.xlsx`.
 
 ---
 
 ## Stack
 
 - **SheetJS** `xlsx.full.min.js` v0.18.5 — leitura de `.xlsx` (via CDN cdnjs)
-- **JSZip** v3.10.1 — patch ZIP-level preservando formatação (via CDN cdnjs)
+- **JSZip** v3.10.1 — edição direta do XML do `.xlsx`, preservando formatação (via CDN cdnjs)
 - HTML + CSS + JS vanilla (sem frameworks)
 
 <!-- links:start -->
