@@ -18,7 +18,7 @@ Lê todas as abas do Dicionário e separa o que é igual do que é diferente. Ro
 
 ## Ler pelo link (Web App do Apps Script)
 
-Na página do site também há o campo de link: informe uma vez o endereço do Web App (fica guardado no navegador) e **Ver abas** abre o Web App já com os links.
+No site, os campos de link só aparecem no navegador que já guardou o endereço do Web App. Para guardar, abra uma vez a página com `#webapp=<endereço terminado em /exec>` no fim do link e confirme. O endereço não aparece na tela.
 
 A página aberta direto não acessa planilha privada. No Web App, a leitura usa o acesso de quem publicou, e nada é escrito nas planilhas.
 

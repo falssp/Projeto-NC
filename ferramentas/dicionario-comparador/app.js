@@ -95,14 +95,12 @@
 
   /* no site, o link é aberto no Web App, que lê com o acesso de quem está logado */
   function openWebApp() {
-    var wa = $('wa').value.trim().split('?')[0], msg = $('msg');
-    if (!/^https:\/\/script\.google\.com\/.+\/(exec|dev)$/.test(wa)) { msg.textContent = 'Cole o endereço do seu Web App (termina em /exec). O guia mostra como criar.'; return; }
+    var msg = $('msg');
     if (!$('l1').value.trim()) { msg.textContent = 'Cole o link do Dicionário.'; return; }
-    try { localStorage.setItem('dic-webapp', wa); } catch (e) { /* segue sem guardar */ }
     var query = ['l1', 'l2', 'l3'].filter(function (id) { return $(id).value.trim(); })
       .map(function (id) { return id + '=' + encodeURIComponent($(id).value.trim()); }).join('&');
     msg.textContent = '';
-    window.open(wa + '?' + query, '_blank', 'noopener');
+    window.open(webApp + '?' + query, '_blank', 'noopener');
   }
 
   async function compare() {
@@ -250,12 +248,22 @@
   $('choose').addEventListener('click', function () { picker(available); });
   $('again').addEventListener('click', function () {
     $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('pastebox').classList.remove('hide'); $('file').value = '';
-    $('links').classList.remove('hide');
+    if (online || WA.test(webApp)) $('links').classList.remove('hide');
   });
   $('go').addEventListener('click', compare);
   $('all').addEventListener('click', function () { document.querySelectorAll('#sheets input').forEach(function (i) { i.checked = true; }); });
   $('none').addEventListener('click', function () { document.querySelectorAll('#sheets input').forEach(function (i) { i.checked = false; }); });
-  $('links').classList.remove('hide');
+  /* no site, a leitura por link só aparece em navegador que já guardou o Web App */
+  var webApp = '', WA = /^https:\/\/script\.google\.com\/macros\/.+\/(exec|dev)$/;
+  if (!online) {
+    try {
+      webApp = localStorage.getItem('dic-webapp') || '';
+      var novo = decodeURIComponent((location.hash.match(/^#webapp=(.+)$/) || ['', ''])[1]);
+      if (WA.test(novo) && novo !== webApp && confirm('Guardar neste navegador o endereço do seu Web App?')) { webApp = novo; localStorage.setItem('dic-webapp', novo); }
+      if (location.hash) history.replaceState(null, '', location.pathname);
+    } catch (e) { /* sem armazenamento: a leitura por link fica escondida */ }
+  }
+  if (online || WA.test(webApp)) $('links').classList.remove('hide');
   if (online) {
     $('list').addEventListener('click', listTabs);
     /* links que vieram da página do site */
@@ -265,8 +273,6 @@
       if (p.l1) listTabs();
     });
   } else {
-    $('wabox').classList.remove('hide');
-    try { $('wa').value = localStorage.getItem('dic-webapp') || ''; } catch (e) { /* sem armazenamento: digita de novo */ }
     $('list').addEventListener('click', openWebApp);
   }
   $('app').addEventListener('click', function (e) {

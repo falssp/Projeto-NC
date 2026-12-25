@@ -49,7 +49,6 @@ table.muda td:last-child{white-space:pre-line}
 #links{padding:22px 24px}
 #links>b{display:block;margin-bottom:14px;font-size:14px}
 #links input[type=url]{display:block;width:100%;margin:0 0 14px;padding:11px 14px}
-#wabox small{display:block;margin:-2px 0 16px;line-height:1.7;font-size:14px;color:#0d1333}
 #links button{margin:4px 10px 0 0;padding:8px 20px}
 #drop{margin-top:24px}
 </style>
@@ -65,10 +64,6 @@ table.muda td:last-child{white-space:pre-line}
   <input id="l1" type="url" placeholder="https://docs.google.com/spreadsheets/d/…">
   <input id="l2" type="url" placeholder="Link do Glossário (opcional)">
   <input id="l3" type="url" placeholder="Link da Documentação (opcional)">
-  <div id="wabox" class="hide">
-    <input id="wa" type="url" placeholder="Endereço do seu Web App: https://script.google.com/…/exec (só na primeira vez)">
-    <small>Página do site não abre planilha privada: quem lê é o seu Web App. <a href="https://github.com/falssp/Projeto-NC/blob/main/ferramentas/dicionario-comparador/README.md" target="_blank" rel="noopener">Como criar, uma vez só</a>.</small>
-  </div>
   <button id="list" class="primary">Ver abas</button>
   <span>ou envie arquivos abaixo</span>
 </div>
@@ -817,14 +812,12 @@ table.muda td:last-child{white-space:pre-line}
 
   /* no site, o link é aberto no Web App, que lê com o acesso de quem está logado */
   function openWebApp() {
-    var wa = $('wa').value.trim().split('?')[0], msg = $('msg');
-    if (!/^https:\/\/script\.google\.com\/.+\/(exec|dev)$/.test(wa)) { msg.textContent = 'Cole o endereço do seu Web App (termina em /exec). O guia mostra como criar.'; return; }
+    var msg = $('msg');
     if (!$('l1').value.trim()) { msg.textContent = 'Cole o link do Dicionário.'; return; }
-    try { localStorage.setItem('dic-webapp', wa); } catch (e) { /* segue sem guardar */ }
     var query = ['l1', 'l2', 'l3'].filter(function (id) { return $(id).value.trim(); })
       .map(function (id) { return id + '=' + encodeURIComponent($(id).value.trim()); }).join('&');
     msg.textContent = '';
-    window.open(wa + '?' + query, '_blank', 'noopener');
+    window.open(webApp + '?' + query, '_blank', 'noopener');
   }
 
   async function compare() {
@@ -972,12 +965,22 @@ table.muda td:last-child{white-space:pre-line}
   $('choose').addEventListener('click', function () { picker(available); });
   $('again').addEventListener('click', function () {
     $('app').classList.add('hide'); $('drop').classList.remove('hide'); $('pastebox').classList.remove('hide'); $('file').value = '';
-    $('links').classList.remove('hide');
+    if (online || WA.test(webApp)) $('links').classList.remove('hide');
   });
   $('go').addEventListener('click', compare);
   $('all').addEventListener('click', function () { document.querySelectorAll('#sheets input').forEach(function (i) { i.checked = true; }); });
   $('none').addEventListener('click', function () { document.querySelectorAll('#sheets input').forEach(function (i) { i.checked = false; }); });
-  $('links').classList.remove('hide');
+  /* no site, a leitura por link só aparece em navegador que já guardou o Web App */
+  var webApp = '', WA = /^https:\/\/script\.google\.com\/macros\/.+\/(exec|dev)$/;
+  if (!online) {
+    try {
+      webApp = localStorage.getItem('dic-webapp') || '';
+      var novo = decodeURIComponent((location.hash.match(/^#webapp=(.+)$/) || ['', ''])[1]);
+      if (WA.test(novo) && novo !== webApp && confirm('Guardar neste navegador o endereço do seu Web App?')) { webApp = novo; localStorage.setItem('dic-webapp', novo); }
+      if (location.hash) history.replaceState(null, '', location.pathname);
+    } catch (e) { /* sem armazenamento: a leitura por link fica escondida */ }
+  }
+  if (online || WA.test(webApp)) $('links').classList.remove('hide');
   if (online) {
     $('list').addEventListener('click', listTabs);
     /* links que vieram da página do site */
@@ -987,8 +990,6 @@ table.muda td:last-child{white-space:pre-line}
       if (p.l1) listTabs();
     });
   } else {
-    $('wabox').classList.remove('hide');
-    try { $('wa').value = localStorage.getItem('dic-webapp') || ''; } catch (e) { /* sem armazenamento: digita de novo */ }
     $('list').addEventListener('click', openWebApp);
   }
   $('app').addEventListener('click', function (e) {
