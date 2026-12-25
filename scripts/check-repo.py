@@ -7,10 +7,13 @@ check-repo.py — Checagens rápidas a cada push (sem rede, sem dependências al
   3. F2: todos os JSONs de config/ são JSON válido
   4. F5: nenhuma página (.page / #page-*) dentro de #tb (causa do bug de layout "fora da tela")
   5. ADP: latest.json válido e apontando para um arquivo que existe
+  6. Links relativos em .md e .html apontando para arquivos que existem
+     (conhecidos e ainda não corrigidos ficam em scripts/links-conhecidos.txt: aparecem como aviso, não falham)
 
 Saída 0 = tudo certo; 1 = algum problema (lista no final).
 """
-import json, sys
+import json, re, sys
+from urllib.parse import unquote
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -121,6 +124,58 @@ if lj.exists():
             erro(f'ADP: latest.json aponta para arquivo inexistente: {d["path"]}')
     except Exception as e:
         erro(f'ADP: latest.json inválido — {e}')
+
+# ── 6. Links relativos quebrados (.md e .html) ───────────────────────────────
+SKIP_DIRS = {'.git', 'node_modules'}
+conhecidos = set()
+kf = ROOT / 'scripts' / 'links-conhecidos.txt'
+if kf.exists():
+    conhecidos = {l.strip() for l in kf.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')}
+
+
+def alvo_existe(base, link):
+    """O link é relativo ao arquivo; '/Projeto-NC/x' é a raiz do site (= raiz do repo)."""
+    for cand in (link, link.split('#')[0].split('?')[0]):   # arquivos com '#' no nome existem
+        if not cand:
+            return True
+        cand = unquote(cand)
+        if cand.startswith('/Projeto-NC/') or cand == '/Projeto-NC':
+            t = ROOT / cand[len('/Projeto-NC'):].lstrip('/')
+        elif cand.startswith('/'):
+            t = ROOT / cand.lstrip('/')
+        else:
+            t = base / cand
+        if t.exists():
+            return True
+    return False
+
+
+novos, antigos, total = [], [], 0
+for f in ROOT.rglob('*'):
+    if f.suffix not in ('.md', '.html') or any(part in SKIP_DIRS for part in f.parts) or not f.is_file():
+        continue
+    txt = f.read_text(encoding='utf-8', errors='ignore')
+    if f.suffix == '.md':
+        txt = re.sub(r'```.*?```', '', txt, flags=re.S)
+        links = re.findall(r'\]\(([^)\s]+)', txt)
+    else:
+        txt = re.sub(r'<script.*?</script>', '', txt, flags=re.S)
+        links = re.findall(r'(?:href|src)="([^"]+)"', txt)
+    for l in links:
+        if re.match(r'^(https?:|mailto:|javascript:|data:|tel:|//|#|\{|<)', l) or '${' in l or '+' in l:
+            continue
+        if '/' not in l and '.' not in l:   # placeholder tipo (url)
+            continue
+        total += 1
+        if not alvo_existe(f.parent, l):
+            item = f'{f.relative_to(ROOT).as_posix()} -> {l}'
+            (antigos if item in conhecidos else novos).append(item)
+for item in novos:
+    erro(f'Link quebrado: {item}')
+for item in antigos:
+    print(f'⚠️  Link quebrado conhecido (links-conhecidos.txt): {item}')
+if not novos:
+    ok(f'{total} links relativos conferidos, nenhum quebrado novo')
 
 print()
 if erros:
