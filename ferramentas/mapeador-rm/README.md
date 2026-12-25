@@ -37,6 +37,10 @@ ferramentas/mapeador-rm/
 | Detecção automática de abas | Reconhece Google, Programmatic, Youtube, Meta e Tiktok, Pinterest, Snapchat e Twitter, Flashtalking |
 | Mapeamento configurável | N pares RM col → ADP col por aba; adicione quantos pares precisar |
 | Correspondência por chave | Linhas com `Alterar` no RM são casadas com o ADP pelo valor da 1ª coluna do mapeamento (busca a partir da linha 15 do ADP) |
+| Configuração salva | Os pares de colunas da última execução voltam sozinhos (navegador); botão para limpar |
+| Padrão do Merge | Um clique carrega o mapeamento padrão RM v6.0 → ADP v5.2 em todas as abas |
+| Importar mapeamento | Lê as linhas `COPIAR` de um Excel de mapeamento (`merge-rm-adp/mapeamento_RM_ADP_v3.xlsx`) |
+| Aviso de versão | Avisa se coluna mapeada não existe, se falta aba no ADP ou se A1 do RM não é STATUS |
 | Antes → depois | A tabela de resultado mostra cada campo alterado; linhas já iguais ao RM não são gravadas |
 | Destaque | Células alteradas ficam em azul no ADP (opção no passo 3) |
 | Aviso de fórmula | Se a célula de destino tinha fórmula, o resultado avisa (`⚠ fórmula`) antes do download |

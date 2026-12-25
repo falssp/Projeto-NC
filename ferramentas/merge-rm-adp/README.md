@@ -17,7 +17,7 @@ Funciona 100% no navegador — nenhum dado sai do computador. Requer arquivos `.
 ```
 ferramentas/merge-rm-adp/
 ├── index.html                    ← Ferramenta completa (HTML + CSS + JS em arquivo único)
-├── mapeamento_RM_ADP_v2.xlsx     ← Referência dos mapeamentos coluna a coluna (RM v6.0 → ADP v5.2)
+├── mapeamento_RM_ADP_v3.xlsx     ← Referência dos mapeamentos coluna a coluna (RM v6.0 → ADP v5.2)
 └── README.md
 ```
 
@@ -74,9 +74,9 @@ Campos **COPIAR** (ex.: Buy Type, Parameterized URL) sempre gravam o valor do RM
 | Pinterest, Snapchat e Twitter | Pinterest, Snapchat e X | BC | BD | BE |
 | Flashtalking | Flashtalking | AX | AY | BB |
 
-O cabeçalho do ADP fica na linha 14 e os dados começam na linha 15. O RM tem cabeçalho na linha 1. Os mapeamentos campo a campo estão em `mapeamento_RM_ADP_v2.xlsx`.
+O cabeçalho do ADP fica na linha 14 e os dados começam na linha 15. O RM tem cabeçalho na linha 1. Os mapeamentos campo a campo estão em `mapeamento_RM_ADP_v3.xlsx`.
 
-> Sempre que o RM ou o ADP mudarem de versão, confira/atualize `MRG_COLS` e `MRG_MAPS` no `index.html` e o `mapeamento_RM_ADP_v2.xlsx`. A ferramenta avisa se as abas tiverem menos colunas que o esperado.
+> Sempre que o RM ou o ADP mudarem de versão, confira/atualize `MRG_COLS` e `MRG_MAPS` no `index.html` e o `mapeamento_RM_ADP_v3.xlsx`. A ferramenta avisa se as abas tiverem menos colunas que o esperado.
 
 ---
 
@@ -108,5 +108,5 @@ Esta ferramenta existe de forma integrada no **F4 Acessórios** (módulo "Merge 
 ### Arquivos
 
 - [index.html](https://falssp.github.io/Projeto-NC/ferramentas/merge-rm-adp/)
-- [mapeamento_RM_ADP_v2.xlsx](mapeamento_RM_ADP_v2.xlsx)
+- [mapeamento_RM_ADP_v3.xlsx](mapeamento_RM_ADP_v3.xlsx)
 <!-- links:end -->

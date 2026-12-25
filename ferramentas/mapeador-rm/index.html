@@ -256,9 +256,16 @@ body{font-family:var(--sa);background:var(--g50);color:var(--g800);min-height:10
   <div class="section" id="sec-2">
     <div class="card">
       <div class="card-title">⚙️ Mapeamento de colunas</div>
+      <div class="info-box" style="margin-bottom:10px">Dica: o <a href="../merge-rm-adp/" style="color:inherit;font-weight:600">Merge RM → ADP</a> já faz o <strong>Alterar</strong> com os mapeamentos fixos e uma etapa de revisão. Use este Mapeador quando precisar de colunas diferentes das do padrão.</div>
       <div class="info-box">Para cada aba, indique quais colunas do RM devem ser copiadas para o ADP. Use a letra da coluna (ex: <strong>AT</strong>). Apenas linhas com <strong>Alterar</strong> na coluna A do RM serão processadas.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn btn-secondary" onclick="mapLoadPreset()" title="Preenche as colunas com o mapeamento padrão (RM v6.0 → ADP v5.2), o mesmo do Merge">📋 Carregar padrão do Merge</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('file-map').click()" title="Lê as colunas COPIAR de um Excel de mapeamento (ex.: mapeamento_RM_ADP_v2.xlsx)">📥 Importar do Excel de mapeamento</button>
+        <input type="file" id="file-map" accept=".xlsx" style="display:none" onchange="mapImportXlsx(this.files[0]);this.value=''">
+        <button class="btn btn-secondary" onclick="mapClearSaved()">🗑 Limpar configuração salva</button>
+      </div>
+      <div class="ans-sbar" id="st-2" style="margin-bottom:10px"></div>
       <div id="abas-config"></div>
-      <div class="ans-sbar" id="st-2"></div>
     </div>
     <div class="btn-bar">
       <button class="btn btn-secondary" onclick="mapGoStep(1)">← Voltar</button>
@@ -394,7 +401,9 @@ function mapLoadAdp(f){
     document.getElementById('adp-info').style.display='flex';
     document.getElementById('adp-name').textContent=f.name;
     document.getElementById('btn-3').disabled=false;
-    _st('st-3','ok','✅ ADP carregado: '+f.name);
+    var faltam=mapDetectedAbas.map(mapDetectAba).filter(function(k){return !mapAdpWb.Sheets[mapAdpName_(k)];});
+    if(faltam.length)_st('st-3','warn','⚠ ADP carregado, mas faltam as abas: '+faltam.join(', ')+' — versão diferente?');
+    else _st('st-3','ok','✅ ADP carregado: '+f.name);
   };
   r.readAsArrayBuffer(f);
 }
@@ -421,10 +430,12 @@ function mapBuildAbasConfig(){
     mapAddRow(sid);
   });
   document.getElementById('btn-2').disabled=false;
+  mapRestoreSaved();
 }
 
-function mapAddRow(sid){
+function mapAddRow(sid,rmCol,adpCol){
   var container=document.getElementById('map-pairs-'+sid);
+  if(!container)return;
   var row=document.createElement('div');
   row.className='pair-row';
   row.innerHTML=
@@ -434,6 +445,8 @@ function mapAddRow(sid){
     '<span class="pair-label">ADP</span>'+
     '<input type="text" placeholder="ex: BF" maxlength="3" class="pair-input map-col-adp" oninput="this.value=this.value.toUpperCase()">'+
     '<button class="pair-remove" onclick="this.parentNode.remove()">✕</button>';
+  if(rmCol)row.querySelector('.map-col-rm').value=rmCol;
+  if(adpCol)row.querySelector('.map-col-adp').value=adpCol;
   container.appendChild(row);
 }
 
@@ -458,6 +471,93 @@ function mapGetMappings(){
   return result;
 }
 
+// ─── Padrão, importação, configuração salva e validação ───
+var MAP_PRESET={"Google":{"key":["AZ","BF"],"pairs":[["M","K"],["N","L"],["O","M"],["P","N"],["Q","O"],["R","P"],["S","Q"],["T","R"],["W","V"],["X","W"],["Y","X"],["Z","Y"],["AA","Z"],["AB","AA"],["AC","AI"],["AD","AJ"],["AE","AN"],["AF","AP"],["AG","AQ"],["AH","AR"],["AJ","AT"],["AL","AV"],["AM","AG"],["AV","BZ"],["AW","CA"],["BB","DP"]]},"Programmatic":{"key":["BD","BI"],"pairs":[["L","J"],["M","U"],["N","K"],["O","L"],["P","M"],["Q","N"],["R","O"],["S","P"],["V","V"],["W","W"],["X","X"],["Y","Y"],["Z","Z"],["AA","AH"],["AB","AI"],["AC","AP"],["AD","AL"],["AE","AK"],["AF","AM"],["AG","AN"],["AH","AO"],["AI","AQ"],["AK","AT"],["AM","AU"],["AN","AF"],["AY","CD"],["AZ","CE"],["BI","EB"]]},"Youtube":{"key":["AW","BG"],"pairs":[["L","J"],["M","K"],["N","L"],["O","M"],["P","N"],["Q","O"],["R","P"],["U","V"],["V","W"],["W","X"],["X","Y"],["Y","AG"],["Z","AH"],["AA","AO"],["AB","AK"],["AC","AJ"],["AD","AL"],["AE","AM"],["AF","AN"],["AH","AR"],["AJ","AS"],["AK","AE"],["BB","EA"]]},"Meta e Tiktok":{"key":["AX","BH"],"pairs":[["L","V"],["M","I"],["N","J"],["O","L"],["P","Z"],["Q","M"],["R","N"],["S","O"],["T","P"],["U","Q"],["V","R"],["Y","W"],["Z","AA"],["AA","AB"],["AB","AP"],["AC","Y"],["AD","X"],["AE","AD"],["AF","AL"],["AG","AM"],["AH","AO"],["AI","AQ"],["AJ","AR"],["AK","AS"],["AL","AT"],["AM","AX"],["AO","AY"],["AP","AJ"],["BC","DX"]]},"Pinterest, Snapchat e Twitter":{"key":["BC","BD"],"pairs":[["M","U"],["N","I"],["O","J"],["Q","L"],["R","M"],["S","N"],["T","O"],["U","P"],["V","Q"],["Y","V"],["Z","Y"],["AA","Z"],["AB","X"],["AC","W"],["AD","AI"],["AE","AJ"],["AF","AL"],["AG","AM"],["AH","AN"],["AI","AO"],["AJ","AP"],["AK","AQ"],["AL","AT"],["AN","AU"],["AO","AG"],["AY","BY"],["AZ","BZ"],["BG","DS"]]},"Flashtalking":{"key":["AX","AY"],"pairs":[["K","J"],["L","K"],["M","L"],["N","M"],["O","N"],["P","O"],["T","T"],["U","U"],["V","S"],["W","AB"],["X","AC"],["Y","AE"],["Z","AG"],["AA","Q"],["AB","AI"],["AC","AJ"],["AD","AK"],["AG","AN"],["AI","AO"],["AJ","Z"],["AT","BV"],["AU","BW"],["BB","DT"]]}};
+var MAP_LS='map_cfg_v1';
+function mapSid(k){return k.replace(/[^a-z0-9]/gi,'_');}
+function mapAdpName_(k){return MAP_RM_TO_ADP_NAME[k]||k;}
+function mapSetPairs(abaKey,pairs){
+  var sid=mapSid(abaKey),c=document.getElementById('map-pairs-'+sid);
+  if(!c)return false;
+  c.innerHTML='';
+  pairs.forEach(function(p){mapAddRow(sid,p[0],p[1]);});
+  if(!pairs.length)mapAddRow(sid);
+  return true;
+}
+function mapLoadPreset(){
+  var n=0;
+  mapDetectedAbas.forEach(function(sn){
+    var k=mapDetectAba(sn),p=MAP_PRESET[mapAdpName_(k)];
+    if(p&&mapSetPairs(k,[p.key].concat(p.pairs)))n++;
+  });
+  _st('st-2',n?'ok':'warn',n?'✅ Padrão carregado em '+n+' aba(s). A 1ª linha de cada aba é a chave de busca.':'⚠ Nenhuma aba com padrão disponível.');
+}
+function mapImportXlsx(f){
+  if(!f)return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    try{
+      var wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'}),n=0,tot=0;
+      mapDetectedAbas.forEach(function(sn){
+        var k=mapDetectAba(sn),want=[k.toLowerCase(),mapAdpName_(k).toLowerCase()];
+        var shn=wb.SheetNames.filter(function(x){return want.indexOf(x.toLowerCase().trim())>=0;})[0];
+        if(!shn)return;
+        var rows=XLSX.utils.sheet_to_json(wb.Sheets[shn],{header:1,defval:''});
+        var seen={},pairs=[],p0=MAP_PRESET[mapAdpName_(k)];
+        if(p0){pairs.push(p0.key);seen[p0.key[0]]=1;}
+        for(var i=1;i<rows.length;i++){
+          var rm=String(rows[i][0]||'').trim().toUpperCase();
+          var def=String(rows[i][7]||'').trim().toUpperCase();
+          var adp=/^[A-Z]{1,3}$/.test(def)?def:String(rows[i][2]||'').trim().toUpperCase();
+          var acao=String(rows[i][6]||rows[i][4]||'').trim().toUpperCase();
+          if(acao!=='COPIAR'||!/^[A-Z]{1,3}$/.test(rm)||!/^[A-Z]{1,3}$/.test(adp)||seen[rm])continue;
+          seen[rm]=1;pairs.push([rm,adp]);
+        }
+        if(pairs.length&&mapSetPairs(k,pairs)){n++;tot+=pairs.length;}
+      });
+      _st('st-2',n?'ok':'warn',n?'✅ Importado de "'+f.name+'": '+tot+' pares em '+n+' aba(s). Revise antes de continuar.':'⚠ Nenhuma aba do arquivo corresponde às abas do RM carregado.');
+    }catch(e){_st('st-2','err','❌ Não consegui ler o Excel de mapeamento: '+e.message);}
+  };
+  r.readAsArrayBuffer(f);
+}
+function mapSaveCfg(mappings){
+  try{
+    var o={};
+    Object.keys(mappings).forEach(function(sn){o[mappings[sn].abaKey]=mappings[sn].pairs.map(function(p){return[p.rm,p.adp];});});
+    localStorage.setItem(MAP_LS,JSON.stringify(o));
+  }catch(e){}
+}
+function mapRestoreSaved(){
+  var o=null;
+  try{o=JSON.parse(localStorage.getItem(MAP_LS)||'null');}catch(e){}
+  if(!o)return;
+  var n=0;
+  mapDetectedAbas.forEach(function(sn){var k=mapDetectAba(sn);if(o[k]&&o[k].length&&mapSetPairs(k,o[k]))n++;});
+  if(n)_st('st-2','ok','✅ Configuração da última vez restaurada em '+n+' aba(s).');
+}
+function mapClearSaved(){
+  try{localStorage.removeItem(MAP_LS);}catch(e){}
+  mapDetectedAbas.forEach(function(sn){mapSetPairs(mapDetectAba(sn),[]);});
+  _st('st-2','ok','Configuração salva removida.');
+}
+// Avisos de versão: colunas fora da planilha, aba ausente, cabeçalho de status
+function mapValidar(mappings){
+  var av=[];
+  Object.keys(mappings).forEach(function(rmShn){
+    var cfg=mappings[rmShn],adpShn=mapAdpName_(cfg.abaKey);
+    var rw=mapRmWb.Sheets[rmShn],aw=mapAdpWb&&mapAdpWb.Sheets[adpShn];
+    var rc=rw&&rw['!ref']?XLSX.utils.decode_range(rw['!ref']).e.c:-1;
+    var ac=aw&&aw['!ref']?XLSX.utils.decode_range(aw['!ref']).e.c:-1;
+    var st=rw?String((rw[XLSX.utils.encode_cell({r:0,c:0})]||{}).v||'').toLowerCase():'';
+    if(rw&&st.indexOf('status')<0)av.push('RM · '+rmShn+': A1 não parece ser "STATUS" ("'+(st||'vazio')+'") — arquivo/versão diferente?');
+    cfg.pairs.forEach(function(p){
+      if(p.rmIdx===null||p.rmIdx>rc)av.push('RM · '+rmShn+': coluna '+p.rm+' não existe (a aba vai até '+(rc>=0?mapColLetter(rc):'—')+')');
+      if(p.adpIdx===null||p.adpIdx>ac)av.push('ADP · '+adpShn+': coluna '+p.adp+' não existe (a aba vai até '+(ac>=0?mapColLetter(ac):'—')+')');
+    });
+  });
+  return av;
+}
+
 // ─── Processar ───
 var mapOps={};
 function mapFmt(v){var t=String(v===undefined||v===null?'':v);return t.length>38?t.slice(0,36)+'…':t;}
@@ -466,6 +566,8 @@ function mapProcessar(){
   var abas=Object.keys(mappings);
   if(!abas.length){_st('st-3','err','⚠ Nenhum mapeamento configurado. Volte e adicione pelo menos uma coluna.');return;}
   mapLog=[];mapOps={};
+  mapSaveCfg(mappings);
+  var avisos=mapValidar(mappings);
   var stats={ok:0,err:0,same:0,formula:0};
   var hl=document.getElementById('map-opt-hl');
   var fill=(!hl||hl.checked)?'U':undefined;
@@ -557,9 +659,10 @@ function mapProcessar(){
     });
     html+='</tbody></table></div></div>';
   });
+  if(avisos.length)html='<div style="background:var(--warn-b);border:1px solid #e0c070;color:var(--warn);border-radius:8px;padding:9px 13px;font-size:12px;line-height:1.6;margin-bottom:12px"><b>⚠ Confira as versões dos arquivos:</b><br>'+avisos.slice(0,12).map(esc).join('<br>')+(avisos.length>12?'<br>… e mais '+(avisos.length-12):'')+'</div>'+html;
   document.getElementById('result-table').innerHTML=html||'<div style="color:var(--g500);font-size:13px;padding:20px">Nenhuma linha com "Alterar" no RM.</div>';
   document.getElementById('btn-download').disabled=stats.ok===0;
-  _st('st-4',stats.err>0?'warn':'ok',(stats.ok?'✅ '+stats.ok+' linha(s) atualizada(s).':'Nada para atualizar.')+(stats.err?' ⚠ '+stats.err+' erro(s).':''));
+  _st('st-4',(stats.err>0||avisos.length)?'warn':'ok',(stats.ok?'✅ '+stats.ok+' linha(s) atualizada(s).':'Nada para atualizar.')+(stats.err?' ⚠ '+stats.err+' erro(s).':''));
   mapGoStep(4);
 }
 
@@ -924,7 +1027,7 @@ function mrTabSwitch(name){
   if(name==='ia')mrUpdateIAState();
 }
 // ── FAQ ──────────────────────────────────────────────────────────────────────
-var MR_FAQ=[{tag:'RM',q:'Que colunas do RM são copiadas para o ADP?',a:'As colunas definidas na configuração de mapeamento: normalmente Nome do Influencer, Handle, Plataforma, Seguidores e Tier.'}, {tag:'ADP',q:'Apenas linhas com status "Alterar" são afetadas?',a:'Sim. A ferramenta busca linhas onde a coluna Status contém "Alterar". Linhas com outros status ficam intocadas.'}, {tag:'Mapeamento',q:'O que acontece quando uma linha do RM não tem correspondência?',a:'A linha aparece em vermelho no resultado ("Não encontrado no ADP") e nada é gravado para ela. A chave é a 1ª coluna do mapeamento: confira se RM e ADP têm exatamente o mesmo valor (ex.: Ad Name). Linhas do ADP anteriores à linha 15 não entram na busca.'}, {tag:'Mapeamento',q:'Posso reverter um mapeamento?',a:'A ferramenta não altera os arquivos originais — ela gera um novo arquivo ADP com as alterações.'}, {tag:'Técnico',q:'O arquivo de saída mantém formato e fórmulas do ADP?',a:'Sim. O arquivo é editado por dentro: estilos, fórmulas, dropdowns e formatação condicional continuam como estavam; só as células mapeadas mudam. Se uma célula de destino tinha fórmula, o valor do RM a substitui e o resultado avisa com "⚠ fórmula" antes do download.'},{tag:'Técnico',q:'Como vejo o que vai mudar?',a:'A tabela de resultado mostra, por linha, cada campo antes → depois. Linhas que já estão iguais ao RM não são gravadas ("Já igual"). No ADP baixado as células alteradas ficam em azul; desmarque a opção no passo 3 para não destacar.'}];
+var MR_FAQ=[{tag:'RM',q:'Que colunas do RM são copiadas para o ADP?',a:'As colunas definidas na configuração de mapeamento: normalmente Nome do Influencer, Handle, Plataforma, Seguidores e Tier.'}, {tag:'ADP',q:'Apenas linhas com status "Alterar" são afetadas?',a:'Sim. A ferramenta busca linhas onde a coluna Status contém "Alterar". Linhas com outros status ficam intocadas.'}, {tag:'Mapeamento',q:'O que acontece quando uma linha do RM não tem correspondência?',a:'A linha aparece em vermelho no resultado ("Não encontrado no ADP") e nada é gravado para ela. A chave é a 1ª coluna do mapeamento: confira se RM e ADP têm exatamente o mesmo valor (ex.: Ad Name). Linhas do ADP anteriores à linha 15 não entram na busca.'}, {tag:'Mapeamento',q:'Posso reverter um mapeamento?',a:'A ferramenta não altera os arquivos originais — ela gera um novo arquivo ADP com as alterações.'}, {tag:'Técnico',q:'O arquivo de saída mantém formato e fórmulas do ADP?',a:'Sim. O arquivo é editado por dentro: estilos, fórmulas, dropdowns e formatação condicional continuam como estavam; só as células mapeadas mudam. Se uma célula de destino tinha fórmula, o valor do RM a substitui e o resultado avisa com "⚠ fórmula" antes do download.'},{tag:'Mapeamento',q:'Preciso digitar as colunas toda vez?',a:'Não. A última configuração usada fica salva neste navegador e volta sozinha ao carregar o RM. Há também \"Carregar padrão do Merge\" (RM v6.0 → ADP v5.2) e \"Importar do Excel de mapeamento\" (lê as linhas COPIAR do mapeamento_RM_ADP_v3.xlsx). \"Limpar configuração salva\" apaga tudo.'},{tag:'Técnico',q:'O que significa o aviso \"Confira as versões dos arquivos\"?',a:'Aparece no resultado quando uma coluna mapeada não existe na aba (RM ou ADP), quando a aba não existe no ADP ou quando A1 do RM não é STATUS. Normalmente indica RM/ADP de outra versão: revise o mapeamento antes de baixar.'},{tag:'Técnico',q:'Como vejo o que vai mudar?',a:'A tabela de resultado mostra, por linha, cada campo antes → depois. Linhas que já estão iguais ao RM não são gravadas ("Já igual"). No ADP baixado as células alteradas ficam em azul; desmarque a opção no passo 3 para não destacar.'}];
 var mrFaqDone=false,mrFaqChip='Todas';
 function mrInitFAQ(){
   if(mrFaqDone){mrFilterFAQ();return;}mrFaqDone=true;
