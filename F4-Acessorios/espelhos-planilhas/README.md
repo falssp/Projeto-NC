@@ -24,3 +24,7 @@ Cole no projeto do Sync → menu **🔄 Dicionário Sync → Resetar Histórico 
 ## HUB
 Cole e rode **🛠️ HUB → Fazer tudo**. Isso cria as abas de log que faltam, registra os planos no Geral, atualiza a Referência, ajusta larguras, monta o painel **Saúde** e liga o gatilho horário que manda e-mail (1/dia por plano) quando um plano para de rodar ou dá erro.
 A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviço Planilhas.
+
+## Dicionário de Influs (Influencer Name)
+- `Espelho_Dicionario_Influs.gs` — cola na planilha pessoal (1fbM3XJf…); origem 1fWfXCc0…; gatilho a cada 5 min. Mesmo motor dos demais (integridade, HUB, orçamento de tempo).
+- `ferramentas/extrator-influs/gas/Api_Dicionario_Influs.gs` — API somente-leitura (cole no projeto já publicado e **publique nova versão**: Implantar → Gerenciar implantações → editar → Nova versão, para manter a mesma URL). Novo: `?action=status` e `detalhes` (aba e linha) nas duplicatas.

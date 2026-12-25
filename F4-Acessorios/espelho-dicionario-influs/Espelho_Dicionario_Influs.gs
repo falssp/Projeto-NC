@@ -1,36 +1,36 @@
 /**
- * ESPELHO — Dicionário de Influs (CORP → PESSOAL)
+ * ESPELHO Dicionário de Influs (ORIGEM → ESTA PLANILHA)
  *
- * Script VINCULADO à planilha PESSOAL (Extensões → Apps Script → cole este arquivo).
- * Copia, aba por aba, a planilha CORP (oficial) para esta planilha, incluindo
- * fórmulas (ARRAYFORMULA das colunas B–F), formatação, validações, larguras e ordem das abas.
- * Mudou algo no corp → o gatilho copia para cá. O que for alterado AQUI é sobrescrito.
+ * Script VINCULADO à planilha de DESTINO (Extensões → Apps Script → cole este arquivo).
+ * Faz esta planilha ficar EXATAMENTE igual à de origem: abas, fórmulas, formatação, validações,
+ * larguras, ordem, abas ocultas, cor das abas, idioma, fuso, fonte e cores do tema.
+ * Abas que não existem na origem (ex.: "Cópia de ...", restos de sincronização antiga) são removidas.
+ * Mudou algo na origem → o gatilho copia para cá. O que for alterado AQUI é sobrescrito.
  *
- * Como funciona:
- *  - A cada INTERVALO_MIN minutos o gatilho compara um "hash" (valores + fórmulas) de cada aba.
- *    Só as abas que mudaram são recopiadas (rápido).
- *  - 1x por dia (FULL_A_CADA_HORAS) recopia tudo, para pegar mudanças só de formatação.
- *  - Fonte, cores do tema, idioma e fuso da planilha seguem o corp (hoje: Calibri 11 e fuso America/Los_Angeles).
- *  - Abas que não são as oficiais (temporárias da cópia, log) nascem e ficam sempre ocultas.
- *  - Abas ocultas no corp ficam ocultas aqui (e vice-versa), a cada execução.
- *  - Abas novas no corp aparecem aqui, abas renomeadas/removidas no corp saem daqui.
- *  - Abas locais (ABAS_LOCAIS) nunca são apagadas.
+ * - Compara um "hash" de cada aba e só recopia as que mudaram; 1x/dia recopia tudo.
+ * - Tem orçamento de tempo: se não der para copiar tudo em uma execução, continua na próxima.
+ * - Registra o resultado na aba "Campaign Local" e no "Geral" do HUB Consolidado (se houver acesso).
  *
- * Primeiro uso: menu "🔄 Espelho Influs" → "Instalar gatilho automático" (autorize com a conta
- * que tem acesso de leitura à planilha corp) e depois "Sincronizar agora".
+ * Primeiro uso: menu "🔄 Espelho" → "Instalar gatilho automático" (autorize com a conta
+ * que lê a planilha de origem) e depois "Sincronizar agora".
  */
 
-const ORIGEM_ID = '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg'; // [UL] Dicionário_InfluencerName (CORP, oficial)
-const SYNC_VERSAO = 'v5';          // mude para forçar recópia completa
-const INTERVALO_MIN = 5;           // 1, 5, 10, 15 ou 30
+const ORIGEM_ID = '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg';        // planilha de ORIGEM (oficial)
+const PLANO_HUB = 'Influencer Name';         // nome do plano no HUB
+const ABA_HUB = 'Influencer Name';         // aba de log deste plano no HUB
+const HUB_ID = '1LSsbKWvRxidKm84NC2x7ekd7GzGW01nk6EenTO3-kYA'; // HUB Consolidado
+const ORDEM = 'origem';             // 'origem' = mesma ordem da origem | 'alfabetica'
+const SYNC_VERSAO = 'e1';              // mude para forçar recópia completa
+const INTERVALO_MIN = 5;    // 1, 5, 10, 15 ou 30
 const FULL_A_CADA_HORAS = 24;
-const ABAS_LOCAIS = ['_Log_Espelho'];
+const ORCAMENTO_SEG = 270;             // para antes do limite de 6 min do Apps Script
+const ABAS_LOCAIS = ['_Log_Espelho'];        // abas só deste destino (nunca apagadas)
 const PROP = PropertiesService.getScriptProperties();
 
 /* ─────────────── MENU ─────────────── */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('🔄 Espelho Influs')
+    .createMenu('🔄 Espelho')
     .addItem('Sincronizar agora', 'sincronizarAgora')
     .addItem('Instalar gatilho automático', 'instalarGatilho')
     .addItem('Remover gatilho', 'removerGatilho')
@@ -52,7 +52,7 @@ function _sincronizar(opts) {
   try {
     let origem;
     try { origem = SpreadsheetApp.openById(ORIGEM_ID); }
-    catch (e) { throw new Error('Sem acesso de leitura à planilha CORP (' + ORIGEM_ID + '). Peça acesso para esta conta. Detalhe: ' + e.message); }
+    catch (e) { throw new Error('Sem acesso de leitura à planilha de origem (' + ORIGEM_ID + '). Peça acesso de leitura para esta conta. Detalhe: ' + e.message); }
 
     const destino = SpreadsheetApp.getActiveSpreadsheet();
     _limparTemporarias(destino);
@@ -61,14 +61,16 @@ function _sincronizar(opts) {
     const abas = origem.getSheets();
     const nomes = abas.map(function (s) { return s.getName(); });
     const ultimoFull = Number(PROP.getProperty('ultimo_full') || 0);
-    const full = opts.forcar || (Date.now() - ultimoFull > FULL_A_CADA_HORAS * 3600 * 1000);
+    const full = opts.forcar || PROP.getProperty('forcar_prox') === '1' || (Date.now() - ultimoFull > FULL_A_CADA_HORAS * 3600 * 1000);
     const antigos = JSON.parse(PROP.getProperty('hashes') || '{}');
     const novos = {};
     let atualizadas = 0, iguais = 0, removidas = 0;
     const erros = [];
 
+    let pendentes = 0;
     abas.forEach(function (sh, i) {
       const nome = sh.getName();
+      if (Date.now() - t0 > ORCAMENTO_SEG * 1000) { pendentes++; return; } // continua na próxima execução
       _toast('Aba ' + (i + 1) + ' de ' + abas.length + ': ' + nome, opts);
       try {
         const h = _hashAba(sh);
@@ -82,8 +84,8 @@ function _sincronizar(opts) {
       }
     });
 
-    // remove abas que não existem mais no corp (menos as locais)
-    if (!erros.length) {
+    // remove abas que não existem mais na origem (menos as locais)
+    if (!erros.length && !pendentes) {
       destino.getSheets().forEach(function (s) {
         const n = s.getName();
         if (nomes.indexOf(n) < 0 && ABAS_LOCAIS.indexOf(n) < 0 && destino.getSheets().length > 1) {
@@ -92,11 +94,16 @@ function _sincronizar(opts) {
       });
     }
 
-    // mesma ordem e mesma visibilidade (oculta/visível) do corp
+    // mesma ordem e mesma visibilidade (oculta/visível) da origem
     destino.getSheets().forEach(function (s) { if (s.isSheetHidden()) s.showSheet(); }); // precisa estar visível para reordenar
-    nomes.forEach(function (n, i) {
+    const ordem = ORDEM === 'alfabetica'
+      ? nomes.slice().sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); })
+      : nomes;
+    let pos = 1;
+    ABAS_LOCAIS.concat(ordem).forEach(function (n) { // abas locais primeiro
+      if (ordem.indexOf(n) < 0 && ABAS_LOCAIS.indexOf(n) < 0) return;
       const s = destino.getSheetByName(n);
-      if (s) { destino.setActiveSheet(s); destino.moveActiveSheet(i + 1); }
+      if (s) { destino.setActiveSheet(s); destino.moveActiveSheet(pos++); }
     });
     let primeiraVisivel = null;
     abas.forEach(function (sh) {
@@ -113,26 +120,39 @@ function _sincronizar(opts) {
     ABAS_LOCAIS.forEach(function (n) { const l = destino.getSheetByName(n); if (l && primeiraVisivel) l.hideSheet(); });
     SpreadsheetApp.flush();
 
+    const difs = pendentes ? [] : _verificarIntegridade(origem, destino);
+    difs.forEach(function (d) { delete novos[d.split(':')[0]]; });   // recopia essas abas na próxima execução
+    if (difs.length) PROP.setProperty('forcar_prox', '1');
     PROP.setProperty('hashes', JSON.stringify(novos));
-    if (full && !erros.length) PROP.setProperty('ultimo_full', String(Date.now()));
+    if (full && !erros.length && !pendentes) PROP.setProperty('ultimo_full', String(Date.now()));
+    if (!pendentes && !difs.length) PROP.deleteProperty('forcar_prox');
     PROP.setProperty('ultima_exec', new Date().toISOString());
-    PROP.setProperty('ultimo_resumo', JSON.stringify({ atualizadas: atualizadas, iguais: iguais, removidas: removidas, erros: erros.length }));
+    PROP.setProperty('ultimo_resumo', JSON.stringify({ atualizadas: atualizadas, iguais: iguais, removidas: removidas, erros: erros.length, pendentes: pendentes }));
 
-    if (atualizadas || removidas || erros.length) {
-      _log('Sync' + (full ? ' completo' : '') + ': ' + atualizadas + ' atualizada(s), ' + iguais + ' sem mudança, ' + removidas + ' removida(s), ' + erros.length + ' erro(s)' + (erros.length ? ' — ' + erros.join(' | ') : ''), destino);
+    if (pendentes) PROP.setProperty('forcar_prox', '1');
+    if (atualizadas || removidas || erros.length || pendentes) {
+      _log('Sync' + (full ? ' completo' : '') + ': ' + atualizadas + ' atualizada(s), ' + iguais + ' sem mudança, ' + removidas + ' removida(s), ' + erros.length + ' erro(s)' + (pendentes ? ', ' + pendentes + ' pendente(s) p/ próxima execução' : '') + (erros.length ? ' — ' + erros.join(' | ') : ''), destino);
     }
 
+    if (atualizadas || removidas || erros.length || difs.length || full) {
+      _logHub(difs.length ? '⚠ DIFERENÇA — ' + difs.slice(0, 2).join(' | ')
+              : erros.length ? '❌ ERRO — ' + erros[0]
+              : (atualizadas || removidas) ? '✅ OK — SINCRONIZADA' + (pendentes ? ' (parcial)' : '')
+              : '✅ SEM ALTERAÇÃO', abas.length, atualizadas + removidas);
+    }
     const seg = Math.round((Date.now() - t0) / 1000);
     _aviso(opts,
       '✅ Espelho concluído em ' + seg + 's\n\n' +
-      'Abas no corp: ' + abas.length + '\n' +
+      'Abas na origem: ' + abas.length + '\n' +
       'Atualizadas: ' + atualizadas + '\n' +
       'Sem mudança: ' + iguais + '\n' +
       'Removidas: ' + removidas + '\n' +
+      'Pendentes: ' + pendentes + '\n' +
       'Erros: ' + erros.length + (erros.length ? '\n\n' + erros.join('\n') : ''));
   } catch (e) {
     _garantirVisivel(SpreadsheetApp.getActiveSpreadsheet());
     _log('ERRO: ' + e.message);
+    _logHub('❌ ERRO — ' + e.message, 0, 0);
     _aviso(opts, '❌ ' + e.message);
     if (!opts.ui) throw e; // gatilho: deixa o erro aparecer em "Execuções"
   } finally {
@@ -184,7 +204,7 @@ function _limparTemporarias(destino) {
   });
 }
 
-/* Fonte, cores do tema, idioma e fuso da planilha CORP (o padrão das células vem daqui) */
+/* Fonte, cores do tema, idioma e fuso da planilha de origem (o padrão das células vem daqui) */
 function _copiarPropriedades(origem, destino) {
   try { if (destino.getSpreadsheetLocale() !== origem.getSpreadsheetLocale()) destino.setSpreadsheetLocale(origem.getSpreadsheetLocale()); } catch (e) {}
   try { if (destino.getSpreadsheetTimeZone() !== origem.getSpreadsheetTimeZone()) destino.setSpreadsheetTimeZone(origem.getSpreadsheetTimeZone()); } catch (e) {}
@@ -235,13 +255,51 @@ function statusEspelho() {
   _ui('Gatilho: ' + (tem ? 'ativo (a cada ' + INTERVALO_MIN + ' min)' : 'NÃO instalado') + '\n' +
       'Última execução: ' + (ult ? Utilities.formatDate(new Date(ult), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss') : '—') + '\n' +
       'Resumo: ' + (res || '—') + '\n' +
-      'Origem (CORP): ' + ORIGEM_ID);
+      'Origem: ' + ORIGEM_ID);
+}
+
+
+
+/* Compara estrutura origem × destino (abas, linhas, colunas, ocultas). Devolve lista de diferenças. */
+function _verificarIntegridade(origem, destino) {
+  const difs = [];
+  origem.getSheets().forEach(function (so) {
+    const sd = destino.getSheetByName(so.getName());
+    if (!sd) { difs.push(so.getName() + ': aba ausente'); return; }
+    if (so.getMaxRows() !== sd.getMaxRows() || so.getMaxColumns() !== sd.getMaxColumns()) difs.push(so.getName() + ': tamanho');
+    if (so.isSheetHidden() !== sd.isSheetHidden()) difs.push(so.getName() + ': visibilidade');
+    if (so.getLastRow() !== sd.getLastRow() || so.getLastColumn() !== sd.getLastColumn()) difs.push(so.getName() + ': dados');
+  });
+  const nomes = origem.getSheets().map(function (s) { return s.getName(); });
+  destino.getSheets().forEach(function (s) {
+    if (nomes.indexOf(s.getName()) < 0 && ABAS_LOCAIS.indexOf(s.getName()) < 0) difs.push(s.getName() + ': sobra no destino');
+  });
+  return difs;
+}
+
+/* ─────────────── LOG NO HUB (nunca derruba a sincronização) ─────────────── */
+function _logHub(status, nAbas, nAlteracoes) {
+  try {
+    const hub = SpreadsheetApp.openById(HUB_ID);
+    const agora = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm:ss');
+    const exec = Number(PROP.getProperty('hub_execs') || 0) + 1;
+    PROP.setProperty('hub_execs', String(exec));
+    const linha = [PLANO_HUB, agora, status, 'ABRIR', 'ABRIR', nAlteracoes, exec];
+    [ABA_HUB, 'Geral'].forEach(function (nome) {
+      const sh = hub.getSheetByName(nome);
+      if (!sh) return;
+      sh.insertRowsAfter(1, 1);
+      sh.getRange(2, 1, 1, 7).setValues([linha]);
+      const extra = sh.getLastRow() - 101;
+      if (extra > 0) sh.deleteRows(102, extra);
+    });
+  } catch (e) { Logger.log('HUB: ' + e.message); }
 }
 
 /* ─────────────── UTIL ─────────────── */
 function _toast(msg, opts) {
   if (!opts || !opts.ui) return;
-  try { SpreadsheetApp.getActiveSpreadsheet().toast(msg, '🔄 Espelho Influs', 5); } catch (e) {}
+  try { SpreadsheetApp.getActiveSpreadsheet().toast(msg, '🔄 Espelho', 5); } catch (e) {}
 }
 function _ui(msg) { try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); } }
 function _aviso(opts, msg) { if (opts && opts.ui) _ui(msg); else Logger.log(msg); }
