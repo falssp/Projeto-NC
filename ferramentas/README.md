@@ -335,6 +335,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Tiered Fee**](nc-tiered-fee/) | Calcula uma taxa escalonada por faixas de valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tiered-fee/) |
 | [**NC Percent Of**](nc-percent-of/) | Calcula X% de um valor, com acréscimo ou desconto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of/) |
 | [**NC Discount**](nc-discount/) | Calcula preço final com desconto ou o desconto entre dois preços | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-discount/) |
+| [**NC Compound**](nc-compound/) | Calcula montante com juros compostos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-compound/) |
 
 ---
 
@@ -891,6 +892,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-tiered-fee](nc-tiered-fee/README.md) — NC Tiered Fee
 - [📁 nc-percent-of](nc-percent-of/README.md) — NC Percent Of
 - [📁 nc-discount](nc-discount/README.md) — NC Discount
+- [📁 nc-compound](nc-compound/README.md) — NC Compound
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
