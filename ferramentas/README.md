@@ -407,6 +407,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Hour Text**](nc-hour-text/) | Converte horários 14:30 em 14h30 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hour-text/) |
 | [**NC Weekday Name**](nc-weekday-name/) | Escreve o dia da semana de cada data por extenso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-name/) |
 | [**NC Percent Text**](nc-percent-text/) | Converte frações (0,256) e percentuais em texto padrão pt-BR | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-text/) |
+| [**NC Stamp Lines**](nc-stamp-lines/) | Coloca a data de hoje no começo de cada linha (log de anotações) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-stamp-lines/) |
 
 ---
 
@@ -1037,6 +1038,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-hour-text](nc-hour-text/README.md) — NC Hour Text
 - [📁 nc-weekday-name](nc-weekday-name/README.md) — NC Weekday Name
 - [📁 nc-percent-text](nc-percent-text/README.md) — NC Percent Text
+- [📁 nc-stamp-lines](nc-stamp-lines/README.md) — NC Stamp Lines
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
