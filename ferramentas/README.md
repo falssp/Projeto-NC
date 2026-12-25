@@ -414,6 +414,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Break Even Units**](nc-break-even-units/) | Calcula quantas unidades são necessárias para cobrir os custos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-break-even-units/) |
 | [**NC Percent Rank**](nc-percent-rank/) | Mostra a posição percentual de cada valor dentro da lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-rank/) |
 | [**NC Range Stats**](nc-range-stats/) | Mostra mínimo, máximo, amplitude e soma de uma lista | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-range-stats/) |
+| [**NC Group Aggregate**](nc-group-aggregate/) | Agrega valores por chave: soma, média, máximo, mínimo ou contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-group-aggregate/) |
 
 ---
 
@@ -1051,6 +1052,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-break-even-units](nc-break-even-units/README.md) — NC Break Even Units
 - [📁 nc-percent-rank](nc-percent-rank/README.md) — NC Percent Rank
 - [📁 nc-range-stats](nc-range-stats/README.md) — NC Range Stats
+- [📁 nc-group-aggregate](nc-group-aggregate/README.md) — NC Group Aggregate
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
