@@ -382,6 +382,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Doc Mask BR**](nc-doc-mask-br/) | Aplica máscara de CPF ou CNPJ conforme a quantidade de dígitos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-doc-mask-br/) |
 | [**NC Min Max Norm**](nc-min-max-norm/) | Normaliza números para a escala de 0 a 1 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-max-norm/) |
 | [**NC Diff Consecutive**](nc-diff-consecutive/) | Calcula a diferença entre cada número e o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-consecutive/) |
+| [**NC Running Total**](nc-running-total/) | Mostra o total acumulado linha a linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-running-total/) |
 
 ---
 
@@ -985,6 +986,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-doc-mask-br](nc-doc-mask-br/README.md) — NC Doc Mask BR
 - [📁 nc-min-max-norm](nc-min-max-norm/README.md) — NC Min Max Norm
 - [📁 nc-diff-consecutive](nc-diff-consecutive/README.md) — NC Diff Consecutive
+- [📁 nc-running-total](nc-running-total/README.md) — NC Running Total
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
