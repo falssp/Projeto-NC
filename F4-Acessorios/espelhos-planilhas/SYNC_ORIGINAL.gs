@@ -354,14 +354,72 @@ function _toast(msg, opts) {
 function _ui(msg) { try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); } }
 function _aviso(opts, msg) { if (opts && opts.ui) _ui(msg); else Logger.log(msg); }
 
+/* ── Log local (_Log_Espelho): Quando | Status | Mensagem — mais recente no topo, 300 linhas ── */
+const LOG_ABA = '_Log_Espelho';
+const LOG_COLS = ['Quando', 'Status', 'Mensagem'];
+
+function _statusLog(msg) {
+  const m = String(msg || '');
+  if (/^ERRO|❌|Falha/i.test(m)) return { icone: '❌ Erro', cor: '#ffebee' };
+  if (/DIFEREN|⚠|pendente|[1-9]\d* erro\(s\)/i.test(m)) return { icone: '⚠ Atenção', cor: '#fff8e1' };
+  return { icone: '✅ OK', cor: null };
+}
+
+function _prepararLog(sh) {
+  const cab = sh.getRange(1, 1, 1, 3).getValues()[0];
+  if (cab.join('|') === LOG_COLS.join('|') && sh.getFrozenRows() === 1) return;
+
+  // migra o formato antigo (Quando | Mensagem) → (Quando | Status | Mensagem), mais novo no topo
+  const n = sh.getLastRow() - 1;
+  let linhas = [];
+  if (n > 0) {
+    const antigo = cab[1] === 'Mensagem';
+    const v = sh.getRange(2, 1, n, antigo ? 2 : 3).getValues();
+    linhas = v.map(function (r) {
+      const msg = antigo ? r[1] : r[2];
+      return [r[0], _statusLog(msg).icone, msg];
+    });
+    const t = function (x) { return x instanceof Date ? x.getTime() : 0; };
+    if (linhas.length > 1 && t(linhas[0][0]) < t(linhas[linhas.length - 1][0])) linhas.reverse();
+  }
+  sh.clear();
+  if (sh.getMaxColumns() < 3) sh.insertColumnsAfter(sh.getMaxColumns(), 3 - sh.getMaxColumns());
+  sh.getRange(1, 1, 1, 3).setValues([LOG_COLS])
+    .setBackground('#1a237e').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(11)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.setRowHeight(1, 32);
+  sh.setFrozenRows(1);
+  sh.setHiddenGridlines(true);
+  sh.setColumnWidth(1, 160); sh.setColumnWidth(2, 100); sh.setColumnWidth(3, 900);
+  if (linhas.length) {
+    const r = sh.getRange(2, 1, linhas.length, 3);
+    r.setValues(linhas).setFontSize(10).setFontColor('#212121').setVerticalAlignment('middle');
+    sh.getRange(2, 1, linhas.length, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+    sh.getRange(2, 2, linhas.length, 1).setHorizontalAlignment('center').setFontWeight('bold');
+    sh.getRange(2, 3, linhas.length, 1).setWrap(true).setHorizontalAlignment('left');
+    linhas.forEach(function (l, i) {
+      const cor = _statusLog(l[2]).cor;
+      if (cor) sh.getRange(i + 2, 1, 1, 3).setBackground(cor);
+    });
+  }
+}
+
 function _log(msg, destino) {
   try {
     const ss = destino || SpreadsheetApp.getActiveSpreadsheet();
-    let sh = ss.getSheetByName('_Log_Espelho');
-    if (!sh) { sh = ss.insertSheet('_Log_Espelho'); sh.appendRow(['Quando', 'Mensagem']); sh.setFrozenRows(1); }
-    sh.appendRow([new Date(), msg]);
+    let sh = ss.getSheetByName(LOG_ABA);
+    if (!sh) sh = ss.insertSheet(LOG_ABA);
+    _prepararLog(sh);
+    const st = _statusLog(msg);
+    sh.insertRowsAfter(1, 1);
+    const r = sh.getRange(2, 1, 1, 3);
+    r.setValues([[new Date(), st.icone, String(msg)]])
+      .setBackground(st.cor).setFontColor('#212121').setFontSize(10).setFontWeight('normal')
+      .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(true);
+    sh.getRange(2, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss').setHorizontalAlignment('center');
+    sh.getRange(2, 2).setHorizontalAlignment('center').setFontWeight('bold');
     const extra = sh.getLastRow() - 301;
-    if (extra > 0) sh.deleteRows(2, extra);
+    if (extra > 0) sh.deleteRows(302, extra);
     if (!sh.isSheetHidden() && ss.getSheets().length > 1) sh.hideSheet(); // log fica sempre oculto
   } catch (e) {}
 }
