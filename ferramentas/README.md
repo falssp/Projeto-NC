@@ -427,6 +427,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC MD To Plain**](nc-md-to-plain/) | Remove a formatação Markdown e deixa só o texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-md-to-plain/) |
 | [**NC Running Max**](nc-running-max/) | Mostra o maior valor visto até cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-running-max/) |
 | [**NC Dense Rank**](nc-dense-rank/) | Classifica valores com ranking denso (sem pular posições após empate) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dense-rank/) |
+| [**NC Quartile Label**](nc-quartile-label/) | Classifica cada valor em Q1, Q2, Q3 ou Q4 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quartile-label/) |
 
 ---
 
@@ -1077,6 +1078,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-md-to-plain](nc-md-to-plain/README.md) — NC MD To Plain
 - [📁 nc-running-max](nc-running-max/README.md) — NC Running Max
 - [📁 nc-dense-rank](nc-dense-rank/README.md) — NC Dense Rank
+- [📁 nc-quartile-label](nc-quartile-label/README.md) — NC Quartile Label
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
