@@ -321,6 +321,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Trend Arrow**](nc-trend-arrow/) | Mostra setas de tendência com cor de bom ou ruim | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trend-arrow/) |
 | [**NC Sparkline**](nc-sparkline/) | Desenha um mini gráfico de linha em texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sparkline/) |
 | [**NC Highlights Text**](nc-highlights-text/) | Escreve os destaques de uma lista: maior, menor, média e total | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-highlights-text/) |
+| [**NC Title Case EN**](nc-title-case-en/) | Aplica Title Case em inglês (artigos e preposições em minúscula) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-title-case-en/) |
 
 ---
 
@@ -863,6 +864,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-trend-arrow](nc-trend-arrow/README.md) — NC Trend Arrow
 - [📁 nc-sparkline](nc-sparkline/README.md) — NC Sparkline
 - [📁 nc-highlights-text](nc-highlights-text/README.md) — NC Highlights Text
+- [📁 nc-title-case-en](nc-title-case-en/README.md) — NC Title Case EN
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
