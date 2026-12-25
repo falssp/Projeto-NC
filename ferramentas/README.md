@@ -352,6 +352,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Poll Format**](nc-poll-format/) | Formata uma enquete com opções em letras de emoji | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-poll-format/) |
 | [**NC Checklist Progress**](nc-checklist-progress/) | Calcula o progresso de uma checklist em Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-checklist-progress/) |
 | [**NC Mentions Tags**](nc-mentions-tags/) | Extrai @menções e #hashtags de um texto, com contagem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mentions-tags/) |
+| [**NC Extract Contacts**](nc-extract-contacts/) | Extrai e-mails e URLs de um texto livre | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-contacts/) |
 
 ---
 
@@ -925,6 +926,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-poll-format](nc-poll-format/README.md) — NC Poll Format
 - [📁 nc-checklist-progress](nc-checklist-progress/README.md) — NC Checklist Progress
 - [📁 nc-mentions-tags](nc-mentions-tags/README.md) — NC Mentions Tags
+- [📁 nc-extract-contacts](nc-extract-contacts/README.md) — NC Extract Contacts
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
