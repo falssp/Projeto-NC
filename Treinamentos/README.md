@@ -40,6 +40,11 @@ Treinamentos/
 ├── Plataforma_YouTube/           ← YouTube Ads
 ├── Plataforma_GA4/               ← Google Analytics 4
 ├── Plataforma_GTM/               ← Google Tag Manager
+├── Plataforma_Microsoft_Ads/     ← Microsoft Advertising
+├── Plataforma_X_Ads/             ← X Ads
+├── Plataforma_Reddit_Ads/        ← Reddit Ads
+├── Plataforma_Spotify_Ads/       ← Spotify Ads
+├── Plataforma_Mercado_Ads/       ← Mercado Ads
 ├── Plataforma_Meta/              ← Meta Ads
 ├── Plataforma_TikTok/            ← TikTok Ads
 ├── Plataforma_LinkedIn/          ← LinkedIn Ads
@@ -88,6 +93,11 @@ Treinamentos/
 | YouTube Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_YouTube/) |
 | Google Analytics 4 | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_GA4/) |
 | Google Tag Manager | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_GTM/) |
+| Microsoft Advertising | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Microsoft_Ads/) |
+| X Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_X_Ads/) |
+| Reddit Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Reddit_Ads/) |
+| Spotify Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Spotify_Ads/) |
+| Mercado Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Mercado_Ads/) |
 | Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
 | TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
 | LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
@@ -134,6 +144,11 @@ Treinamentos/
 - [📁 Plataforma_YouTube](Plataforma_YouTube/README.md) — YouTube Ads
 - [📁 Plataforma_GA4](Plataforma_GA4/README.md) — Google Analytics 4
 - [📁 Plataforma_GTM](Plataforma_GTM/README.md) — Google Tag Manager
+- [📁 Plataforma_Microsoft_Ads](Plataforma_Microsoft_Ads/README.md) — Microsoft Advertising
+- [📁 Plataforma_X_Ads](Plataforma_X_Ads/README.md) — X Ads
+- [📁 Plataforma_Reddit_Ads](Plataforma_Reddit_Ads/README.md) — Reddit Ads
+- [📁 Plataforma_Spotify_Ads](Plataforma_Spotify_Ads/README.md) — Spotify Ads
+- [📁 Plataforma_Mercado_Ads](Plataforma_Mercado_Ads/README.md) — Mercado Ads
 - [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
 - [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
 - [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
