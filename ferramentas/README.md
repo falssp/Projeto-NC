@@ -307,6 +307,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percentiles**](nc-percentiles/) | Calcula percentis (P50, P90, P95...) de uma lista de números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percentiles/) |
 | [**NC Correlation**](nc-correlation/) | Calcula a correlação de Pearson entre duas colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-correlation/) |
 | [**NC Cumulative By Date**](nc-cumulative-by-date/) | Soma valores por data e mostra o acumulado ao longo do tempo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cumulative-by-date/) |
+| [**NC Period Over Period**](nc-period-over-period/) | Calcula a variação percentual de cada período contra o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-period-over-period/) |
 
 ---
 
@@ -835,6 +836,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percentiles](nc-percentiles/README.md) — NC Percentiles
 - [📁 nc-correlation](nc-correlation/README.md) — NC Correlation
 - [📁 nc-cumulative-by-date](nc-cumulative-by-date/README.md) — NC Cumulative By Date
+- [📁 nc-period-over-period](nc-period-over-period/README.md) — NC Period Over Period
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
