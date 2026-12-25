@@ -400,6 +400,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC NPV**](nc-npv/) | Calcula o valor presente líquido (VPL) de um fluxo de caixa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-npv/) |
 | [**NC Rule Of Three**](nc-rule-of-three/) | Resolve regra de três simples | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rule-of-three/) |
 | [**NC Unit Price Compare**](nc-unit-price-compare/) | Compara preço por unidade e aponta a opção mais barata | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-unit-price-compare/) |
+| [**NC Moving Sum**](nc-moving-sum/) | Calcula a soma móvel em janelas de N valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-sum/) |
 
 ---
 
@@ -1023,6 +1024,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-npv](nc-npv/README.md) — NC NPV
 - [📁 nc-rule-of-three](nc-rule-of-three/README.md) — NC Rule Of Three
 - [📁 nc-unit-price-compare](nc-unit-price-compare/README.md) — NC Unit Price Compare
+- [📁 nc-moving-sum](nc-moving-sum/README.md) — NC Moving Sum
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
