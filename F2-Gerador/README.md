@@ -4,7 +4,7 @@
 
 # F2 — Gerador NC · NC Tool Unilever BR
 
-Gerador de Naming Conventions para 14 plataformas com cores oficiais de marca.
+Gerador de Naming Conventions para 16 plataformas com cores oficiais de marca.
 Interface web + Google Sheets como fonte de dados.
 
 **Código único para os dois ambientes:** corp é o oficial (padrão) e pessoal é o backup. Os mesmos `.gs` servem os dois; a planilha de cada ambiente fica na tabela `AMB` de `0_Ambiente.gs`.

@@ -15,8 +15,8 @@ let ENV = { id: 'corp', label: 'Corp', gasUrl: '' };
 const PLATFORM_IDS = [
   'amazon-dsp','compra-direta','dv360-prog','dv360-td',
   'dv360-yt-auction','dv360-yt-reserva','flashtalking',
-  'google-others','google-search','google-video',
-  'meta','pinterest','tiktok','twitter'
+  'google-others','google-pmax','google-search','google-video',
+  'meta','pinterest','tiktok','twitter','twitter-amplify'
 ];
 
 // ─── Env Detection ────────────────────────────────────────────────────────────

@@ -19,6 +19,9 @@ const ADP_PLATFORM_MAP = {
   'google others':          'google-others',
   'google search':          'google-search',
   'googlesearch':           'google-search',
+  'google pmax':            'google-pmax',
+  'pmax':                   'google-pmax',
+  'performance max':        'google-pmax',
   // YouTube sheet
   'youtube':                'dv360-yt-auction',
   'dv360 youtube':          'dv360-yt-auction',
@@ -34,6 +37,9 @@ const ADP_PLATFORM_MAP = {
   'pinterest':              'pinterest',
   'twitter':                'twitter',
   'x (twitter)':            'twitter',
+  'twitter amplify':        'twitter-amplify',
+  'twitter-amplify':        'twitter-amplify',
+  'amplify':                'twitter-amplify',
   // Flashtalking sheet
   'flashtalking':           'flashtalking',
   'flash talking':          'flashtalking',
