@@ -429,6 +429,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Dense Rank**](nc-dense-rank/) | Classifica valores com ranking denso (sem pular posições após empate) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dense-rank/) |
 | [**NC Quartile Label**](nc-quartile-label/) | Classifica cada valor em Q1, Q2, Q3 ou Q4 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quartile-label/) |
 | [**NC Sum Columns**](nc-sum-columns/) | Soma cada coluna de uma grade numérica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-columns/) |
+| [**NC Hours To Decimal**](nc-hours-to-decimal/) | Converte horas HH:MM em horas decimais, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hours-to-decimal/) |
 
 ---
 
@@ -1081,6 +1082,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-dense-rank](nc-dense-rank/README.md) — NC Dense Rank
 - [📁 nc-quartile-label](nc-quartile-label/README.md) — NC Quartile Label
 - [📁 nc-sum-columns](nc-sum-columns/README.md) — NC Sum Columns
+- [📁 nc-hours-to-decimal](nc-hours-to-decimal/README.md) — NC Hours To Decimal
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
