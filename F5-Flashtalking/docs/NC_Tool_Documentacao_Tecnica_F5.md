@@ -1,5 +1,5 @@
 # 🔧 Documentação Técnica — F5 FT Flashtalking Validator | NC Tool
-> Versão 2.0 · Referência para desenvolvimento e manutenção
+> Versão 2.1 · Referência para desenvolvimento e manutenção
 
 ---
 
@@ -130,3 +130,4 @@ GAS e GitHub Pages alimentam a **mesma planilha** via mesmo `BACKEND_URL`. Os do
 | 1.2 | Histórico como página na sidebar + fix div extra fora do `#main` |
 | 1.3 | Backend ativo — log na planilha, dashboard, exceções, BACKEND_URL configurado |
 | 2.0 | `autoResizeColumns` no `saveLog` · `limparTudo` reconstrói dashboard · `abrirValidador` com URL fixa · `_garantirAbas` sem recriar dashboard no `onOpen` · GitHub Pages em `nc-tool` |
+| 2.1 | Fix de layout no `index.html`: a barra de abas (Validator / Dúvidas / Análise IA) estava aninhada dentro do `#tb` (barra de título de 52px, `align-items:center`), então as páginas viravam filhas dela e o topo (cabeçalho, specs, upload, botão Validar) ficava fora da tela, sem scroll. Estrutura correta: `#main > .nav-tabs` + `#f5c-pane-main > #tb` + `.page` (irmãs do `#tb`, nunca dentro dele) + `#f5c-pane-faq` + `#f5c-pane-ia`. Regra: `#tb` só contém `#tb-title` e `#tb-actions` |
