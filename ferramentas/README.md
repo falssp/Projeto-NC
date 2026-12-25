@@ -448,6 +448,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC To Camel Case**](nc-to-camel-case/) | Converte frases em camelCase ou PascalCase | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-to-camel-case/) |
 | [**NC Smart Quotes**](nc-smart-quotes/) | Troca aspas retas por aspas tipográficas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-smart-quotes/) |
 | [**NC Normalize Punct**](nc-normalize-punct/) | Padroniza travessões, reticências e espaços especiais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-normalize-punct/) |
+| [**NC And Symbol**](nc-and-symbol/) | Troca & por "e" (ou "and") e vice-versa | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-and-symbol/) |
 
 ---
 
@@ -1119,6 +1120,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-to-camel-case](nc-to-camel-case/README.md) — NC To Camel Case
 - [📁 nc-smart-quotes](nc-smart-quotes/README.md) — NC Smart Quotes
 - [📁 nc-normalize-punct](nc-normalize-punct/README.md) — NC Normalize Punct
+- [📁 nc-and-symbol](nc-and-symbol/README.md) — NC And Symbol
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
