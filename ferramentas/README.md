@@ -395,6 +395,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sort By Length**](nc-sort-by-length/) | Ordena linhas pelo tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-by-length/) |
 | [**NC Split To Lines**](nc-split-to-lines/) | Quebra cada linha em várias, usando um separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-to-lines/) |
 | [**NC Status Emoji**](nc-status-emoji/) | Troca palavras de status por emoji (ok, atenção, erro...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-status-emoji/) |
+| [**NC CAGR**](nc-cagr/) | Calcula a taxa de crescimento composta (CAGR) entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cagr/) |
 
 ---
 
@@ -1013,6 +1014,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sort-by-length](nc-sort-by-length/README.md) — NC Sort By Length
 - [📁 nc-split-to-lines](nc-split-to-lines/README.md) — NC Split To Lines
 - [📁 nc-status-emoji](nc-status-emoji/README.md) — NC Status Emoji
+- [📁 nc-cagr](nc-cagr/README.md) — NC CAGR
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
