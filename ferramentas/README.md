@@ -265,6 +265,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Money Format**](nc-money-format/) | Formata valores como moeda para relatórios | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-money-format/) |
 | [**NC Speaking Time**](nc-speaking-time/) | Estima o tempo de fala de cada texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-speaking-time/) |
 | [**NC Next Business Day**](nc-next-business-day/) | Acha o próximo dia útil (segunda a sexta) depois de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-next-business-day/) |
+| [**NC Date Long PT**](nc-date-long-pt/) | Escreve datas por extenso em português | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-long-pt/) |
 
 ---
 
@@ -751,6 +752,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-money-format](nc-money-format/README.md) — NC Money Format
 - [📁 nc-speaking-time](nc-speaking-time/README.md) — NC Speaking Time
 - [📁 nc-next-business-day](nc-next-business-day/README.md) — NC Next Business Day
+- [📁 nc-date-long-pt](nc-date-long-pt/README.md) — NC Date Long PT
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
