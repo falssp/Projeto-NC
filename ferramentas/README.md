@@ -310,6 +310,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Period Over Period**](nc-period-over-period/) | Calcula a variação percentual de cada período contra o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-period-over-period/) |
 | [**NC Index 100**](nc-index-100/) | Converte uma série em índice com base 100 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-index-100/) |
 | [**NC Rank Values**](nc-rank-values/) | Mostra a posição de cada valor num ranking, com empates | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-rank-values/) |
+| [**NC vCPM**](nc-vcpm/) | Calcula o vCPM a partir do CPM e da viewability | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vcpm/) |
 
 ---
 
@@ -841,6 +842,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-period-over-period](nc-period-over-period/README.md) — NC Period Over Period
 - [📁 nc-index-100](nc-index-100/README.md) — NC Index 100
 - [📁 nc-rank-values](nc-rank-values/README.md) — NC Rank Values
+- [📁 nc-vcpm](nc-vcpm/README.md) — NC vCPM
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
