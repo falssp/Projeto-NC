@@ -44,7 +44,7 @@
   }
 
   /* comparação: maiúscula, acento e hífen no lugar de espaço não contam (a grafia original fica guardada em "Grafias") */
-  function norm(row) { return JSON.stringify(row.map(function (v) { return v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/([a-z0-9])-(?=[a-z0-9])/g, '$1 '); })); }
+  function norm(row) { return JSON.stringify(row.map(function (v) { return v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\S)-(?=\S)/g, '$1 '); })); }
 
   /* registra todas as grafias de cada linha e devolve a mais usada */
   function spellings(f) {
