@@ -432,6 +432,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Hours To Decimal**](nc-hours-to-decimal/) | Converte horas HH:MM em horas decimais, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hours-to-decimal/) |
 | [**NC Abs Values**](nc-abs-values/) | Mostra o valor absoluto e o sinal de cada número | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-abs-values/) |
 | [**NC Truncate Chars**](nc-truncate-chars/) | Corta textos em um limite de caracteres sem quebrar palavras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-truncate-chars/) |
+| [**NC Remove Emoji**](nc-remove-emoji/) | Remove emojis de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-emoji/) |
 
 ---
 
@@ -1087,6 +1088,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-hours-to-decimal](nc-hours-to-decimal/README.md) — NC Hours To Decimal
 - [📁 nc-abs-values](nc-abs-values/README.md) — NC Abs Values
 - [📁 nc-truncate-chars](nc-truncate-chars/README.md) — NC Truncate Chars
+- [📁 nc-remove-emoji](nc-remove-emoji/README.md) — NC Remove Emoji
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
