@@ -245,6 +245,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Status Update**](nc-status-update/) | Monta uma mensagem de status curta para o cliente ou o time | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-status-update/) |
 | [**NC Email Subject**](nc-email-subject/) | Gera assuntos de e-mail padronizados para cada campanha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-email-subject/) |
 | [**NC Report Title**](nc-report-title/) | Cria títulos de relatório com o período por extenso | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-report-title/) |
+| [**NC Deadline Days**](nc-deadline-days/) | Mostra quantos dias faltam (ou passaram) para cada prazo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-deadline-days/) |
 
 ---
 
@@ -711,6 +712,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-status-update](nc-status-update/README.md) — NC Status Update
 - [📁 nc-email-subject](nc-email-subject/README.md) — NC Email Subject
 - [📁 nc-report-title](nc-report-title/README.md) — NC Report Title
+- [📁 nc-deadline-days](nc-deadline-days/README.md) — NC Deadline Days
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
