@@ -358,7 +358,7 @@ function _aviso(opts, msg) { if (opts && opts.ui) _ui(msg); else Logger.log(msg)
 const LOG_ABA = '_Log_Espelho';
 const LOG_COLS = ['Quando', 'Status', 'Atualizadas', 'Sem mudança', 'Removidas', 'Erros', 'Mensagem'];
 const LOG_N = LOG_COLS.length;
-const LOG_LARG = [160, 100, 95, 105, 90, 65, 640];
+const LOG_LARG = [150, 105, 115, 125, 105, 70, 700];
 const LOG_MAX = 300; // linhas de histórico
 
 function _statusLog(msg) {
@@ -396,7 +396,7 @@ function _formatarLinhaLog(sh, linha, qtd, msgs) {
 function _prepararLog(sh) {
   if (sh.getMaxColumns() < LOG_N) sh.insertColumnsAfter(sh.getMaxColumns(), LOG_N - sh.getMaxColumns());
   const cab = sh.getRange(1, 1, 1, LOG_N).getValues()[0];
-  if (cab.join('|') === LOG_COLS.join('|') && sh.getFrozenRows() === 1) return;
+  if (cab.join('|') === LOG_COLS.join('|') && sh.getFrozenRows() === 1 && sh.getColumnWidth(7) === LOG_LARG[6]) return;
 
   // migra qualquer formato anterior (Quando|Mensagem · Quando|Status|Mensagem · atual), mais novo no topo
   const n = sh.getLastRow() - 1;
@@ -429,6 +429,7 @@ function _prepararLog(sh) {
   if (linhas.length) {
     sh.getRange(2, 1, linhas.length, LOG_N).setValues(linhas);
     _formatarLinhaLog(sh, 2, linhas.length, linhas.map(function (l) { return l[6]; }));
+    try { sh.autoResizeRows(2, linhas.length); } catch (e) {} // altura certa para mensagens longas
   }
   sh.getRange(1, 1, Math.max(2, linhas.length + 1), LOG_N).createFilter(); // permite filtrar por status/erros
 }
@@ -442,6 +443,7 @@ function _log(msg, destino) {
     sh.insertRowsAfter(1, 1);
     sh.getRange(2, 1, 1, LOG_N).setValues([_linhaLog(new Date(), msg)]);
     _formatarLinhaLog(sh, 2, 1, [String(msg)]);
+    try { sh.autoResizeRows(2, 1); } catch (e) {} // a linha nova herdaria a altura do cabeçalho
     const extra = sh.getLastRow() - (LOG_MAX + 1);
     if (extra > 0) sh.deleteRows(LOG_MAX + 2, extra);
     if (!sh.isSheetHidden() && ss.getSheets().length > 1) sh.hideSheet(); // log fica sempre oculto
