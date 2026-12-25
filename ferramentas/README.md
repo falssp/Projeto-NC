@@ -468,6 +468,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Lines To JSON Array**](nc-lines-to-json-array/) | Converte linhas em um array JSON de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lines-to-json-array/) |
 | [**NC JSON Array To Lines**](nc-json-array-to-lines/) | Converte um array JSON em uma linha por item | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-json-array-to-lines/) |
 | [**NC Header Clean**](nc-header-clean/) | Padroniza nomes de colunas (minúsculas, sem acento, com _) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-header-clean/) |
+| [**NC Center Lines**](nc-center-lines/) | Centraliza textos em uma largura de caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-center-lines/) |
 
 ---
 
@@ -1159,6 +1160,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-lines-to-json-array](nc-lines-to-json-array/README.md) — NC Lines To JSON Array
 - [📁 nc-json-array-to-lines](nc-json-array-to-lines/README.md) — NC JSON Array To Lines
 - [📁 nc-header-clean](nc-header-clean/README.md) — NC Header Clean
+- [📁 nc-center-lines](nc-center-lines/README.md) — NC Center Lines
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
