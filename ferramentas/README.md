@@ -358,6 +358,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC KV Split**](nc-kv-split/) | Separa linhas chave: valor (ou chave=valor) em duas partes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kv-split/) |
 | [**NC KV JSON**](nc-kv-json/) | Converte linhas chave: valor em um objeto JSON | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kv-json/) |
 | [**NC Min Max Norm**](nc-min-max-norm/) | Normaliza números para a escala de 0 a 1 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-max-norm/) |
+| [**NC Diff Consecutive**](nc-diff-consecutive/) | Calcula a diferença entre cada número e o anterior | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-consecutive/) |
 
 ---
 
@@ -937,6 +938,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-kv-split](nc-kv-split/README.md) — NC KV Split
 - [📁 nc-kv-json](nc-kv-json/README.md) — NC KV JSON
 - [📁 nc-min-max-norm](nc-min-max-norm/README.md) — NC Min Max Norm
+- [📁 nc-diff-consecutive](nc-diff-consecutive/README.md) — NC Diff Consecutive
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
