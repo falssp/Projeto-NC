@@ -305,6 +305,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Threshold Flag**](nc-threshold-flag/) | Marca valores abaixo do mínimo ou acima do máximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-threshold-flag/) |
 | [**NC Bucket Histogram**](nc-bucket-histogram/) | Agrupa números em faixas e mostra a contagem de cada uma | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bucket-histogram/) |
 | [**NC Percentiles**](nc-percentiles/) | Calcula percentis (P50, P90, P95...) de uma lista de números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percentiles/) |
+| [**NC Correlation**](nc-correlation/) | Calcula a correlação de Pearson entre duas colunas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-correlation/) |
 
 ---
 
@@ -831,6 +832,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-threshold-flag](nc-threshold-flag/README.md) — NC Threshold Flag
 - [📁 nc-bucket-histogram](nc-bucket-histogram/README.md) — NC Bucket Histogram
 - [📁 nc-percentiles](nc-percentiles/README.md) — NC Percentiles
+- [📁 nc-correlation](nc-correlation/README.md) — NC Correlation
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
