@@ -300,6 +300,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Margin Markup**](nc-margin-markup/) | Calcula margem, markup e preço a partir de custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-markup/) |
 | [**NC Installments**](nc-installments/) | Divide um valor em parcelas mensais com datas de vencimento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-installments/) |
 | [**NC Late Fee**](nc-late-fee/) | Calcula multa e juros de atraso com as taxas que você informar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-late-fee/) |
+| [**NC SLA Deadline**](nc-sla-deadline/) | Calcula o prazo de um SLA em horas úteis | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sla-deadline/) |
 
 ---
 
@@ -821,6 +822,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-margin-markup](nc-margin-markup/README.md) — NC Margin Markup
 - [📁 nc-installments](nc-installments/README.md) — NC Installments
 - [📁 nc-late-fee](nc-late-fee/README.md) — NC Late Fee
+- [📁 nc-sla-deadline](nc-sla-deadline/README.md) — NC SLA Deadline
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
