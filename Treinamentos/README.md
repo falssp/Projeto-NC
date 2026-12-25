@@ -34,7 +34,17 @@ Treinamentos/
 ├── Privacidade_Consentimento/    ← Privacidade e consentimento
 ├── QA_Trafficking/               ← QA de trafficking
 ├── Pacing_Otimizacao_DSP/        ← Pacing e otimização em DSP
-└── CTV_Mensuracao/               ← CTV: entrega e mensuração
+├── CTV_Mensuracao/               ← CTV: entrega e mensuração
+├── Plataforma_Meta/              ← Meta Ads
+├── Plataforma_TikTok/            ← TikTok Ads
+├── Plataforma_LinkedIn/          ← LinkedIn Ads
+├── Plataforma_Pinterest/         ← Pinterest Ads
+├── Plataforma_Snapchat/          ← Snapchat Ads
+├── Plataforma_Kwai/              ← Kwai for Business
+├── Plataforma_Amazon_DSP/        ← Amazon DSP
+├── Plataforma_TheTradeDesk/      ← The Trade Desk
+├── Plataforma_Innovid/           ← Innovid (antiga Flashtalking)
+└── Verificacao_DV_IAS/           ← Verificação: DoubleVerify e IAS
 ```
 
 ## Treinamentos disponíveis
@@ -68,6 +78,16 @@ Treinamentos/
 | QA de trafficking | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/QA_Trafficking/) |
 | Pacing e otimização em DSP | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Pacing_Otimizacao_DSP/) |
 | CTV: entrega e mensuração | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/CTV_Mensuracao/) |
+| Meta Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Meta/) |
+| TikTok Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TikTok/) |
+| LinkedIn Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_LinkedIn/) |
+| Pinterest Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Pinterest/) |
+| Snapchat Ads | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Snapchat/) |
+| Kwai for Business | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Kwai/) |
+| Amazon DSP | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Amazon_DSP/) |
+| The Trade Desk | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_TheTradeDesk/) |
+| Innovid (antiga Flashtalking) | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Innovid/) |
+| Verificação: DoubleVerify e IAS | Dez/2026 | Deck + roteiro | [Abrir](https://falssp.github.io/Projeto-NC/Treinamentos/Verificacao_DV_IAS/) |
 
 <!-- links:start -->
 ---
@@ -99,6 +119,16 @@ Treinamentos/
 - [📁 QA_Trafficking](QA_Trafficking/README.md) — QA de trafficking
 - [📁 Pacing_Otimizacao_DSP](Pacing_Otimizacao_DSP/README.md) — Pacing e otimização em DSP
 - [📁 CTV_Mensuracao](CTV_Mensuracao/README.md) — CTV: entrega e mensuração
+- [📁 Plataforma_Meta](Plataforma_Meta/README.md) — Meta Ads
+- [📁 Plataforma_TikTok](Plataforma_TikTok/README.md) — TikTok Ads
+- [📁 Plataforma_LinkedIn](Plataforma_LinkedIn/README.md) — LinkedIn Ads
+- [📁 Plataforma_Pinterest](Plataforma_Pinterest/README.md) — Pinterest Ads
+- [📁 Plataforma_Snapchat](Plataforma_Snapchat/README.md) — Snapchat Ads
+- [📁 Plataforma_Kwai](Plataforma_Kwai/README.md) — Kwai for Business
+- [📁 Plataforma_Amazon_DSP](Plataforma_Amazon_DSP/README.md) — Amazon DSP
+- [📁 Plataforma_TheTradeDesk](Plataforma_TheTradeDesk/README.md) — The Trade Desk
+- [📁 Plataforma_Innovid](Plataforma_Innovid/README.md) — Innovid (antiga Flashtalking)
+- [📁 Verificacao_DV_IAS](Verificacao_DV_IAS/README.md) — Verificação: DoubleVerify e IAS
 
 ### Arquivos
 
