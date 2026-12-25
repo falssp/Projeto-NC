@@ -464,6 +464,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Run Rate**](nc-run-rate/) | Projeta o gasto do período com base no ritmo atual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-run-rate/) |
 | [**NC Moving Median**](nc-moving-median/) | Calcula a mediana móvel em janelas de N valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-moving-median/) |
 | [**NC EWMA**](nc-ewma/) | Suaviza uma série com média móvel exponencial | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ewma/) |
+| [**NC Lag Values**](nc-lag-values/) | Desloca uma série N linhas para baixo (valor anterior ao lado) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lag-values/) |
 
 ---
 
@@ -1151,6 +1152,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-run-rate](nc-run-rate/README.md) — NC Run Rate
 - [📁 nc-moving-median](nc-moving-median/README.md) — NC Moving Median
 - [📁 nc-ewma](nc-ewma/README.md) — NC EWMA
+- [📁 nc-lag-values](nc-lag-values/README.md) — NC Lag Values
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
