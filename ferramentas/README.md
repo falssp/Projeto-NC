@@ -393,6 +393,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bold Keywords**](nc-bold-keywords/) | Coloca palavras-chave em negrito (Markdown) dentro de textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bold-keywords/) |
 | [**NC Line Numbers**](nc-line-numbers/) | Adiciona número no começo de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-line-numbers/) |
 | [**NC Sort By Length**](nc-sort-by-length/) | Ordena linhas pelo tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sort-by-length/) |
+| [**NC Split To Lines**](nc-split-to-lines/) | Quebra cada linha em várias, usando um separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-to-lines/) |
 
 ---
 
@@ -1009,6 +1010,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bold-keywords](nc-bold-keywords/README.md) — NC Bold Keywords
 - [📁 nc-line-numbers](nc-line-numbers/README.md) — NC Line Numbers
 - [📁 nc-sort-by-length](nc-sort-by-length/README.md) — NC Sort By Length
+- [📁 nc-split-to-lines](nc-split-to-lines/README.md) — NC Split To Lines
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
