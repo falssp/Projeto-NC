@@ -93,6 +93,7 @@ function atualizarTaxonomiasForcado() { atualizarTaxonomias(true); }
 function atualizarTaxonomias(forcar) {
   forcar = forcar === true;   // o gatilho chama sem argumento (vem um objeto de evento)
   try {
+    try { sincronizarAba_(); } catch(e) { Logger.log('Aviso: não sincronizou a aba local — ' + e.message); }
     const dados     = lerAba();
     const htmlBase  = buscarHTMLBase();
     const htmlFinal = injetarDATA(htmlBase, JSON.stringify(dados, null, 2));
@@ -112,6 +113,34 @@ function atualizarTaxonomias(forcar) {
       'Erro em ' + new Date().toLocaleString('pt-BR') + ':\n\n' + e.message
     );
   }
+}
+
+// ── SINCRONIZAR ABA LOCAL (substitui o IMPORTRANGE da A1) ─────
+// Copia a aba da planilha oficial para esta planilha, igual à origem.
+// Se a A1 ainda tiver o IMPORTRANGE, ele é trocado pelos dados reais.
+function sincronizarAba_() {
+  const origem = SpreadsheetApp.openById(SOURCE_ID).getSheetByName(ABA);
+  if (!origem) throw new Error('Aba "' + ABA + '" não encontrada na origem.');
+  const ss  = SpreadsheetApp.getActiveSpreadsheet();
+  const dst = ss.getSheetByName(ABA);
+
+  if (dst) {
+    const temFormula = String(dst.getRange(1, 1).getFormula() || '').charAt(0) === '=';
+    if (!temFormula &&
+        JSON.stringify(origem.getDataRange().getValues()) === JSON.stringify(dst.getDataRange().getValues())) {
+      return false;                       // já igual — nada a fazer
+    }
+  }
+
+  const tmp = origem.copyTo(ss);          // cria a nova antes de apagar a antiga (nunca fica sem aba)
+  const pos = dst ? dst.getIndex() : ss.getSheets().length;
+  if (dst) ss.deleteSheet(dst);
+  tmp.setName(ABA);
+  ss.setActiveSheet(tmp);
+  ss.moveActiveSheet(pos);
+  protegerPlanilha();                     // a aba nova nasce sem proteção
+  Logger.log('✓ Aba "' + ABA + '" sincronizada da origem (IMPORTRANGE removido).');
+  return true;
 }
 
 // ── LER ABA DA PLANILHA ORIGINAL ─────────────────────────────
