@@ -384,6 +384,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Fiscal Quarter**](nc-fiscal-quarter/) | Mostra trimestre e semestre de cada data, com mês de início do ano configurável | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fiscal-quarter/) |
 | [**NC Date Sort**](nc-date-sort/) | Ordena datas da mais antiga para a mais recente, ou o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-sort/) |
 | [**NC Date Min Max**](nc-date-min-max/) | Acha a primeira data, a última e o intervalo entre elas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-min-max/) |
+| [**NC Count By Value**](nc-count-by-value/) | Conta quantas vezes cada valor aparece | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-by-value/) |
 
 ---
 
@@ -991,6 +992,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-fiscal-quarter](nc-fiscal-quarter/README.md) — NC Fiscal Quarter
 - [📁 nc-date-sort](nc-date-sort/README.md) — NC Date Sort
 - [📁 nc-date-min-max](nc-date-min-max/README.md) — NC Date Min Max
+- [📁 nc-count-by-value](nc-count-by-value/README.md) — NC Count By Value
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
