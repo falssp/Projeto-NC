@@ -68,7 +68,7 @@ const PLANOS = [
   { plano: 'Glossário 2026', limiteH: 50, aba: 'Glossário 2026',
      origem: HUB_URL + '1qIJIAz8UnYxHsRk1I5eRl1S9oPbewJhi7l7PjDnvgs0',
      destino: HUB_URL + '1hlLAFEkiU8bR67vCg337f9kcRGxhDeKg6XKwocE8J2Y/edit?gid=0',
-     trigger: 'Espelho a cada 30 min + diário 8h (publica o HTML no GitHub se mudou)',
+     trigger: 'Diário 8h (publica o HTML do dicionário no GitHub se mudou)',
      obs: 'Alimenta o Dicionário de Taxonomias UL (taxonomias-ul.html)' },
   { plano: 'Mapamento de IDs', aba: '',
      origem: HUB_URL + '1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc/edit?pli=1&gid=0#gid=0',

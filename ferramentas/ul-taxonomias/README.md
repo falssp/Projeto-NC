@@ -5,7 +5,7 @@
 # Dicionário de Taxonomias UL
 
 Dicionário interativo de taxonomias Galileo e Freetext — Unilever BR.  
-Atualização automática todo dia 1 do mês.
+Atualização automática a partir da planilha oficial (checa todo dia; só publica quando muda).
 
 ---
 
