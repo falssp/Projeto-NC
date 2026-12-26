@@ -478,6 +478,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Number Words EN**](nc-number-words-en/) | Escreve números inteiros por extenso em inglês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-words-en/) |
 | [**NC Placeholder Text**](nc-placeholder-text/) | Gera texto de preenchimento para testar layouts | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-placeholder-text/) |
 | [**NC Dedupe Words**](nc-dedupe-words/) | Remove palavras repetidas dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-words/) |
+| [**NC Count Char**](nc-count-char/) | Conta quantas vezes um caractere ou texto aparece em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-char/) |
 
 ---
 
@@ -1179,6 +1180,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-number-words-en](nc-number-words-en/README.md) — NC Number Words EN
 - [📁 nc-placeholder-text](nc-placeholder-text/README.md) — NC Placeholder Text
 - [📁 nc-dedupe-words](nc-dedupe-words/README.md) — NC Dedupe Words
+- [📁 nc-count-char](nc-count-char/README.md) — NC Count Char
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
