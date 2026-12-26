@@ -485,6 +485,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Inverse Percent**](nc-inverse-percent/) | Descobre o valor original antes de um acréscimo ou desconto percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-inverse-percent/) |
 | [**NC Tax From Gross**](nc-tax-from-gross/) | Separa valor líquido e imposto de um valor bruto, dada a alíquota | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tax-from-gross/) |
 | [**NC Margin From Price**](nc-margin-from-price/) | Calcula margem e markup a partir de preço de venda e custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-from-price/) |
+| [**NC Interest Simple**](nc-interest-simple/) | Calcula juros simples | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-interest-simple/) |
 
 ---
 
@@ -1193,6 +1194,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-inverse-percent](nc-inverse-percent/README.md) — NC Inverse Percent
 - [📁 nc-tax-from-gross](nc-tax-from-gross/README.md) — NC Tax From Gross
 - [📁 nc-margin-from-price](nc-margin-from-price/README.md) — NC Margin From Price
+- [📁 nc-interest-simple](nc-interest-simple/README.md) — NC Interest Simple
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
