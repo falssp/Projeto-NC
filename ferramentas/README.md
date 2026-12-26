@@ -489,6 +489,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date In Range**](nc-date-in-range/) | Confere se cada data está dentro de um período | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-in-range/) |
 | [**NC Date Clamp**](nc-date-clamp/) | Limita datas a um período (ajusta para o início ou o fim) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-clamp/) |
 | [**NC Emails From Names**](nc-emails-from-names/) | Monta endereços de e-mail a partir de nomes e um domínio | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-emails-from-names/) |
+| [**NC Username From Name**](nc-username-from-name/) | Gera nomes de usuário a partir de nomes completos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-username-from-name/) |
 
 ---
 
@@ -1201,6 +1202,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-in-range](nc-date-in-range/README.md) — NC Date In Range
 - [📁 nc-date-clamp](nc-date-clamp/README.md) — NC Date Clamp
 - [📁 nc-emails-from-names](nc-emails-from-names/README.md) — NC Emails From Names
+- [📁 nc-username-from-name](nc-username-from-name/README.md) — NC Username From Name
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
