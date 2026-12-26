@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teads (e Outbrain)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">Teads (e Outbrain)</div><p>Curso completo: do que é a ferramenta à operação e solução de problemas</p></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>1 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Duas empresas, um nome.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>2 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Fusão</div><div class="slide-title">Outbrain + <span>Teads</span></div><div class="grid n3"><div class="card teal"><h3>Aquisição</h3><p>Fevereiro de 2025.</p></div><div class="card violet"><h3>Nome</h3><p>Desde junho de 2025 a empresa se chama Teads.</p></div><div class="card yellow"><h3>Atenção</h3><p>Materiais antigos ainda citam Outbrain.</p></div></div><div class="fonte">Fonte: <a href="https://investors.teads.com/news-releases/news-release-details/outbrain-completes-change-corporate-name-teads" target="_blank">Teads — Outbrain Inc. passa a se chamar Teads</a></div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>3 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Oferta</div><div class="slide-title">Internet <span>aberta</span></div><div class="grid"><div class="card teal"><h3>Onde</h3><p>Publishers, apps e CTV.</p></div><div class="card violet"><h3>Funil</h3><p>De marca até resultado.</p></div></div><div class="fonte">Fonte: <a href="https://www.outbrain.com/blog/outbrain-and-teads-close-merger/" target="_blank">Outbrain — Conclusão da fusão</a></div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>4 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Formatos e compra</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>O que existe.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>5 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Formatos</div><div class="slide-title">Famílias <span>usuais</span></div><table><tr><th>Família</th><th>Uso</th></tr><tr><td>Vídeo outstream</td><td>Dentro do texto, alcance</td></tr><tr><td>Display</td><td>Alcance e retargeting</td></tr><tr><td>Native</td><td>Descoberta e tráfego</td></tr><tr><td>CTV</td><td>Tela grande</td></tr></table><div class="fonte">Fonte: <a href="https://www.outbrain.com/blog/outbrain-and-teads-close-merger/" target="_blank">Outbrain — Conclusão da fusão</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>6 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Compra</div><div class="slide-title">Caminhos <span>possíveis</span></div><table><tr><th>Caminho</th><th>Nota</th></tr><tr><td>Plataforma própria</td><td>Self-service ou gerenciado</td></tr><tr><td>Deals na DSP</td><td>Inventário via programática</td></tr><tr><td>Direto</td><td>Negociação com o time</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>7 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Público</div><div class="slide-title">Segmentação <span>combinada</span></div><div class="grid n3"><div class="card teal"><h3>Contexto</h3><p>Assunto da página.</p></div><div class="card violet"><h3>Interesse</h3><p>Sinais de navegação.</p></div><div class="card yellow"><h3>Próprio</h3><p>Listas do anunciante.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>8 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Criação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Vídeo sem som.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>9 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Vídeo outstream</div><div class="slide-title">Boas <span>práticas</span></div><ul class="ck"><li>Marca logo no começo</li><li>Legendas</li><li>Entende sem som</li><li>Versões vertical e horizontal</li><li>Chamada clara</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>10 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Native</div><div class="slide-title">Título e <span>imagem</span></div><div class="grid"><div class="card teal"><h3>Regra</h3><p>Honesto e coerente com a página.</p></div><div class="card violet"><h3>Teste</h3><p>Várias combinações.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>11 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Mensuração</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Marca e resultado.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>12 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Por <span>formato</span></div><table><tr><th>Formato</th><th>Olhar</th></tr><tr><td>Vídeo</td><td>Viewability, conclusão</td></tr><tr><td>Display</td><td>Viewability, CTR</td></tr><tr><td>Native</td><td>CTR, engajamento, conversão</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>13 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Verificação</div><div class="slide-title">Checagem de <span>terceiros</span></div><div class="grid"><div class="card teal"><h3>Possível</h3><p>Tags de verificação e ad server, conforme o formato.</p></div><div class="card violet"><h3>Conferir</h3><p>Aceitação antes de enviar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>14 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Parâmetros</div><div class="slide-title">UTMs e <span>ad server</span></div><div class="grid n3"><div class="card teal"><h3>UTM</h3><p>Padronizar origem, mídia e campanha.</p></div><div class="card violet"><h3>Ad server</h3><p>Confirmar quais tags de terceiro são aceitas.</p></div><div class="card yellow"><h3>Teste</h3><p>Clicar e conferir a URL final.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>15 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Contas <span>essenciais</span></div><table><tr><th>Métrica</th><th>Conta</th></tr><tr><td>CPM</td><td>Custo ÷ impressões × 1000</td></tr><tr><td>CTR</td><td>Cliques ÷ impressões</td></tr><tr><td>CPC</td><td>Custo ÷ cliques</td></tr><tr><td>CPA</td><td>Custo ÷ conversões</td></tr><tr><td>ROAS</td><td>Receita ÷ custo</td></tr><tr><td>VTR</td><td>Views completas ÷ impressões</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>16 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Quando olhar o <span>quê</span></div><table><tr><th>Momento</th><th>Foco</th></tr><tr><td>Primeiras horas</td><td>Aprovação e início</td></tr><tr><td>Dia 1</td><td>Entrega e eventos</td></tr><tr><td>Semanal</td><td>Resultado, público e peças</td></tr><tr><td>Fim</td><td>Relatório e aprendizados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>17 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Montar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>18 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Como <span>montar</span></div><ul class="ck"><li>Confirmar formato e caminho de compra</li><li>Pedir as especificações</li><li>Adaptar vídeo para ver sem som</li><li>Definir contexto e público</li><li>Enviar tags de verificação aceitas</li><li>Aprovar preview</li><li>Ativar e acompanhar</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>19 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>Marca no começo do vídeo</li><li>Legendas</li><li>Versão vertical</li><li>Tags aceitas e testadas</li><li>Deal ativo, se programático</li><li>Métrica por formato combinada</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>20 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar</th></tr><tr><td>Não entrega</td><td>Aprovação, pagamento, lance, público</td></tr><tr><td>CTR baixo</td><td>Peça e público</td></tr><tr><td>Sem conversão</td><td>Tag e evento</td></tr><tr><td>Número diferente</td><td>Janela, fuso e metodologia</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>21 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Briefing pede “Outbrain”.</p></div><div class="card violet"><h3>Pergunta</h3><p>O que dizer?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>A empresa agora é Teads; confirmar o produto desejado.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>22 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Vídeo com baixa conclusão.</p></div><div class="card violet"><h3>Pergunta</h3><p>Testar?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Abertura, duração e legendas.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>23 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Outstream</td><td>Vídeo fora de player de vídeo</td></tr><tr><td>Native</td><td>Integrado ao conteúdo</td></tr><tr><td>Open internet</td><td>Fora das plataformas fechadas</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>24 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Nome atual da empresa combinada?</td><td>Teads</td></tr><tr><td>Ano da aquisição?</td><td>2025</td></tr><tr><td>Outstream precisa de som?</td><td>Não deve depender</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>25 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>Teads — Outbrain Inc. passa a se chamar Teads<br><a href="https://investors.teads.com/news-releases/news-release-details/outbrain-completes-change-corporate-name-teads" target="_blank">https://investors.teads.com/news-releases/news-release-details/outbrain-completes-change-corporate-name-t</a></li><li>Outbrain — Conclusão da fusão<br><a href="https://www.outbrain.com/blog/outbrain-and-teads-close-merger/" target="_blank">https://www.outbrain.com/blog/outbrain-and-teads-close-merger/</a></li></ul></div><div class="slide-footer"><span>Teads (e Outbrain) · material interno</span><span>26 / 26</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">Teads (e Outbrain)</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 26</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 26;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>

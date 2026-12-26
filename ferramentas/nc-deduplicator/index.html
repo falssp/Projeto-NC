@@ -1,0 +1,180 @@
+<meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC Deduplicator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root{
+    --bg:#ffffff;--bg2:#f8fafc;--bg3:#f1f5f9;
+    --border:#e2e8f0;--border2:#cbd5e1;
+    --fg:#0f172a;--fg2:#475569;--fg3:#94a3b8;
+    --accent:#7c3aed;--accent-bg:#f5f3ff;--accent-border:#ddd6fe;
+    --dup:#dc2626;--dup-bg:#fef2f2;--dup-border:#fecaca;
+    --ok:#16a34a;--ok-bg:#f0fdf4;--ok-border:#bbf7d0;
+    --radius:10px;
+  }
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#a78bfa;--accent-bg:#1e1040;--accent-border:#5b21b6;
+    --dup:#f87171;--dup-bg:#1a0404;--dup-border:#7f1d1d;
+    --ok:#4ade80;--ok-bg:#052e16;--ok-border:#14532d;
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#a78bfa;--accent-bg:#1e1040;--accent-border:#5b21b6;
+    --dup:#f87171;--dup-bg:#1a0404;--dup-border:#7f1d1d;
+    --ok:#4ade80;--ok-bg:#052e16;--ok-border:#14532d;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+  .header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .header-left{display:flex;align-items:center;gap:10px}
+  .logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+  .title{font-size:16px;font-weight:700}
+  .subtitle{font-size:12px;color:var(--fg2)}
+  .btn-theme{background:none;border:1px solid var(--border2);border-radius:6px;color:var(--fg2);cursor:pointer;font-size:14px;padding:4px 8px}
+  .workspace{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 73px)}
+  @media(max-width:800px){.workspace{grid-template-columns:1fr}}
+  .left{padding:20px 24px;border-right:1px solid var(--border)}
+  .right{padding:20px 24px}
+  .sec{font-size:11px;font-weight:700;color:var(--fg3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;margin-top:16px}
+  .sec:first-child{margin-top:0}
+  label{font-size:12px;color:var(--fg2);font-weight:500;display:block;margin-bottom:4px}
+  textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;resize:vertical;outline:none;line-height:1.6}
+  textarea:focus{border-color:var(--accent)}
+  textarea::placeholder{color:var(--fg3)}
+  .toggle-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .toggle{position:relative;display:inline-block;width:36px;height:20px;flex-shrink:0}
+  .toggle input{opacity:0;width:0;height:0}
+  .slider{position:absolute;cursor:pointer;inset:0;background:var(--border2);border-radius:20px;transition:.2s}
+  .slider:before{content:'';position:absolute;width:14px;height:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+  .toggle input:checked+.slider{background:var(--accent)}
+  .toggle input:checked+.slider:before{transform:translateX(16px)}
+  .toggle-label{font-size:12px;color:var(--fg2)}
+  .btn{border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{opacity:.88}
+  .btn-secondary{background:var(--bg3);border:1px solid var(--border2);color:var(--fg2)}
+  .btn-sm{font-size:11px;padding:4px 10px;font-weight:500}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .kpi-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;flex:1;min-width:70px}
+  .kpi-val{font-size:18px;font-weight:700;line-height:1}
+  .kpi-lbl{font-size:10px;color:var(--fg2);margin-top:2px}
+  .kpi.dup .kpi-val{color:var(--dup)}
+  .kpi.ok .kpi-val{color:var(--ok)}
+  .kpi.acc .kpi-val{color:var(--accent)}
+  .tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:0}
+  .tab{background:none;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px 8px;color:var(--fg2);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .nc-row{padding:8px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .nc-row.dup{border-color:var(--dup-border);background:var(--dup-bg)}
+  .nc-row.unique{border-color:var(--ok-border);background:var(--ok-bg)}
+  .nc-mono{font-family:'JetBrains Mono',monospace;font-size:11px;flex:1;word-break:break-all}
+  .nc-badge{font-size:10px;padding:1px 6px;border-radius:4px;font-weight:600;flex-shrink:0}
+  .nc-badge.dup{background:var(--dup-bg);border:1px solid var(--dup-border);color:var(--dup)}
+  .nc-badge.unique{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok)}
+  .nc-count{font-size:10px;color:var(--fg3);flex-shrink:0}
+  .output-area{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);font-family:'JetBrains Mono',monospace;font-size:11px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-all;color:var(--fg);margin-bottom:12px}
+  #toast{position:fixed;bottom:20px;right:20px;background:var(--fg);color:var(--bg);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:999}
+  #toast.show{opacity:1}
+</style>
+<div class="header">
+  <div class="header-left">
+    <div class="logo">🧹</div>
+    <div>
+      <div class="title">NC Deduplicator</div>
+      <div class="subtitle">Remove duplicatas de listas de NCs com opção case-insensitive</div>
+    </div>
+  </div>
+  <button class="btn-theme" id="theme-btn" onclick="toggleTheme()" title="Alternar tema">◑</button>
+</div>
+<div class="workspace">
+  <div class="left">
+    <div class="sec">Opções</div>
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="optCase"><span class="slider"></span></label>
+      <span class="toggle-label">Case-insensitive (trata maiúsculas = minúsculas)</span>
+    </div>
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="optTrim" checked><span class="slider"></span></label>
+      <span class="toggle-label">Trim (ignora espaços no início/fim)</span>
+    </div>
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="optEmpty"><span class="slider"></span></label>
+      <span class="toggle-label">Incluir linhas vazias na contagem</span>
+    </div>
+    <div class="sec">NCs</div>
+    <label>Cole NCs (uma por linha)</label>
+    <textarea id="ncInput" rows="14" placeholder="camp_perf_app_venda_q1&#10;camp_brand_app_venda_q1&#10;camp_perf_app_venda_q1&#10;CAMP_PERF_APP_VENDA_Q1&#10;..."></textarea>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="analyze()">🧹 Deduplicar</button>
+      <button class="btn btn-secondary btn-sm" onclick="copyUnique()">📋 Copiar únicas</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportCSV()">↓ CSV</button>
+    </div>
+  </div>
+  <div class="right">
+    <div id="kpiRow" class="kpi-row" style="display:none"></div>
+    <div class="tabs" id="tabBar" style="display:none">
+      <button class="tab active" onclick="setTab('all',this)">Todas</button>
+      <button class="tab" onclick="setTab('unique',this)">✓ Únicas</button>
+      <button class="tab" onclick="setTab('dup',this)">✗ Duplicatas</button>
+    </div>
+    <div id="results"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+let results=[];let activeTab='all';
+function analyze(){
+  const raw=document.getElementById('ncInput').value;
+  const optCase=document.getElementById('optCase').checked;
+  const optTrim=document.getElementById('optTrim').checked;
+  const lines=raw.split('\n');
+  const rows=lines.map((l,i)=>({orig:l,val:optTrim?l.trim():l,line:i+1}));
+  const keepEmpty=document.getElementById('optEmpty').checked;
+  const filtered=keepEmpty?rows:rows.filter(r=>r.val!=='');
+  const seen=new Map();
+  filtered.forEach(r=>{const key=optCase?r.val.toLowerCase():r.val;if(!seen.has(key))seen.set(key,[]);seen.get(key).push(r.line);});
+  results=filtered.map(r=>{const key=optCase?r.val.toLowerCase():r.val;const lines=seen.get(key);return{nc:r.val,status:lines.length>1?'dup':'unique',count:lines.length,firstLine:lines[0]};});
+  const unique=results.filter(r=>r.status==='unique').length;
+  const dups=results.filter(r=>r.status==='dup').length;
+  const dupGroups=new Set(results.filter(r=>r.status==='dup').map(r=>(document.getElementById('optCase').checked?r.nc.toLowerCase():r.nc))).size;
+  document.getElementById('kpiRow').style.display='flex';
+  document.getElementById('kpiRow').innerHTML=`<div class="kpi"><div class="kpi-val">${results.length}</div><div class="kpi-lbl">Total</div></div><div class="kpi ok"><div class="kpi-val">${unique}</div><div class="kpi-lbl">Únicas</div></div><div class="kpi dup"><div class="kpi-val">${dups}</div><div class="kpi-lbl">Duplicadas</div></div><div class="kpi acc"><div class="kpi-val">${dupGroups}</div><div class="kpi-lbl">Grupos dup.</div></div>`;
+  document.getElementById('tabBar').style.display='flex';
+  renderResults();
+}
+function renderResults(){
+  const container=document.getElementById('results');
+  const all=activeTab==='all'?results:results.filter(r=>r.status===activeTab);
+  if(!all.length){container.innerHTML='<p style="font-size:12px;color:var(--fg3);padding:12px 0">Nenhuma NC neste filtro.</p>';return;}
+  container.innerHTML=all.map(r=>`<div class="nc-row ${r.status}"><div class="nc-mono">${esc(r.nc)}</div><span class="nc-count">×${r.count}</span><span class="nc-badge ${r.status}">${r.status==='unique'?'única':'dup'}</span></div>`).join('');
+}
+function setTab(t,btn){activeTab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderResults();}
+function getUniqueLines(){
+  const seen=new Set();const out=[];
+  results.forEach(r=>{const key=document.getElementById('optCase').checked?r.nc.toLowerCase():r.nc;if(!seen.has(key)){seen.add(key);out.push(r.nc);}});
+  return out;
+}
+function copyUnique(){
+  if(!results.length){showToast('Analise primeiro!');return;}
+  navigator.clipboard.writeText(getUniqueLines().join('\n')).then(()=>showToast('NCs únicas copiadas!')).catch(()=>showToast('Erro ao copiar'));
+}
+function exportCSV(){
+  if(!results.length){showToast('Analise primeiro!');return;}
+  const rows=[['nc','status','ocorrencias']];
+  results.forEach(r=>rows.push([r.nc,r.status,r.count]));
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='nc-deduplicator.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exportado!');
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function toggleTheme(){const r=document.documentElement,a=r.getAttribute('data-theme'),dark=a==='dark'||(!a&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches),n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nc-theme',n);}catch(e){}}
+try{const t=localStorage.getItem('nc-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>

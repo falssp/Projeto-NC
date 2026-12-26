@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacing e otimização em DSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">Pacing e otimização em DSP</div><p>Curso completo: dos conceitos à prática, com casos e avaliação</p></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>1 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Leilão, estrutura e métricas.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>2 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Programática</div><div class="slide-title">O <span>leilão</span></div><div class="grid n3"><div class="card teal"><h3>Oportunidade</h3><p>Um espaço fica disponível.</p></div><div class="card violet"><h3>Decisão</h3><p>O DSP avalia se entra e com que lance.</p></div><div class="card yellow"><h3>Resultado</h3><p>Ganha ou perde; só a ganha gasta verba.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>3 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Estrutura</div><div class="slide-title">Hierarquia no <span>DV360</span></div><table><tr><th>Nível</th><th>Define</th></tr><tr><td>Advertiser</td><td>Conta</td></tr><tr><td>Campaign</td><td>Objetivo geral</td></tr><tr><td>Insertion order</td><td>Verba e ritmo</td></tr><tr><td>Line item</td><td>Lance, targeting e inventário</td></tr><tr><td>Creative</td><td>Peça</td></tr></table><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/3114676" target="_blank">Google — DV360: Set budgets and control your pacing</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>4 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Contas de <span>entrega</span></div><table><tr><th>Métrica</th><th>Conta</th></tr><tr><td>CPM</td><td>Custo ÷ impressões × 1000</td></tr><tr><td>Win rate</td><td>Impressões ganhas ÷ lances</td></tr><tr><td>CTR</td><td>Cliques ÷ impressões</td></tr><tr><td>CPA</td><td>Custo ÷ conversões</td></tr><tr><td>Viewability</td><td>Visíveis ÷ mensuráveis</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>5 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Pacing</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Gastar no ritmo certo.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>6 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Ritmo</div><div class="slide-title">Como a verba é <span>distribuída</span></div><table><tr><th>Configuração</th><th>Comportamento no DV360</th></tr><tr><td>Even no flight</td><td>Verba restante ÷ dias restantes</td></tr><tr><td>ASAP</td><td>Gasta mais rápido: 10× o comportamento even</td></tr><tr><td>Primeiro dia</td><td>Pode gastar em picos enquanto aprende</td></tr><tr><td>IO e line item</td><td>Vale sempre o limite mais baixo</td></tr></table><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/3114676" target="_blank">Google — DV360: Set budgets and control your pacing</a></div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>7 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Conta rápida</div><div class="slide-title">Está no <span>ritmo?</span></div><div class="grid"><div class="card teal"><h3>Ideal até hoje</h3><p>Verba × (dias passados ÷ dias totais).</p></div><div class="card violet"><h3>Índice de pacing</h3><p>Gasto real ÷ ideal. 100% é no ritmo.</p></div><div class="card yellow"><h3>Exemplo</h3><p>Verba 10.000 em 10 dias, dia 4 com 3.200 gastos: ideal 4.000, índice 80%.</p></div><div class="card red"><h3>Ajuste</h3><p>Nova meta diária: 6.800 ÷ 6 = 1.133.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/3114676" target="_blank">Google — DV360: Set budgets and control your pacing</a></div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>8 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Curvas</div><div class="slide-title">Como ler o <span>ritmo</span></div><table><tr><th>Índice</th><th>Leitura</th></tr><tr><td>Muito abaixo de 100%</td><td>Risco de não entregar</td></tr><tr><td>Próximo de 100%</td><td>No plano</td></tr><tr><td>Muito acima</td><td>Verba acaba antes</td></tr><tr><td>Faixa de alerta</td><td>Definir com o time</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>9 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Projeção</div><div class="slide-title">Vai <span>fechar</span>?</div><div class="grid"><div class="card teal"><h3>Exemplo fictício</h3><p>Dia 6 de 10, verba 10.000, gasto 4.800.</p></div><div class="card violet"><h3>Média diária</h3><p>800.</p></div><div class="card yellow"><h3>Projeção</h3><p>8.000 no fim.</p></div><div class="card red"><h3>Necessário</h3><p>5.200 ÷ 4 = 1.300 por dia.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>10 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Alavancas</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Lance, público, inventário e frequência.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>11 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Alavancas</div><div class="slide-title">Para entregar <span>mais</span></div><table><tr><th>Alavanca</th><th>Custo da escolha</th></tr><tr><td>Subir lance</td><td>CPM maior</td></tr><tr><td>Ampliar público</td><td>Menos precisão</td></tr><tr><td>Mais inventário</td><td>Avaliar qualidade</td></tr><tr><td>Relaxar frequência</td><td>Mais repetição</td></tr><tr><td>Novos formatos</td><td>Precisa de peça</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>12 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Lances</div><div class="slide-title">Fixo ou <span>automático</span></div><table><tr><th>Estratégia</th><th>Quando</th></tr><tr><td>Fixo</td><td>Controle e teste</td></tr><tr><td>Maximizar resultado</td><td>Gastar buscando a meta</td></tr><tr><td>Meta de custo</td><td>Buscar CPA ou CPC alvo</td></tr><tr><td>Cuidado</td><td>Automação precisa de volume de dados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>13 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Frequência</div><div class="slide-title">Caps em <span>camadas</span></div><div class="grid n3"><div class="card teal"><h3>Níveis</h3><p>Campanha, insertion order e line item.</p></div><div class="card violet"><h3>Efeito</h3><p>O cap do nível acima limita os de baixo, mesmo que o line item permita mais.</p></div><div class="card yellow"><h3>Exemplo</h3><p>IO com 4 no total limita um line item com 3 por dia.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/2696786" target="_blank">Google — DV360: Manage frequency with frequency caps</a></div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>14 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Inventário</div><div class="slide-title">Aberto e <span>deals</span></div><div class="grid n3"><div class="card teal"><h3>Aberto</h3><p>Escala, exige controle de qualidade.</p></div><div class="card violet"><h3>Deal privado</h3><p>Condições negociadas.</p></div><div class="card yellow"><h3>Deal sem entrega</h3><p>Checar ID, datas, piso e tamanhos.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/6292894" target="_blank">Google — DV360: Troubleshoot deals and line items</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>15 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Diagnóstico e rotina</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Achar o gargalo e registrar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>16 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Diagnóstico</div><div class="slide-title">Linha que <span>não entrega</span></div><table><tr><th>Onde perde</th><th>O que olhar</th></tr><tr><td>Frequência</td><td>Cap na campanha, IO ou line item</td></tr><tr><td>Verba ou pacing</td><td>Limites no IO e no line item</td></tr><tr><td>Leilão</td><td>Lance baixo para o inventário</td></tr><tr><td>Targeting</td><td>Segmentação estreita demais</td></tr><tr><td>Deal ou criativo</td><td>Ferramenta de troubleshooting; tamanhos aprovados</td></tr></table><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/6292894" target="_blank">Google — DV360: Troubleshoot deals and line items</a> · <a href="https://support.google.com/displayvideo/answer/3103324" target="_blank">Google — DV360: métricas de perda de impressão</a></div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>17 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Linha zerada</div><div class="slide-title">Verificar nesta <span>ordem</span></div><ul class="ck"><li>Status e datas de todos os níveis</li><li>Verba disponível</li><li>Criativos aprovados e associados</li><li>Targeting e exclusões</li><li>Lance e piso</li><li>Deals</li></ul><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/6292894" target="_blank">Google — DV360: Troubleshoot deals and line items</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>18 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Qualidade</div><div class="slide-title">Entregar não <span>basta</span></div><table><tr><th>Sinal</th><th>Ação</th></tr><tr><td>Viewability baixa</td><td>Rever inventário e formato</td></tr><tr><td>CTR estranho</td><td>Checar apps e tráfego inválido</td></tr><tr><td>CPA alto</td><td>Público, peça e página</td></tr><tr><td>Concentração em poucos sites</td><td>Rever lista</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>19 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Teste</div><div class="slide-title">Testar com <span>método</span></div><div class="grid n3"><div class="card teal"><h3>Hipótese</h3><p>O que se espera e por quê.</p></div><div class="card violet"><h3>Uma variável</h3><p>Comparar o resto igual.</p></div><div class="card yellow"><h3>Volume e prazo</h3><p>Decidir antes quando concluir.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>20 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Revisão <span>semanal</span></div><ul class="ck"><li>Índice de pacing por linha</li><li>Win rate e perdas por frequência, verba e leilão</li><li>Sites, apps e horários com desempenho ruim</li><li>Criativos reprovados ou fadigados</li><li>Registro do que mudou e do resultado</li></ul><div class="fonte">Fonte: <a href="https://support.google.com/displayvideo/answer/3103324" target="_blank">Google — DV360: métricas de perda de impressão</a> · <a href="https://support.google.com/displayvideo/answer/3114676" target="_blank">Google — DV360: Set budgets and control your pacing</a></div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>21 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Line item com cap baixo e público pequeno não gasta.</p></div><div class="card violet"><h3>Pergunta</h3><p>O que rever?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Frequência e tamanho do público antes do lance.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>22 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Gasto acelerado nos primeiros dias com ASAP.</p></div><div class="card violet"><h3>Pergunta</h3><p>Risco?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Verba acabar antes do fim; avaliar ritmo even.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>23 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Pacing</td><td>Ritmo de gasto</td></tr><tr><td>Win rate</td><td>Taxa de leilões ganhos</td></tr><tr><td>Frequency cap</td><td>Limite de repetição</td></tr><tr><td>Deal ID</td><td>Identificador de negociação</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>24 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Índice 80% indica?</td><td>Atraso</td></tr><tr><td>Qual limite vale entre IO e linha?</td><td>O mais baixo</td></tr><tr><td>ASAP gasta como?</td><td>Mais rápido que even</td></tr><tr><td>Mudar quantas variáveis?</td><td>Uma por vez</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>25 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>Google — DV360: Set budgets and control your pacing<br><a href="https://support.google.com/displayvideo/answer/3114676" target="_blank">https://support.google.com/displayvideo/answer/3114676</a></li><li>Google — DV360: Manage frequency with frequency caps<br><a href="https://support.google.com/displayvideo/answer/2696786" target="_blank">https://support.google.com/displayvideo/answer/2696786</a></li><li>Google — DV360: Troubleshoot deals and line items<br><a href="https://support.google.com/displayvideo/answer/6292894" target="_blank">https://support.google.com/displayvideo/answer/6292894</a></li><li>Google — DV360: métricas de perda de impressão<br><a href="https://support.google.com/displayvideo/answer/3103324" target="_blank">https://support.google.com/displayvideo/answer/3103324</a></li></ul></div><div class="slide-footer"><span>Pacing e otimização em DSP · material interno</span><span>26 / 26</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">Pacing e otimização em DSP</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 26</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 26;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>

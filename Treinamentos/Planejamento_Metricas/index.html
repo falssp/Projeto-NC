@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planejamento e Métricas de Mídia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">Planejamento e Métricas de Mídia</div><p>Curso completo: do que é a ferramenta à operação e solução de problemas</p></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>1 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Do objetivo ao plano.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>2 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Funil</div><div class="slide-title">Objetivo define a <span>métrica</span></div><table><tr><th>Etapa</th><th>Métrica principal</th></tr><tr><td>Reconhecimento</td><td>Alcance, frequência, viewability</td></tr><tr><td>Consideração</td><td>Views completas, cliques, visitas</td></tr><tr><td>Conversão</td><td>CPA, ROAS, taxa de conversão</td></tr><tr><td>Retenção</td><td>Recompra, valor do cliente</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>3 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Briefing</div><div class="slide-title">Perguntas <span>obrigatórias</span></div><ul class="ck"><li>Qual o objetivo de negócio?</li><li>Quem é o público?</li><li>Qual a verba e o período?</li><li>O que já se sabe de campanhas anteriores?</li><li>Como o sucesso será medido?</li><li>Quais restrições existem?</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>4 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Papéis</div><div class="slide-title">Quem faz <span>o quê</span></div><table><tr><th>Papel</th><th>Responsabilidade</th></tr><tr><td>Planejamento</td><td>Canais e verba</td></tr><tr><td>Compra</td><td>Negociar e operar</td></tr><tr><td>AdOps</td><td>Tags, trafficking e QA</td></tr><tr><td>Analytics</td><td>Medição e leitura</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>5 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Alcance e frequência</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>A base do planejamento.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>6 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Conceitos</div><div class="slide-title">Quatro <span>termos</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Impressão</td><td>Uma exibição</td></tr><tr><td>Alcance</td><td>Pessoas diferentes atingidas</td></tr><tr><td>Frequência</td><td>Média de exposições por pessoa</td></tr><tr><td>GRP</td><td>Alcance % × frequência</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>7 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Conta</div><div class="slide-title">Exemplo <span>fictício</span></div><div class="grid n3"><div class="card teal"><h3>Impressões</h3><p>1.000.000</p></div><div class="card violet"><h3>Alcance</h3><p>250.000 pessoas</p></div><div class="card yellow"><h3>Frequência</h3><p>4</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>8 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Compra</div><div class="slide-title">Modelos de <span>preço</span></div><table><tr><th>Modelo</th><th>Paga por</th></tr><tr><td>CPM</td><td>Mil impressões</td></tr><tr><td>CPC</td><td>Clique</td></tr><tr><td>CPV</td><td>View</td></tr><tr><td>CPA</td><td>Ação</td></tr><tr><td>Valor fixo</td><td>Período ou posição</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>9 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Verba e projeção</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Fazer as contas antes.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>10 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Projeção</div><div class="slide-title">Do investimento ao <span>resultado</span></div><table><tr><th>Passo</th><th>Conta (fictícia)</th></tr><tr><td>Verba</td><td>R$ 50.000</td></tr><tr><td>CPM R$ 20</td><td>2.500.000 impressões</td></tr><tr><td>CTR 0,5%</td><td>12.500 cliques</td></tr><tr><td>Conversão 2%</td><td>250 conversões</td></tr><tr><td>CPA</td><td>R$ 200</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>11 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Cenários</div><div class="slide-title">Nunca um <span>número só</span></div><div class="grid n3"><div class="card teal"><h3>Conservador</h3><p>Taxas baixas.</p></div><div class="card violet"><h3>Base</h3><p>Histórico.</p></div><div class="card yellow"><h3>Otimista</h3><p>Melhor caso plausível.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>12 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Distribuição</div><div class="slide-title">Dividir a <span>verba</span></div><table><tr><th>Critério</th><th>Pergunta</th></tr><tr><td>Objetivo</td><td>Que etapa pesa mais?</td></tr><tr><td>Histórico</td><td>O que já funcionou?</td></tr><tr><td>Saturação</td><td>O público aguenta mais?</td></tr><tr><td>Teste</td><td>Quanto reservar para aprender?</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>13 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Leitura de resultado</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Interpretar sem se enganar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>14 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Armadilhas</div><div class="slide-title">Erros <span>comuns</span></div><table><tr><th>Erro</th><th>Correção</th></tr><tr><td>Média de CTRs</td><td>Somar cliques e impressões antes</td></tr><tr><td>Comparar redes sem igualar janela</td><td>Alinhar definição</td></tr><tr><td>Celebrar ROAS sem margem</td><td>Olhar lucro</td></tr><tr><td>Decidir com pouco volume</td><td>Esperar mais dados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>15 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Contas <span>essenciais</span></div><table><tr><th>Métrica</th><th>Conta</th></tr><tr><td>CPM</td><td>Custo ÷ impressões × 1000</td></tr><tr><td>CTR</td><td>Cliques ÷ impressões</td></tr><tr><td>CPC</td><td>Custo ÷ cliques</td></tr><tr><td>CPA</td><td>Custo ÷ conversões</td></tr><tr><td>ROAS</td><td>Receita ÷ custo</td></tr><tr><td>Frequência</td><td>Impressões ÷ alcance</td></tr><tr><td>Taxa de conversão</td><td>Conversões ÷ cliques</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>16 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Quando olhar o <span>quê</span></div><table><tr><th>Momento</th><th>Foco</th></tr><tr><td>Primeiras horas</td><td>Aprovação e início</td></tr><tr><td>Dia 1</td><td>Entrega e eventos</td></tr><tr><td>Semanal</td><td>Resultado, público e peças</td></tr><tr><td>Fim</td><td>Relatório e aprendizados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>17 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Montar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>18 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Como <span>montar</span></div><ul class="ck"><li>Ler o briefing</li><li>Definir objetivo e KPI</li><li>Levantar histórico</li><li>Projetar cenários</li><li>Montar o plano</li><li>Alinhar medição</li><li>Revisar com o time</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>19 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>KPI definido</li><li>Contas conferidas</li><li>Datas e verba</li><li>Medição pronta</li><li>Aprovação registrada</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>20 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar</th></tr><tr><td>CPA acima do projetado</td><td>CTR, conversão e página</td></tr><tr><td>Sobra verba</td><td>Público e lance</td></tr><tr><td>Frequência alta</td><td>Ampliar público ou limitar</td></tr><tr><td>Números divergem</td><td>Definição e fuso</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>21 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>CTRs de 1% e 3% com volumes muito diferentes.</p></div><div class="card violet"><h3>Pergunta</h3><p>Qual o CTR total?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Somar cliques e impressões; não tirar média simples.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>22 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>ROAS 3 com margem de 25%.</p></div><div class="card violet"><h3>Pergunta</h3><p>Dá lucro?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Não: o retorno cobre só 75% do investimento.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>23 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>KPI</td><td>Indicador principal</td></tr><tr><td>GRP</td><td>Alcance % × frequência</td></tr><tr><td>Briefing</td><td>Pedido com objetivo e limites</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>24 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Alcance conta pessoas ou exibições?</td><td>Pessoas</td></tr><tr><td>Frequência é?</td><td>Impressões ÷ alcance</td></tr><tr><td>CPM de R$ 20 com R$ 2.000 compra?</td><td>100 mil impressões</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>25 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>Este curso reúne práticas usuais de operação e não usa fontes externas. Exemplos são fictícios.</li></ul></div><div class="slide-footer"><span>Planejamento e Métricas de Mídia · material interno</span><span>26 / 26</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">Planejamento e Métricas de Mídia</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 26</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 26;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>

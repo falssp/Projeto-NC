@@ -1,0 +1,154 @@
+<meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC Tokenizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root{
+    --bg:#ffffff;--bg2:#f8fafc;--bg3:#f1f5f9;
+    --border:#e2e8f0;--border2:#cbd5e1;
+    --fg:#0f172a;--fg2:#475569;--fg3:#94a3b8;
+    --accent:#0369a1;--accent-bg:#eff6ff;--accent-border:#bfdbfe;
+    --radius:10px;
+    --p1:#3b82f6;--p2:#8b5cf6;--p3:#ec4899;--p4:#f59e0b;--p5:#10b981;
+    --p6:#ef4444;--p7:#06b6d4;--p8:#84cc16;
+  }
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#38bdf8;--accent-bg:#0c2340;--accent-border:#0369a1;
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#38bdf8;--accent-bg:#0c2340;--accent-border:#0369a1;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+  .header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .header-left{display:flex;align-items:center;gap:10px}
+  .logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+  .title{font-size:16px;font-weight:700}
+  .subtitle{font-size:12px;color:var(--fg2)}
+  .btn-theme{background:none;border:1px solid var(--border2);border-radius:6px;color:var(--fg2);cursor:pointer;font-size:14px;padding:4px 8px}
+  .workspace{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 73px)}
+  @media(max-width:800px){.workspace{grid-template-columns:1fr}}
+  .left{padding:20px 24px;border-right:1px solid var(--border)}
+  .right{padding:20px 24px;overflow-x:auto}
+  .sec{font-size:11px;font-weight:700;color:var(--fg3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;margin-top:16px}
+  .sec:first-child{margin-top:0}
+  label{font-size:12px;color:var(--fg2);font-weight:500;display:block;margin-bottom:4px}
+  input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;padding:6px 10px;outline:none;font-family:'JetBrains Mono',monospace}
+  input[type=text]:focus{border-color:var(--accent)}
+  textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;resize:vertical;outline:none;line-height:1.6}
+  textarea:focus{border-color:var(--accent)}
+  textarea::placeholder{color:var(--fg3)}
+  .btn{border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{opacity:.88}
+  .btn-secondary{background:var(--bg3);border:1px solid var(--border2);color:var(--fg2)}
+  .btn-sm{font-size:11px;padding:4px 10px;font-weight:500}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .kpi-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;flex:1;min-width:70px}
+  .kpi-val{font-size:18px;font-weight:700;line-height:1;color:var(--accent)}
+  .kpi-lbl{font-size:10px;color:var(--fg2);margin-top:2px}
+  /* token chips */
+  .nc-tokens{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
+  .token{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;color:#fff;cursor:default}
+  .token-sep{font-size:10px;color:var(--fg3);font-family:'JetBrains Mono',monospace}
+  /* freq table */
+  .freq-section{margin-top:20px}
+  .freq-title{font-size:12px;font-weight:600;color:var(--fg2);margin-bottom:8px}
+  .freq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+  .freq-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+  .freq-pos{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .freq-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .freq-bar-wrap{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+  .freq-bar{height:100%;border-radius:2px;transition:.3s}
+  .freq-val{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--fg2);min-width:28px;text-align:right}
+  .freq-term{font-family:'JetBrains Mono',monospace;font-size:10px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #toast{position:fixed;bottom:20px;right:20px;background:var(--fg);color:var(--bg);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:999}
+  #toast.show{opacity:1}
+</style>
+<div class="header">
+  <div class="header-left">
+    <div class="logo">🔬</div>
+    <div>
+      <div class="title">NC Tokenizer</div>
+      <div class="subtitle">Visualiza NCs como tokens coloridos por posição + frequência de valores</div>
+    </div>
+  </div>
+  <button class="btn-theme" id="theme-btn" onclick="toggleTheme()" title="Alternar tema">◑</button>
+</div>
+<div class="workspace">
+  <div class="left">
+    <div class="sec">Configuração</div>
+    <div style="margin-bottom:10px">
+      <label>Separador</label>
+      <input id="cfgSep" type="text" value="_" maxlength="3" style="width:70px">
+    </div>
+    <div class="sec">NCs</div>
+    <label>Cole NCs (uma por linha)</label>
+    <textarea id="ncInput" rows="14" placeholder="camp_perf_app_venda_q1&#10;camp_brand_web_leads_q2&#10;camp_perf_app_leads_q1"></textarea>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="analyze()">🔬 Tokenizar</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportCSV()">↓ CSV</button>
+    </div>
+  </div>
+  <div class="right">
+    <div id="kpiRow" class="kpi-row" style="display:none"></div>
+    <div id="tokenView"></div>
+    <div id="freqView"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const COLORS=['#3b82f6','#8b5cf6','#ec4899','#f59e0b','#10b981','#ef4444','#06b6d4','#84cc16','#f97316','#14b8a6'];
+let parsed=[];
+function analyze(){
+  const raw=document.getElementById('ncInput').value.trim();
+  if(!raw){showToast('Cole NCs!');return;}
+  const sep=document.getElementById('cfgSep').value||'_';
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  parsed=lines.map(nc=>({nc,tokens:nc.split(sep)}));
+  const maxPos=Math.max(...parsed.map(p=>p.tokens.length));
+  document.getElementById('kpiRow').style.display='flex';
+  document.getElementById('kpiRow').innerHTML=`<div class="kpi"><div class="kpi-val">${parsed.length}</div><div class="kpi-lbl">NCs</div></div><div class="kpi"><div class="kpi-val">${maxPos}</div><div class="kpi-lbl">Posições máx.</div></div>`;
+  renderTokens(sep);
+  renderFreq(maxPos);
+}
+function renderTokens(sep){
+  const container=document.getElementById('tokenView');
+  container.innerHTML=parsed.map(p=>`<div class="nc-tokens">${p.tokens.map((t,i)=>`<span class="token" style="background:${COLORS[i%COLORS.length]}">${esc(t)}</span>${i<p.tokens.length-1?`<span class="token-sep">${esc(sep)}</span>`:''}`).join('')}</div>`).join('');
+}
+function renderFreq(maxPos){
+  const container=document.getElementById('freqView');
+  container.innerHTML='<div class="freq-section"><div class="freq-title">Frequência por posição</div><div class="freq-grid" id="freqGrid"></div></div>';
+  const grid=document.getElementById('freqGrid');
+  for(let i=0;i<maxPos;i++){
+    const freq={};parsed.forEach(p=>{if(p.tokens[i]!==undefined){const k=p.tokens[i];freq[k]=(freq[k]||0)+1;}});
+    const sorted=Object.entries(freq).sort((a,b)=>b[1]-a[1]);
+    const max=sorted[0]?sorted[0][1]:1;
+    const color=COLORS[i%COLORS.length];
+    const rows=sorted.slice(0,10).map(([t,c])=>`<div class="freq-row"><span class="freq-term" title="${esc(t)}">${esc(t)}</span><div class="freq-bar-wrap"><div class="freq-bar" style="width:${Math.round(c/max*100)}%;background:${color}"></div></div><span class="freq-val">${c}</span></div>`).join('');
+    grid.innerHTML+=`<div class="freq-card"><div class="freq-pos" style="color:${color}">P${i+1} · ${sorted.length} val.</div>${rows}</div>`;
+  }
+}
+function exportCSV(){
+  if(!parsed.length){showToast('Analise primeiro!');return;}
+  const maxPos=Math.max(...parsed.map(p=>p.tokens.length));
+  const header=['nc',...Array.from({length:maxPos},(_,i)=>`P${i+1}`)];
+  const rows=[header];
+  parsed.forEach(p=>{const row=[p.nc,...Array.from({length:maxPos},(_,i)=>p.tokens[i]||'')];rows.push(row);});
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='nc-tokenizer.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exportado!');
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function toggleTheme(){const r=document.documentElement,a=r.getAttribute('data-theme'),dark=a==='dark'||(!a&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches),n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nc-theme',n);}catch(e){}}
+try{const t=localStorage.getItem('nc-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>

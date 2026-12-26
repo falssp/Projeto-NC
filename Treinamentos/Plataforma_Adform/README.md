@@ -1,0 +1,15 @@
+<!-- nav:start -->
+[Projeto-NC](../../README.md) / [Treinamentos](../README.md) / **Plataforma_Adform** · [⬆ Voltar](../README.md)
+<!-- nav:end -->
+
+# Treinamentos · Adform
+
+Curso completo: do que é a ferramenta à operação e solução de problemas. Material interno, sem nomes de cliente, marca, pessoa ou agência; fontes em cada slide.
+
+## Arquivos
+
+| Arquivo | Descrição |
+|---|---|
+| [Apresentação](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Adform/) | Deck (23 slides) |
+| [Roteiro](https://falssp.github.io/Projeto-NC/Treinamentos/Plataforma_Adform/roteiro.html) · [Markdown](roteiro.md) | Roteiro do apresentador |
+| [PDF](Apresentacao_v2.pdf) · [PPTX](Apresentacao_v2.pptx) | Para enviar |

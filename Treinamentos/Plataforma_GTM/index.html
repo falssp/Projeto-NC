@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Tag Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">Google Tag Manager</div><p>Curso completo: do que é a ferramenta à operação e solução de problemas</p></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>1 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>O que é e por que usar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>2 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">O que é</div><div class="slide-title">Tag <span>Manager</span></div><div class="grid n3"><div class="card teal"><h3>O que é</h3><p>Ferramenta para gerenciar tags sem editar o código a cada mudança.</p></div><div class="card violet"><h3>Precisa</h3><p>O código do contêiner instalado no site uma vez.</p></div><div class="card yellow"><h3>Não é</h3><p>Ferramenta de relatório.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6107163" target="_blank">Google — GTM: publicação e versões</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>3 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Estrutura</div><div class="slide-title">Quatro <span>peças</span></div><table><tr><th>Peça</th><th>Função</th></tr><tr><td>Tag</td><td>O que disparar</td></tr><tr><td>Trigger</td><td>Quando disparar</td></tr><tr><td>Variável</td><td>Com que valor</td></tr><tr><td>Workspace e versão</td><td>Edição e histórico</td></tr></table><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6107163" target="_blank">Google — GTM: publicação e versões</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>4 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Construção</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Tags, acionadores, variáveis e dataLayer.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>5 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Acionadores</div><div class="slide-title">Tipos <span>comuns</span></div><table><tr><th>Tipo</th><th>Uso</th></tr><tr><td>Page view</td><td>Ao carregar</td></tr><tr><td>Clique</td><td>Botões e links</td></tr><tr><td>Envio de formulário</td><td>Cadastro</td></tr><tr><td>Evento personalizado</td><td>Via dataLayer</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>6 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">dataLayer</div><div class="slide-title">A camada de <span>dados</span></div><div class="grid n3"><div class="card teal"><h3>O que é</h3><p>Objeto em que o site publica eventos e valores.</p></div><div class="card violet"><h3>Vantagem</h3><p>Não depende de classes e IDs da página.</p></div><div class="card yellow"><h3>Quem faz</h3><p>Desenvolvimento do site.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6103683" target="_blank">Google — GTM: problemas comuns</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>7 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Especificação</div><div class="slide-title">O que pedir ao <span>time de site</span></div><table><tr><th>Campo</th><th>Exemplo</th></tr><tr><td>Evento</td><td>purchase</td></tr><tr><td>value</td><td>Número</td></tr><tr><td>currency</td><td>BRL</td></tr><tr><td>transaction_id</td><td>Para não duplicar</td></tr><tr><td>Quando</td><td>Após confirmação</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>8 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Nomes</div><div class="slide-title">Padrão de <span>nomenclatura</span></div><table><tr><th>Objeto</th><th>Padrão sugerido</th></tr><tr><td>Tag</td><td>Plataforma - Tipo - Ação</td></tr><tr><td>Trigger</td><td>Evento - Condição</td></tr><tr><td>Variável</td><td>Tipo - Nome</td></tr><tr><td>Pasta</td><td>Por fornecedor</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>9 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Tags comuns</div><div class="slide-title">O que se <span>instala</span></div><table><tr><th>Tag</th><th>Uso</th></tr><tr><td>Google tag e GA4</td><td>Medição</td></tr><tr><td>Floodlight</td><td>CM360</td></tr><tr><td>Conversão do Google Ads</td><td>Lances</td></tr><tr><td>Pixels de social</td><td>Plataformas</td></tr><tr><td>HTML personalizado</td><td>Só quando necessário</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>10 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Teste e publicação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Preview, versões e permissões.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>11 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Preview</div><div class="slide-title">Testar antes de <span>publicar</span></div><div class="grid n3"><div class="card teal"><h3>O que faz</h3><p>Simula o rascunho no site, ligado ao Tag Assistant.</p></div><div class="card violet"><h3>Mostra</h3><p>Quais tags dispararam, em que ordem e com que dados.</p></div><div class="card yellow"><h3>Visível</h3><p>Só para quem ativou ou recebeu o compartilhamento.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6107056" target="_blank">Google — GTM: visualização e depuração</a></div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>12 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Versões</div><div class="slide-title">Publicar com <span>histórico</span></div><div class="grid n3"><div class="card teal"><h3>Publicar</h3><p>Mudanças só valem no site depois de publicadas.</p></div><div class="card violet"><h3>Histórico</h3><p>Mostra quando cada versão foi ao ar e quem publicou.</p></div><div class="card yellow"><h3>Voltar</h3><p>Uma versão anterior pode ser republicada.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6107163" target="_blank">Google — GTM: publicação e versões</a></div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>13 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Acessos</div><div class="slide-title">Quem <span>publica</span></div><div class="grid"><div class="card teal"><h3>Boa prática</h3><p>Publicação restrita a poucos experientes.</p></div><div class="card violet"><h3>Aprovação</h3><p>Fluxo formal é recurso do Tag Manager 360.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6107163" target="_blank">Google — GTM: publicação e versões</a></div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>14 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Privacidade e avançado</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Consentimento, desempenho e server-side.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>15 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Consentimento</div><div class="slide-title">Respeitar a <span>escolha</span></div><div class="grid"><div class="card teal"><h3>Como</h3><p>Tags condicionadas aos sinais de consentimento.</p></div><div class="card violet"><h3>Teste</h3><p>Aceitar e recusar no Preview.</p></div></div><div class="fonte">Fonte: <a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank">Google — Consent mode (guia técnico)</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>16 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Server-side</div><div class="slide-title">Contêiner no <span>servidor</span></div><div class="grid n3"><div class="card teal"><h3>Ideia</h3><p>Parte do envio sai de um servidor próprio.</p></div><div class="card violet"><h3>Ganho</h3><p>Mais controle sobre o que sai.</p></div><div class="card yellow"><h3>Custo</h3><p>Infraestrutura e manutenção. Não dispensa consentimento.</p></div></div><div class="fonte">Fonte: <a href="https://support.google.com/tagmanager/answer/6107056" target="_blank">Google — GTM: visualização e depuração</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>17 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Higiene</div><div class="slide-title">Limpeza <span>periódica</span></div><ul class="ck"><li>Remover tags de campanhas encerradas</li><li>Conferir duplicidades</li><li>Revisar HTML personalizado</li><li>Documentar fornecedores</li><li>Exportar cópia do contêiner</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>18 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Quando olhar o <span>quê</span></div><table><tr><th>Momento</th><th>Foco</th></tr><tr><td>Primeiras horas</td><td>Aprovação e início</td></tr><tr><td>Dia 1</td><td>Entrega e eventos</td></tr><tr><td>Semanal</td><td>Resultado, público e peças</td></tr><tr><td>Fim</td><td>Relatório e aprendizados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>19 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Montar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>20 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Como <span>montar</span></div><ul class="ck"><li>Criar conta e contêiner</li><li>Instalar o snippet</li><li>Criar variáveis</li><li>Criar acionadores</li><li>Criar tags</li><li>Testar no Preview</li><li>Publicar com nome e descrição</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>21 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>Disparou uma vez só</li><li>Valores corretos</li><li>Consentimento respeitado</li><li>Sem dado pessoal</li><li>Versão descrita</li><li>Testado em celular</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>22 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar</th></tr><tr><td>Tag não dispara</td><td>Condição do trigger estreita demais</td></tr><tr><td>Funciona no Preview, não no site</td><td>Versão não publicada</td></tr><tr><td>Perde dado em clique</td><td>Usuário sai antes do disparo</td></tr><tr><td>Em dobro</td><td>Tag também no código do site</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>23 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>A tag funciona no Preview mas não chega nada.</p></div><div class="card violet"><h3>Pergunta</h3><p>Causa?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Falta publicar a versão.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>24 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>O acionador usa uma classe CSS e parou após redesign.</p></div><div class="card violet"><h3>Pergunta</h3><p>Solução?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Passar a usar evento no dataLayer.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>25 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Contêiner</td><td>Conjunto publicado no site</td></tr><tr><td>Trigger</td><td>Condição de disparo</td></tr><tr><td>dataLayer</td><td>Camada de dados</td></tr><tr><td>Versão</td><td>Foto do contêiner</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>26 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>O que define quando dispara?</td><td>O acionador</td></tr><tr><td>Preview é visto por visitantes?</td><td>Não</td></tr><tr><td>Como desfazer uma publicação ruim?</td><td>Republicar versão anterior</td></tr><tr><td>Server-side dispensa consentimento?</td><td>Não</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>27 / 28</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>Google — GTM: publicação e versões<br><a href="https://support.google.com/tagmanager/answer/6107163" target="_blank">https://support.google.com/tagmanager/answer/6107163</a></li><li>Google — GTM: problemas comuns<br><a href="https://support.google.com/tagmanager/answer/6103683" target="_blank">https://support.google.com/tagmanager/answer/6103683</a></li><li>Google — GTM: visualização e depuração<br><a href="https://support.google.com/tagmanager/answer/6107056" target="_blank">https://support.google.com/tagmanager/answer/6107056</a></li><li>Google — Consent mode (guia técnico)<br><a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank">https://developers.google.com/tag-platform/security/guides/consent</a></li></ul></div><div class="slide-footer"><span>Google Tag Manager · material interno</span><span>28 / 28</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">Google Tag Manager</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 28</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 28;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>
