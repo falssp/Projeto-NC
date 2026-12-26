@@ -49,6 +49,12 @@ function configurarTrigger() {
   Logger.log('✓ Trigger diário configurado — 08h (só commita se houver mudança).');
 }
 
+// rodar a atualização uma vez já deixa o gatilho diário ligado
+function _garantirTrigger() {
+  const existe = ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'atualizarTaxonomias');
+  if (!existe) configurarTrigger();
+}
+
 // ── PROTEGER PLANILHA ─────────────────────────────────────────
 function protegerPlanilha() {
   const ss  = SpreadsheetApp.getActiveSpreadsheet();
@@ -141,6 +147,7 @@ function atualizarTaxonomiasForcado() { atualizarTaxonomias(true); }
 function atualizarTaxonomias(forcar) {
   forcar = forcar === true;   // o gatilho chama sem argumento (vem um objeto de evento)
   try {
+    try { _garantirTrigger(); } catch (e) { Logger.log('Aviso: gatilho diário não verificado — ' + e.message); }
     try { sincronizarAba_(); } catch(e) { Logger.log('Aviso: não sincronizou a aba local — ' + e.message); }
     const dados     = lerAba();
     const htmlBase  = buscarHTMLBase();

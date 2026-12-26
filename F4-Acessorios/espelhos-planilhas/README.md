@@ -44,6 +44,15 @@ Cole no projeto Apps Script do HUB como arquivo **separado** (o `HUB.gs` continu
 ## Instalar (Grasp)
 Cole no projeto do Sync → menu **🔄 Dicionário Sync → Resetar Histórico e Hashes → Instalar Trigger Automático → Forçar Sync Agora**.
 
+## Alertas "PARADO" do HUB
+Sem mudança na origem, os espelhos registram no HUB só **1x/dia**. O limite de cada plano (`limiteH` em `PLANOS`, `HUB.gs`) precisa ser maior que 24h + o intervalo do gatilho: Campaign Local Pessoal = 32h.
+
+| Alerta | O que fazer |
+|---|---|
+| Campaign Local Pessoal parado há 8–30h | Colar o `HUB.gs` novo e rodar **🛠️ HUB → 🔄 Fazer tudo** |
+| Dicionário Grasp parado | Colar o `Sync_Dicionario_Grasp.gs` e rodar **🔄 Dicionário Sync → Forçar Sync Agora** (troca o gatilho semanal antigo pelo horário) |
+| Glossário "nunca" | Colar o `ferramentas/ul-taxonomias/atualizar-taxonomias-pessoal.gs`, salvar e rodar `atualizarTaxonomias` (liga o gatilho diário e registra) |
+
 ## HUB
 Cole e rode **🛠️ HUB → Fazer tudo**. Isso cria as abas de log que faltam, registra os planos no Geral, atualiza a Referência, ajusta larguras, monta o painel **Saúde** e liga o gatilho horário que manda e-mail (1/dia por plano) quando um plano para de rodar ou dá erro.
 A abertura do HUB ficou leve (só monta o menu) para evitar o timeout do serviço Planilhas.
