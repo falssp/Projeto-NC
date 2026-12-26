@@ -124,14 +124,13 @@ function isTrustedOrigin(url) {
 
 ---
 
-## 6. Checklist por ferramenta
+## 6. Cobertura (atualizado 26/12/2026)
 
-| Ferramenta | CSP meta | referrer | escapeHtml | isSafeURL | localStorage seguro |
-|---|---|---|---|---|---|
-| calculadora-metricas | ⬜ pendente | ⬜ | ✅ (textContent) | N/A | ✅ |
-| simulador-pacing | ✅ | ✅ | ✅ (innerHTML controlado) | N/A | ✅ |
-| gerador-qr | ✅ | ✅ | ✅ | ✅ | ✅ |
-| index.html | ⬜ pendente | ⬜ | ✅ (textContent no search) | N/A | N/A |
-| demais ferramentas | ⬜ pendente | ⬜ | ⬜ verificar | ⬜ verificar | ⬜ verificar |
+| Item | Cobertura |
+|---|---|
+| CSP + referrer meta | Todas as ferramentas, exceto 8 que fazem chamadas de rede (bulk-trafficking, gerador-floodlight, nc-tool-validador, nc-tool-validador-ft, nc-tool-gerador, tag-inspector, campaign-local/DialogNovaLinha, location/UL_Location) — precisam de `connect-src` específico, revisar uma a uma |
+| Dark mode | Todas, exceto diálogos do Apps Script e `dicionario-comparador/versoes` (arquivo histórico) |
 
-> **Próximo passo:** adicionar as meta tags de CSP e referrer em `index.html` e nas ferramentas mais antigas marcadas como pendente.
+**Regra para ferramentas novas:** ao criar ou reescrever uma ferramenta, incluir CSP + referrer (seção 1) e o toggle de dark mode (`#theme-btn` + `toggleTheme()`, chave `nc-theme`). Se a ferramenta fizer `fetch`, declarar os domínios em `connect-src` em vez de `'none'`.
+
+> Atenção: commits que reescrevem uma ferramenta inteira (ex.: AdOps Suite v2) removem CSP e dark mode — conferir depois.
