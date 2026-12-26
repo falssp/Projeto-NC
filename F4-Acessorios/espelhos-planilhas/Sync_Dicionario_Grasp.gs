@@ -167,13 +167,13 @@ function syncBlocoHash() {
     const ultHub = Number(props.getProperty('hub_ultimo') || 0);
     const hubDevido = statusGeral !== '✅ SEM ALTERAÇÃO' || (Date.now() - ultHub) > HUB_FORCAR_A_CADA_HORAS * 3600 * 1000;
     if (hubDevido) {
-      atualizarHub(
+      const gravou = atualizarHub(
         pendentes ? statusGeral + ' (parcial)' : statusGeral,
         `https://docs.google.com/spreadsheets/d/${ORIGEM_ID}`,
         `https://docs.google.com/spreadsheets/d/${DESTINO_ID}`,
         monitor
       );
-      props.setProperty('hub_ultimo', String(Date.now()));
+      if (gravou) props.setProperty('hub_ultimo', String(Date.now()));
     }
 
     const _r = _resumoBuffer();
@@ -505,9 +505,13 @@ function gerarHash(data) {
 function _garantirTrigger() {
   try {
     const triggers = ScriptApp.getProjectTriggers();
-    const jaExiste = triggers.some(t => t.getHandlerFunction() === 'syncBlocoHash');
-    if (!jaExiste) {
+    const meus = triggers.filter(t => t.getHandlerFunction() === 'syncBlocoHash');
+    const props = PropertiesService.getScriptProperties();
+    // o Apps Script não informa o intervalo de um gatilho: sem a marca, o gatilho antigo (semanal) é trocado
+    if (!meus.length || props.getProperty('gatilho_horas') !== String(INTERVALO_HORAS)) {
+      meus.forEach(t => ScriptApp.deleteTrigger(t));
       ScriptApp.newTrigger('syncBlocoHash').timeBased().everyHours(INTERVALO_HORAS).create();
+      props.setProperty('gatilho_horas', String(INTERVALO_HORAS));
       Logger.log('TRIGGER AUTO-INSTALADO — a cada ' + INTERVALO_HORAS + ' h');
     }
   } catch(e) {
@@ -518,6 +522,7 @@ function _garantirTrigger() {
 function instalarTrigger() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('syncBlocoHash').timeBased().everyHours(INTERVALO_HORAS).create();
+  PropertiesService.getScriptProperties().setProperty('gatilho_horas', String(INTERVALO_HORAS));
   Logger.log('TRIGGER INSTALADO — a cada ' + INTERVALO_HORAS + ' h');
 }
 
@@ -573,7 +578,7 @@ function atualizarHub(statusResumo, origemUrl, destinoUrl, monitorLocal) {
   const hub = SpreadsheetApp.openById(HUB_ID);
   if (!_hubLock(hub, 20000)) {
     Logger.log('HUB: não consegui lock global, pulando atualização do hub nesta execução');
-    return;
+    return false;
   }
   try {
     _atualizarHubGeral(hub, statusResumo, origemUrl, destinoUrl);
@@ -583,8 +588,10 @@ function atualizarHub(statusResumo, origemUrl, destinoUrl, monitorLocal) {
       _atualizarHubAbaPropriaGenerica(hub);
     }
     _reordenarAbasHub(hub);
+    return true;
   } catch (e) {
     Logger.log('ERRO HUB: ' + e.message);
+    return false;
   } finally {
     _hubUnlock(hub);
   }
