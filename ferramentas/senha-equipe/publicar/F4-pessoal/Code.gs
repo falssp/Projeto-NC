@@ -160,7 +160,7 @@ function _getContadores() {
       var prefix = String(dados[i][0] || '').trim();
       if (!prefix) continue;
       out.contadores[prefix] = {
-        ultimo: parseInt(dados[i][3]) || 0,
+        ultimo: Math.max(parseInt(dados[i][3]) || 0, CHEFE_SHEET_ID === '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s' ? _maiorIdEmUso_(prefix) : 0),
         suffix: String(dados[i][1] || '').trim(),
         size:   parseInt(dados[i][2]) || 5
       };
@@ -198,6 +198,10 @@ function gerarIDs(payload) {
       };
     }
 
+    if (CHEFE_SHEET_ID === '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s') Object.keys(contMap).forEach(function (p) {
+      var re = new RegExp('^' + p + '0*(\\d+)', 'i');
+      contMap[p].last = Math.max(contMap[p].last, _maiorIdEmUso_(p), ssChefe.getSheets().reduce(function (m, sh) { return Math.max(m, _maiorNaAba_(sh, re)); }, 0));
+    });
     var anoAtual      = new Date().getFullYear().toString();
     var abaMinha      = _getOrCreateAba(ssMinha, anoAtual);
     var today         = _hoje();
@@ -219,7 +223,7 @@ function gerarIDs(payload) {
         var id = tipo + String(cont.last).padStart(cont.size, '0') + cont.suffix;
         ids.push(id);
         linhaMinha++;
-        batchMinha.push([linhaMinha, today, plat]);
+        batchMinha.push([linhaMinha, today, plat, id]);
       }
       resultado.push({ plataforma: plat, tipo: tipo, ids: ids });
     });
@@ -230,12 +234,15 @@ function gerarIDs(payload) {
       var plats = batchMinha.map(function(r) { return [r[2]]; });
       abaMinha.getRange(startMinha, 1, batchMinha.length, 1).setValues(datas);
       abaMinha.getRange(startMinha, 5, batchMinha.length, 1).setValues(plats);
+      if (CHEFE_SHEET_ID === '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s') abaMinha.getRange(startMinha, 2, batchMinha.length, 2).setValues(batchMinha.map(function (r) {
+        return String(r[3]).indexOf('AMZ') === 0 ? ['', r[3]] : [r[3], ''];
+      }));
     }
 
     SpreadsheetApp.flush();
     resultado.forEach(function(r) {
       var cont = contMap[r.tipo];
-      if (cont) cfg.getRange(cont.row, 4).setValue(cont.last);
+      if (cont && !(CHEFE_SHEET_ID === '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s')) cfg.getRange(cont.row, 4).setValue(cont.last);  // chefe: só leitura
     });
     SpreadsheetApp.flush();
     lock.releaseLock();
@@ -265,6 +272,7 @@ function fillAdNames(payload) {
     var anoAtual = new Date().getFullYear().toString();
     var abaChefe = ssChefe.getSheetByName(anoAtual) || ssChefe.getSheets()[0];
     var abaMinha = _getOrCreateAba(ssMinha, anoAtual);
+    if (CHEFE_SHEET_ID === '17reFaVIatWRvNa-KpnLPsFUEV8WnxrNC2fsEHO5lU6s') abaChefe = abaMinha;  // os IDs ficam na planilha própria
     var lastRow  = abaChefe.getLastRow();
 
     var mapaID = {};
@@ -780,4 +788,24 @@ function _getStats() {
   } catch(e) {
     return { ok: false, error: e.message };
   }
+}
+
+/* A planilha do chefe é SÓ LEITURA. O próximo ID parte do maior número que existir nela,
+   na "sem Ad Server" ou na F4 pessoal (as duas últimas recebem os IDs gerados). */
+function _maiorIdEmUso_(prefixo) {
+  var maior = 0, re = new RegExp('^' + prefixo + '0*(\\d+)', 'i');
+  ['1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc', '16OdPmc-SeqXn1VefT0xRsIQJ-LdICRfUZnahsARuw4w'].forEach(function (id) {
+    SpreadsheetApp.openById(id).getSheets().forEach(function (sh) {
+      if (/^\d{4}$/.test(sh.getName())) maior = Math.max(maior, _maiorNaAba_(sh, re));
+    });
+  });
+  return maior;
+}
+function _maiorNaAba_(sh, re) {
+  var n = sh.getLastRow(), maior = 0;
+  if (n < 2) return 0;
+  sh.getRange(2, 2, n - 1, 2).getValues().forEach(function (l) {
+    l.forEach(function (v) { var m = String(v).trim().match(re); if (m) maior = Math.max(maior, parseInt(m[1], 10)); });
+  });
+  return maior;
 }
