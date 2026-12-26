@@ -481,6 +481,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Count Char**](nc-count-char/) | Conta quantas vezes um caractere ou texto aparece em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-char/) |
 | [**NC Hours Between Dates**](nc-hours-between-dates/) | Calcula horas entre duas datas com hora | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hours-between-dates/) |
 | [**NC Cumulative Count**](nc-cumulative-count/) | Numera as ocorrências de cada valor (1ª, 2ª, 3ª vez...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cumulative-count/) |
+| [**NC First Occurrence**](nc-first-occurrence/) | Marca cada linha como primeira ocorrência ou repetida | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-occurrence/) |
 
 ---
 
@@ -1185,6 +1186,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-count-char](nc-count-char/README.md) — NC Count Char
 - [📁 nc-hours-between-dates](nc-hours-between-dates/README.md) — NC Hours Between Dates
 - [📁 nc-cumulative-count](nc-cumulative-count/README.md) — NC Cumulative Count
+- [📁 nc-first-occurrence](nc-first-occurrence/README.md) — NC First Occurrence
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
