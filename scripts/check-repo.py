@@ -177,6 +177,30 @@ for item in antigos:
 if not novos:
     ok(f'{total} links relativos conferidos, nenhum quebrado novo')
 
+# ── 7. Segurança e dark mode nas ferramentas ─────────────────────────────────
+isentas = set()
+_iso = ROOT / 'scripts' / 'seguranca-isentas.txt'
+if _iso.exists():
+    isentas = {l.strip() for l in _iso.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')}
+sem_csp, sem_dark = [], []
+for f in (ROOT / 'ferramentas').rglob('*.html'):
+    rel = f.relative_to(ROOT).as_posix()
+    if '/versoes/' in rel or rel in isentas:
+        continue
+    t = f.read_text(encoding='utf-8', errors='replace')
+    if 'http-equiv="refresh"' in t or 'google.script.run' in t or '<body' not in t:
+        continue
+    if 'Content-Security-Policy' not in t:
+        sem_csp.append(rel)
+    if 'data-theme' not in t:
+        sem_dark.append(rel)
+for r in sem_csp:
+    erro(f'Sem CSP (copiar meta da seção 1 de ferramentas/SECURITY.md): {r}')
+for r in sem_dark:
+    erro(f'Sem dark mode (#theme-btn + toggleTheme, ver SECURITY.md): {r}')
+if not sem_csp and not sem_dark:
+    ok('Todas as ferramentas têm CSP e dark mode')
+
 print()
 if erros:
     print(f'{len(erros)} problema(s).')
