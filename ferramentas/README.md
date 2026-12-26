@@ -476,6 +476,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Geo Harmonic Mean**](nc-geo-harmonic-mean/) | Calcula média geométrica e harmônica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-geo-harmonic-mean/) |
 | [**NC Acronym Phrase**](nc-acronym-phrase/) | Gera siglas a partir de frases (Cost Per Click → CPC) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-acronym-phrase/) |
 | [**NC Number Words EN**](nc-number-words-en/) | Escreve números inteiros por extenso em inglês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-words-en/) |
+| [**NC Placeholder Text**](nc-placeholder-text/) | Gera texto de preenchimento para testar layouts | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-placeholder-text/) |
 
 ---
 
@@ -1175,6 +1176,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-geo-harmonic-mean](nc-geo-harmonic-mean/README.md) — NC Geo Harmonic Mean
 - [📁 nc-acronym-phrase](nc-acronym-phrase/README.md) — NC Acronym Phrase
 - [📁 nc-number-words-en](nc-number-words-en/README.md) — NC Number Words EN
+- [📁 nc-placeholder-text](nc-placeholder-text/README.md) — NC Placeholder Text
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
