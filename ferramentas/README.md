@@ -487,6 +487,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Margin From Price**](nc-margin-from-price/) | Calcula margem e markup a partir de preço de venda e custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-from-price/) |
 | [**NC Interest Simple**](nc-interest-simple/) | Calcula juros simples | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-interest-simple/) |
 | [**NC Date In Range**](nc-date-in-range/) | Confere se cada data está dentro de um período | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-in-range/) |
+| [**NC Date Clamp**](nc-date-clamp/) | Limita datas a um período (ajusta para o início ou o fim) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-clamp/) |
 
 ---
 
@@ -1197,6 +1198,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-margin-from-price](nc-margin-from-price/README.md) — NC Margin From Price
 - [📁 nc-interest-simple](nc-interest-simple/README.md) — NC Interest Simple
 - [📁 nc-date-in-range](nc-date-in-range/README.md) — NC Date In Range
+- [📁 nc-date-clamp](nc-date-clamp/README.md) — NC Date Clamp
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
