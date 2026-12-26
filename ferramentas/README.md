@@ -475,6 +475,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Excel Col**](nc-excel-col/) | Converte letra de coluna do Excel em número, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-excel-col/) |
 | [**NC Geo Harmonic Mean**](nc-geo-harmonic-mean/) | Calcula média geométrica e harmônica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-geo-harmonic-mean/) |
 | [**NC Acronym Phrase**](nc-acronym-phrase/) | Gera siglas a partir de frases (Cost Per Click → CPC) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-acronym-phrase/) |
+| [**NC Number Words EN**](nc-number-words-en/) | Escreve números inteiros por extenso em inglês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-number-words-en/) |
 
 ---
 
@@ -1173,6 +1174,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-excel-col](nc-excel-col/README.md) — NC Excel Col
 - [📁 nc-geo-harmonic-mean](nc-geo-harmonic-mean/README.md) — NC Geo Harmonic Mean
 - [📁 nc-acronym-phrase](nc-acronym-phrase/README.md) — NC Acronym Phrase
+- [📁 nc-number-words-en](nc-number-words-en/README.md) — NC Number Words EN
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
