@@ -38,59 +38,8 @@ function doGet(e) {
 // Body: { tab, updates: [{ row, adName }] }
 // ─────────────────────────────────────────────────────────────
 function doPost(e) {
-  var lock = LockService.getScriptLock();
-  if (!lock.tryLock(15000)) {
-    return jsonOut({ error: 'Outra gravação em andamento. Tente de novo em alguns segundos.' });
-  }
-  try {
-    var payload = JSON.parse(e.postData.contents);
-    var tabName = payload.tab;
-    var updates = payload.updates;
-
-    if (!tabName || !updates || !updates.length) {
-      return jsonOut({ error: 'Parâmetros inválidos.' });
-    }
-
-    var ss    = SpreadsheetApp.openById(_CHEFE_SHEET_ID);
-    var sheet = ss.getSheetByName(tabName);
-
-    if (!sheet) {
-      return jsonOut({ error: 'Aba "' + tabName + '" não encontrada.' });
-    }
-
-    // Filtra (linha >= 2, dentro da aba, com Ad Name) e ordena por linha
-    var maxRow = sheet.getMaxRows();
-    var sorted = updates
-      .map(function(u) { return { row: parseInt(u.row, 10), adName: String(u.adName === undefined || u.adName === null ? '' : u.adName) }; })
-      .filter(function(u) { return u.row >= 2 && u.row <= maxRow && u.adName; })
-      .sort(function(a, b) { return a.row - b.row; });
-
-    if (!sorted.length) {
-      return jsonOut({ updated: 0, tab: tabName });
-    }
-
-    // Grava em blocos de linhas consecutivas (coluna D)
-    var i = 0;
-    while (i < sorted.length) {
-      var j = i;
-      while (j + 1 < sorted.length && sorted[j + 1].row === sorted[j].row + 1) j++;
-      var bloco = [];
-      for (var k = i; k <= j; k++) {
-        var v = sorted[k].adName;
-        bloco.push([v.charAt(0) === '=' ? "'" + v : v]); // "=" não vira fórmula
-      }
-      sheet.getRange(sorted[i].row, 4, bloco.length, 1).setValues(bloco);
-      i = j + 1;
-    }
-
-    SpreadsheetApp.flush();
-    return jsonOut({ updated: sorted.length, tab: tabName });
-
-  } catch (err) {
-    return jsonOut({ error: err.message });
-  } finally {
-    try { lock.releaseLock(); } catch (e2) {}
-  }
+  // A planilha do chefe é SÓ LEITURA: nada é gravado nela.
+  return jsonOut({ error: 'Gravação desligada: a planilha do chefe é somente leitura. Use a comparação e ajuste onde o Ad Name é de responsabilidade do time.' });
 }
 
 // ─────────────────────────────────────────────────────────────

@@ -55,7 +55,7 @@ function gidGet_(e) {
       contadores[prefixo] = {
         sufixo:    String(data[i][1] || ""),
         tamanho:   parseInt(data[i][2]) || 6,
-        ultimo:    parseInt(data[i][3]) || 0,
+        ultimo:    Math.max(parseInt(data[i][3]) || 0, _maiorNaAba_(ss.getSheetByName(CHEFE_ABA), new RegExp('^' + prefixo + '0*(\\d+)', 'i')), _maiorIdEmUso_(prefixo)),
         configRow: i + 1,
         // mesmas chaves da versão original (quem ler "suffix"/"size" continua funcionando)
         suffix:    String(data[i][1] || "").trim(),
@@ -145,8 +145,8 @@ function _gerarIDs(payload) {
     var hoje = new Date();
     hoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
 
-    var contadorSX  = cfg["SX"]  ? cfg["SX"].ultimo  : 0;
-    var contadorAMZ = cfg["AMZ"] ? cfg["AMZ"].ultimo : 0;
+    var contadorSX  = Math.max(cfg["SX"] ? cfg["SX"].ultimo : 0, _maiorNaAba_(chefeSH, new RegExp('^SX0*(\\d+)', 'i')), _maiorIdEmUso_('SX'));
+    var contadorAMZ = Math.max(cfg["AMZ"] ? cfg["AMZ"].ultimo : 0, _maiorNaAba_(chefeSH, new RegExp('^AMZ0*(\\d+)', 'i')), _maiorIdEmUso_('AMZ'));
     var linhaChefe  = Math.max(chefeUltimaB, chefeUltimaC);
     var primeiraChefe = linhaChefe + 1;
 
@@ -175,7 +175,7 @@ function _gerarIDs(payload) {
         }
 
         ids.push(id);
-        batchLinhas.push([hoje, "", "", "", plat]);
+        batchLinhas.push([hoje, isSX ? id : "", isAMZ ? id : "", "", plat]);
       }
 
       resultado.push({ plataforma: plat, ids: ids, tipo: isSX ? "SX" : "AMZ" });
@@ -185,13 +185,9 @@ function _gerarIDs(payload) {
     var n = batchLinhas.length;
 
     // Chefe e ORIGINAL andam alinhados (mesma linha). Se não estiverem, avisa (não bloqueia).
-    if (primeiraChefe !== minhaProxLinha) {
-      avisos.push('Linhas desalinhadas: chefe começa na L' + primeiraChefe + ' e a ORIGINAL na L' + minhaProxLinha + '. Confira antes de preencher Ad Names.');
-    }
-
+    
     // Garante linhas suficientes ANTES de gravar qualquer coisa
     _garantirLinhas(origSH,  minhaProxLinha + n - 1);
-    _garantirLinhas(chefeSH, linhaChefe);
     if (bkpSH) { try { _garantirLinhas(bkpSH, minhaProxLinha + n - 1); } catch (eG) { avisos.push('BACKUP sem espaço: ' + eG.message); bkpSH = null; } }
 
     // ── 1) ORIGINAL (fonte da verdade) ──
@@ -200,12 +196,8 @@ function _gerarIDs(payload) {
     _formatarColunaE(origSH, minhaProxLinha, batchLinhas);
 
     // ── 2) IDs no chefe (B = SX, C = AMZ), em blocos contíguos por coluna ──
-    _gravarBlocos(chefeSH, 2, ledger.filter(function(x) { return x.col === 2; }).map(function(x) { return [x.row, x.id]; }));
-    _gravarBlocos(chefeSH, 3, ledger.filter(function(x) { return x.col === 3; }).map(function(x) { return [x.row, x.id]; }));
 
     // ── 3) Contadores na Config ──
-    if (cfg["SX"])  configSH.getRange(cfg["SX"].configRow,  4).setValue(contadorSX);
-    if (cfg["AMZ"]) configSH.getRange(cfg["AMZ"].configRow, 4).setValue(contadorAMZ);
 
     // ── 4) BACKUP (não derruba a geração) ──
     if (bkpSH) {
@@ -264,8 +256,8 @@ function _fillAdNames(payload) {
 
     // Mapa ID → linha (leitura única do chefe)
     var mapaID = {};
-    if (chefeLastRow >= 2) {
-      chefeSH.getRange(2, 2, chefeLastRow - 1, 2).getValues().forEach(function(row, ri) {
+    if (origLastRow >= 2) {
+      origSH.getRange(2, 2, origLastRow - 1, 2).getValues().forEach(function(row, ri) {
         var b = String(row[0] || '').trim().toUpperCase();
         var c = String(row[1] || '').trim().toUpperCase();
         if (b) mapaID[b] = ri + 2;
@@ -439,4 +431,24 @@ function jsonOut(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* A planilha do chefe é SÓ LEITURA. O próximo ID parte do maior número que existir nela,
+   na "sem Ad Server" ou na F4 pessoal (as duas últimas recebem os IDs gerados). */
+function _maiorIdEmUso_(prefixo) {
+  var maior = 0, re = new RegExp('^' + prefixo + '0*(\\d+)', 'i');
+  ['1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc', '16OdPmc-SeqXn1VefT0xRsIQJ-LdICRfUZnahsARuw4w'].forEach(function (id) {
+    SpreadsheetApp.openById(id).getSheets().forEach(function (sh) {
+      if (/^\d{4}$/.test(sh.getName())) maior = Math.max(maior, _maiorNaAba_(sh, re));
+    });
+  });
+  return maior;
+}
+function _maiorNaAba_(sh, re) {
+  var n = sh.getLastRow(), maior = 0;
+  if (n < 2) return 0;
+  sh.getRange(2, 2, n - 1, 2).getValues().forEach(function (l) {
+    l.forEach(function (v) { var m = String(v).trim().match(re); if (m) maior = Math.max(maior, parseInt(m[1], 10)); });
+  });
+  return maior;
 }
