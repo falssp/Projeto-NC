@@ -44,6 +44,8 @@ Cole no projeto Apps Script do HUB como arquivo **separado** (o `HUB.gs` continu
 ## Instalar (Grasp)
 Cole no projeto do Sync → menu **🔄 Dicionário Sync → Resetar Histórico e Hashes → Instalar Trigger Automático → Forçar Sync Agora**.
 
+**Abas ocultas:** `Campaign Local` e `Influencer Name (antigo)` (paradas) e `_lock`. Nada é apagado; para ver, use o menu de abas do Sheets.
+
 ## Resumo semanal do HUB
 Toda segunda, a partir das 9h, o HUB manda um e-mail com a situação de todos os planos, mesmo sem problema. **Se não chegar, o monitoramento parou:** rode **🛠️ HUB → 🔄 Fazer tudo** (religa o gatilho).
 

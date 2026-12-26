@@ -89,8 +89,7 @@ var ACCESS_TOKEN = AMB.token;
 
 function _checkToken(e) {
   var token = (e && e.parameter && e.parameter.token) || '';
-  if (!token) return true;
-  return token === ACCESS_TOKEN;
+  return token === ACCESS_TOKEN;   // sem token também é recusado
 }
 
 function _corsOut(obj) {
@@ -125,7 +124,7 @@ function doPost(e) {
     var payload = JSON.parse(e.postData.contents);
     var action  = payload.action || '';
 
-    if (payload.token && payload.token !== ACCESS_TOKEN)
+    if (payload.token !== ACCESS_TOKEN)
       return _corsOut({ ok: false, error: 'Unauthorized' });
 
     if (action === 'fillAdNames')        return fillAdNames(payload);

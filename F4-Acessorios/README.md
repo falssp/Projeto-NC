@@ -115,11 +115,13 @@ F4-Acessorios/
 |----------|-------------|---------|
 | `?action=ping` | Nenhuma | `{ ok, fase, env, ts }` |
 | `?action=stats` | Nenhuma | `{ ok, ultimaOperacao, totalMes, totalOperacoes }` |
-| `?action=contadores` | Token opcional | `{ ok, contadores }` |
-| `?action=list` | Token opcional | Links da planilha |
-| POST (todos) | Token opcional | Depende da action |
+| `?action=contadores` | Token obrigatório | `{ ok, contadores }` |
+| `?action=list` | Token obrigatório | Links da planilha |
+| POST (todos) | Token obrigatório | Depende da action |
 
-Token via `?token=NC_TOKEN` — obrigatório só se vier errado.
+Token via `?token=NC_TOKEN` (GET) ou campo `token` (POST). Pedido sem token é recusado.
+
+> ⚠ O token fica dentro de páginas públicas: barra pedido às cegas, não quem ler o código. `?action=ping`, `?action=stats` e a tela continuam abertos.
 
 ---
 
