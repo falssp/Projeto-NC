@@ -182,14 +182,16 @@ isentas = set()
 _iso = ROOT / 'scripts' / 'seguranca-isentas.txt'
 if _iso.exists():
     isentas = {l.strip() for l in _iso.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')}
-sem_csp, sem_dark = [], []
+sem_csp, sem_dark, sem_view = [], [], []
 for f in (ROOT / 'ferramentas').rglob('*.html'):
     rel = f.relative_to(ROOT).as_posix()
     if '/versoes/' in rel or rel in isentas:
         continue
     t = f.read_text(encoding='utf-8', errors='replace')
-    if 'http-equiv="refresh"' in t or 'google.script.run' in t or '<body' not in t:
+    if 'http-equiv="refresh"' in t or 'google.script.run' in t:
         continue
+    if 'name="viewport"' not in t:
+        sem_view.append(rel)
     if 'Content-Security-Policy' not in t:
         sem_csp.append(rel)
     if 'data-theme' not in t:
@@ -198,8 +200,10 @@ for r in sem_csp:
     erro(f'Sem CSP (copiar meta da seção 1 de ferramentas/SECURITY.md): {r}')
 for r in sem_dark:
     erro(f'Sem dark mode (#theme-btn + toggleTheme, ver SECURITY.md): {r}')
-if not sem_csp and not sem_dark:
-    ok('Todas as ferramentas têm CSP e dark mode')
+for r in sem_view:
+    erro(f'Sem meta viewport (celular): {r}')
+if not sem_csp and not sem_dark and not sem_view:
+    ok('Todas as ferramentas têm CSP, dark mode e viewport')
 
 print()
 if erros:

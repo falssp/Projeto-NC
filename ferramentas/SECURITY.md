@@ -131,6 +131,6 @@ function isTrustedOrigin(url) {
 | CSP + referrer meta | Todas as ferramentas. As que fazem rede declaram `connect-src` próprio (Apps Script/Sheets: nc-tool-validador, nc-tool-validador-ft; APIs de IA: nc-tool-gerador, extrator-campanha) |
 | Dark mode | Todas, exceto diálogos do Apps Script e `dicionario-comparador/versoes` (arquivo histórico) |
 
-**Regra para ferramentas novas:** ao criar ou reescrever uma ferramenta, incluir CSP + referrer (seção 1) e o toggle de dark mode (`#theme-btn` + `toggleTheme()`, chave `nc-theme`). Se a ferramenta fizer `fetch`, declarar os domínios em `connect-src` em vez de `'none'`.
+**Regra para ferramentas novas:** incluir também `<meta name="viewport" content="width=device-width, initial-scale=1">` (celular). Ao criar ou reescrever uma ferramenta, incluir CSP + referrer (seção 1) e o toggle de dark mode (`#theme-btn` + `toggleTheme()`, chave `nc-theme`). Se a ferramenta fizer `fetch`, declarar os domínios em `connect-src` em vez de `'none'`.
 
 > Atenção: commits que reescrevem uma ferramenta inteira (ex.: AdOps Suite v2) removem CSP e dark mode — conferir depois.
