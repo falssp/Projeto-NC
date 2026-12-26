@@ -128,7 +128,7 @@ function isTrustedOrigin(url) {
 
 | Item | Cobertura |
 |---|---|
-| CSP + referrer meta | Todas as ferramentas, exceto 8 que fazem chamadas de rede (bulk-trafficking, gerador-floodlight, nc-tool-validador, nc-tool-validador-ft, nc-tool-gerador, tag-inspector, campaign-local/DialogNovaLinha, location/UL_Location) — precisam de `connect-src` específico, revisar uma a uma |
+| CSP + referrer meta | Todas as ferramentas. As que fazem rede declaram `connect-src` próprio (Apps Script/Sheets: nc-tool-validador, nc-tool-validador-ft; APIs de IA: nc-tool-gerador, extrator-campanha) |
 | Dark mode | Todas, exceto diálogos do Apps Script e `dicionario-comparador/versoes` (arquivo histórico) |
 
 **Regra para ferramentas novas:** ao criar ou reescrever uma ferramenta, incluir CSP + referrer (seção 1) e o toggle de dark mode (`#theme-btn` + `toggleTheme()`, chave `nc-theme`). Se a ferramenta fizer `fetch`, declarar os domínios em `connect-src` em vez de `'none'`.
