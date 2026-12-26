@@ -25,7 +25,8 @@ const ABAS_LOG = ['Geral'].concat(
 );
 
 // Abas técnicas: sempre ocultas
-const ABAS_OCULTAS = ['_lock'];
+// '_lock' é técnica; as outras estão paradas (ficam ocultas, nada é apagado)
+const ABAS_OCULTAS = ['Campaign Local', 'Influencer Name (antigo)', '_lock'];
 
 
 // ─────────────────────────────────────────────────
@@ -198,6 +199,7 @@ function atualizarPainelSaude() {
 // Roda de hora em hora: atualiza o painel e manda 1 e-mail por dia por plano com problema
 function verificarSaudeHub() {
   try { normalizarLogs(); } catch (e) { Logger.log('normalizarLogs: ' + e.message); }   // linhas novas dos scripts nascem certas; isto é só a rede de segurança
+  _ocultarAbas();
   const est = atualizarPainelSaude();
   const prop = PropertiesService.getScriptProperties();
   const agora = Date.now();
@@ -438,6 +440,15 @@ function ordenarAbas() {
   });
   const ref = hub.getSheetByName('Referência');
   if (ref) { try { hub.setActiveSheet(ref); } catch (e) {} }
+  _ocultarAbas();   // ativar uma aba oculta a reexibe: ocultar de novo no fim
+}
+
+function _ocultarAbas() {
+  const hub = SpreadsheetApp.getActiveSpreadsheet();
+  ABAS_OCULTAS.forEach(nome => {
+    const sh = hub.getSheetByName(nome);
+    if (sh && !sh.isSheetHidden()) { try { sh.hideSheet(); } catch (e) {} }
+  });
 }
 
 function corrigirLogsMenu() {
