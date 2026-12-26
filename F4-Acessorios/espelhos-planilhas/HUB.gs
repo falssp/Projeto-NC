@@ -56,7 +56,7 @@ const PLANOS = [
   { plano: 'IDs da Unilever sem Ad Server', limiteH: 26, aba: 'IDs da Unilever sem Ad Server',
      origem: HUB_URL + '1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc',
      destino: HUB_URL + '1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o/edit?gid=1272417989',
-     trigger: 'A cada hora (fallback)', obs: 'Adicionado em 13/06 — confirmar origem/destino' },
+     trigger: 'A cada hora (fallback)', obs: '—' },
   { plano: 'Influencer Name', limiteH: 26, aba: 'Influencer Name',
      origem: HUB_URL + '1fWfXCc030JTV6_eEg6dPi1SZf8ecBr7d3WEnOnmSBGg',
      destino: HUB_URL + '1fbM3XJfe212P8i-iFaUkbb0tom4FN6kp02ReT8tUoZA/edit?gid=1867246301',
@@ -71,10 +71,6 @@ const PLANOS = [
      destino: HUB_URL + '1hlLAFEkiU8bR67vCg337f9kcRGxhDeKg6XKwocE8J2Y/edit?gid=0',
      trigger: 'Diário 8h (publica o HTML do dicionário no GitHub se mudou)',
      obs: 'Alimenta o Dicionário de Taxonomias UL (taxonomias-ul.html)' },
-  { plano: 'Mapamento de IDs', aba: '',
-     origem: HUB_URL + '1qHDQx4rBJrb1bNrOIr_b_R_4qMND72ZsnyPWUSLoLkc/edit?pli=1&gid=0#gid=0',
-     destino: HUB_URL + '1WZf3wiiZYoMqr7XH5UlUpzHggIwUTQE0JlTlhLr-46o',
-     trigger: 'Pendente — hub ainda não integrado', obs: '—' },
   { plano: 'UL | Onboarding Initiative (PPT)', aba: 'UL Onboarding PPT',
      origem: 'https://docs.google.com/presentation/d/1qVFFA5ijilJBw4eapPBMe2GMnP0W8Kwx/edit',
      destino: 'https://docs.google.com/presentation/d/1YLvJBiATGLoTRV1TYcFtao7t8cFQwqW0_WLENJ63u9c/edit',
@@ -205,6 +201,7 @@ function verificarSaudeHub() {
   const est = atualizarPainelSaude();
   const prop = PropertiesService.getScriptProperties();
   const agora = Date.now();
+  try { _resumoSemanal(est, prop); } catch (e) { Logger.log('Resumo semanal: ' + e.message); }
   const problemas = est.filter(e => e.situacao !== '🟢 OK').filter(e => {
     const k = 'alerta_' + e.plano;
     if (agora - Number(prop.getProperty(k) || 0) < 24 * 3600 * 1000) return false;
@@ -220,6 +217,22 @@ function verificarSaudeHub() {
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '⚠ HUB: ' + problemas.length + ' plano(s) com problema',
       corpo + '\n\nPainel: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
   } catch (e) { Logger.log('E-mail: ' + e.message); }
+}
+
+// Segunda, a partir das 9h: e-mail com a situação de todos os planos, mesmo sem problema.
+// Se ele não chegar, o próprio monitoramento parou.
+function _resumoSemanal(est, prop) {
+  const tz = 'America/Sao_Paulo', hoje = new Date();
+  if (Utilities.formatDate(hoje, tz, 'u') !== '1' || Number(Utilities.formatDate(hoje, tz, 'H')) < 9) return;
+  const dia = Utilities.formatDate(hoje, tz, 'yyyy-MM-dd');
+  if (prop.getProperty('resumo_semanal') === dia) return;
+  const ruins = est.filter(e => e.situacao !== '🟢 OK').length;
+  const linhas = est.map(e => e.situacao + ' ' + e.plano + ' — último registro: ' +
+    (e.data ? Utilities.formatDate(e.data, tz, 'dd/MM/yyyy HH:mm') : 'nunca'));
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+    'HUB: resumo semanal — ' + (ruins ? ruins + ' plano(s) com problema' : 'tudo OK'),
+    linhas.join('\n') + '\n\nPainel: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  prop.setProperty('resumo_semanal', dia);   // só marca depois de enviar
 }
 
 function instalarGatilhoSaude() {

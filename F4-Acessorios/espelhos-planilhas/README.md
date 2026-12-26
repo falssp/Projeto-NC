@@ -44,6 +44,9 @@ Cole no projeto Apps Script do HUB como arquivo **separado** (o `HUB.gs` continu
 ## Instalar (Grasp)
 Cole no projeto do Sync → menu **🔄 Dicionário Sync → Resetar Histórico e Hashes → Instalar Trigger Automático → Forçar Sync Agora**.
 
+## Resumo semanal do HUB
+Toda segunda, a partir das 9h, o HUB manda um e-mail com a situação de todos os planos, mesmo sem problema. **Se não chegar, o monitoramento parou:** rode **🛠️ HUB → 🔄 Fazer tudo** (religa o gatilho).
+
 ## Alertas "PARADO" do HUB
 Sem mudança na origem, os espelhos registram no HUB só **1x/dia**. O limite de cada plano (`limiteH` em `PLANOS`, `HUB.gs`) precisa ser maior que 24h + o intervalo do gatilho: Campaign Local Pessoal = 32h.
 
