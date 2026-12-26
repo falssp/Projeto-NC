@@ -471,6 +471,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Center Lines**](nc-center-lines/) | Centraliza textos em uma largura de caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-center-lines/) |
 | [**NC Natural Sort**](nc-natural-sort/) | Ordena linhas em ordem natural (item2 antes de item10) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-natural-sort/) |
 | [**NC Epoch Convert**](nc-epoch-convert/) | Converte timestamp Unix em data e hora, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-epoch-convert/) |
+| [**NC Excel Serial**](nc-excel-serial/) | Converte número serial do Excel em data, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-excel-serial/) |
 
 ---
 
@@ -1165,6 +1166,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-center-lines](nc-center-lines/README.md) — NC Center Lines
 - [📁 nc-natural-sort](nc-natural-sort/README.md) — NC Natural Sort
 - [📁 nc-epoch-convert](nc-epoch-convert/README.md) — NC Epoch Convert
+- [📁 nc-excel-serial](nc-excel-serial/README.md) — NC Excel Serial
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
