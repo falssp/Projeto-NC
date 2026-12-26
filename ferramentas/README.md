@@ -479,6 +479,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Placeholder Text**](nc-placeholder-text/) | Gera texto de preenchimento para testar layouts | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-placeholder-text/) |
 | [**NC Dedupe Words**](nc-dedupe-words/) | Remove palavras repetidas dentro de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dedupe-words/) |
 | [**NC Count Char**](nc-count-char/) | Conta quantas vezes um caractere ou texto aparece em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-char/) |
+| [**NC Hours Between Dates**](nc-hours-between-dates/) | Calcula horas entre duas datas com hora | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hours-between-dates/) |
 
 ---
 
@@ -1181,6 +1182,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-placeholder-text](nc-placeholder-text/README.md) — NC Placeholder Text
 - [📁 nc-dedupe-words](nc-dedupe-words/README.md) — NC Dedupe Words
 - [📁 nc-count-char](nc-count-char/README.md) — NC Count Char
+- [📁 nc-hours-between-dates](nc-hours-between-dates/README.md) — NC Hours Between Dates
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
