@@ -473,6 +473,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Epoch Convert**](nc-epoch-convert/) | Converte timestamp Unix em data e hora, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-epoch-convert/) |
 | [**NC Excel Serial**](nc-excel-serial/) | Converte número serial do Excel em data, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-excel-serial/) |
 | [**NC Excel Col**](nc-excel-col/) | Converte letra de coluna do Excel em número, e o contrário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-excel-col/) |
+| [**NC Geo Harmonic Mean**](nc-geo-harmonic-mean/) | Calcula média geométrica e harmônica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-geo-harmonic-mean/) |
 
 ---
 
@@ -1169,6 +1170,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-epoch-convert](nc-epoch-convert/README.md) — NC Epoch Convert
 - [📁 nc-excel-serial](nc-excel-serial/README.md) — NC Excel Serial
 - [📁 nc-excel-col](nc-excel-col/README.md) — NC Excel Col
+- [📁 nc-geo-harmonic-mean](nc-geo-harmonic-mean/README.md) — NC Geo Harmonic Mean
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
