@@ -104,6 +104,7 @@ function doGet(e) {
   if (action === 'ping')       return _corsOut(_getPing());
   if (action === 'stats')      return _corsOut(_getStats());
   if (action === 'contadores' || action === 'list') {
+    var bloqueio = senhaBloqueio_(e); if (bloqueio) return bloqueio;
     if (!_checkToken(e)) return _corsOut({ ok: false, error: 'Unauthorized' });
     if (action === 'contadores') return _getContadores();
     if (action === 'list')       return _listLinks();
@@ -120,6 +121,9 @@ function doGet(e) {
 
 /* ── doPost — roteador ── */
 function doPost(e) {
+  var bloqueio = senhaBloqueio_(e); if (bloqueio) return bloqueio;
+  var lido = {}; try { lido = JSON.parse(e.postData.contents); } catch (x) {}
+  if (lido._get) return doGet({ parameter: Object.assign(lido._get, { senha: lido.senha }) });
   try {
     var payload = JSON.parse(e.postData.contents);
     var action  = payload.action || '';
