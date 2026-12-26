@@ -483,6 +483,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Cumulative Count**](nc-cumulative-count/) | Numera as ocorrências de cada valor (1ª, 2ª, 3ª vez...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cumulative-count/) |
 | [**NC First Occurrence**](nc-first-occurrence/) | Marca cada linha como primeira ocorrência ou repetida | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-occurrence/) |
 | [**NC Inverse Percent**](nc-inverse-percent/) | Descobre o valor original antes de um acréscimo ou desconto percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-inverse-percent/) |
+| [**NC Tax From Gross**](nc-tax-from-gross/) | Separa valor líquido e imposto de um valor bruto, dada a alíquota | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-tax-from-gross/) |
 
 ---
 
@@ -1189,6 +1190,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cumulative-count](nc-cumulative-count/README.md) — NC Cumulative Count
 - [📁 nc-first-occurrence](nc-first-occurrence/README.md) — NC First Occurrence
 - [📁 nc-inverse-percent](nc-inverse-percent/README.md) — NC Inverse Percent
+- [📁 nc-tax-from-gross](nc-tax-from-gross/README.md) — NC Tax From Gross
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
