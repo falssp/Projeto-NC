@@ -498,6 +498,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Scale Values**](nc-scale-values/) | Multiplica todos os valores por um fator | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-scale-values/) |
 | [**NC Offset Values**](nc-offset-values/) | Soma uma constante a todos os valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-offset-values/) |
 | [**NC Floor Ceil**](nc-floor-ceil/) | Arredonda para baixo, para cima, trunca ou arredonda | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-floor-ceil/) |
+| [**NC Round Even**](nc-round-even/) | Arredonda no estilo contábil (metade vai para o par) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-even/) |
 
 ---
 
@@ -1219,6 +1220,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-scale-values](nc-scale-values/README.md) — NC Scale Values
 - [📁 nc-offset-values](nc-offset-values/README.md) — NC Offset Values
 - [📁 nc-floor-ceil](nc-floor-ceil/README.md) — NC Floor Ceil
+- [📁 nc-round-even](nc-round-even/README.md) — NC Round Even
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
