@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdOps Bruto, Líquido, Fee e Impostos — NC Tool</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--bg:#fff;--bg2:#f8fafc;--bg3:#f1f5f9;--border:#e2e8f0;--border2:#cbd5e1;--fg:#0f172a;--fg2:#475569;--fg3:#94a3b8;--accent:#4f46e5;--accrgb:79,70,229}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;--fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;--accent:#a5b4fc;--accrgb:165,180,252;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;--fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;--accent:#a5b4fc;--accrgb:165,180,252;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+.header{padding:18px 24px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header h1{font-size:18px;font-weight:700}.header p{font-size:12px;color:var(--fg2);margin-top:2px}
+.wrap{padding:16px 24px 40px;display:flex;flex-direction:column;gap:12px}
+.note{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--fg2)}
+textarea{width:100%;min-height:150px;background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:10px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:12px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.bar label{display:block;font-size:11px;color:var(--fg2);margin-bottom:2px}
+.bar input{background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:6px 8px;font-size:12px;width:90px}
+.btn{background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:6px 11px;font-size:12px;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.kp{display:flex;flex-wrap:wrap;gap:8px}.k{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:130px}.k b{display:block;font-size:18px}.k span{font-size:11px;color:var(--fg2)}
+.tb{overflow:auto;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:6px 9px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}th{background:var(--bg3);position:sticky;top:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+h2{font-size:13px;margin:4px 0}
+.err{color:#dc2626;font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="header"><div><h1>🧮 AdOps Bruto, Líquido, Fee e Impostos</h1><p>Converta entre mídia líquida, bruta (com comissão), fee e valor da nota, e descubra quanto sobra de mídia em um orçamento.</p></div><button class="btn" id="theme-btn" onclick="toggleTheme()" title="Alternar tema">🌓 Tema</button></div>
+<div class="wrap">
+<div class="note">Preencha os parâmetros; o resultado atualiza sozinho. Premissas: comissão sobre o bruto (líquido = bruto × (1 − comissão)); fee sobre a mídia bruta; impostos "por dentro" sobre o total (nota = subtotal ÷ (1 − impostos)). Contratos variam: confirme a fórmula do seu antes de usar. Tudo roda no seu navegador, nada é enviado.</div>
+<textarea id="inp" spellcheck="false" placeholder="display > search > direct ; 12 ; 1500"></textarea>
+
+<div class="bar" id="params"></div>
+<div class="bar"><button class="btn pri" onclick="run()">Calcular</button><button class="btn" onclick="ex()">Exemplo</button><button class="btn" onclick="exportCSV()">Exportar CSV</button><button class="btn" onclick="copyTSV()">Copiar TSV</button><button class="btn" onclick="document.getElementById('inp').value='';run()">Limpar</button></div>
+<div class="err" id="err"></div>
+<div class="kp" id="kp"></div>
+<div id="out"></div>
+</div>
+<div id="toast"></div>
+<script>
+function toggleTheme(){const r=document.documentElement,a=r.getAttribute('data-theme'),dark=a==='dark'||(!a&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches),n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nc-theme',n);}catch(e){}}
+try{const t=localStorage.getItem('nc-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+const $=id=>document.getElementById(id);
+const BR=(n,d)=>{const f=Math.abs(n).toFixed(d),a=f.split('.');return (n<0&&Number(f)!==0?'-':'')+a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(a[1]?','+a[1]:'');};
+const PN=x=>{let s=String(x==null?'':x).replace(/R\$|\s/g,'');if(s==='')return null;const c=s.lastIndexOf(','),p=s.lastIndexOf('.');if(c>-1&&p>-1)s=c>p?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(c>-1)s=s.replace(',','.');else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');const n=Number(s);return isNaN(n)?null:n;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const PARAMS=[{"id": "liq", "label": "Mídia líquida", "def": "100000"}, {"id": "com", "label": "Comissão da agência (%)", "def": "20"}, {"id": "fee", "label": "Fee sobre a mídia (%)", "def": "5"}, {"id": "imp", "label": "Impostos por dentro (%)", "def": "14,5"}, {"id": "orc", "label": "Orçamento total (para ver a mídia que sobra)", "def": "150000"}];
+const EXAMPLE="";
+function parseRows(t){const rows=[],bad=[];t.split(/\r?\n/).forEach((l,i)=>{l=l.trim();if(!l||l[0]==='#')return;const f=l.indexOf('\t')>=0?l.split('\t'):l.split(/\s*;\s*/);const path=f[0].split(/\s*(?:>|→|›|»)\s*/).map(s=>s.trim().toLowerCase()).filter(Boolean);if(!path.length){bad.push(i+1);return;}const conv=f.length>1&&f[1].trim()!==''?PN(f[1]):1,val=f.length>2&&f[2].trim()!==''?PN(f[2]):0,non=f.length>3&&f[3].trim()!==''?PN(f[3]):0;if(conv===null||val===null||non===null||conv<0||non<0){bad.push(i+1);return;}rows.push({path,conv,val,non});});return {rows,bad};}
+function param(id){const e=$('p_'+id);const n=PN(e.value);return n===null?PARAMS.find(p=>p.id===id).def:n;}
+function renderParams(){const b=$('params');PARAMS.forEach(p=>{const d=document.createElement('div');d.innerHTML='<label>'+esc(p.label)+'</label><input id="p_'+p.id+'" value="'+p.def+'">';b.appendChild(d);});b.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>run()));}
+let LAST=null;
+function toast(m){const t=$('toast');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>{t.className='';},2000);}
+function table(tb){const nc=new Set(tb.num||[]);let h='<h2>'+esc(tb.title)+'</h2><div class="tb"><table><tr>'+tb.head.map((x,i)=>'<th'+(nc.has(i)?' class="n"':'')+'>'+esc(x)+'</th>').join('')+'</tr>';tb.rows.forEach(r=>{h+='<tr>'+r.map((x,i)=>'<td'+(nc.has(i)?' class="n"':'')+(tb.heat&&tb.heat.includes(i)&&typeof x==='string'&&/%$/.test(x)?' style="background:rgba(var(--accrgb),'+Math.min(.55,parseFloat(x.replace('.','').replace(',','.'))/100*.9).toFixed(2)+')"':'')+'>'+esc(x)+'</td>').join('')+'</tr>';});return h+'</table></div>';}
+const RAW=false,NOINP=true;
+function parseRaw(t){const o=[];t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;o.push((l.indexOf('\t')>=0?l.split('\t'):l.split(/\s*;\s*/)).map(s=>s.trim()));});return o;}
+function run(){const pr=NOINP?{rows:[],bad:[]}:RAW?{rows:parseRaw($('inp').value),bad:[]}:parseRows($('inp').value);const rows=pr.rows,bad=pr.bad;$('err').textContent=bad.length?'Linhas ignoradas (formato inválido): '+bad.slice(0,10).join(', '):'';if(!rows.length&&!NOINP){$('kp').innerHTML='';$('out').innerHTML='';LAST=null;return;}let r;try{r=compute(rows);}catch(e){$('err').textContent='Erro: '+e.message;return;}LAST=r;$('kp').innerHTML=r.kpis.map(k=>'<div class="k"><b>'+esc(k[1])+'</b><span>'+esc(k[0])+'</span></div>').join('');$('out').innerHTML=r.tables.map(table).join('');}
+function ex(){$('inp').value=EXAMPLE;if($('cost'))$('cost').value="";if($('p_hoje'))$('p_hoje').value="";run();}
+function csvq(v){v=String(v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function allRows(){const o=[];LAST.tables.forEach(t=>{o.push([t.title]);o.push(t.head);t.rows.forEach(r=>o.push(r));o.push([]);});return o;}
+function dl(name,text){const b=new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function exportCSV(){if(!LAST){toast('Nada para exportar');return;}dl('adops-bruto-liquido.csv',allRows().map(r=>r.map(csvq).join(',')).join('\r\n'));toast('CSV exportado');}
+function copyTSV(){if(!LAST){toast('Nada para copiar');return;}const t=allRows().map(r=>r.join('\t')).join('\n');const ok=()=>toast('TSV copiado');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{fb(t);ok();});else{fb(t);ok();}}
+function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+let rt=null;$('inp').addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(run,250);});
+renderParams();if(NOINP){$('inp').style.display='none';run();}
+
+const pct=(a,b)=>b?BR(a/b*100,1)+'%':'0,0%';
+const hasVal=rows=>rows.some(r=>r.val>0);
+function chans(rows){const s=new Set();rows.forEach(r=>r.path.forEach(c=>s.add(c)));return [...s];}
+function weights(path,model,hl,fe){const n=path.length;if(n===1)return [1];let w;if(model==='first')w=path.map((_,i)=>i===0?1:0);else if(model==='last')w=path.map((_,i)=>i===n-1?1:0);else if(model==='linear')w=path.map(()=>1/n);else if(model==='decay'){w=path.map((_,i)=>Math.pow(2,-(n-1-i)/Math.max(.1,hl)));const s=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/s);}else{const f=fe/100,m=n===2?0:(1-2*f)/(n-2);w=path.map((_,i)=>n===2?.5:(i===0||i===n-1?f:m));const s=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/s);}return w;}
+
+const num=x=>{const n=PN(x);return n===null?NaN:n;};
+
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/Math.max(1,a.length-1));};
+const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;};
+
+function compute(){const L=param('liq'),c=param('com')/100,f=param('fee')/100,t=param('imp')/100;if(!(L>0)||c>=1||t>=1)throw new Error('confira os valores');const br=L/(1-c),fee=br*f,sub=br+fee,nf=sub/(1-t),O=param('orc'),mb=O*(1-t)/(1+f),ml=mb*(1-c);
+return {kpis:[['Mídia bruta',BR(br,2)],['Comissão',BR(br-L,2)],['Fee',BR(fee,2)],['Impostos',BR(nf-sub,2)],['Valor da nota',BR(nf,2)]],tables:[{title:'Da mídia líquida ao valor da nota',head:['Etapa','Valor'],num:[1],rows:[['Mídia líquida',BR(L,2)],['+ Comissão da agência',BR(br-L,2)],['= Mídia bruta',BR(br,2)],['+ Fee',BR(fee,2)],['= Subtotal',BR(sub,2)],['+ Impostos',BR(nf-sub,2)],['= Valor da nota',BR(nf,2)]]},{title:'Do orçamento total à mídia',head:['Etapa','Valor'],num:[1],rows:[['Orçamento total',BR(O,2)],['Mídia bruta possível',BR(mb,2)],['Mídia líquida possível',BR(ml,2)],['Aproveitamento (líquida ÷ orçamento)',pct(ml,O)]]}]};}
+
+</script>
+</body>
+</html>

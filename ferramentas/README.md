@@ -869,6 +869,14 @@ Ferramentas de consulta e aprendizado.
 | [**AdOps Validador de URLs em Lote**](adops-validador-urls/) | Cole URLs de destino e veja protocolo, domínio, parâmetros UTM faltando, parâmetros repetidos, espaços e tamanho. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-validador-urls/) |
 | [**AdOps Verba Mensal por Flight**](adops-verba-mensal/) | Distribua a verba de cada flight pelos meses, proporcional aos dias, e some o total mensal (útil para forecast e faturamento). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-verba-mensal/) |
 | [**AdOps Durações de Vídeo**](adops-duracao-video/) | Classifique durações de criativos de vídeo como padrão (6, 10, 15, 20, 30, 45, 60 s) e veja o mais próximo e o custo relativo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-duracao-video/) |
+| [**AdOps Conciliação de Faturamento**](adops-conciliacao-faturamento/) | Compare o que foi faturado com o que seria devido pela entrega real (impressões ÷ 1000 × CPM) e veja a diferença por campanha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-conciliacao-faturamento/) |
+| [**AdOps Make-good e Prorrogação**](adops-make-good/) | Para campanhas com entrega abaixo do contratado, calcule o déficit, o ritmo necessário e quantos dias a mais ou qual compensação seria preciso. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-make-good/) |
+| [**AdOps CPM Efetivo de Pacote**](adops-cpm-efetivo-pacote/) | Calcule o CPM efetivo de um pacote que mistura itens pagos e bonificados, e o desconto real frente à tabela. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-cpm-efetivo-pacote/) |
+| [**AdOps Bruto, Líquido, Fee e Impostos**](adops-bruto-liquido/) | Converta entre mídia líquida, bruta (com comissão), fee e valor da nota, e descubra quanto sobra de mídia em um orçamento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-bruto-liquido/) |
+| [**AdOps Prazo de Entrega de Criativos**](adops-prazo-criativos/) | Confira se os criativos chegaram com o prazo de dias úteis exigido antes da veiculação, considerando feriados informados. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-prazo-criativos/) |
+| [**AdOps Entrega Diária vs Plano**](adops-entrega-diaria/) | Compare a entrega diária com o plano, acumule e destaque dias abaixo do esperado e a tendência de fechamento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-entrega-diaria/) |
+| [**AdOps Fill Rate e eCPM de Inventário**](adops-fill-rate/) | Do lado do publisher: fill rate, eCPM e RPM por bloco de inventário, com as perdas por não preenchimento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-fill-rate/) |
+| [**AdOps IVT e Crédito Devido**](adops-ivt-credito/) | Calcule as taxas de tráfego inválido (GIVT e SIVT) por campanha e o crédito a pedir pelas impressões inválidas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-ivt-credito/) |
 
 <!-- links:start -->
 ---
@@ -877,10 +885,18 @@ Ferramentas de consulta e aprendizado.
 ### Subpastas
 
 - [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
+- [📁 adops-bruto-liquido](adops-bruto-liquido/README.md) — AdOps Bruto, Líquido, Fee e Impostos
+- [📁 adops-conciliacao-faturamento](adops-conciliacao-faturamento/README.md) — AdOps Conciliação de Faturamento
+- [📁 adops-cpm-efetivo-pacote](adops-cpm-efetivo-pacote/README.md) — AdOps CPM Efetivo de Pacote
 - [📁 adops-duracao-video](adops-duracao-video/README.md) — AdOps Durações de Vídeo
+- [📁 adops-entrega-diaria](adops-entrega-diaria/README.md) — AdOps Entrega Diária vs Plano
+- [📁 adops-fill-rate](adops-fill-rate/README.md) — AdOps Fill Rate e eCPM de Inventário
 - [📁 adops-flights-sobreposicao](adops-flights-sobreposicao/README.md) — AdOps Sobreposição e Buracos de Flights
+- [📁 adops-ivt-credito](adops-ivt-credito/README.md) — AdOps IVT e Crédito Devido
 - [📁 adops-macros-tag](adops-macros-tag/README.md) — AdOps Verificador de Macros em Tags
+- [📁 adops-make-good](adops-make-good/README.md) — AdOps Make-good e Prorrogação
 - [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
+- [📁 adops-prazo-criativos](adops-prazo-criativos/README.md) — AdOps Prazo de Entrega de Criativos
 - [📁 adops-tamanhos](adops-tamanhos/README.md) — AdOps Tamanhos de Criativo
 - [📁 adops-validador-nomes](adops-validador-nomes/README.md) — AdOps Validador de Nomes em Lote
 - [📁 adops-validador-urls](adops-validador-urls/README.md) — AdOps Validador de URLs em Lote
