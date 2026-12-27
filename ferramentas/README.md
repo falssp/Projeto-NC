@@ -608,6 +608,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Add 30 Days**](nc-add-30-days/) | Soma 30 dias a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-30-days/) |
 | [**NC Add 90 Days**](nc-add-90-days/) | Soma 90 dias a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-90-days/) |
 | [**NC Year Only**](nc-year-only/) | Extrai só o ano de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-year-only/) |
+| [**NC Month Number**](nc-month-number/) | Extrai o número do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-number/) |
 
 ---
 
@@ -1439,6 +1440,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-add-30-days](nc-add-30-days/README.md) — NC Add 30 Days
 - [📁 nc-add-90-days](nc-add-90-days/README.md) — NC Add 90 Days
 - [📁 nc-year-only](nc-year-only/README.md) — NC Year Only
+- [📁 nc-month-number](nc-month-number/README.md) — NC Month Number
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
