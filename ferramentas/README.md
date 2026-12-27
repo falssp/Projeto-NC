@@ -544,6 +544,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Remove Between**](nc-remove-between/) | Remove trechos entre dois marcadores, inclusive os marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-between/) |
 | [**NC Ensure Prefix**](nc-ensure-prefix/) | Garante um prefixo em cada linha, sem duplicar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ensure-prefix/) |
 | [**NC Ensure Suffix**](nc-ensure-suffix/) | Garante um sufixo em cada linha, sem duplicar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ensure-suffix/) |
+| [**NC Lowercase First**](nc-lowercase-first/) | Coloca a primeira letra de cada linha em minúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lowercase-first/) |
 
 ---
 
@@ -1311,6 +1312,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-remove-between](nc-remove-between/README.md) — NC Remove Between
 - [📁 nc-ensure-prefix](nc-ensure-prefix/README.md) — NC Ensure Prefix
 - [📁 nc-ensure-suffix](nc-ensure-suffix/README.md) — NC Ensure Suffix
+- [📁 nc-lowercase-first](nc-lowercase-first/README.md) — NC Lowercase First
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
