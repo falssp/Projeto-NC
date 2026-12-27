@@ -511,6 +511,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date Swap DM**](nc-date-swap-dm/) | Troca dia e mês em datas (DD/MM ↔ MM/DD) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-swap-dm/) |
 | [**NC Date Compact**](nc-date-compact/) | Converte datas para AAAAMMDD | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-compact/) |
 | [**NC YYYYMMDD Parse**](nc-yyyymmdd-parse/) | Converte AAAAMMDD para DD/MM/AAAA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-yyyymmdd-parse/) |
+| [**NC Alternate Case**](nc-alternate-case/) | Alterna maiúsculas e minúsculas letra a letra | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-alternate-case/) |
 
 ---
 
@@ -1245,6 +1246,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-swap-dm](nc-date-swap-dm/README.md) — NC Date Swap DM
 - [📁 nc-date-compact](nc-date-compact/README.md) — NC Date Compact
 - [📁 nc-yyyymmdd-parse](nc-yyyymmdd-parse/README.md) — NC YYYYMMDD Parse
+- [📁 nc-alternate-case](nc-alternate-case/README.md) — NC Alternate Case
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
