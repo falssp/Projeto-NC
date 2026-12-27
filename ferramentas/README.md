@@ -551,6 +551,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC URL Query Keys**](nc-url-query-keys/) | Lista os nomes dos parâmetros de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-query-keys/) |
 | [**NC Email User**](nc-email-user/) | Extrai a parte antes do @ de cada e-mail | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-email-user/) |
 | [**NC File Ext**](nc-file-ext/) | Extrai a extensão de cada nome de arquivo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-file-ext/) |
+| [**NC File Basename**](nc-file-basename/) | Mostra o nome do arquivo sem pasta e sem extensão | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-file-basename/) |
 
 ---
 
@@ -1325,6 +1326,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-url-query-keys](nc-url-query-keys/README.md) — NC URL Query Keys
 - [📁 nc-email-user](nc-email-user/README.md) — NC Email User
 - [📁 nc-file-ext](nc-file-ext/README.md) — NC File Ext
+- [📁 nc-file-basename](nc-file-basename/README.md) — NC File Basename
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
