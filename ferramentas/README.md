@@ -604,6 +604,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Monthly From Annual**](nc-monthly-from-annual/) | Converte valor anual em mensal | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-monthly-from-annual/) |
 | [**NC Days To Christmas**](nc-days-to-christmas/) | Conta dias até o Natal (25/12) a partir de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-to-christmas/) |
 | [**NC Add 7 Days**](nc-add-7-days/) | Soma 7 dias a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-7-days/) |
+| [**NC Sub 7 Days**](nc-sub-7-days/) | Subtrai 7 dias de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sub-7-days/) |
 
 ---
 
@@ -1431,6 +1432,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-monthly-from-annual](nc-monthly-from-annual/README.md) — NC Monthly From Annual
 - [📁 nc-days-to-christmas](nc-days-to-christmas/README.md) — NC Days To Christmas
 - [📁 nc-add-7-days](nc-add-7-days/README.md) — NC Add 7 Days
+- [📁 nc-sub-7-days](nc-sub-7-days/README.md) — NC Sub 7 Days
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
