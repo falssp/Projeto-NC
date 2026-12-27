@@ -502,6 +502,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Power Values**](nc-power-values/) | Eleva cada valor a uma potência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-power-values/) |
 | [**NC Log Values**](nc-log-values/) | Calcula logaritmo natural, base 10 ou base 2 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-log-values/) |
 | [**NC Sqrt Values**](nc-sqrt-values/) | Calcula raiz quadrada de cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sqrt-values/) |
+| [**NC Sci Format**](nc-sci-format/) | Converte números para notação científica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sci-format/) |
 
 ---
 
@@ -1227,6 +1228,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-power-values](nc-power-values/README.md) — NC Power Values
 - [📁 nc-log-values](nc-log-values/README.md) — NC Log Values
 - [📁 nc-sqrt-values](nc-sqrt-values/README.md) — NC Sqrt Values
+- [📁 nc-sci-format](nc-sci-format/README.md) — NC Sci Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
