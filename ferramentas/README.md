@@ -828,6 +828,14 @@ Ferramentas de consulta e aprendizado.
 | [**P2C Previsão Simples**](p2c-previsao/) | Projete os próximos períodos com tendência linear, média móvel e faixa de incerteza, a partir da série histórica. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-previsao/) |
 | [**P2C Distribuição Diária de Verba**](p2c-distribuicao-verba/) | Distribua uma verba por dia do flight com curva uniforme, front-loaded, back-loaded ou em sino, e veja o acumulado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-distribuicao-verba/) |
 | [**P2C Intervalo de Confiança de Taxas**](p2c-intervalo-confianca/) | Intervalo de confiança (Wilson) para CTR, CVR e outras taxas, com margem de erro e leitura de precisão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-intervalo-confianca/) |
+| [**P2C Pareto 80/20**](p2c-pareto/) | Ordene itens (campanhas, sites, criativos) por valor e veja o acumulado, classes A/B/C e a concentração. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-pareto/) |
+| [**P2C Break-even de ROAS e CPA**](p2c-break-even/) | Descubra o ROAS mínimo e o CPA máximo para não ter prejuízo, a partir de ticket e margem. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-break-even/) |
+| [**P2C vCPM e Qualidade de Mídia**](p2c-vcpm/) | Calcule CPM, vCPM (custo por mil impressões visíveis), % mensurável e % visível por campanha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-vcpm/) |
+| [**P2C Ranking Multimétrica**](p2c-ranking-score/) | Ranqueie campanhas ou fornecedores por várias métricas ao mesmo tempo, com pesos e sentido (maior ou menor é melhor). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-ranking-score/) |
+| [**P2C Curva de Alcance por Investimento**](p2c-curva-alcance/) | Ajuste alcance = a × investimento^b e estime alcance adicional e custo por mil novos alcançados para novos níveis de verba. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-curva-alcance/) |
+| [**P2C Funil Reverso de Metas**](p2c-meta-conversoes/) | A partir de uma meta de conversões, calcule cliques, impressões e verba necessários com as taxas e o CPM esperados. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-meta-conversoes/) |
+| [**P2C Share of Voice vs Share of Market**](p2c-share-of-voice/) | Compare participação em investimento (SOV) com participação de mercado (SOM) e veja o excesso de voz por marca. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-share-of-voice/) |
+| [**P2C Razão Agregada vs Média das Razões**](p2c-razao-agregada/) | Compare a taxa agregada (soma ÷ soma) com a média simples das taxas e veja o efeito de campanhas pequenas (paradoxo de Simpson). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-razao-agregada/) |
 
 <!-- links:start -->
 ---
@@ -1710,9 +1718,11 @@ Ferramentas de consulta e aprendizado.
 - [📁 p2c-amostra](p2c-amostra/README.md) — P2C Tamanho de Amostra
 - [📁 p2c-anomalias](p2c-anomalias/README.md) — P2C Detector de Anomalias
 - [📁 p2c-assistidas](p2c-assistidas/README.md) — P2C Conversões Assistidas
+- [📁 p2c-break-even](p2c-break-even/README.md) — P2C Break-even de ROAS e CPA
 - [📁 p2c-budget-mix](p2c-budget-mix/README.md) — P2C Mix de Verba (Retornos Decrescentes)
 - [📁 p2c-coorte](p2c-coorte/README.md) — P2C Coortes de Retenção
 - [📁 p2c-correlacao](p2c-correlacao/README.md) — P2C Correlação e Regressão
+- [📁 p2c-curva-alcance](p2c-curva-alcance/README.md) — P2C Curva de Alcance por Investimento
 - [📁 p2c-distribuicao-verba](p2c-distribuicao-verba/README.md) — P2C Distribuição Diária de Verba
 - [📁 p2c-frequencia-dist](p2c-frequencia-dist/README.md) — P2C Distribuição de Frequência
 - [📁 p2c-funil](p2c-funil/README.md) — P2C Funil e Quedas
@@ -1721,14 +1731,20 @@ Ferramentas de consulta e aprendizado.
 - [📁 p2c-lift-incremental](p2c-lift-incremental/README.md) — P2C Lift Incremental
 - [📁 p2c-ltv-cac](p2c-ltv-cac/README.md) — P2C LTV e CAC
 - [📁 p2c-markov](p2c-markov/README.md) — P2C Atribuição Markov
+- [📁 p2c-meta-conversoes](p2c-meta-conversoes/README.md) — P2C Funil Reverso de Metas
 - [📁 p2c-modelos](p2c-modelos/README.md) — P2C Modelos de Atribuição
 - [📁 p2c-overlap](p2c-overlap/README.md) — P2C Sobreposição de Canais
 - [📁 p2c-pacing-flight](p2c-pacing-flight/README.md) — P2C Pacing de Flights
+- [📁 p2c-pareto](p2c-pareto/README.md) — P2C Pareto 80/20
 - [📁 p2c-previsao](p2c-previsao/README.md) — P2C Previsão Simples
+- [📁 p2c-ranking-score](p2c-ranking-score/README.md) — P2C Ranking Multimétrica
+- [📁 p2c-razao-agregada](p2c-razao-agregada/README.md) — P2C Razão Agregada vs Média das Razões
 - [📁 p2c-roi-canal](p2c-roi-canal/README.md) — P2C ROI por Canal
 - [📁 p2c-sazonalidade](p2c-sazonalidade/README.md) — P2C Índice de Sazonalidade
 - [📁 p2c-sequencias](p2c-sequencias/README.md) — P2C Sequências e Comprimento
+- [📁 p2c-share-of-voice](p2c-share-of-voice/README.md) — P2C Share of Voice vs Share of Market
 - [📁 p2c-teste-ab](p2c-teste-ab/README.md) — P2C Teste A/B
+- [📁 p2c-vcpm](p2c-vcpm/README.md) — P2C vCPM e Qualidade de Mídia
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
 - [📁 padroes-nc](padroes-nc/README.md) — Padrões de NC
 - [📁 pixel-tester](pixel-tester/README.md) — Pixel Tester
