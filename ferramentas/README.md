@@ -661,6 +661,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Margin Pct**](nc-margin-pct/) | Calcula a margem % (receita custo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-pct/) |
 | [**NC Profit**](nc-profit/) | Calcula o lucro (receita custo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-profit/) |
 | [**NC Index Vs Base**](nc-index-vs-base/) | Calcula o índice (valor ÷ base × 100) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-index-vs-base/) |
+| [**NC Share Pct**](nc-share-pct/) | Calcula a participação % (parte total) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-share-pct/) |
 
 ---
 
@@ -1605,6 +1606,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-margin-pct](nc-margin-pct/README.md) — NC Margin Pct
 - [📁 nc-profit](nc-profit/README.md) — NC Profit
 - [📁 nc-index-vs-base](nc-index-vs-base/README.md) — NC Index Vs Base
+- [📁 nc-share-pct](nc-share-pct/README.md) — NC Share Pct
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
