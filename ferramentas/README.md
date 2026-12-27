@@ -600,6 +600,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Commission**](nc-commission/) | Calcula a comissão percentual sobre cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-commission/) |
 | [**NC Hourly Rate**](nc-hourly-rate/) | Converte valor mensal em valor por hora | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hourly-rate/) |
 | [**NC Daily From Monthly**](nc-daily-from-monthly/) | Divide o valor mensal pelos dias do mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-daily-from-monthly/) |
+| [**NC Annualize**](nc-annualize/) | Converte valor mensal em anual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-annualize/) |
 
 ---
 
@@ -1423,6 +1424,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-commission](nc-commission/README.md) — NC Commission
 - [📁 nc-hourly-rate](nc-hourly-rate/README.md) — NC Hourly Rate
 - [📁 nc-daily-from-monthly](nc-daily-from-monthly/README.md) — NC Daily From Monthly
+- [📁 nc-annualize](nc-annualize/README.md) — NC Annualize
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
