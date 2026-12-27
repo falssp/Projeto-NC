@@ -651,6 +651,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Cost Per Reach**](nc-cost-per-reach/) | Calcula o custo por mil pessoas alcançadas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cost-per-reach/) |
 | [**NC Engagement Rate**](nc-engagement-rate/) | Calcula a taxa de engajamento (interações ÷ alcance) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-engagement-rate/) |
 | [**NC CPE Calc**](nc-cpe-calc/) | Calcula o custo por engajamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpe-calc/) |
+| [**NC CPL Calc**](nc-cpl-calc/) | Calcula o custo por lead | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpl-calc/) |
 
 ---
 
@@ -1585,6 +1586,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cost-per-reach](nc-cost-per-reach/README.md) — NC Cost Per Reach
 - [📁 nc-engagement-rate](nc-engagement-rate/README.md) — NC Engagement Rate
 - [📁 nc-cpe-calc](nc-cpe-calc/README.md) — NC CPE Calc
+- [📁 nc-cpl-calc](nc-cpl-calc/README.md) — NC CPL Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
