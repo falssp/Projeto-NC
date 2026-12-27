@@ -531,6 +531,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Weight Units**](nc-weight-units/) | Converte entre quilos e libras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weight-units/) |
 | [**NC PX REM**](nc-px-rem/) | Converte entre px e rem | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-px-rem/) |
 | [**NC Ratio Percent**](nc-ratio-percent/) | Calcula a razão a ÷ b em percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ratio-percent/) |
+| [**NC Reciprocal**](nc-reciprocal/) | Calcula o inverso (1 ÷ x) de cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reciprocal/) |
 
 ---
 
@@ -1285,6 +1286,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-weight-units](nc-weight-units/README.md) — NC Weight Units
 - [📁 nc-px-rem](nc-px-rem/README.md) — NC PX REM
 - [📁 nc-ratio-percent](nc-ratio-percent/README.md) — NC Ratio Percent
+- [📁 nc-reciprocal](nc-reciprocal/README.md) — NC Reciprocal
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
