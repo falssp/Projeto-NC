@@ -674,6 +674,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pct Of Month**](nc-pct-of-month/) | Mostra quanto do mês já passou na data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pct-of-month/) |
 | [**NC Bimester**](nc-bimester/) | Mostra o bimestre (B1 a B6) de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bimester/) |
 | [**NC Snake Case**](nc-snake-case/) | Converte textos para snake_case sem acentos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-snake-case/) |
+| [**NC Kebab Case**](nc-kebab-case/) | Converte textos para kebab-case sem acentos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kebab-case/) |
 
 ---
 
@@ -1631,6 +1632,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pct-of-month](nc-pct-of-month/README.md) — NC Pct Of Month
 - [📁 nc-bimester](nc-bimester/README.md) — NC Bimester
 - [📁 nc-snake-case](nc-snake-case/README.md) — NC Snake Case
+- [📁 nc-kebab-case](nc-kebab-case/README.md) — NC Kebab Case
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
