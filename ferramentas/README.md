@@ -524,6 +524,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Wrap Tag**](nc-wrap-tag/) | Envolve cada linha em uma tag HTML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-tag/) |
 | [**NC Case Convert**](nc-case-convert/) | Converte entre snake, kebab, camel, constante e título | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-convert/) |
 | [**NC Seconds To HMS**](nc-seconds-to-hms/) | Converte segundos em HH:MM:SS | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-seconds-to-hms/) |
+| [**NC HMS To Seconds**](nc-hms-to-seconds/) | Converte HH:MM:SS (ou MM:SS) em segundos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hms-to-seconds/) |
 
 ---
 
@@ -1271,6 +1272,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-wrap-tag](nc-wrap-tag/README.md) — NC Wrap Tag
 - [📁 nc-case-convert](nc-case-convert/README.md) — NC Case Convert
 - [📁 nc-seconds-to-hms](nc-seconds-to-hms/README.md) — NC Seconds To HMS
+- [📁 nc-hms-to-seconds](nc-hms-to-seconds/README.md) — NC HMS To Seconds
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
