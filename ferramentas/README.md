@@ -517,6 +517,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sentence End**](nc-sentence-end/) | Garante pontuação final em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-end/) |
 | [**NC Remove Digits**](nc-remove-digits/) | Remove todos os números do texto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-digits/) |
 | [**NC Keep Digits**](nc-keep-digits/) | Mantém só os dígitos de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-keep-digits/) |
+| [**NC Keep Letters**](nc-keep-letters/) | Mantém só letras (e espaços) de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-keep-letters/) |
 
 ---
 
@@ -1257,6 +1258,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sentence-end](nc-sentence-end/README.md) — NC Sentence End
 - [📁 nc-remove-digits](nc-remove-digits/README.md) — NC Remove Digits
 - [📁 nc-keep-digits](nc-keep-digits/README.md) — NC Keep Digits
+- [📁 nc-keep-letters](nc-keep-letters/README.md) — NC Keep Letters
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
