@@ -853,6 +853,14 @@ Ferramentas de consulta e aprendizado.
 | [**TI MTTR, MTBF e Disponibilidade**](ti-mttr-mtbf/) | A partir do histórico de indisponibilidades, calcule MTTR, MTBF e a disponibilidade do período. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-mttr-mtbf/) |
 | [**TI Calculadora de Disponibilidade (SLA)**](ti-disponibilidade-sla/) | Quanta indisponibilidade cada SLA permite por ano, mês, semana e dia, e a disponibilidade de componentes em série ou paralelo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-disponibilidade-sla/) |
 | [**Remapeador de Colunas CSV**](remapeador-colunas/) | Leia uma exportação (BMS, BCS, bulk de qualquer plataforma) e devolva um CSV nas colunas exatas do modelo de destino. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/remapeador-colunas/) |
+| [**Dados Agrupar e Somar**](dados-agrupar/) | Agrupe uma tabela por uma coluna e some, tire a média, conte ou ache máximo e mínimo de outra. Um "tabela dinâmica" rápida. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-agrupar/) |
+| [**Dados Achar Duplicados**](dados-duplicados/) | Encontre linhas duplicadas por uma ou mais colunas-chave, com contagem e as linhas onde aparecem. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-duplicados/) |
+| [**Dados PROCV entre Duas Tabelas**](dados-procv/) | Cruze duas tabelas por uma chave (como PROCV/JOIN) e veja o que bateu, o que não achou e o resultado combinado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-procv/) |
+| [**Dados Comparar Listas**](dados-comparar-listas/) | Compare duas listas (ex.: criativos no plano × no ad server) e veja o que está só em uma, só na outra ou nas duas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-comparar-listas/) |
+| [**Dados Comparar Cabeçalhos**](dados-comparar-cabecalhos/) | Compare o cabeçalho de um arquivo com o do modelo e veja colunas faltando, sobrando, fora de ordem ou quase iguais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-comparar-cabecalhos/) |
+| [**Dados Dividir Coluna**](dados-dividir-coluna/) | Divida uma coluna por um separador (ex.: o nome de campanha por _) em várias colunas e copie o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-dividir-coluna/) |
+| [**Dados Resumo das Colunas**](dados-resumo-colunas/) | Perfil rápido de uma tabela: tipo de cada coluna, vazios, valores distintos, mínimo, máximo e os valores mais frequentes. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-resumo-colunas/) |
+| [**Dados Transpor Tabela**](dados-transpor/) | Troque linhas por colunas de uma tabela colada e exporte o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-transpor/) |
 
 <!-- links:start -->
 ---
@@ -990,6 +998,14 @@ Ferramentas de consulta e aprendizado.
 - [📁 cpm-calc](cpm-calc/README.md) — Calculadora CPM Equivalente
 - [📁 creative-taxonomy](creative-taxonomy/README.md) — Creative Taxonomy
 - [📁 cruzador-ids](cruzador-ids/README.md) — 🔗 Cruzador de IDs — ADP × RM
+- [📁 dados-agrupar](dados-agrupar/README.md) — Dados Agrupar e Somar
+- [📁 dados-comparar-cabecalhos](dados-comparar-cabecalhos/README.md) — Dados Comparar Cabeçalhos
+- [📁 dados-comparar-listas](dados-comparar-listas/README.md) — Dados Comparar Listas
+- [📁 dados-dividir-coluna](dados-dividir-coluna/README.md) — Dados Dividir Coluna
+- [📁 dados-duplicados](dados-duplicados/README.md) — Dados Achar Duplicados
+- [📁 dados-procv](dados-procv/README.md) — Dados PROCV entre Duas Tabelas
+- [📁 dados-resumo-colunas](dados-resumo-colunas/README.md) — Dados Resumo das Colunas
+- [📁 dados-transpor](dados-transpor/README.md) — Dados Transpor Tabela
 - [📁 dashboard-cn](dashboard-cn/README.md) — Dashboard Campaign Local (CN Code)
 - [📁 dashboard-jira](dashboard-jira/README.md) — [UL] Dashboard_Taxonomias
 - [📁 decodificador-tcf](decodificador-tcf/README.md) — Decodificador TCF Consent String
