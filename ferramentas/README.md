@@ -640,6 +640,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC IVT Rate**](nc-ivt-rate/) | Calcula a taxa de tráfego inválido (IVT ÷ impressões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ivt-rate/) |
 | [**NC Delivery Pct**](nc-delivery-pct/) | Calcula o % entregue (entregue ÷ contratado) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-delivery-pct/) |
 | [**NC Discrepancy Flag**](nc-discrepancy-flag/) | Marca discrepância acima de um limite (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-discrepancy-flag/) |
+| [**NC Pacing Ratio**](nc-pacing-ratio/) | Compara gasto real e esperado no dia N do período (gasto orçamento) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pacing-ratio/) |
 
 ---
 
@@ -1563,6 +1564,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ivt-rate](nc-ivt-rate/README.md) — NC IVT Rate
 - [📁 nc-delivery-pct](nc-delivery-pct/README.md) — NC Delivery Pct
 - [📁 nc-discrepancy-flag](nc-discrepancy-flag/README.md) — NC Discrepancy Flag
+- [📁 nc-pacing-ratio](nc-pacing-ratio/README.md) — NC Pacing Ratio
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
