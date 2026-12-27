@@ -537,6 +537,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Next Month Start**](nc-next-month-start/) | Mostra o primeiro dia do mês seguinte a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-next-month-start/) |
 | [**NC Prev Month End**](nc-prev-month-end/) | Mostra o último dia do mês anterior a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prev-month-end/) |
 | [**NC Week Bounds**](nc-week-bounds/) | Mostra segunda e domingo da semana de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-week-bounds/) |
+| [**NC Trim Prefix**](nc-trim-prefix/) | Remove um prefixo do começo de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-prefix/) |
 
 ---
 
@@ -1297,6 +1298,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-next-month-start](nc-next-month-start/README.md) — NC Next Month Start
 - [📁 nc-prev-month-end](nc-prev-month-end/README.md) — NC Prev Month End
 - [📁 nc-week-bounds](nc-week-bounds/README.md) — NC Week Bounds
+- [📁 nc-trim-prefix](nc-trim-prefix/README.md) — NC Trim Prefix
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
