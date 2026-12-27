@@ -812,6 +812,14 @@ Ferramentas de consulta e aprendizado.
 | [**P2C Sequências e Comprimento**](p2c-sequencias/) | Top caminhos, comprimento médio, taxa de toque único, primeiros e últimos toques e transições mais comuns. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-sequencias/) |
 | [**P2C Sobreposição de Canais**](p2c-overlap/) | Matriz de sobreposição: em quantas conversões dois canais aparecem juntos (P(coluna | linha) e Jaccard). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-overlap/) |
 | [**P2C Janela de Conversão**](p2c-janela/) | Distribuição do tempo entre o primeiro toque e a conversão e janela de lookback sugerida (P50, P80, P90, P95). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-janela/) |
+| [**P2C Funil e Quedas**](p2c-funil/) | Taxa de passagem entre etapas do funil, queda acumulada e maior vazamento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-funil/) |
+| [**P2C Teste A/B**](p2c-teste-ab/) | Significância de testes A/B de taxa (CTR, CVR): diferença, lift, intervalo de confiança e p-valor. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-teste-ab/) |
+| [**P2C Lift Incremental**](p2c-lift-incremental/) | Teste de incrementalidade (teste × controle): conversões incrementais, lift, p-valor e iROAS. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-lift-incremental/) |
+| [**P2C Tamanho de Amostra**](p2c-amostra/) | Calcule a amostra necessária por variante em um teste A/B de taxa, a partir da taxa base e do efeito mínimo detectável. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-amostra/) |
+| [**P2C ROI por Canal**](p2c-roi-canal/) | CPA, ROAS, participação de verba × receita e índice de eficiência por canal, com sugestão de realocação. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-roi-canal/) |
+| [**P2C Coortes de Retenção**](p2c-coorte/) | Tabela de retenção por coorte (mês 0, 1, 2...) com mapa de calor e curva média ponderada. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-coorte/) |
+| [**P2C LTV e CAC**](p2c-ltv-cac/) | Projete LTV, razão LTV÷CAC e payback a partir de ARPU, margem, churn e CAC, com projeção mês a mês. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-ltv-cac/) |
+| [**P2C Índice de Sazonalidade**](p2c-sazonalidade/) | Índice sazonal por período (valor ÷ média × 100), picos, vales e amplitude, a partir de uma série. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-sazonalidade/) |
 
 <!-- links:start -->
 ---
@@ -1691,12 +1699,20 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ellipsis](nc-ellipsis/README.md) — NC Ellipsis
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
+- [📁 p2c-amostra](p2c-amostra/README.md) — P2C Tamanho de Amostra
 - [📁 p2c-assistidas](p2c-assistidas/README.md) — P2C Conversões Assistidas
+- [📁 p2c-coorte](p2c-coorte/README.md) — P2C Coortes de Retenção
+- [📁 p2c-funil](p2c-funil/README.md) — P2C Funil e Quedas
 - [📁 p2c-janela](p2c-janela/README.md) — P2C Janela de Conversão
+- [📁 p2c-lift-incremental](p2c-lift-incremental/README.md) — P2C Lift Incremental
+- [📁 p2c-ltv-cac](p2c-ltv-cac/README.md) — P2C LTV e CAC
 - [📁 p2c-markov](p2c-markov/README.md) — P2C Atribuição Markov
 - [📁 p2c-modelos](p2c-modelos/README.md) — P2C Modelos de Atribuição
 - [📁 p2c-overlap](p2c-overlap/README.md) — P2C Sobreposição de Canais
+- [📁 p2c-roi-canal](p2c-roi-canal/README.md) — P2C ROI por Canal
+- [📁 p2c-sazonalidade](p2c-sazonalidade/README.md) — P2C Índice de Sazonalidade
 - [📁 p2c-sequencias](p2c-sequencias/README.md) — P2C Sequências e Comprimento
+- [📁 p2c-teste-ab](p2c-teste-ab/README.md) — P2C Teste A/B
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
 - [📁 padroes-nc](padroes-nc/README.md) — Padrões de NC
 - [📁 pixel-tester](pixel-tester/README.md) — Pixel Tester
