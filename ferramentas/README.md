@@ -628,6 +628,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bracket Wrap**](nc-bracket-wrap/) | Coloca cada linha entre colchetes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bracket-wrap/) |
 | [**NC Paren Wrap**](nc-paren-wrap/) | Coloca cada linha entre parênteses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-paren-wrap/) |
 | [**NC Pipe Wrap**](nc-pipe-wrap/) | Coloca cada linha entre barras verticais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pipe-wrap/) |
+| [**NC CTR Calc**](nc-ctr-calc/) | Calcula o CTR a partir de cliques e impressões | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ctr-calc/) |
 
 ---
 
@@ -1539,6 +1540,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bracket-wrap](nc-bracket-wrap/README.md) — NC Bracket Wrap
 - [📁 nc-paren-wrap](nc-paren-wrap/README.md) — NC Paren Wrap
 - [📁 nc-pipe-wrap](nc-pipe-wrap/README.md) — NC Pipe Wrap
+- [📁 nc-ctr-calc](nc-ctr-calc/README.md) — NC CTR Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
