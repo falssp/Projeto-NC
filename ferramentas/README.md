@@ -704,6 +704,14 @@ Ferramentas de consulta e aprendizado.
 | Ferramenta | Descrição | Link |
 |---|---|---|
 | [**Excel Reference**](excel-reference/) | Referência completa de fórmulas Excel/Sheets — trilíngue (PT/EN/ES), exemplos, modo flashcard e assistente IA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/excel-reference/) |
+| [**Bulk CM360 (estilo Bulkdozer)**](bulk-google-cm360/) | Monte campanhas, placements, criativos e ads do Campaign Manager 360 em planilha, valide e exporte CSV por aba. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-google-cm360/) |
+| [**Bulk DV360 (estilo SDF simplificado)**](bulk-google-dv360/) | Estruture campanhas, Insertion Orders, Line Items e criativos do Display & Video 360 e valide antes de montar o SDF. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-google-dv360/) |
+| [**Bulk Google Ad Manager**](bulk-google-gam/) | Orders, line items e criativos do Google Ad Manager em planilha, com validação de prioridade, tipo e vigência. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-google-gam/) |
+| [**Bulk Adform**](bulk-adform/) | Campanhas, line items, banners e placements do Adform em planilha, com validação e export CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-adform/) |
+| [**Bulk Flashtalking**](bulk-flashtalking/) | Campanhas, placements, criativos/versões e tag sets do Flashtalking em planilha, com combinação automática por tamanho. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-flashtalking/) |
+| [**Bulk Innovid**](bulk-innovid/) | Campanhas, placements de vídeo, criativos e atribuições do Innovid em planilha, com combinação por duração. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-innovid/) |
+| [**Bulk Sizmek (legado)**](bulk-sizmek/) | Campanhas, placements, criativos e ads no modelo Sizmek, útil para organizar e migrar estruturas legadas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-sizmek/) |
+| [**Bulk Celtra**](bulk-celtra/) | Campanhas, placements e criativos do Celtra em planilha, com validação de formato, tamanho e tag. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-celtra/) |
 
 <!-- links:start -->
 ---
@@ -741,7 +749,15 @@ Ferramentas de consulta e aprendizado.
 - [📁 branded-buzz-taxo](branded-buzz-taxo/README.md) — Branded Buzz Taxonomy
 - [📁 brief-criativo](brief-criativo/README.md) — Brief de Criativo
 - [📁 budget-distribuidor](budget-distribuidor/README.md) — Distribuidor de Budget
+- [📁 bulk-adform](bulk-adform/README.md) — Bulk Adform
+- [📁 bulk-celtra](bulk-celtra/README.md) — Bulk Celtra
+- [📁 bulk-flashtalking](bulk-flashtalking/README.md) — Bulk Flashtalking
+- [📁 bulk-google-cm360](bulk-google-cm360/README.md) — Bulk CM360 (estilo Bulkdozer)
+- [📁 bulk-google-dv360](bulk-google-dv360/README.md) — Bulk DV360 (estilo SDF simplificado)
+- [📁 bulk-google-gam](bulk-google-gam/README.md) — Bulk Google Ad Manager
+- [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
 - [📁 bulk-rename-nc](bulk-rename-nc/README.md) — Renomeador NC em Massa
+- [📁 bulk-sizmek](bulk-sizmek/README.md) — Bulk Sizmek (legado)
 - [📁 bulk-trafficking](bulk-trafficking/README.md) — Editor de Trafficking em Lote
 - [📁 calculadora-adops](calculadora-adops/README.md) — Calculadora AdOps
 - [📁 calculadora-alcance](calculadora-alcance/README.md) — Calculadora de Alcance e Cobertura
