@@ -637,6 +637,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CPV Calc**](nc-cpv-calc/) | Calcula o CPV a partir de custo e views | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpv-calc/) |
 | [**NC CVR From Clicks**](nc-cvr-from-clicks/) | Calcula a taxa de conversão (conversões ÷ cliques) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cvr-from-clicks/) |
 | [**NC Viewability Rate**](nc-viewability-rate/) | Calcula a viewability (visíveis ÷ mensuráveis) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-viewability-rate/) |
+| [**NC IVT Rate**](nc-ivt-rate/) | Calcula a taxa de tráfego inválido (IVT ÷ impressões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ivt-rate/) |
 
 ---
 
@@ -1557,6 +1558,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cpv-calc](nc-cpv-calc/README.md) — NC CPV Calc
 - [📁 nc-cvr-from-clicks](nc-cvr-from-clicks/README.md) — NC CVR From Clicks
 - [📁 nc-viewability-rate](nc-viewability-rate/README.md) — NC Viewability Rate
+- [📁 nc-ivt-rate](nc-ivt-rate/README.md) — NC IVT Rate
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
