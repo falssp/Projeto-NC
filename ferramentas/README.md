@@ -645,6 +645,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Clicks From Impr**](nc-clicks-from-impr/) | Estima cliques a partir de impressões e CTR (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clicks-from-impr/) |
 | [**NC Conv From Clicks**](nc-conv-from-clicks/) | Estima conversões a partir de cliques e CVR (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-conv-from-clicks/) |
 | [**NC Revenue From ROAS**](nc-revenue-from-roas/) | Estima receita a partir de custo e ROAS | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-revenue-from-roas/) |
+| [**NC Cost For ROAS**](nc-cost-for-roas/) | Calcula o custo máximo para um ROAS-alvo (receita ROAS) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cost-for-roas/) |
 
 ---
 
@@ -1573,6 +1574,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-clicks-from-impr](nc-clicks-from-impr/README.md) — NC Clicks From Impr
 - [📁 nc-conv-from-clicks](nc-conv-from-clicks/README.md) — NC Conv From Clicks
 - [📁 nc-revenue-from-roas](nc-revenue-from-roas/README.md) — NC Revenue From ROAS
+- [📁 nc-cost-for-roas](nc-cost-for-roas/README.md) — NC Cost For ROAS
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
