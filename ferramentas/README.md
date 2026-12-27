@@ -571,6 +571,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC First Of Month**](nc-first-of-month/) | Mostra o primeiro dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-of-month/) |
 | [**NC Last Of Month**](nc-last-of-month/) | Mostra o último dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-last-of-month/) |
 | [**NC Title Case PT**](nc-title-case-pt/) | Coloca cada palavra com inicial maiúscula, mantendo "de", "da", "do" em minúsculas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-title-case-pt/) |
+| [**NC Dash To Space**](nc-dash-to-space/) | Troca hífens por espaços | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dash-to-space/) |
 
 ---
 
@@ -1365,6 +1366,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-first-of-month](nc-first-of-month/README.md) — NC First Of Month
 - [📁 nc-last-of-month](nc-last-of-month/README.md) — NC Last Of Month
 - [📁 nc-title-case-pt](nc-title-case-pt/README.md) — NC Title Case PT
+- [📁 nc-dash-to-space](nc-dash-to-space/README.md) — NC Dash To Space
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
