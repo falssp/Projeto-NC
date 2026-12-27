@@ -539,6 +539,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Week Bounds**](nc-week-bounds/) | Mostra segunda e domingo da semana de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-week-bounds/) |
 | [**NC Trim Prefix**](nc-trim-prefix/) | Remove um prefixo do começo de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-prefix/) |
 | [**NC Trim Suffix**](nc-trim-suffix/) | Remove um sufixo do fim de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-suffix/) |
+| [**NC Left Chars**](nc-left-chars/) | Mantém os N primeiros caracteres de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-left-chars/) |
 
 ---
 
@@ -1301,6 +1302,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-week-bounds](nc-week-bounds/README.md) — NC Week Bounds
 - [📁 nc-trim-prefix](nc-trim-prefix/README.md) — NC Trim Prefix
 - [📁 nc-trim-suffix](nc-trim-suffix/README.md) — NC Trim Suffix
+- [📁 nc-left-chars](nc-left-chars/README.md) — NC Left Chars
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
