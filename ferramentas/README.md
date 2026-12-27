@@ -533,6 +533,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Ratio Percent**](nc-ratio-percent/) | Calcula a razão a ÷ b em percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ratio-percent/) |
 | [**NC Reciprocal**](nc-reciprocal/) | Calcula o inverso (1 ÷ x) de cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reciprocal/) |
 | [**NC Days To Weeks**](nc-days-to-weeks/) | Converte dias em semanas e dias | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-to-weeks/) |
+| [**NC Days To YMD**](nc-days-to-ymd/) | Converte dias em anos, meses e dias aproximados | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-to-ymd/) |
 
 ---
 
@@ -1289,6 +1290,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ratio-percent](nc-ratio-percent/README.md) — NC Ratio Percent
 - [📁 nc-reciprocal](nc-reciprocal/README.md) — NC Reciprocal
 - [📁 nc-days-to-weeks](nc-days-to-weeks/README.md) — NC Days To Weeks
+- [📁 nc-days-to-ymd](nc-days-to-ymd/README.md) — NC Days To YMD
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
