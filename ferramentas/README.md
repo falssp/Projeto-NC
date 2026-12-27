@@ -682,6 +682,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC URL Strip Query**](nc-url-strip-query/) | Remove parâmetros e âncora de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-strip-query/) |
 | [**NC URL Add HTTPS**](nc-url-add-https/) | Garante https:// no começo de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-add-https/) |
 | [**NC URL Trailing Slash**](nc-url-trailing-slash/) | Remove a barra final de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-trailing-slash/) |
+| [**NC Size Format**](nc-size-format/) | Padroniza tamanhos de criativo para LxA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-size-format/) |
 
 ---
 
@@ -1647,6 +1648,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-url-strip-query](nc-url-strip-query/README.md) — NC URL Strip Query
 - [📁 nc-url-add-https](nc-url-add-https/README.md) — NC URL Add HTTPS
 - [📁 nc-url-trailing-slash](nc-url-trailing-slash/README.md) — NC URL Trailing Slash
+- [📁 nc-size-format](nc-size-format/README.md) — NC Size Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
