@@ -720,6 +720,14 @@ Ferramentas de consulta e aprendizado.
 | [**Bulk Amazon DSP**](bulk-amazon-dsp/) | Orders, line items e criativos do Amazon DSP em planilha, com validação de orçamento, lances e frequência. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-amazon-dsp/) |
 | [**Bulk Pinterest Ads**](bulk-pinterest-ads/) | Campanhas, grupos de anúncios e anúncios do Pinterest em planilha, com validação de objetivo, orçamento e textos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-pinterest-ads/) |
 | [**Bulk Snapchat Ads**](bulk-snap-ads/) | Campanhas, ad squads e anúncios do Snapchat em planilha, com validação de objetivo, lances e textos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-snap-ads/) |
+| [**Bulk Microsoft Advertising**](bulk-microsoft-ads/) | Campanhas, grupos de anúncios, palavras-chave e anúncios responsivos do Microsoft Advertising, com limites de caracteres validados. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-microsoft-ads/) |
+| [**Bulk X Ads**](bulk-x-ads/) | Campanhas, grupos de anúncios e posts promovidos do X em planilha, com validação de objetivo, lance e texto do post. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-x-ads/) |
+| [**Bulk Reddit Ads**](bulk-reddit-ads/) | Campanhas, ad groups e anúncios do Reddit em planilha, com validação de objetivo, orçamento e texto. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-reddit-ads/) |
+| [**Bulk Taboola**](bulk-taboola/) | Campanhas e itens de anúncio (título + imagem) do Taboola em planilha, com validação de CPC, orçamento e texto. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-taboola/) |
+| [**Bulk Outbrain**](bulk-outbrain/) | Campanhas e anúncios (promoted links) do Outbrain em planilha, com validação de CPC, orçamento e título. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-outbrain/) |
+| [**Bulk StackAdapt**](bulk-stackadapt/) | Campanhas, line items e criativos do StackAdapt em planilha, com validação de canal, orçamento e lances. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-stackadapt/) |
+| [**Bulk Criteo**](bulk-criteo/) | Campanhas, ad sets e anúncios do Criteo em planilha, com validação de objetivo, orçamento e lances. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-criteo/) |
+| [**Bulk Spotify Ads**](bulk-spotify-ads/) | Campanhas, ad sets e anúncios de áudio e vídeo do Spotify em planilha, com validação de formato, duração e orçamento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-spotify-ads/) |
 
 <!-- links:start -->
 ---
@@ -760,6 +768,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-adform](bulk-adform/README.md) — Bulk Adform
 - [📁 bulk-amazon-dsp](bulk-amazon-dsp/README.md) — Bulk Amazon DSP
 - [📁 bulk-celtra](bulk-celtra/README.md) — Bulk Celtra
+- [📁 bulk-criteo](bulk-criteo/README.md) — Bulk Criteo
 - [📁 bulk-flashtalking](bulk-flashtalking/README.md) — Bulk Flashtalking
 - [📁 bulk-google-ads](bulk-google-ads/README.md) — Bulk Google Ads (Search)
 - [📁 bulk-google-cm360](bulk-google-cm360/README.md) — Bulk CM360 (estilo Bulkdozer)
@@ -768,13 +777,20 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
 - [📁 bulk-linkedin-ads](bulk-linkedin-ads/README.md) — Bulk LinkedIn Ads
 - [📁 bulk-meta-ads](bulk-meta-ads/README.md) — Bulk Meta Ads
+- [📁 bulk-microsoft-ads](bulk-microsoft-ads/README.md) — Bulk Microsoft Advertising
+- [📁 bulk-outbrain](bulk-outbrain/README.md) — Bulk Outbrain
 - [📁 bulk-pinterest-ads](bulk-pinterest-ads/README.md) — Bulk Pinterest Ads
+- [📁 bulk-reddit-ads](bulk-reddit-ads/README.md) — Bulk Reddit Ads
 - [📁 bulk-rename-nc](bulk-rename-nc/README.md) — Renomeador NC em Massa
 - [📁 bulk-sizmek](bulk-sizmek/README.md) — Bulk Sizmek (legado)
 - [📁 bulk-snap-ads](bulk-snap-ads/README.md) — Bulk Snapchat Ads
+- [📁 bulk-spotify-ads](bulk-spotify-ads/README.md) — Bulk Spotify Ads
+- [📁 bulk-stackadapt](bulk-stackadapt/README.md) — Bulk StackAdapt
+- [📁 bulk-taboola](bulk-taboola/README.md) — Bulk Taboola
 - [📁 bulk-tiktok-ads](bulk-tiktok-ads/README.md) — Bulk TikTok Ads
 - [📁 bulk-trafficking](bulk-trafficking/README.md) — Editor de Trafficking em Lote
 - [📁 bulk-ttd](bulk-ttd/README.md) — Bulk The Trade Desk
+- [📁 bulk-x-ads](bulk-x-ads/README.md) — Bulk X Ads
 - [📁 calculadora-adops](calculadora-adops/README.md) — Calculadora AdOps
 - [📁 calculadora-alcance](calculadora-alcance/README.md) — Calculadora de Alcance e Cobertura
 - [📁 calculadora-alcance-cobertura](calculadora-alcance-cobertura/README.md) — Calculadora de Alcance e Cobertura
