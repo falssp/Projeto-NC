@@ -520,6 +520,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Keep Letters**](nc-keep-letters/) | Mantém só letras (e espaços) de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-keep-letters/) |
 | [**NC First Number**](nc-first-number/) | Extrai o primeiro número de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-number/) |
 | [**NC Text Between**](nc-text-between/) | Extrai o texto entre dois marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-text-between/) |
+| [**NC Replace Pairs**](nc-replace-pairs/) | Troca vários textos de uma vez (busca=>troca) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-replace-pairs/) |
 
 ---
 
@@ -1263,6 +1264,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-keep-letters](nc-keep-letters/README.md) — NC Keep Letters
 - [📁 nc-first-number](nc-first-number/README.md) — NC First Number
 - [📁 nc-text-between](nc-text-between/README.md) — NC Text Between
+- [📁 nc-replace-pairs](nc-replace-pairs/README.md) — NC Replace Pairs
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
