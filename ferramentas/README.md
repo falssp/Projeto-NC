@@ -598,6 +598,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC VAT Removed**](nc-vat-removed/) | Retira um imposto percentual de um valor que já o inclui | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vat-removed/) |
 | [**NC Markup**](nc-markup/) | Aplica markup percentual sobre o custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markup/) |
 | [**NC Commission**](nc-commission/) | Calcula a comissão percentual sobre cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-commission/) |
+| [**NC Hourly Rate**](nc-hourly-rate/) | Converte valor mensal em valor por hora | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hourly-rate/) |
 
 ---
 
@@ -1419,6 +1420,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-vat-removed](nc-vat-removed/README.md) — NC VAT Removed
 - [📁 nc-markup](nc-markup/README.md) — NC Markup
 - [📁 nc-commission](nc-commission/README.md) — NC Commission
+- [📁 nc-hourly-rate](nc-hourly-rate/README.md) — NC Hourly Rate
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
