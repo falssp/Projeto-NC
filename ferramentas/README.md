@@ -556,6 +556,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percent Diff**](nc-percent-diff/) | Calcula a variação percentual entre dois valores (antes depois) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-diff/) |
 | [**NC Avg Line**](nc-avg-line/) | Calcula a média dos números de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-avg-line/) |
 | [**NC Sum Line**](nc-sum-line/) | Soma os números de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-line/) |
+| [**NC Max Line**](nc-max-line/) | Mostra o maior número de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-max-line/) |
 
 ---
 
@@ -1335,6 +1336,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percent-diff](nc-percent-diff/README.md) — NC Percent Diff
 - [📁 nc-avg-line](nc-avg-line/README.md) — NC Avg Line
 - [📁 nc-sum-line](nc-sum-line/README.md) — NC Sum Line
+- [📁 nc-max-line](nc-max-line/README.md) — NC Max Line
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
