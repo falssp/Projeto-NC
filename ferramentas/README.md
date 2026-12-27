@@ -543,6 +543,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Right Chars**](nc-right-chars/) | Mantém os N últimos caracteres de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-right-chars/) |
 | [**NC Remove Between**](nc-remove-between/) | Remove trechos entre dois marcadores, inclusive os marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-remove-between/) |
 | [**NC Ensure Prefix**](nc-ensure-prefix/) | Garante um prefixo em cada linha, sem duplicar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ensure-prefix/) |
+| [**NC Ensure Suffix**](nc-ensure-suffix/) | Garante um sufixo em cada linha, sem duplicar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ensure-suffix/) |
 
 ---
 
@@ -1309,6 +1310,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-right-chars](nc-right-chars/README.md) — NC Right Chars
 - [📁 nc-remove-between](nc-remove-between/README.md) — NC Remove Between
 - [📁 nc-ensure-prefix](nc-ensure-prefix/README.md) — NC Ensure Prefix
+- [📁 nc-ensure-suffix](nc-ensure-suffix/README.md) — NC Ensure Suffix
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
