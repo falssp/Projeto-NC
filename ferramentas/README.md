@@ -639,6 +639,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Viewability Rate**](nc-viewability-rate/) | Calcula a viewability (visíveis ÷ mensuráveis) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-viewability-rate/) |
 | [**NC IVT Rate**](nc-ivt-rate/) | Calcula a taxa de tráfego inválido (IVT ÷ impressões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ivt-rate/) |
 | [**NC Delivery Pct**](nc-delivery-pct/) | Calcula o % entregue (entregue ÷ contratado) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-delivery-pct/) |
+| [**NC Discrepancy Flag**](nc-discrepancy-flag/) | Marca discrepância acima de um limite (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-discrepancy-flag/) |
 
 ---
 
@@ -1561,6 +1562,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-viewability-rate](nc-viewability-rate/README.md) — NC Viewability Rate
 - [📁 nc-ivt-rate](nc-ivt-rate/README.md) — NC IVT Rate
 - [📁 nc-delivery-pct](nc-delivery-pct/README.md) — NC Delivery Pct
+- [📁 nc-discrepancy-flag](nc-discrepancy-flag/README.md) — NC Discrepancy Flag
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
