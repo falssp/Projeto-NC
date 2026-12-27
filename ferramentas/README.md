@@ -644,6 +644,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Impressions From Budget**](nc-impressions-from-budget/) | Estima impressões a partir de orçamento e CPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-impressions-from-budget/) |
 | [**NC Clicks From Impr**](nc-clicks-from-impr/) | Estima cliques a partir de impressões e CTR (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clicks-from-impr/) |
 | [**NC Conv From Clicks**](nc-conv-from-clicks/) | Estima conversões a partir de cliques e CVR (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-conv-from-clicks/) |
+| [**NC Revenue From ROAS**](nc-revenue-from-roas/) | Estima receita a partir de custo e ROAS | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-revenue-from-roas/) |
 
 ---
 
@@ -1571,6 +1572,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-impressions-from-budget](nc-impressions-from-budget/README.md) — NC Impressions From Budget
 - [📁 nc-clicks-from-impr](nc-clicks-from-impr/README.md) — NC Clicks From Impr
 - [📁 nc-conv-from-clicks](nc-conv-from-clicks/README.md) — NC Conv From Clicks
+- [📁 nc-revenue-from-roas](nc-revenue-from-roas/README.md) — NC Revenue From ROAS
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
