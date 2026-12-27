@@ -613,6 +613,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Is Leap Date**](nc-is-leap-date/) | Diz se o ano de cada data é bissexto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-leap-date/) |
 | [**NC ISO Date**](nc-iso-date/) | Converte datas para AAAA-MM-DD | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-iso-date/) |
 | [**NC Upper First Letter**](nc-upper-first-letter/) | Coloca a primeira letra de cada linha em maiúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-first-letter/) |
+| [**NC Strip Accents Lower**](nc-strip-accents-lower/) | Remove acentos e coloca em minúsculas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-accents-lower/) |
 
 ---
 
@@ -1449,6 +1450,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-is-leap-date](nc-is-leap-date/README.md) — NC Is Leap Date
 - [📁 nc-iso-date](nc-iso-date/README.md) — NC ISO Date
 - [📁 nc-upper-first-letter](nc-upper-first-letter/README.md) — NC Upper First Letter
+- [📁 nc-strip-accents-lower](nc-strip-accents-lower/README.md) — NC Strip Accents Lower
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
