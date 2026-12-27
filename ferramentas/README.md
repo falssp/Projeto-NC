@@ -836,6 +836,14 @@ Ferramentas de consulta e aprendizado.
 | [**P2C Funil Reverso de Metas**](p2c-meta-conversoes/) | A partir de uma meta de conversões, calcule cliques, impressões e verba necessários com as taxas e o CPM esperados. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-meta-conversoes/) |
 | [**P2C Share of Voice vs Share of Market**](p2c-share-of-voice/) | Compare participação em investimento (SOV) com participação de mercado (SOM) e veja o excesso de voz por marca. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-share-of-voice/) |
 | [**P2C Razão Agregada vs Média das Razões**](p2c-razao-agregada/) | Compare a taxa agregada (soma ÷ soma) com a média simples das taxas e veja o efeito de campanhas pequenas (paradoxo de Simpson). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-razao-agregada/) |
+| [**P2C Teste A/B com Múltiplas Variantes**](p2c-multi-comparacao/) | Compare várias variantes com o controle e corrija o p-valor por comparações múltiplas (Bonferroni e Holm). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-multi-comparacao/) |
+| [**P2C A/B Bayesiano**](p2c-bayes-ab/) | Probabilidade de cada variante superar o controle, lift esperado e risco de escolher a variante errada. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-bayes-ab/) |
+| [**P2C Suavização Exponencial (EWMA)**](p2c-ewma/) | Suavize uma série com média móvel exponencial e compare com a média móvel simples e o valor bruto. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-ewma/) |
+| [**P2C Adstock e Saturação**](p2c-adstock/) | Aplique adstock (efeito residual da mídia) e curva de saturação de Hill a uma série de investimento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-adstock/) |
+| [**P2C Payback, VPL e TIR**](p2c-payback-npv/) | Fluxos de caixa por período: payback simples e descontado, VPL e TIR de uma ação ou investimento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-payback-npv/) |
+| [**P2C Outliers por IQR**](p2c-outliers-iqr/) | Encontre valores atípicos pela regra de Tukey (quartis e cercas) e veja o impacto na média. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-outliers-iqr/) |
+| [**P2C Discrepância entre Sistemas**](p2c-discrepancia/) | Compare impressões ou cliques entre dois sistemas (ex.: ad server × DSP) e sinalize o que passa da tolerância. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-discrepancia/) |
+| [**P2C Percentis e Distribuição**](p2c-percentis/) | Percentis (1 a 99), média, desvio, coeficiente de variação e histograma de uma lista de valores. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-percentis/) |
 
 <!-- links:start -->
 ---
@@ -1715,15 +1723,19 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ellipsis](nc-ellipsis/README.md) — NC Ellipsis
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
+- [📁 p2c-adstock](p2c-adstock/README.md) — P2C Adstock e Saturação
 - [📁 p2c-amostra](p2c-amostra/README.md) — P2C Tamanho de Amostra
 - [📁 p2c-anomalias](p2c-anomalias/README.md) — P2C Detector de Anomalias
 - [📁 p2c-assistidas](p2c-assistidas/README.md) — P2C Conversões Assistidas
+- [📁 p2c-bayes-ab](p2c-bayes-ab/README.md) — P2C A/B Bayesiano
 - [📁 p2c-break-even](p2c-break-even/README.md) — P2C Break-even de ROAS e CPA
 - [📁 p2c-budget-mix](p2c-budget-mix/README.md) — P2C Mix de Verba (Retornos Decrescentes)
 - [📁 p2c-coorte](p2c-coorte/README.md) — P2C Coortes de Retenção
 - [📁 p2c-correlacao](p2c-correlacao/README.md) — P2C Correlação e Regressão
 - [📁 p2c-curva-alcance](p2c-curva-alcance/README.md) — P2C Curva de Alcance por Investimento
+- [📁 p2c-discrepancia](p2c-discrepancia/README.md) — P2C Discrepância entre Sistemas
 - [📁 p2c-distribuicao-verba](p2c-distribuicao-verba/README.md) — P2C Distribuição Diária de Verba
+- [📁 p2c-ewma](p2c-ewma/README.md) — P2C Suavização Exponencial (EWMA)
 - [📁 p2c-frequencia-dist](p2c-frequencia-dist/README.md) — P2C Distribuição de Frequência
 - [📁 p2c-funil](p2c-funil/README.md) — P2C Funil e Quedas
 - [📁 p2c-intervalo-confianca](p2c-intervalo-confianca/README.md) — P2C Intervalo de Confiança de Taxas
@@ -1733,9 +1745,13 @@ Ferramentas de consulta e aprendizado.
 - [📁 p2c-markov](p2c-markov/README.md) — P2C Atribuição Markov
 - [📁 p2c-meta-conversoes](p2c-meta-conversoes/README.md) — P2C Funil Reverso de Metas
 - [📁 p2c-modelos](p2c-modelos/README.md) — P2C Modelos de Atribuição
+- [📁 p2c-multi-comparacao](p2c-multi-comparacao/README.md) — P2C Teste A/B com Múltiplas Variantes
+- [📁 p2c-outliers-iqr](p2c-outliers-iqr/README.md) — P2C Outliers por IQR
 - [📁 p2c-overlap](p2c-overlap/README.md) — P2C Sobreposição de Canais
 - [📁 p2c-pacing-flight](p2c-pacing-flight/README.md) — P2C Pacing de Flights
 - [📁 p2c-pareto](p2c-pareto/README.md) — P2C Pareto 80/20
+- [📁 p2c-payback-npv](p2c-payback-npv/README.md) — P2C Payback, VPL e TIR
+- [📁 p2c-percentis](p2c-percentis/README.md) — P2C Percentis e Distribuição
 - [📁 p2c-previsao](p2c-previsao/README.md) — P2C Previsão Simples
 - [📁 p2c-ranking-score](p2c-ranking-score/README.md) — P2C Ranking Multimétrica
 - [📁 p2c-razao-agregada](p2c-razao-agregada/README.md) — P2C Razão Agregada vs Média das Razões
