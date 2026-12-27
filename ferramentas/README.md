@@ -712,6 +712,14 @@ Ferramentas de consulta e aprendizado.
 | [**Bulk Innovid**](bulk-innovid/) | Campanhas, placements de vídeo, criativos e atribuições do Innovid em planilha, com combinação por duração. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-innovid/) |
 | [**Bulk Sizmek (legado)**](bulk-sizmek/) | Campanhas, placements, criativos e ads no modelo Sizmek, útil para organizar e migrar estruturas legadas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-sizmek/) |
 | [**Bulk Celtra**](bulk-celtra/) | Campanhas, placements e criativos do Celtra em planilha, com validação de formato, tamanho e tag. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-celtra/) |
+| [**Bulk Google Ads (Search)**](bulk-google-ads/) | Campanhas, grupos de anúncios, palavras-chave, anúncios responsivos (RSA) e negativas do Google Ads, com limites de caracteres validados. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-google-ads/) |
+| [**Bulk Meta Ads**](bulk-meta-ads/) | Campanhas, conjuntos de anúncios e anúncios do Meta (Facebook e Instagram) em planilha, com validação de objetivo, orçamento e textos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-meta-ads/) |
+| [**Bulk TikTok Ads**](bulk-tiktok-ads/) | Campanhas, grupos de anúncios e anúncios do TikTok em planilha, com validação de objetivo, orçamento e texto. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-tiktok-ads/) |
+| [**Bulk LinkedIn Ads**](bulk-linkedin-ads/) | Grupos de campanha, campanhas e anúncios do LinkedIn em planilha, com validação de objetivo, formato e textos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-linkedin-ads/) |
+| [**Bulk The Trade Desk**](bulk-ttd/) | Campanhas, ad groups e criativos do The Trade Desk em planilha, com validação de KPI, canal, lances e referências. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-ttd/) |
+| [**Bulk Amazon DSP**](bulk-amazon-dsp/) | Orders, line items e criativos do Amazon DSP em planilha, com validação de orçamento, lances e frequência. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-amazon-dsp/) |
+| [**Bulk Pinterest Ads**](bulk-pinterest-ads/) | Campanhas, grupos de anúncios e anúncios do Pinterest em planilha, com validação de objetivo, orçamento e textos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-pinterest-ads/) |
+| [**Bulk Snapchat Ads**](bulk-snap-ads/) | Campanhas, ad squads e anúncios do Snapchat em planilha, com validação de objetivo, lances e textos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-snap-ads/) |
 
 <!-- links:start -->
 ---
@@ -750,15 +758,23 @@ Ferramentas de consulta e aprendizado.
 - [📁 brief-criativo](brief-criativo/README.md) — Brief de Criativo
 - [📁 budget-distribuidor](budget-distribuidor/README.md) — Distribuidor de Budget
 - [📁 bulk-adform](bulk-adform/README.md) — Bulk Adform
+- [📁 bulk-amazon-dsp](bulk-amazon-dsp/README.md) — Bulk Amazon DSP
 - [📁 bulk-celtra](bulk-celtra/README.md) — Bulk Celtra
 - [📁 bulk-flashtalking](bulk-flashtalking/README.md) — Bulk Flashtalking
+- [📁 bulk-google-ads](bulk-google-ads/README.md) — Bulk Google Ads (Search)
 - [📁 bulk-google-cm360](bulk-google-cm360/README.md) — Bulk CM360 (estilo Bulkdozer)
 - [📁 bulk-google-dv360](bulk-google-dv360/README.md) — Bulk DV360 (estilo SDF simplificado)
 - [📁 bulk-google-gam](bulk-google-gam/README.md) — Bulk Google Ad Manager
 - [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
+- [📁 bulk-linkedin-ads](bulk-linkedin-ads/README.md) — Bulk LinkedIn Ads
+- [📁 bulk-meta-ads](bulk-meta-ads/README.md) — Bulk Meta Ads
+- [📁 bulk-pinterest-ads](bulk-pinterest-ads/README.md) — Bulk Pinterest Ads
 - [📁 bulk-rename-nc](bulk-rename-nc/README.md) — Renomeador NC em Massa
 - [📁 bulk-sizmek](bulk-sizmek/README.md) — Bulk Sizmek (legado)
+- [📁 bulk-snap-ads](bulk-snap-ads/README.md) — Bulk Snapchat Ads
+- [📁 bulk-tiktok-ads](bulk-tiktok-ads/README.md) — Bulk TikTok Ads
 - [📁 bulk-trafficking](bulk-trafficking/README.md) — Editor de Trafficking em Lote
+- [📁 bulk-ttd](bulk-ttd/README.md) — Bulk The Trade Desk
 - [📁 calculadora-adops](calculadora-adops/README.md) — Calculadora AdOps
 - [📁 calculadora-alcance](calculadora-alcance/README.md) — Calculadora de Alcance e Cobertura
 - [📁 calculadora-alcance-cobertura](calculadora-alcance-cobertura/README.md) — Calculadora de Alcance e Cobertura
