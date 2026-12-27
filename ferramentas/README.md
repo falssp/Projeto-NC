@@ -635,6 +635,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC ROAS Calc**](nc-roas-calc/) | Calcula o ROAS a partir de receita e custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-roas-calc/) |
 | [**NC VTR Calc**](nc-vtr-calc/) | Calcula o VTR (views ÷ impressões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vtr-calc/) |
 | [**NC CPV Calc**](nc-cpv-calc/) | Calcula o CPV a partir de custo e views | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpv-calc/) |
+| [**NC CVR From Clicks**](nc-cvr-from-clicks/) | Calcula a taxa de conversão (conversões ÷ cliques) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cvr-from-clicks/) |
 
 ---
 
@@ -1553,6 +1554,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-roas-calc](nc-roas-calc/README.md) — NC ROAS Calc
 - [📁 nc-vtr-calc](nc-vtr-calc/README.md) — NC VTR Calc
 - [📁 nc-cpv-calc](nc-cpv-calc/README.md) — NC CPV Calc
+- [📁 nc-cvr-from-clicks](nc-cvr-from-clicks/README.md) — NC CVR From Clicks
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
