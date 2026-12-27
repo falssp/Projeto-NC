@@ -621,6 +621,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Is Palindrome**](nc-is-palindrome/) | Diz se cada texto é palíndromo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-palindrome/) |
 | [**NC Has Digits**](nc-has-digits/) | Diz se cada linha contém números | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-has-digits/) |
 | [**NC Is Email**](nc-is-email/) | Diz se cada linha parece um e-mail válido | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-email/) |
+| [**NC Is URL**](nc-is-url/) | Diz se cada linha parece uma URL válida | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-url/) |
 
 ---
 
@@ -1465,6 +1466,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-is-palindrome](nc-is-palindrome/README.md) — NC Is Palindrome
 - [📁 nc-has-digits](nc-has-digits/README.md) — NC Has Digits
 - [📁 nc-is-email](nc-is-email/README.md) — NC Is Email
+- [📁 nc-is-url](nc-is-url/README.md) — NC Is URL
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
