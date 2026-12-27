@@ -584,6 +584,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pad Left**](nc-pad-left/) | Completa cada linha à esquerda até um tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-left/) |
 | [**NC Pad Right**](nc-pad-right/) | Completa cada linha à direita até um tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-right/) |
 | [**NC Double**](nc-double/) | Dobra cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-double/) |
+| [**NC Half**](nc-half/) | Divide cada valor por dois | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-half/) |
 
 ---
 
@@ -1391,6 +1392,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pad-left](nc-pad-left/README.md) — NC Pad Left
 - [📁 nc-pad-right](nc-pad-right/README.md) — NC Pad Right
 - [📁 nc-double](nc-double/README.md) — NC Double
+- [📁 nc-half](nc-half/README.md) — NC Half
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
