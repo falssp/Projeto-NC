@@ -528,6 +528,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Minutes To Hours**](nc-minutes-to-hours/) | Converte minutos em horas e minutos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-minutes-to-hours/) |
 | [**NC Temperature**](nc-temperature/) | Converte entre Celsius e Fahrenheit | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-temperature/) |
 | [**NC Distance Units**](nc-distance-units/) | Converte entre quilômetros e milhas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-distance-units/) |
+| [**NC Weight Units**](nc-weight-units/) | Converte entre quilos e libras | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weight-units/) |
 
 ---
 
@@ -1279,6 +1280,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-minutes-to-hours](nc-minutes-to-hours/README.md) — NC Minutes To Hours
 - [📁 nc-temperature](nc-temperature/README.md) — NC Temperature
 - [📁 nc-distance-units](nc-distance-units/README.md) — NC Distance Units
+- [📁 nc-weight-units](nc-weight-units/README.md) — NC Weight Units
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
