@@ -12,11 +12,12 @@ Leia uma exportação (BMS, BCS, bulk de qualquer plataforma) e devolva um CSV n
 
 ## Funcionalidades
 - Carrega CSV/TSV (arquivo ou colagem), detecta o separador e trata aspas e acentos (UTF-8 ou Windows-1252)
-- Mapeia por nome automaticamente (ignora acento, caixa e pontuação), com apelidos opcionais "origem = destino"
-- Ajuste manual por coluna: coluna de origem, valor fixo e transformação (datas, decimal vírgula/ponto, maiúsculas, sem acento, snake)
-- Avisa colunas do destino sem origem e colunas da origem não usadas
-- Exporta CSV (; , ou tab), com ou sem BOM, e copia TSV
-- Salva o mapeamento por perfil no navegador para reaproveitar
+- **Destino opcional:** com o cabeçalho do modelo, mapeia por nome (ignora acento/caixa, usa sinônimos de AdOps como Impressions = Impressões); sem ele, espelha a origem
+- Faz tudo sozinho e deixa você mexer: renomear, reordenar, remover e adicionar colunas, escolher a coluna de origem, fixar valores e transformar (datas, decimal vírgula/ponto, maiúsculas, sem acento)
+- "Padronizar" detecta colunas de data e número e converte tudo de uma vez
+- Resultado editável célula a célula antes de exportar
+- Avisos: linhas com número de colunas diferente (colunas extras viram coluna_N, nada é descartado), colunas sem origem e colunas não usadas
+- Exporta CSV (; , ou tab), com ou sem BOM, e copia TSV; salva perfis de mapeamento no navegador
 - Offline: nada é enviado a servidor
 - Uso: back office (operação)
 
