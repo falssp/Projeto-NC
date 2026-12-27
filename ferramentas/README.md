@@ -606,6 +606,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Add 7 Days**](nc-add-7-days/) | Soma 7 dias a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-7-days/) |
 | [**NC Sub 7 Days**](nc-sub-7-days/) | Subtrai 7 dias de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sub-7-days/) |
 | [**NC Add 30 Days**](nc-add-30-days/) | Soma 30 dias a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-30-days/) |
+| [**NC Add 90 Days**](nc-add-90-days/) | Soma 90 dias a cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-90-days/) |
 
 ---
 
@@ -1435,6 +1436,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-add-7-days](nc-add-7-days/README.md) — NC Add 7 Days
 - [📁 nc-sub-7-days](nc-sub-7-days/README.md) — NC Sub 7 Days
 - [📁 nc-add-30-days](nc-add-30-days/README.md) — NC Add 30 Days
+- [📁 nc-add-90-days](nc-add-90-days/README.md) — NC Add 90 Days
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
