@@ -663,6 +663,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Index Vs Base**](nc-index-vs-base/) | Calcula o índice (valor ÷ base × 100) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-index-vs-base/) |
 | [**NC Share Pct**](nc-share-pct/) | Calcula a participação % (parte total) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-share-pct/) |
 | [**NC Diff Abs**](nc-diff-abs/) | Calcula a diferença absoluta entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-abs/) |
+| [**NC PP Change**](nc-pp-change/) | Calcula a variação em pontos percentuais (antes depois) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pp-change/) |
 
 ---
 
@@ -1609,6 +1610,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-index-vs-base](nc-index-vs-base/README.md) — NC Index Vs Base
 - [📁 nc-share-pct](nc-share-pct/README.md) — NC Share Pct
 - [📁 nc-diff-abs](nc-diff-abs/README.md) — NC Diff Abs
+- [📁 nc-pp-change](nc-pp-change/README.md) — NC PP Change
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
