@@ -510,6 +510,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Date Add Months**](nc-date-add-months/) | Soma ou subtrai meses de cada data, ajustando o fim do mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-add-months/) |
 | [**NC Date Swap DM**](nc-date-swap-dm/) | Troca dia e mês em datas (DD/MM ↔ MM/DD) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-swap-dm/) |
 | [**NC Date Compact**](nc-date-compact/) | Converte datas para AAAAMMDD | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-compact/) |
+| [**NC YYYYMMDD Parse**](nc-yyyymmdd-parse/) | Converte AAAAMMDD para DD/MM/AAAA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-yyyymmdd-parse/) |
 
 ---
 
@@ -1243,6 +1244,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-date-add-months](nc-date-add-months/README.md) — NC Date Add Months
 - [📁 nc-date-swap-dm](nc-date-swap-dm/README.md) — NC Date Swap DM
 - [📁 nc-date-compact](nc-date-compact/README.md) — NC Date Compact
+- [📁 nc-yyyymmdd-parse](nc-yyyymmdd-parse/README.md) — NC YYYYMMDD Parse
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
