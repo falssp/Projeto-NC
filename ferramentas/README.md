@@ -630,6 +630,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pipe Wrap**](nc-pipe-wrap/) | Coloca cada linha entre barras verticais | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pipe-wrap/) |
 | [**NC CTR Calc**](nc-ctr-calc/) | Calcula o CTR a partir de cliques e impressões | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ctr-calc/) |
 | [**NC CPM Calc**](nc-cpm-calc/) | Calcula o CPM a partir de custo e impressões | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpm-calc/) |
+| [**NC CPC Calc**](nc-cpc-calc/) | Calcula o CPC a partir de custo e cliques | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpc-calc/) |
 
 ---
 
@@ -1543,6 +1544,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pipe-wrap](nc-pipe-wrap/README.md) — NC Pipe Wrap
 - [📁 nc-ctr-calc](nc-ctr-calc/README.md) — NC CTR Calc
 - [📁 nc-cpm-calc](nc-cpm-calc/README.md) — NC CPM Calc
+- [📁 nc-cpc-calc](nc-cpc-calc/README.md) — NC CPC Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
