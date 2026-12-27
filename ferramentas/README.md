@@ -660,6 +660,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CAC Payback**](nc-cac-payback/) | Estima o payback em meses (CAC ÷ margem mensal) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cac-payback/) |
 | [**NC Margin Pct**](nc-margin-pct/) | Calcula a margem % (receita custo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-pct/) |
 | [**NC Profit**](nc-profit/) | Calcula o lucro (receita custo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-profit/) |
+| [**NC Index Vs Base**](nc-index-vs-base/) | Calcula o índice (valor ÷ base × 100) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-index-vs-base/) |
 
 ---
 
@@ -1603,6 +1604,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cac-payback](nc-cac-payback/README.md) — NC CAC Payback
 - [📁 nc-margin-pct](nc-margin-pct/README.md) — NC Margin Pct
 - [📁 nc-profit](nc-profit/README.md) — NC Profit
+- [📁 nc-index-vs-base](nc-index-vs-base/README.md) — NC Index Vs Base
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
