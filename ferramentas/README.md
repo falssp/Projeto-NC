@@ -554,6 +554,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC File Basename**](nc-file-basename/) | Mostra o nome do arquivo sem pasta e sem extensão | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-file-basename/) |
 | [**NC Path Last**](nc-path-last/) | Mostra o último trecho de cada caminho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-path-last/) |
 | [**NC Percent Diff**](nc-percent-diff/) | Calcula a variação percentual entre dois valores (antes depois) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-diff/) |
+| [**NC Avg Line**](nc-avg-line/) | Calcula a média dos números de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-avg-line/) |
 
 ---
 
@@ -1331,6 +1332,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-file-basename](nc-file-basename/README.md) — NC File Basename
 - [📁 nc-path-last](nc-path-last/README.md) — NC Path Last
 - [📁 nc-percent-diff](nc-percent-diff/README.md) — NC Percent Diff
+- [📁 nc-avg-line](nc-avg-line/README.md) — NC Avg Line
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
