@@ -612,6 +612,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Day Number**](nc-day-number/) | Extrai o dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-day-number/) |
 | [**NC Is Leap Date**](nc-is-leap-date/) | Diz se o ano de cada data é bissexto | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-leap-date/) |
 | [**NC ISO Date**](nc-iso-date/) | Converte datas para AAAA-MM-DD | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-iso-date/) |
+| [**NC Upper First Letter**](nc-upper-first-letter/) | Coloca a primeira letra de cada linha em maiúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-first-letter/) |
 
 ---
 
@@ -1447,6 +1448,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-day-number](nc-day-number/README.md) — NC Day Number
 - [📁 nc-is-leap-date](nc-is-leap-date/README.md) — NC Is Leap Date
 - [📁 nc-iso-date](nc-iso-date/README.md) — NC ISO Date
+- [📁 nc-upper-first-letter](nc-upper-first-letter/README.md) — NC Upper First Letter
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
