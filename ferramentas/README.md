@@ -797,6 +797,15 @@ Ferramentas de consulta e aprendizado.
 | [**Bulk Kwai Ads**](bulk-kwai-ads/) | Campanhas, grupos de anúncios e criativos do Kwai em planilha, com validação de objetivo, orçamento e lance. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-kwai-ads/) |
 | [**Bulk Xandr / Microsoft Invest**](bulk-xandr/) | Insertion orders, line items e criativos do Xandr (Microsoft Invest) em planilha, com validação de orçamento, lances e referências. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-xandr/) |
 | [**Bulk Yahoo DSP**](bulk-yahoo-dsp/) | Campanhas, line items e criativos do Yahoo DSP em planilha, com validação de canal, orçamento e lances. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-yahoo-dsp/) |
+| [**Bulk GA4 Plano de Eventos**](bulk-ga4-events/) | Planeje eventos, parâmetros e conversões do GA4 em planilha, com validação de nomes (snake_case, 40 caracteres) e referências. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-ga4-events/) |
+| [**Bulk GTM Plano de Tags**](bulk-gtm-plan/) | Planeje tags, gatilhos e variáveis do Google Tag Manager em planilha, com validação de nomenclatura e referências. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-gtm-plan/) |
+| [**Bulk Matriz de UTMs**](bulk-utm-matrix/) | Monte a matriz de campanhas × links com UTMs padronizadas, valide e gere as URLs finais em CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-utm-matrix/) |
+| [**Bulk Plano de Mídia**](bulk-media-plan/) | Monte o plano de mídia por canal, veículo e flight, com validação de verba, KPI e períodos dentro da campanha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-media-plan/) |
+| [**Bulk Matriz de Criativos**](bulk-creative-matrix/) | Monte a matriz de criativos por formato, tamanho e peça, com validação de tamanho, duração, peso e nomenclatura. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-creative-matrix/) |
+| [**Bulk Plano de Audiências**](bulk-audience-plan/) | Planeje audiências por plataforma (first-party, lookalike, interesse, retargeting) com tamanho, janela e validação. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-audience-plan/) |
+| [**Bulk Plano de Conversões**](bulk-floodlight-plan/) | Planeje atividades Floodlight e eventos de conversão (pixels) com contagem, janelas e referências por campanha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-floodlight-plan/) |
+| [**Bulk Dicionário de Valores NC**](bulk-nc-dictionary/) | Monte o dicionário de valores permitidos por campo da nomenclatura (NC), valide o padrão dos códigos e exporte em CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-nc-dictionary/) |
+| [**Hub de Bulk Sheets**](bulk-hub/) | Catálogo com busca de todas as ferramentas bulk | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-hub/) |
 
 <!-- links:start -->
 ---
@@ -837,19 +846,27 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-adform](bulk-adform/README.md) — Bulk Adform
 - [📁 bulk-amazon-dsp](bulk-amazon-dsp/README.md) — Bulk Amazon DSP
 - [📁 bulk-amazon-sponsored](bulk-amazon-sponsored/README.md) — Bulk Amazon Sponsored Ads
+- [📁 bulk-audience-plan](bulk-audience-plan/README.md) — Bulk Plano de Audiências
 - [📁 bulk-celtra](bulk-celtra/README.md) — Bulk Celtra
+- [📁 bulk-creative-matrix](bulk-creative-matrix/README.md) — Bulk Matriz de Criativos
 - [📁 bulk-criteo](bulk-criteo/README.md) — Bulk Criteo
 - [📁 bulk-flashtalking](bulk-flashtalking/README.md) — Bulk Flashtalking
+- [📁 bulk-floodlight-plan](bulk-floodlight-plan/README.md) — Bulk Plano de Conversões
+- [📁 bulk-ga4-events](bulk-ga4-events/README.md) — Bulk GA4 Plano de Eventos
 - [📁 bulk-google-ads](bulk-google-ads/README.md) — Bulk Google Ads (Search)
 - [📁 bulk-google-cm360](bulk-google-cm360/README.md) — Bulk CM360 (estilo Bulkdozer)
 - [📁 bulk-google-dv360](bulk-google-dv360/README.md) — Bulk DV360 (estilo SDF simplificado)
 - [📁 bulk-google-gam](bulk-google-gam/README.md) — Bulk Google Ad Manager
+- [📁 bulk-gtm-plan](bulk-gtm-plan/README.md) — Bulk GTM Plano de Tags
+- [📁 bulk-hub](bulk-hub/README.md) — Hub de Bulk Sheets
 - [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
 - [📁 bulk-kwai-ads](bulk-kwai-ads/README.md) — Bulk Kwai Ads
 - [📁 bulk-linkedin-ads](bulk-linkedin-ads/README.md) — Bulk LinkedIn Ads
+- [📁 bulk-media-plan](bulk-media-plan/README.md) — Bulk Plano de Mídia
 - [📁 bulk-mercadolivre-ads](bulk-mercadolivre-ads/README.md) — Bulk Mercado Livre Ads
 - [📁 bulk-meta-ads](bulk-meta-ads/README.md) — Bulk Meta Ads
 - [📁 bulk-microsoft-ads](bulk-microsoft-ads/README.md) — Bulk Microsoft Advertising
+- [📁 bulk-nc-dictionary](bulk-nc-dictionary/README.md) — Bulk Dicionário de Valores NC
 - [📁 bulk-outbrain](bulk-outbrain/README.md) — Bulk Outbrain
 - [📁 bulk-pinterest-ads](bulk-pinterest-ads/README.md) — Bulk Pinterest Ads
 - [📁 bulk-reddit-ads](bulk-reddit-ads/README.md) — Bulk Reddit Ads
@@ -863,6 +880,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-tiktok-ads](bulk-tiktok-ads/README.md) — Bulk TikTok Ads
 - [📁 bulk-trafficking](bulk-trafficking/README.md) — Editor de Trafficking em Lote
 - [📁 bulk-ttd](bulk-ttd/README.md) — Bulk The Trade Desk
+- [📁 bulk-utm-matrix](bulk-utm-matrix/README.md) — Bulk Matriz de UTMs
 - [📁 bulk-x-ads](bulk-x-ads/README.md) — Bulk X Ads
 - [📁 bulk-xandr](bulk-xandr/README.md) — Bulk Xandr / Microsoft Invest
 - [📁 bulk-yahoo-dsp](bulk-yahoo-dsp/README.md) — Bulk Yahoo DSP
