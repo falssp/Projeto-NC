@@ -557,6 +557,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Avg Line**](nc-avg-line/) | Calcula a média dos números de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-avg-line/) |
 | [**NC Sum Line**](nc-sum-line/) | Soma os números de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sum-line/) |
 | [**NC Max Line**](nc-max-line/) | Mostra o maior número de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-max-line/) |
+| [**NC Min Line**](nc-min-line/) | Mostra o menor número de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-line/) |
 
 ---
 
@@ -1337,6 +1338,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-avg-line](nc-avg-line/README.md) — NC Avg Line
 - [📁 nc-sum-line](nc-sum-line/README.md) — NC Sum Line
 - [📁 nc-max-line](nc-max-line/README.md) — NC Max Line
+- [📁 nc-min-line](nc-min-line/README.md) — NC Min Line
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
