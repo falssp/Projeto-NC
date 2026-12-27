@@ -546,6 +546,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Ensure Suffix**](nc-ensure-suffix/) | Garante um sufixo em cada linha, sem duplicar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ensure-suffix/) |
 | [**NC Lowercase First**](nc-lowercase-first/) | Coloca a primeira letra de cada linha em minúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lowercase-first/) |
 | [**NC Upper Words**](nc-upper-words/) | Coloca siglas em maiúsculas dentro dos textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-words/) |
+| [**NC URL Host**](nc-url-host/) | Extrai o domínio (host) de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-host/) |
 
 ---
 
@@ -1315,6 +1316,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ensure-suffix](nc-ensure-suffix/README.md) — NC Ensure Suffix
 - [📁 nc-lowercase-first](nc-lowercase-first/README.md) — NC Lowercase First
 - [📁 nc-upper-words](nc-upper-words/README.md) — NC Upper Words
+- [📁 nc-url-host](nc-url-host/README.md) — NC URL Host
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
