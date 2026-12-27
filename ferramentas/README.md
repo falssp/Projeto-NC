@@ -672,6 +672,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Days In Year**](nc-days-in-year/) | Mostra quantos dias tem o ano de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-in-year/) |
 | [**NC Pct Of Year**](nc-pct-of-year/) | Mostra quanto do ano já passou na data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pct-of-year/) |
 | [**NC Pct Of Month**](nc-pct-of-month/) | Mostra quanto do mês já passou na data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pct-of-month/) |
+| [**NC Bimester**](nc-bimester/) | Mostra o bimestre (B1 a B6) de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bimester/) |
 
 ---
 
@@ -1627,6 +1628,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-days-in-year](nc-days-in-year/README.md) — NC Days In Year
 - [📁 nc-pct-of-year](nc-pct-of-year/README.md) — NC Pct Of Year
 - [📁 nc-pct-of-month](nc-pct-of-month/README.md) — NC Pct Of Month
+- [📁 nc-bimester](nc-bimester/README.md) — NC Bimester
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
