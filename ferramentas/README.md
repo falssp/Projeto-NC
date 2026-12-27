@@ -668,6 +668,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Is Business Day**](nc-is-business-day/) | Diz se a data cai em dia útil (sem feriados) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-business-day/) |
 | [**NC Prev Business Day**](nc-prev-business-day/) | Mostra o dia útil anterior (sem feriados) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prev-business-day/) |
 | [**NC Add Business Days**](nc-add-business-days/) | Soma N dias úteis à data (sem feriados) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-add-business-days/) |
+| [**NC End Of Week**](nc-end-of-week/) | Mostra o domingo da semana de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-end-of-week/) |
 
 ---
 
@@ -1619,6 +1620,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-is-business-day](nc-is-business-day/README.md) — NC Is Business Day
 - [📁 nc-prev-business-day](nc-prev-business-day/README.md) — NC Prev Business Day
 - [📁 nc-add-business-days](nc-add-business-days/README.md) — NC Add Business Days
+- [📁 nc-end-of-week](nc-end-of-week/README.md) — NC End Of Week
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
