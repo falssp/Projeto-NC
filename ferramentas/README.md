@@ -559,6 +559,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Max Line**](nc-max-line/) | Mostra o maior número de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-max-line/) |
 | [**NC Min Line**](nc-min-line/) | Mostra o menor número de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-min-line/) |
 | [**NC Count Numbers**](nc-count-numbers/) | Conta quantos números há em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-numbers/) |
+| [**NC Round Thousands**](nc-round-thousands/) | Arredonda valores para o milhar mais próximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-thousands/) |
 
 ---
 
@@ -1341,6 +1342,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-max-line](nc-max-line/README.md) — NC Max Line
 - [📁 nc-min-line](nc-min-line/README.md) — NC Min Line
 - [📁 nc-count-numbers](nc-count-numbers/README.md) — NC Count Numbers
+- [📁 nc-round-thousands](nc-round-thousands/README.md) — NC Round Thousands
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
