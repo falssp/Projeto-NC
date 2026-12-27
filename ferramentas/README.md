@@ -514,6 +514,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Alternate Case**](nc-alternate-case/) | Alterna maiúsculas e minúsculas letra a letra | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-alternate-case/) |
 | [**NC Mirror Text**](nc-mirror-text/) | Escreve cada linha de trás para frente (letra a letra) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mirror-text/) |
 | [**NC Underline Text**](nc-underline-text/) | Coloca uma linha de = ou - sob cada título | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-underline-text/) |
+| [**NC Sentence End**](nc-sentence-end/) | Garante pontuação final em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sentence-end/) |
 
 ---
 
@@ -1251,6 +1252,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-alternate-case](nc-alternate-case/README.md) — NC Alternate Case
 - [📁 nc-mirror-text](nc-mirror-text/README.md) — NC Mirror Text
 - [📁 nc-underline-text](nc-underline-text/README.md) — NC Underline Text
+- [📁 nc-sentence-end](nc-sentence-end/README.md) — NC Sentence End
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
