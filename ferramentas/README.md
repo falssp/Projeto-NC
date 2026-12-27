@@ -618,6 +618,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Vowel Count**](nc-vowel-count/) | Conta as vogais de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vowel-count/) |
 | [**NC Digit Count**](nc-digit-count/) | Conta os dígitos de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-digit-count/) |
 | [**NC Upper Count**](nc-upper-count/) | Conta as letras maiúsculas de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-count/) |
+| [**NC Is Palindrome**](nc-is-palindrome/) | Diz se cada texto é palíndromo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-palindrome/) |
 
 ---
 
@@ -1459,6 +1460,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-vowel-count](nc-vowel-count/README.md) — NC Vowel Count
 - [📁 nc-digit-count](nc-digit-count/README.md) — NC Digit Count
 - [📁 nc-upper-count](nc-upper-count/README.md) — NC Upper Count
+- [📁 nc-is-palindrome](nc-is-palindrome/README.md) — NC Is Palindrome
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
