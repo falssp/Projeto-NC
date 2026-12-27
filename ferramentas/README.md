@@ -578,6 +578,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Extract Hashtags**](nc-extract-hashtags/) | Extrai as hashtags de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-extract-hashtags/) |
 | [**NC First Word**](nc-first-word/) | Extrai a primeira palavra de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-word/) |
 | [**NC Last Word**](nc-last-word/) | Extrai a última palavra de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-last-word/) |
+| [**NC Word Count Line**](nc-word-count-line/) | Conta as palavras de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-word-count-line/) |
 
 ---
 
@@ -1379,6 +1380,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-extract-hashtags](nc-extract-hashtags/README.md) — NC Extract Hashtags
 - [📁 nc-first-word](nc-first-word/README.md) — NC First Word
 - [📁 nc-last-word](nc-last-word/README.md) — NC Last Word
+- [📁 nc-word-count-line](nc-word-count-line/README.md) — NC Word Count Line
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
