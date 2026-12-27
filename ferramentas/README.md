@@ -632,6 +632,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CPM Calc**](nc-cpm-calc/) | Calcula o CPM a partir de custo e impressões | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpm-calc/) |
 | [**NC CPC Calc**](nc-cpc-calc/) | Calcula o CPC a partir de custo e cliques | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpc-calc/) |
 | [**NC CPA Calc**](nc-cpa-calc/) | Calcula o CPA a partir de custo e conversões | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpa-calc/) |
+| [**NC ROAS Calc**](nc-roas-calc/) | Calcula o ROAS a partir de receita e custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-roas-calc/) |
 
 ---
 
@@ -1547,6 +1548,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cpm-calc](nc-cpm-calc/README.md) — NC CPM Calc
 - [📁 nc-cpc-calc](nc-cpc-calc/README.md) — NC CPC Calc
 - [📁 nc-cpa-calc](nc-cpa-calc/README.md) — NC CPA Calc
+- [📁 nc-roas-calc](nc-roas-calc/README.md) — NC ROAS Calc
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
