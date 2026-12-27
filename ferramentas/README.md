@@ -806,6 +806,12 @@ Ferramentas de consulta e aprendizado.
 | [**Bulk Plano de Conversões**](bulk-floodlight-plan/) | Planeje atividades Floodlight e eventos de conversão (pixels) com contagem, janelas e referências por campanha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-floodlight-plan/) |
 | [**Bulk Dicionário de Valores NC**](bulk-nc-dictionary/) | Monte o dicionário de valores permitidos por campo da nomenclatura (NC), valide o padrão dos códigos e exporte em CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-nc-dictionary/) |
 | [**Hub de Bulk Sheets**](bulk-hub/) | Catálogo com busca de todas as ferramentas bulk | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-hub/) |
+| [**P2C Modelos de Atribuição**](p2c-modelos/) | Compare primeiro toque, último toque, linear, decaimento temporal e posição (em U) a partir dos caminhos de conversão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-modelos/) |
+| [**P2C Conversões Assistidas**](p2c-assistidas/) | Veja, por canal, conversões de último clique, primeiro toque e assistidas, e a razão assistida ÷ último toque. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-assistidas/) |
+| [**P2C Atribuição Markov**](p2c-markov/) | Atribuição por cadeia de Markov: efeito de remoção de cada canal sobre a probabilidade de conversão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-markov/) |
+| [**P2C Sequências e Comprimento**](p2c-sequencias/) | Top caminhos, comprimento médio, taxa de toque único, primeiros e últimos toques e transições mais comuns. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-sequencias/) |
+| [**P2C Sobreposição de Canais**](p2c-overlap/) | Matriz de sobreposição: em quantas conversões dois canais aparecem juntos (P(coluna | linha) e Jaccard). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-overlap/) |
+| [**P2C Janela de Conversão**](p2c-janela/) | Distribuição do tempo entre o primeiro toque e a conversão e janela de lookback sugerida (P50, P80, P90, P95). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-janela/) |
 
 <!-- links:start -->
 ---
@@ -1685,6 +1691,12 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ellipsis](nc-ellipsis/README.md) — NC Ellipsis
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
+- [📁 p2c-assistidas](p2c-assistidas/README.md) — P2C Conversões Assistidas
+- [📁 p2c-janela](p2c-janela/README.md) — P2C Janela de Conversão
+- [📁 p2c-markov](p2c-markov/README.md) — P2C Atribuição Markov
+- [📁 p2c-modelos](p2c-modelos/README.md) — P2C Modelos de Atribuição
+- [📁 p2c-overlap](p2c-overlap/README.md) — P2C Sobreposição de Canais
+- [📁 p2c-sequencias](p2c-sequencias/README.md) — P2C Sequências e Comprimento
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
 - [📁 padroes-nc](padroes-nc/README.md) — Padrões de NC
 - [📁 pixel-tester](pixel-tester/README.md) — Pixel Tester
