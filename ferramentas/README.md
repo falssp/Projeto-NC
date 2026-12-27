@@ -844,6 +844,14 @@ Ferramentas de consulta e aprendizado.
 | [**P2C Outliers por IQR**](p2c-outliers-iqr/) | Encontre valores atípicos pela regra de Tukey (quartis e cercas) e veja o impacto na média. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-outliers-iqr/) |
 | [**P2C Discrepância entre Sistemas**](p2c-discrepancia/) | Compare impressões ou cliques entre dois sistemas (ex.: ad server × DSP) e sinalize o que passa da tolerância. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-discrepancia/) |
 | [**P2C Percentis e Distribuição**](p2c-percentis/) | Percentis (1 a 99), média, desvio, coeficiente de variação e histograma de uma lista de valores. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-percentis/) |
+| [**TI Matriz de Prioridade ITIL**](ti-matriz-prioridade/) | Calcule a prioridade de incidentes (P1 a P4) por impacto × urgência e o SLA de resolução correspondente. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-matriz-prioridade/) |
+| [**TI SLA de Incidentes**](ti-sla-incidentes/) | Meça o tempo de resolução de cada incidente contra o SLA da sua prioridade e veja violações e chamados abertos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-sla-incidentes/) |
+| [**TI Revisão de Acessos**](ti-revisao-acessos/) | Cole a lista de acessos e encontre contas inativas, perfis administrativos, acessos duplicados e usuários com excesso de privilégio. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-revisao-acessos/) |
+| [**TI Matriz RBAC e Segregação de Funções**](ti-matriz-rbac/) | Monte a matriz perfil × permissão e detecte conflitos de segregação de funções (SoD) em cada perfil. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-matriz-rbac/) |
+| [**TI Risco de Mudança (ITIL)**](ti-risco-mudanca/) | Pontue cada requisição de mudança e classifique como padrão, normal ou de alto risco, com o nível de aprovação sugerido. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-risco-mudanca/) |
+| [**TI Entrada, Mudança e Saída (JML)**](ti-jml-acessos/) | Compare os acessos atuais com os esperados do cargo e gere a lista de concessões e revogações por pessoa. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-jml-acessos/) |
+| [**TI MTTR, MTBF e Disponibilidade**](ti-mttr-mtbf/) | A partir do histórico de indisponibilidades, calcule MTTR, MTBF e a disponibilidade do período. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-mttr-mtbf/) |
+| [**TI Calculadora de Disponibilidade (SLA)**](ti-disponibilidade-sla/) | Quanta indisponibilidade cada SLA permite por ano, mês, semana e dia, e a disponibilidade de componentes em série ou paralelo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-disponibilidade-sla/) |
 
 <!-- links:start -->
 ---
@@ -1804,6 +1812,14 @@ Ferramentas de consulta e aprendizado.
 - [📁 tag-inspector](tag-inspector/README.md) — 🔬 Tag Inspector
 - [📁 taxonomy-builder](taxonomy-builder/README.md) — Taxonomy Builder
 - [📁 term-health-check](term-health-check/README.md) — Term Health Check
+- [📁 ti-disponibilidade-sla](ti-disponibilidade-sla/README.md) — TI Calculadora de Disponibilidade (SLA)
+- [📁 ti-jml-acessos](ti-jml-acessos/README.md) — TI Entrada, Mudança e Saída (JML)
+- [📁 ti-matriz-prioridade](ti-matriz-prioridade/README.md) — TI Matriz de Prioridade ITIL
+- [📁 ti-matriz-rbac](ti-matriz-rbac/README.md) — TI Matriz RBAC e Segregação de Funções
+- [📁 ti-mttr-mtbf](ti-mttr-mtbf/README.md) — TI MTTR, MTBF e Disponibilidade
+- [📁 ti-revisao-acessos](ti-revisao-acessos/README.md) — TI Revisão de Acessos
+- [📁 ti-risco-mudanca](ti-risco-mudanca/README.md) — TI Risco de Mudança (ITIL)
+- [📁 ti-sla-incidentes](ti-sla-incidentes/README.md) — TI SLA de Incidentes
 - [📁 timezone-converter](timezone-converter/README.md) — Conversor de Timezone
 - [📁 trafficking-sheet](trafficking-sheet/README.md) — Trafficking Sheet Generator
 - [📁 ul-taxonomias](ul-taxonomias/README.md) — Dicionário de Taxonomias UL
