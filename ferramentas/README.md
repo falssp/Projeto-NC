@@ -589,6 +589,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Cube**](nc-cube/) | Eleva cada valor ao cubo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cube/) |
 | [**NC Negate**](nc-negate/) | Inverte o sinal de cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-negate/) |
 | [**NC Is Even**](nc-is-even/) | Diz se cada inteiro é par ou ímpar | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-even/) |
+| [**NC Factorial**](nc-factorial/) | Calcula o fatorial de cada inteiro (até 170) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-factorial/) |
 
 ---
 
@@ -1401,6 +1402,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cube](nc-cube/README.md) — NC Cube
 - [📁 nc-negate](nc-negate/README.md) — NC Negate
 - [📁 nc-is-even](nc-is-even/README.md) — NC Is Even
+- [📁 nc-factorial](nc-factorial/README.md) — NC Factorial
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
