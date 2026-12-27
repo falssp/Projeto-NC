@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remapeador de Colunas CSV — NC Tool</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--bg:#fff;--bg2:#f8fafc;--bg3:#f1f5f9;--border:#e2e8f0;--border2:#cbd5e1;--fg:#0f172a;--fg2:#475569;--fg3:#94a3b8;--accent:#4f46e5;--accrgb:79,70,229}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;--fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;--accent:#a5b4fc;--accrgb:165,180,252;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;--fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;--accent:#a5b4fc;--accrgb:165,180,252;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+.header{padding:18px 24px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header h1{font-size:18px;font-weight:700}.header p{font-size:12px;color:var(--fg2);margin-top:2px}
+.wrap{padding:16px 24px 40px;display:flex;flex-direction:column;gap:12px}
+.note{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--fg2)}
+textarea{width:100%;min-height:150px;background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:10px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:12px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.bar label{display:block;font-size:11px;color:var(--fg2);margin-bottom:2px}
+.bar input{background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:6px 8px;font-size:12px;width:90px}
+.btn{background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:6px 11px;font-size:12px;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.kp{display:flex;flex-wrap:wrap;gap:8px}.k{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:130px}.k b{display:block;font-size:18px}.k span{font-size:11px;color:var(--fg2)}
+.tb{overflow:auto;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:6px 9px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}th{background:var(--bg3);position:sticky;top:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+h2{font-size:13px;margin:4px 0}
+.err{color:#dc2626;font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+
+select,input.t{background:var(--bg2);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:5px 7px;font-size:12px;font-family:inherit;max-width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+textarea{min-height:110px}
+.ok{color:#16a34a}.warn{color:#d97706}
+td.m select{min-width:180px}
+</style>
+</head>
+<body>
+<div class="header"><div><h1>🧬 Remapeador de Colunas CSV</h1><p>Leia uma exportação (BMS, BCS, bulk de qualquer plataforma) e devolva um CSV nas colunas exatas do modelo de destino.</p></div><button class="btn" id="theme-btn" onclick="toggleTheme()" title="Alternar tema">🌓 Tema</button></div>
+<div class="wrap">
+<div class="note"><b>Como usar:</b> 1) cole ou carregue a exportação (com cabeçalho). 2) Cole a linha de cabeçalho do modelo de destino (ou carregue um arquivo). 3) Confira o mapeamento automático, ajuste os campos e exporte. Nenhum modelo oficial é embutido: o destino é sempre o seu. Tudo roda no navegador, nada é enviado.</div>
+<div class="grid2">
+<div><h2>1. Origem (exportação)</h2><textarea id="src" spellcheck="false" placeholder="Cole aqui o CSV/TSV exportado, com cabeçalho"></textarea><div class="bar" style="margin-top:6px"><input type="file" id="fsrc" accept=".csv,.tsv,.txt"><div><label>Separador</label><select id="dsrc"><option value="">auto</option><option value=";">;</option><option value=",">,</option><option value="\t">tab</option><option value="|">|</option></select></div></div></div>
+<div><h2>2. Destino (cabeçalho do modelo)</h2><textarea id="tgt" spellcheck="false" placeholder="Cole a linha de cabeçalho do modelo, ou o modelo inteiro"></textarea><div class="bar" style="margin-top:6px"><input type="file" id="ftgt" accept=".csv,.tsv,.txt"><div><label>Separador</label><select id="dtgt"><option value="">auto</option><option value=";">;</option><option value=",">,</option><option value="\t">tab</option><option value="|">|</option></select></div></div></div>
+</div>
+<div><h2>Apelidos (opcional): <code>nome na origem = nome no destino</code>, um por linha</h2><textarea id="alias" spellcheck="false" style="min-height:60px" placeholder="Impressions = Impressões&#10;Ad Name = Nome do anúncio"></textarea></div>
+<div class="bar">
+<div><label>Perfil</label><input class="t" id="pname" placeholder="ex.: BMS → modelo X" style="width:200px"></div>
+<button class="btn" onclick="saveP()">Salvar mapeamento</button><button class="btn" onclick="loadP()">Carregar</button><button class="btn" onclick="delP()">Excluir</button>
+<button class="btn pri" onclick="run(true)">Mapear automaticamente</button><button class="btn" onclick="ex()">Exemplo</button>
+</div>
+<div class="kp" id="kp"></div>
+<div id="err" class="err"></div>
+<h2>3. Mapeamento</h2>
+<div class="tb"><table id="map"></table></div>
+<div class="bar">
+<div><label>Separador de saída</label><select id="dout"><option value=";">;</option><option value=",">,</option><option value="\t">tab</option></select></div>
+<div><label>Aspas</label><select id="q"><option value="min">só quando preciso</option><option value="all">em tudo</option></select></div>
+<div><label>Codificação</label><select id="bom"><option value="1">UTF-8 com BOM (Excel)</option><option value="0">UTF-8</option></select></div>
+<button class="btn pri" onclick="dl()">⬇ Baixar CSV</button><button class="btn" onclick="cp()">Copiar TSV</button>
+</div>
+<h2>Prévia (10 primeiras linhas)</h2>
+<div class="tb"><table id="prev"></table></div>
+</div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800);}
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function parse(txt,d){txt=String(txt||'').replace(/^\uFEFF/,'');if(!txt.trim())return {rows:[],d:d||';'};if(!d){const l=txt.split(/\r?\n/).slice(0,5).join('\n'),c=s=>(l.match(new RegExp(s==='\t'?'\t':'\\'+s,'g'))||[]).length;d=[['\t',c('\t')],[';',c(';')],[',',c(',')],['|',c('|')]].sort((a,b)=>b[1]-a[1])[0][0];}
+const rows=[];let r=[],f='',q=false;for(let i=0;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===d){r.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;r.push(f);f='';rows.push(r);r=[];}else f+=ch;}
+if(f!==''||r.length){r.push(f);rows.push(r);}return {rows:rows.filter(x=>x.some(c=>String(c).trim()!=='')),d};}
+let S=null,T=[],M=[];
+const TR=[['','sem transformação'],['trim','remover espaços'],['upper','MAIÚSCULAS'],['lower','minúsculas'],['noacc','remover acentos'],['d2br','data → DD/MM/AAAA'],['d2iso','data → AAAA-MM-DD'],['n2comma','número → decimal com vírgula'],['n2dot','número → decimal com ponto'],['slug','texto_sem_espacos']];
+function pdate(s){s=String(s||'').trim();let a;if(a=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))return [+a[3],+a[2],+a[1]];if(a=s.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})/))return [+a[1],+a[2],+a[3]];return null;}
+function pnum(s){s=String(s||'').trim().replace(/[^\d,.\-]/g,'');if(!s)return null;const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');if(lc>-1&&ld>-1)s=lc>ld?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(ld>-1&&(s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');else if(lc>-1)s=/,\d{3}$/.test(s)&&(s.match(/,/g)||[]).length>1?s.replace(/,/g,''):s.replace(',','.');const n=parseFloat(s);return isNaN(n)?null:n;}
+const p2=n=>String(n).padStart(2,'0');
+function tf(v,k){v=v==null?'':String(v);switch(k){case 'trim':return v.trim();case 'upper':return v.toUpperCase();case 'lower':return v.toLowerCase();case 'noacc':return v.normalize('NFD').replace(/[\u0300-\u036f]/g,'');case 'd2br':{const d=pdate(v);return d?p2(d[2])+'/'+p2(d[1])+'/'+d[0]:v;}case 'd2iso':{const d=pdate(v);return d?d[0]+'-'+p2(d[1])+'-'+p2(d[2]):v;}case 'n2comma':{const n=pnum(v);return n===null?v:String(n).replace('.',',');}case 'n2dot':{const n=pnum(v);return n===null?v:String(n);}case 'slug':return v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,'_');}return v;}
+function aliases(){const m={};$('alias').value.split(/\n/).forEach(l=>{const i=l.indexOf('=');if(i>0){const a=norm(l.slice(0,i)),b=norm(l.slice(i+1));if(a&&b)m[b]=a;}});return m;}
+function auto(){const al=aliases(),sh=S.rows[0].map(norm),used=new Set();M=T.map(()=>({src:-1,k:'',c:''}));const set=(i,j)=>{M[i].src=j;used.add(j);};
+T.forEach((t,i)=>{const n=norm(t);if(al[n]){const j=sh.indexOf(al[n]);if(j>-1&&!used.has(j))set(i,j);}});
+T.forEach((t,i)=>{if(M[i].src>-1)return;const j=sh.findIndex((s,x)=>s===norm(t)&&!used.has(x));if(j>-1)set(i,j);});
+T.forEach((t,i)=>{if(M[i].src>-1)return;const n=norm(t),tt=new Set(n.split(' '));let best=-1,bs=0;sh.forEach((s,x)=>{if(used.has(x)||!s)return;const ss=new Set(s.split(' '));let it=0;tt.forEach(w=>{if(ss.has(w))it++;});const sc=it/(tt.size+ss.size-it)+((s.includes(n)||n.includes(s))?.3:0);if(sc>bs){bs=sc;best=x;}});if(best>-1&&bs>=.5)set(i,best);});}
+function run(forceAuto){const a=parse($('src').value,$('dsrc').value);S=a;let tx=$('tgt').value;const b=parse(tx,$('dtgt').value);$('err').textContent='';if(a.rows.length<1||b.rows.length<1){$('map').innerHTML='';$('prev').innerHTML='';$('kp').innerHTML='';if($('src').value||$('tgt').value)$('err').textContent='Preencha a origem (com cabeçalho) e o cabeçalho do destino.';return;}
+const nt=b.rows[0].map(x=>String(x).trim());const same=T.length===nt.length&&T.every((x,i)=>x===nt[i]);T=nt;if(!same||forceAuto||M.length!==T.length)auto();draw();}
+function draw(){const sh=S.rows[0];const opt=(sel)=>'<option value="-1">— nenhuma —</option>'+sh.map((h,j)=>`<option value="${j}"${sel===j?' selected':''}>${esc(h)}</option>`).join('');
+$('map').innerHTML='<tr><th>Coluna do destino</th><th>Coluna da origem</th><th>Valor fixo (se vazia ou sempre)</th><th>Transformação</th><th>Exemplo</th></tr>'+T.map((t,i)=>`<tr><td><b>${esc(t)}</b></td><td class="m"><select onchange="M[${i}].src=+this.value;pv()">${opt(M[i].src)}</select></td><td><input class="t" value="${esc(M[i].c)}" oninput="M[${i}].c=this.value;pv()" style="width:140px"></td><td><select onchange="M[${i}].k=this.value;pv()">${TR.map(x=>`<option value="${x[0]}"${M[i].k===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></td><td id="e${i}"></td></tr>`).join('');pv();}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function cell(r,i){const m=M[i];let v=m.src>-1?(r[m.src]==null?'':r[m.src]):'';if(m.c!==''&&(m.src<0||v===''))v=m.c;return tf(v,m.k);}
+function out(){return S.rows.slice(1).map(r=>T.map((_,i)=>cell(r,i)));}
+function pv(){if(!S)return;const o=out(),un=T.filter((_,i)=>M[i].src<0&&M[i].c==='').length,used=new Set(M.map(m=>m.src)),nu=S.rows[0].filter((_,j)=>!used.has(j));
+$('kp').innerHTML=[['Linhas',o.length],['Colunas do destino',T.length],['Sem origem nem valor',un],['Colunas da origem não usadas',nu.length]].map(x=>`<div class="k"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+T.forEach((_,i)=>{const e=$('e'+i);if(e)e.textContent=o.length?(o[0][i]||'(vazio)'):'';});
+$('prev').innerHTML='<tr>'+T.map(t=>`<th>${esc(t)}</th>`).join('')+'</tr>'+o.slice(0,10).map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+$('err').innerHTML=(un?`<span class="warn">${un} coluna(s) do destino saem vazias: ${esc(T.filter((_,i)=>M[i].src<0&&M[i].c==='').join(', '))}.</span> `:'')+(nu.length?`<span class="warn">Não usadas da origem: ${esc(nu.join(', '))}.</span>`:'');}
+function enc(v,d,all){v=String(v);return all||v.includes(d)||/["\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function csv(d){const all=$('q').value==='all';return [T.map(t=>enc(t,d,all)).join(d)].concat(out().map(r=>r.map(c=>enc(c,d,all)).join(d))).join('\r\n')+'\r\n';}
+function dl(){if(!S){toast('Nada para exportar');return;}const d=$('dout').value,bom=$('bom').value==='1'?'\uFEFF':'';const bl=new Blob([bom+csv(d)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='remapeado.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);toast('CSV gerado');}
+function cp(){if(!S)return;const t=csv('\t');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('TSV copiado'),()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('TSV copiado');}catch(e){toast('Não foi possível copiar');}x.remove();});}
+function key(){return 'nc-remap-'+norm($('pname').value||'sem nome').replace(/ /g,'_');}
+function saveP(){if(!S){toast('Mapeie primeiro');return;}try{localStorage.setItem(key(),JSON.stringify({T,M:M.map(m=>({src:S.rows[0][m.src]===undefined?null:norm(S.rows[0][m.src]),k:m.k,c:m.c}))}));toast('Mapeamento salvo neste navegador');}catch(e){toast('Sem armazenamento disponível');}}
+function loadP(){if(!S){toast('Carregue origem e destino antes');return;}try{const o=JSON.parse(localStorage.getItem(key())||'null');if(!o){toast('Perfil não encontrado');return;}const sh=S.rows[0].map(norm);M=T.map((t,i)=>{const k=o.T.indexOf(t);const m=k>-1?o.M[k]:null;return m?{src:m.src===null?-1:sh.indexOf(m.src),k:m.k,c:m.c}:{src:-1,k:'',c:''};});draw();toast('Perfil aplicado');}catch(e){toast('Erro ao ler o perfil');}}
+function delP(){try{localStorage.removeItem(key());toast('Perfil excluído');}catch(e){}}
+function rd(id,tid){$(id).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let t=r.result;if(t.includes('\uFFFD')){const r2=new FileReader();r2.onload=()=>{$(tid).value=r2.result;run(true);};r2.readAsText(f,'windows-1252');return;}$(tid).value=t;run(true);};r.readAsText(f,'utf-8');});}
+rd('fsrc','src');rd('ftgt','tgt');
+['src','tgt','alias'].forEach(i=>$(i).addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(()=>run(i==='alias'),250);}));['dsrc','dtgt'].forEach(i=>$(i).addEventListener('change',()=>run(true)));
+function ex(){$('src').value='Campaign Name;Placement Name;Start;End;Impressions;Clicks;Cost\ncp_uni_ctv_2027;ctv_globoplay_15s;01/02/2027;28/02/2027;1.250.000;3.100;18.750,50\ncp_uni_ctv_2027;ctv_sbt_30s;01/02/2027;28/02/2027;800.000;1.900;12.000,00\ncp_uni_ctv_2027;display_uol_300x250;15/02/2027;15/03/2027;2.000.000;5.400;9.800,00';$('tgt').value='Nome da campanha;Nome do posicionamento;Data de início;Data de término;Impressões;Cliques;Custo;Plataforma';$('alias').value='Campaign Name = Nome da campanha\nPlacement Name = Nome do posicionamento\nStart = Data de início\nEnd = Data de término\nImpressions = Impressões\nClicks = Cliques\nCost = Custo';run(true);M[T.indexOf('Plataforma')].c='CM360';M[T.indexOf('Data de início')].k='d2iso';M[T.indexOf('Data de término')].k='d2iso';M[T.indexOf('Custo')].k='n2dot';draw();}
+function toggleTheme(){const r=document.documentElement,a=r.getAttribute('data-theme'),dark=a==='dark'||(!a&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches),n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nc-theme',n);}catch(e){}}
+try{const t=localStorage.getItem('nc-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+</body>
+</html>

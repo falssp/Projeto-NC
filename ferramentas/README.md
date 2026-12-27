@@ -852,6 +852,7 @@ Ferramentas de consulta e aprendizado.
 | [**TI Entrada, Mudança e Saída (JML)**](ti-jml-acessos/) | Compare os acessos atuais com os esperados do cargo e gere a lista de concessões e revogações por pessoa. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-jml-acessos/) |
 | [**TI MTTR, MTBF e Disponibilidade**](ti-mttr-mtbf/) | A partir do histórico de indisponibilidades, calcule MTTR, MTBF e a disponibilidade do período. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-mttr-mtbf/) |
 | [**TI Calculadora de Disponibilidade (SLA)**](ti-disponibilidade-sla/) | Quanta indisponibilidade cada SLA permite por ano, mês, semana e dia, e a disponibilidade de componentes em série ou paralelo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-disponibilidade-sla/) |
+| [**Remapeador de Colunas CSV**](remapeador-colunas/) | Leia uma exportação (BMS, BCS, bulk de qualquer plataforma) e devolva um CSV nas colunas exatas do modelo de destino. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/remapeador-colunas/) |
 
 <!-- links:start -->
 ---
@@ -1787,6 +1788,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 relatorio-performance](relatorio-performance/README.md) — Relatório de Performance
 - [📁 relatorio-pos-voo](relatorio-pos-voo/README.md) — ✈️ Relatório Pós-Voo de Campanha
 - [📁 relatorio-tag](relatorio-tag/README.md) — Relatório de Tag
+- [📁 remapeador-colunas](remapeador-colunas/README.md) — Remapeador de Colunas CSV
 - [📁 riscos-ref](riscos-ref/README.md) — Gestão de Riscos — Referência
 - [📁 seg-analyzer](seg-analyzer/README.md) — Analisador de Segmentos
 - [📁 segment-coverage](segment-coverage/README.md) — Segment Coverage
