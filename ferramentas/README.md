@@ -653,6 +653,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC CPE Calc**](nc-cpe-calc/) | Calcula o custo por engajamento | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpe-calc/) |
 | [**NC CPL Calc**](nc-cpl-calc/) | Calcula o custo por lead | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cpl-calc/) |
 | [**NC Lead To Sale**](nc-lead-to-sale/) | Calcula a taxa lead → venda | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lead-to-sale/) |
+| [**NC Bounce Rate**](nc-bounce-rate/) | Calcula a taxa de rejeição (rejeições ÷ sessões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bounce-rate/) |
 
 ---
 
@@ -1589,6 +1590,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-cpe-calc](nc-cpe-calc/README.md) — NC CPE Calc
 - [📁 nc-cpl-calc](nc-cpl-calc/README.md) — NC CPL Calc
 - [📁 nc-lead-to-sale](nc-lead-to-sale/README.md) — NC Lead To Sale
+- [📁 nc-bounce-rate](nc-bounce-rate/README.md) — NC Bounce Rate
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
