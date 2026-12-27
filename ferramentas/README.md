@@ -526,6 +526,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Seconds To HMS**](nc-seconds-to-hms/) | Converte segundos em HH:MM:SS | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-seconds-to-hms/) |
 | [**NC HMS To Seconds**](nc-hms-to-seconds/) | Converte HH:MM:SS (ou MM:SS) em segundos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hms-to-seconds/) |
 | [**NC Minutes To Hours**](nc-minutes-to-hours/) | Converte minutos em horas e minutos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-minutes-to-hours/) |
+| [**NC Temperature**](nc-temperature/) | Converte entre Celsius e Fahrenheit | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-temperature/) |
 
 ---
 
@@ -1275,6 +1276,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-seconds-to-hms](nc-seconds-to-hms/README.md) — NC Seconds To HMS
 - [📁 nc-hms-to-seconds](nc-hms-to-seconds/README.md) — NC HMS To Seconds
 - [📁 nc-minutes-to-hours](nc-minutes-to-hours/README.md) — NC Minutes To Hours
+- [📁 nc-temperature](nc-temperature/README.md) — NC Temperature
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
