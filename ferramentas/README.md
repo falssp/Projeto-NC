@@ -877,6 +877,14 @@ Ferramentas de consulta e aprendizado.
 | [**AdOps Entrega Diária vs Plano**](adops-entrega-diaria/) | Compare a entrega diária com o plano, acumule e destaque dias abaixo do esperado e a tendência de fechamento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-entrega-diaria/) |
 | [**AdOps Fill Rate e eCPM de Inventário**](adops-fill-rate/) | Do lado do publisher: fill rate, eCPM e RPM por bloco de inventário, com as perdas por não preenchimento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-fill-rate/) |
 | [**AdOps IVT e Crédito Devido**](adops-ivt-credito/) | Calcule as taxas de tráfego inválido (GIVT e SIVT) por campanha e o crédito a pedir pelas impressões inválidas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-ivt-credito/) |
+| [**FO Resumo de Campanha para o Cliente**](fo-resumo-campanha/) | A partir dos números por canal, gere os KPIs consolidados, a tabela por canal e um texto pronto para colar no e-mail ou relatório. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-resumo-campanha/) |
+| [**FO Comparativo entre Períodos**](fo-comparativo-periodos/) | Compare métricas entre dois períodos, com variação absoluta e percentual, avaliação (melhora ou piora) e frases prontas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-comparativo-periodos/) |
+| [**FO Meta × Realizado (Semáforo)**](fo-meta-realizado/) | Calcule o atingimento de cada KPI contra a meta, respeitando o sentido (maior ou menor é melhor), com semáforo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-meta-realizado/) |
+| [**Dados Formatar Números**](dados-formatar-numeros/) | Converta uma lista de números entre os formatos brasileiro (1.234,56) e internacional (1,234.56), e sinalize os ambíguos. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-formatar-numeros/) |
+| [**Dados Normalizar Datas**](dados-normalizar-datas/) | Converta datas em formatos misturados para um padrão único (ISO, brasileiro ou americano) e mostre o dia da semana. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-normalizar-datas/) |
+| [**Dados Limpar Texto em Lote**](dados-limpar-texto/) | Limpe uma lista de textos: espaços, acentos, caixa, caracteres especiais e separadores, com antes e depois lado a lado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-limpar-texto/) |
+| [**Dados Gerar Combinações**](dados-combinacoes/) | Gere todas as combinações de várias listas (ex.: veículos × formatos × tamanhos) aplicando um modelo de nome. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-combinacoes/) |
+| [**Dados Gerador de Calendário**](dados-calendario/) | Gere uma lista de datas entre dois dias (diária, semanal, quinzenal ou mensal) com dia da semana, semana ISO, mês e trimestre. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-calendario/) |
 
 <!-- links:start -->
 ---
@@ -1031,10 +1039,15 @@ Ferramentas de consulta e aprendizado.
 - [📁 creative-taxonomy](creative-taxonomy/README.md) — Creative Taxonomy
 - [📁 cruzador-ids](cruzador-ids/README.md) — 🔗 Cruzador de IDs — ADP × RM
 - [📁 dados-agrupar](dados-agrupar/README.md) — Dados Agrupar e Somar
+- [📁 dados-calendario](dados-calendario/README.md) — Dados Gerador de Calendário
+- [📁 dados-combinacoes](dados-combinacoes/README.md) — Dados Gerar Combinações
 - [📁 dados-comparar-cabecalhos](dados-comparar-cabecalhos/README.md) — Dados Comparar Cabeçalhos
 - [📁 dados-comparar-listas](dados-comparar-listas/README.md) — Dados Comparar Listas
 - [📁 dados-dividir-coluna](dados-dividir-coluna/README.md) — Dados Dividir Coluna
 - [📁 dados-duplicados](dados-duplicados/README.md) — Dados Achar Duplicados
+- [📁 dados-formatar-numeros](dados-formatar-numeros/README.md) — Dados Formatar Números
+- [📁 dados-limpar-texto](dados-limpar-texto/README.md) — Dados Limpar Texto em Lote
+- [📁 dados-normalizar-datas](dados-normalizar-datas/README.md) — Dados Normalizar Datas
 - [📁 dados-procv](dados-procv/README.md) — Dados PROCV entre Duas Tabelas
 - [📁 dados-resumo-colunas](dados-resumo-colunas/README.md) — Dados Resumo das Colunas
 - [📁 dados-transpor](dados-transpor/README.md) — Dados Transpor Tabela
@@ -1055,6 +1068,9 @@ Ferramentas de consulta e aprendizado.
 - [📁 extrator-campanha](extrator-campanha/README.md) — Extrator de Campaign Local · NC Tools
 - [📁 extrator-influs](extrator-influs/README.md) — Extrator de Influs · NC Tools
 - [📁 floodlight-plan](floodlight-plan/README.md) — Gerador de Floodlight Plan
+- [📁 fo-comparativo-periodos](fo-comparativo-periodos/README.md) — FO Comparativo entre Períodos
+- [📁 fo-meta-realizado](fo-meta-realizado/README.md) — FO Meta × Realizado (Semáforo)
+- [📁 fo-resumo-campanha](fo-resumo-campanha/README.md) — FO Resumo de Campanha para o Cliente
 - [📁 fornecedores-ref](fornecedores-ref/README.md) — Gestão de Fornecedores — Referência
 - [📁 freq-calculator](freq-calculator/README.md) — Calculadora de Frequência
 - [📁 galileo-ids](galileo-ids/README.md) — Galileo IDs · Ferramentas NC Tool
