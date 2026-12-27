@@ -664,6 +664,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Share Pct**](nc-share-pct/) | Calcula a participação % (parte total) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-share-pct/) |
 | [**NC Diff Abs**](nc-diff-abs/) | Calcula a diferença absoluta entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-abs/) |
 | [**NC PP Change**](nc-pp-change/) | Calcula a variação em pontos percentuais (antes depois) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pp-change/) |
+| [**NC Weekday Short**](nc-weekday-short/) | Mostra o dia da semana abreviado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-short/) |
 
 ---
 
@@ -1611,6 +1612,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-share-pct](nc-share-pct/README.md) — NC Share Pct
 - [📁 nc-diff-abs](nc-diff-abs/README.md) — NC Diff Abs
 - [📁 nc-pp-change](nc-pp-change/README.md) — NC PP Change
+- [📁 nc-weekday-short](nc-weekday-short/README.md) — NC Weekday Short
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
