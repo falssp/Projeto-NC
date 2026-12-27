@@ -596,6 +596,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percent Of 100**](nc-percent-of-100/) | Mostra quanto falta para 100 em cada percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of-100/) |
 | [**NC VAT Included**](nc-vat-included/) | Soma um imposto percentual ao valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vat-included/) |
 | [**NC VAT Removed**](nc-vat-removed/) | Retira um imposto percentual de um valor que já o inclui | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vat-removed/) |
+| [**NC Markup**](nc-markup/) | Aplica markup percentual sobre o custo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-markup/) |
 
 ---
 
@@ -1415,6 +1416,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percent-of-100](nc-percent-of-100/README.md) — NC Percent Of 100
 - [📁 nc-vat-included](nc-vat-included/README.md) — NC VAT Included
 - [📁 nc-vat-removed](nc-vat-removed/README.md) — NC VAT Removed
+- [📁 nc-markup](nc-markup/README.md) — NC Markup
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
