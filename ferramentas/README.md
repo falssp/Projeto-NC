@@ -690,6 +690,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Initials Caps**](nc-initials-caps/) | Gera as iniciais maiúsculas de cada nome | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-initials-caps/) |
 | [**NC Mask Email**](nc-mask-email/) | Mascara o e-mail (a***@dominio.com) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-mask-email/) |
 | [**NC Domain From Email**](nc-domain-from-email/) | Extrai o domínio de cada e-mail | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-domain-from-email/) |
+| [**NC Ellipsis**](nc-ellipsis/) | Corta cada linha em N caracteres e adiciona reticências | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ellipsis/) |
 
 ---
 
@@ -1663,6 +1664,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-initials-caps](nc-initials-caps/README.md) — NC Initials Caps
 - [📁 nc-mask-email](nc-mask-email/README.md) — NC Mask Email
 - [📁 nc-domain-from-email](nc-domain-from-email/README.md) — NC Domain From Email
+- [📁 nc-ellipsis](nc-ellipsis/README.md) — NC Ellipsis
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
