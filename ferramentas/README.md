@@ -573,6 +573,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Title Case PT**](nc-title-case-pt/) | Coloca cada palavra com inicial maiúscula, mantendo "de", "da", "do" em minúsculas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-title-case-pt/) |
 | [**NC Dash To Space**](nc-dash-to-space/) | Troca hífens por espaços | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-dash-to-space/) |
 | [**NC Space To Dash**](nc-space-to-dash/) | Troca espaços por hífens | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-space-to-dash/) |
+| [**NC Space To Underscore**](nc-space-to-underscore/) | Troca espaços por underscores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-space-to-underscore/) |
 
 ---
 
@@ -1369,6 +1370,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-title-case-pt](nc-title-case-pt/README.md) — NC Title Case PT
 - [📁 nc-dash-to-space](nc-dash-to-space/README.md) — NC Dash To Space
 - [📁 nc-space-to-dash](nc-space-to-dash/README.md) — NC Space To Dash
+- [📁 nc-space-to-underscore](nc-space-to-underscore/README.md) — NC Space To Underscore
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
