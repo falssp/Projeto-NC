@@ -665,6 +665,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Diff Abs**](nc-diff-abs/) | Calcula a diferença absoluta entre dois valores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-diff-abs/) |
 | [**NC PP Change**](nc-pp-change/) | Calcula a variação em pontos percentuais (antes depois) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pp-change/) |
 | [**NC Weekday Short**](nc-weekday-short/) | Mostra o dia da semana abreviado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekday-short/) |
+| [**NC Is Business Day**](nc-is-business-day/) | Diz se a data cai em dia útil (sem feriados) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-is-business-day/) |
 
 ---
 
@@ -1613,6 +1614,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-diff-abs](nc-diff-abs/README.md) — NC Diff Abs
 - [📁 nc-pp-change](nc-pp-change/README.md) — NC PP Change
 - [📁 nc-weekday-short](nc-weekday-short/README.md) — NC Weekday Short
+- [📁 nc-is-business-day](nc-is-business-day/README.md) — NC Is Business Day
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
