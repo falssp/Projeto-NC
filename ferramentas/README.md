@@ -508,6 +508,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Quarter End**](nc-quarter-end/) | Mostra o último dia do trimestre de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quarter-end/) |
 | [**NC Year Progress**](nc-year-progress/) | Mostra quanto do ano já passou em cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-year-progress/) |
 | [**NC Date Add Months**](nc-date-add-months/) | Soma ou subtrai meses de cada data, ajustando o fim do mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-add-months/) |
+| [**NC Date Swap DM**](nc-date-swap-dm/) | Troca dia e mês em datas (DD/MM ↔ MM/DD) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-date-swap-dm/) |
 
 ---
 
@@ -1239,6 +1240,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-quarter-end](nc-quarter-end/README.md) — NC Quarter End
 - [📁 nc-year-progress](nc-year-progress/README.md) — NC Year Progress
 - [📁 nc-date-add-months](nc-date-add-months/README.md) — NC Date Add Months
+- [📁 nc-date-swap-dm](nc-date-swap-dm/README.md) — NC Date Swap DM
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
