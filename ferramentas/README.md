@@ -681,6 +681,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC UTM Missing**](nc-utm-missing/) | Aponta quais UTMs obrigatórias faltam em cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-utm-missing/) |
 | [**NC URL Strip Query**](nc-url-strip-query/) | Remove parâmetros e âncora de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-strip-query/) |
 | [**NC URL Add HTTPS**](nc-url-add-https/) | Garante https:// no começo de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-add-https/) |
+| [**NC URL Trailing Slash**](nc-url-trailing-slash/) | Remove a barra final de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-trailing-slash/) |
 
 ---
 
@@ -1645,6 +1646,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-utm-missing](nc-utm-missing/README.md) — NC UTM Missing
 - [📁 nc-url-strip-query](nc-url-strip-query/README.md) — NC URL Strip Query
 - [📁 nc-url-add-https](nc-url-add-https/README.md) — NC URL Add HTTPS
+- [📁 nc-url-trailing-slash](nc-url-trailing-slash/README.md) — NC URL Trailing Slash
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
