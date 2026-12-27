@@ -582,6 +582,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Char Count Line**](nc-char-count-line/) | Conta os caracteres de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-char-count-line/) |
 | [**NC Repeat Text**](nc-repeat-text/) | Repete cada linha N vezes com separador | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-repeat-text/) |
 | [**NC Pad Left**](nc-pad-left/) | Completa cada linha à esquerda até um tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-left/) |
+| [**NC Pad Right**](nc-pad-right/) | Completa cada linha à direita até um tamanho | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pad-right/) |
 
 ---
 
@@ -1387,6 +1388,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-char-count-line](nc-char-count-line/README.md) — NC Char Count Line
 - [📁 nc-repeat-text](nc-repeat-text/README.md) — NC Repeat Text
 - [📁 nc-pad-left](nc-pad-left/README.md) — NC Pad Left
+- [📁 nc-pad-right](nc-pad-right/README.md) — NC Pad Right
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
