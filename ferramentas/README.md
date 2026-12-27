@@ -548,6 +548,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Upper Words**](nc-upper-words/) | Coloca siglas em maiúsculas dentro dos textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-words/) |
 | [**NC URL Host**](nc-url-host/) | Extrai o domínio (host) de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-host/) |
 | [**NC URL Path**](nc-url-path/) | Extrai o caminho de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-path/) |
+| [**NC URL Query Keys**](nc-url-query-keys/) | Lista os nomes dos parâmetros de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-query-keys/) |
 
 ---
 
@@ -1319,6 +1320,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-upper-words](nc-upper-words/README.md) — NC Upper Words
 - [📁 nc-url-host](nc-url-host/README.md) — NC URL Host
 - [📁 nc-url-path](nc-url-path/README.md) — NC URL Path
+- [📁 nc-url-query-keys](nc-url-query-keys/README.md) — NC URL Query Keys
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
