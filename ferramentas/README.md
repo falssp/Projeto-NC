@@ -885,6 +885,14 @@ Ferramentas de consulta e aprendizado.
 | [**Dados Limpar Texto em Lote**](dados-limpar-texto/) | Limpe uma lista de textos: espaços, acentos, caixa, caracteres especiais e separadores, com antes e depois lado a lado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-limpar-texto/) |
 | [**Dados Gerar Combinações**](dados-combinacoes/) | Gere todas as combinações de várias listas (ex.: veículos × formatos × tamanhos) aplicando um modelo de nome. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-combinacoes/) |
 | [**Dados Gerador de Calendário**](dados-calendario/) | Gere uma lista de datas entre dois dias (diária, semanal, quinzenal ou mensal) com dia da semana, semana ISO, mês e trimestre. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-calendario/) |
+| [**TI Validador de Matriz RACI**](ti-matriz-raci/) | Valide uma matriz RACI: exatamente um Accountable por atividade, ao menos um Responsible, e a carga de cada pessoa. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-matriz-raci/) |
+| [**TI Inventário de Licenças**](ti-licencas/) | Compare licenças compradas com as em uso e veja ociosas, estouros e a economia possível por software. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-licencas/) |
+| [**TI Planejamento de Capacidade**](ti-capacidade/) | Projete quando cada recurso (armazenamento, licenças, cota) atinge o limite com base no uso atual e no crescimento mensal. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-capacidade/) |
+| [**TI Criticidade de Serviços (BIA)**](ti-criticidade-servicos/) | Classifique serviços por criticidade a partir de impacto financeiro, usuários, RTO e RPO, para priorizar recuperação e investimento. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-criticidade-servicos/) |
+| [**TI Conferência de Backups vs RPO**](ti-backup-rpo/) | Compare a data do último backup bem-sucedido de cada sistema com o RPO combinado e veja quem está fora. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-backup-rpo/) |
+| [**TI Matriz de Riscos (Inerente e Residual)**](ti-matriz-risco/) | Calcule o risco inerente (probabilidade × impacto) e o residual após controles, com classificação e priorização. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-matriz-risco/) |
+| [**TI Custo de Incidentes**](ti-custo-incidente/) | Estime o custo de cada incidente (produtividade perdida, equipe de resposta e receita afetada) para justificar prevenção. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-custo-incidente/) |
+| [**TI Progresso de OKRs**](ti-okr-progresso/) | Calcule o progresso de cada resultado-chave (KR) entre o ponto de partida e a meta, e a média por objetivo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-okr-progresso/) |
 
 <!-- links:start -->
 ---
@@ -1878,11 +1886,19 @@ Ferramentas de consulta e aprendizado.
 - [📁 tag-inspector](tag-inspector/README.md) — 🔬 Tag Inspector
 - [📁 taxonomy-builder](taxonomy-builder/README.md) — Taxonomy Builder
 - [📁 term-health-check](term-health-check/README.md) — Term Health Check
+- [📁 ti-backup-rpo](ti-backup-rpo/README.md) — TI Conferência de Backups vs RPO
+- [📁 ti-capacidade](ti-capacidade/README.md) — TI Planejamento de Capacidade
+- [📁 ti-criticidade-servicos](ti-criticidade-servicos/README.md) — TI Criticidade de Serviços (BIA)
+- [📁 ti-custo-incidente](ti-custo-incidente/README.md) — TI Custo de Incidentes
 - [📁 ti-disponibilidade-sla](ti-disponibilidade-sla/README.md) — TI Calculadora de Disponibilidade (SLA)
 - [📁 ti-jml-acessos](ti-jml-acessos/README.md) — TI Entrada, Mudança e Saída (JML)
+- [📁 ti-licencas](ti-licencas/README.md) — TI Inventário de Licenças
 - [📁 ti-matriz-prioridade](ti-matriz-prioridade/README.md) — TI Matriz de Prioridade ITIL
+- [📁 ti-matriz-raci](ti-matriz-raci/README.md) — TI Validador de Matriz RACI
 - [📁 ti-matriz-rbac](ti-matriz-rbac/README.md) — TI Matriz RBAC e Segregação de Funções
+- [📁 ti-matriz-risco](ti-matriz-risco/README.md) — TI Matriz de Riscos (Inerente e Residual)
 - [📁 ti-mttr-mtbf](ti-mttr-mtbf/README.md) — TI MTTR, MTBF e Disponibilidade
+- [📁 ti-okr-progresso](ti-okr-progresso/README.md) — TI Progresso de OKRs
 - [📁 ti-revisao-acessos](ti-revisao-acessos/README.md) — TI Revisão de Acessos
 - [📁 ti-risco-mudanca](ti-risco-mudanca/README.md) — TI Risco de Mudança (ITIL)
 - [📁 ti-sla-incidentes](ti-sla-incidentes/README.md) — TI SLA de Incidentes
