@@ -505,6 +505,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sci Format**](nc-sci-format/) | Converte números para notação científica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sci-format/) |
 | [**NC Prime Check**](nc-prime-check/) | Diz se cada inteiro é primo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prime-check/) |
 | [**NC Weekend Flag**](nc-weekend-flag/) | Marca cada data como dia útil ou fim de semana | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekend-flag/) |
+| [**NC Quarter End**](nc-quarter-end/) | Mostra o último dia do trimestre de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quarter-end/) |
 
 ---
 
@@ -1233,6 +1234,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sci-format](nc-sci-format/README.md) — NC Sci Format
 - [📁 nc-prime-check](nc-prime-check/README.md) — NC Prime Check
 - [📁 nc-weekend-flag](nc-weekend-flag/README.md) — NC Weekend Flag
+- [📁 nc-quarter-end](nc-quarter-end/README.md) — NC Quarter End
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
