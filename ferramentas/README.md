@@ -569,6 +569,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Semester Of Date**](nc-semester-of-date/) | Mostra o semestre (S1 ou S2) de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-semester-of-date/) |
 | [**NC YYYY MM**](nc-yyyy-mm/) | Converte datas para o formato AAAA-MM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-yyyy-mm/) |
 | [**NC First Of Month**](nc-first-of-month/) | Mostra o primeiro dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-first-of-month/) |
+| [**NC Last Of Month**](nc-last-of-month/) | Mostra o último dia do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-last-of-month/) |
 
 ---
 
@@ -1361,6 +1362,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-semester-of-date](nc-semester-of-date/README.md) — NC Semester Of Date
 - [📁 nc-yyyy-mm](nc-yyyy-mm/README.md) — NC YYYY MM
 - [📁 nc-first-of-month](nc-first-of-month/README.md) — NC First Of Month
+- [📁 nc-last-of-month](nc-last-of-month/README.md) — NC Last Of Month
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
