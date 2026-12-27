@@ -677,6 +677,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Kebab Case**](nc-kebab-case/) | Converte textos para kebab-case sem acentos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-kebab-case/) |
 | [**NC Pascal Case**](nc-pascal-case/) | Converte textos para PascalCase sem acentos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pascal-case/) |
 | [**NC UTM Clean**](nc-utm-clean/) | Limpa valores para UTM (minúsculas, sem acento, hífen no lugar de espaço) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-utm-clean/) |
+| [**NC UTM Parse**](nc-utm-parse/) | Mostra os parâmetros UTM de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-utm-parse/) |
 
 ---
 
@@ -1637,6 +1638,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-kebab-case](nc-kebab-case/README.md) — NC Kebab Case
 - [📁 nc-pascal-case](nc-pascal-case/README.md) — NC Pascal Case
 - [📁 nc-utm-clean](nc-utm-clean/README.md) — NC UTM Clean
+- [📁 nc-utm-parse](nc-utm-parse/README.md) — NC UTM Parse
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
