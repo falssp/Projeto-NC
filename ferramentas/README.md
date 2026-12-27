@@ -659,6 +659,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC LTV Simple**](nc-ltv-simple/) | Estima o LTV simples (ticket médio × compras) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ltv-simple/) |
 | [**NC CAC Payback**](nc-cac-payback/) | Estima o payback em meses (CAC ÷ margem mensal) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cac-payback/) |
 | [**NC Margin Pct**](nc-margin-pct/) | Calcula a margem % (receita custo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-margin-pct/) |
+| [**NC Profit**](nc-profit/) | Calcula o lucro (receita custo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-profit/) |
 
 ---
 
@@ -1601,6 +1602,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-ltv-simple](nc-ltv-simple/README.md) — NC LTV Simple
 - [📁 nc-cac-payback](nc-cac-payback/README.md) — NC CAC Payback
 - [📁 nc-margin-pct](nc-margin-pct/README.md) — NC Margin Pct
+- [📁 nc-profit](nc-profit/README.md) — NC Profit
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
