@@ -649,6 +649,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Frequency Calc**](nc-frequency-calc/) | Calcula a frequência média (impressões ÷ alcance) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-frequency-calc/) |
 | [**NC Reach Pct**](nc-reach-pct/) | Calcula o % de alcance (alcance ÷ universo) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-reach-pct/) |
 | [**NC Cost Per Reach**](nc-cost-per-reach/) | Calcula o custo por mil pessoas alcançadas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cost-per-reach/) |
+| [**NC Engagement Rate**](nc-engagement-rate/) | Calcula a taxa de engajamento (interações ÷ alcance) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-engagement-rate/) |
 
 ---
 
@@ -1581,6 +1582,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-frequency-calc](nc-frequency-calc/README.md) — NC Frequency Calc
 - [📁 nc-reach-pct](nc-reach-pct/README.md) — NC Reach Pct
 - [📁 nc-cost-per-reach](nc-cost-per-reach/README.md) — NC Cost Per Reach
+- [📁 nc-engagement-rate](nc-engagement-rate/README.md) — NC Engagement Rate
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
