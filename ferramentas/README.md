@@ -592,6 +592,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Factorial**](nc-factorial/) | Calcula o fatorial de cada inteiro (até 170) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-factorial/) |
 | [**NC Fibonacci**](nc-fibonacci/) | Mostra o N-ésimo número de Fibonacci | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fibonacci/) |
 | [**NC Binary**](nc-binary/) | Converte inteiros para binário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-binary/) |
+| [**NC Hex**](nc-hex/) | Converte inteiros para hexadecimal | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hex/) |
 
 ---
 
@@ -1407,6 +1408,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-factorial](nc-factorial/README.md) — NC Factorial
 - [📁 nc-fibonacci](nc-fibonacci/README.md) — NC Fibonacci
 - [📁 nc-binary](nc-binary/README.md) — NC Binary
+- [📁 nc-hex](nc-hex/README.md) — NC Hex
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
