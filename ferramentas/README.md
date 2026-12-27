@@ -820,6 +820,14 @@ Ferramentas de consulta e aprendizado.
 | [**P2C Coortes de Retenção**](p2c-coorte/) | Tabela de retenção por coorte (mês 0, 1, 2...) com mapa de calor e curva média ponderada. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-coorte/) |
 | [**P2C LTV e CAC**](p2c-ltv-cac/) | Projete LTV, razão LTV÷CAC e payback a partir de ARPU, margem, churn e CAC, com projeção mês a mês. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-ltv-cac/) |
 | [**P2C Índice de Sazonalidade**](p2c-sazonalidade/) | Índice sazonal por período (valor ÷ média × 100), picos, vales e amplitude, a partir de uma série. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-sazonalidade/) |
+| [**P2C Pacing de Flights**](p2c-pacing-flight/) | Compare gasto real × esperado por flight, projete o gasto final e calcule a verba diária necessária para fechar. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-pacing-flight/) |
+| [**P2C Distribuição de Frequência**](p2c-frequencia-dist/) | A partir de quantos usuários viram o anúncio N vezes: alcance 1+, frequência efetiva (N+) e impressões desperdiçadas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-frequencia-dist/) |
+| [**P2C Mix de Verba (Retornos Decrescentes)**](p2c-budget-mix/) | Distribua a verba entre canais com retornos decrescentes (curva de resposta) e compare com a alocação atual. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-budget-mix/) |
+| [**P2C Detector de Anomalias**](p2c-anomalias/) | Encontre dias fora do padrão em uma série (z-score e z robusto por mediana/MAD) e veja a variação contra a média móvel. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-anomalias/) |
+| [**P2C Correlação e Regressão**](p2c-correlacao/) | Correlação de Pearson e Spearman, regressão linear simples, R² e previsão para um valor de X. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-correlacao/) |
+| [**P2C Previsão Simples**](p2c-previsao/) | Projete os próximos períodos com tendência linear, média móvel e faixa de incerteza, a partir da série histórica. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-previsao/) |
+| [**P2C Distribuição Diária de Verba**](p2c-distribuicao-verba/) | Distribua uma verba por dia do flight com curva uniforme, front-loaded, back-loaded ou em sino, e veja o acumulado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-distribuicao-verba/) |
+| [**P2C Intervalo de Confiança de Taxas**](p2c-intervalo-confianca/) | Intervalo de confiança (Wilson) para CTR, CVR e outras taxas, com margem de erro e leitura de precisão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-intervalo-confianca/) |
 
 <!-- links:start -->
 ---
@@ -1700,15 +1708,23 @@ Ferramentas de consulta e aprendizado.
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 p2c-amostra](p2c-amostra/README.md) — P2C Tamanho de Amostra
+- [📁 p2c-anomalias](p2c-anomalias/README.md) — P2C Detector de Anomalias
 - [📁 p2c-assistidas](p2c-assistidas/README.md) — P2C Conversões Assistidas
+- [📁 p2c-budget-mix](p2c-budget-mix/README.md) — P2C Mix de Verba (Retornos Decrescentes)
 - [📁 p2c-coorte](p2c-coorte/README.md) — P2C Coortes de Retenção
+- [📁 p2c-correlacao](p2c-correlacao/README.md) — P2C Correlação e Regressão
+- [📁 p2c-distribuicao-verba](p2c-distribuicao-verba/README.md) — P2C Distribuição Diária de Verba
+- [📁 p2c-frequencia-dist](p2c-frequencia-dist/README.md) — P2C Distribuição de Frequência
 - [📁 p2c-funil](p2c-funil/README.md) — P2C Funil e Quedas
+- [📁 p2c-intervalo-confianca](p2c-intervalo-confianca/README.md) — P2C Intervalo de Confiança de Taxas
 - [📁 p2c-janela](p2c-janela/README.md) — P2C Janela de Conversão
 - [📁 p2c-lift-incremental](p2c-lift-incremental/README.md) — P2C Lift Incremental
 - [📁 p2c-ltv-cac](p2c-ltv-cac/README.md) — P2C LTV e CAC
 - [📁 p2c-markov](p2c-markov/README.md) — P2C Atribuição Markov
 - [📁 p2c-modelos](p2c-modelos/README.md) — P2C Modelos de Atribuição
 - [📁 p2c-overlap](p2c-overlap/README.md) — P2C Sobreposição de Canais
+- [📁 p2c-pacing-flight](p2c-pacing-flight/README.md) — P2C Pacing de Flights
+- [📁 p2c-previsao](p2c-previsao/README.md) — P2C Previsão Simples
 - [📁 p2c-roi-canal](p2c-roi-canal/README.md) — P2C ROI por Canal
 - [📁 p2c-sazonalidade](p2c-sazonalidade/README.md) — P2C Índice de Sazonalidade
 - [📁 p2c-sequencias](p2c-sequencias/README.md) — P2C Sequências e Comprimento
