@@ -616,6 +616,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Strip Accents Lower**](nc-strip-accents-lower/) | Remove acentos e coloca em minúsculas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-accents-lower/) |
 | [**NC Trim All**](nc-trim-all/) | Apara as pontas e junta espaços repetidos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-all/) |
 | [**NC Vowel Count**](nc-vowel-count/) | Conta as vogais de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-vowel-count/) |
+| [**NC Digit Count**](nc-digit-count/) | Conta os dígitos de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-digit-count/) |
 
 ---
 
@@ -1455,6 +1456,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-strip-accents-lower](nc-strip-accents-lower/README.md) — NC Strip Accents Lower
 - [📁 nc-trim-all](nc-trim-all/README.md) — NC Trim All
 - [📁 nc-vowel-count](nc-vowel-count/README.md) — NC Vowel Count
+- [📁 nc-digit-count](nc-digit-count/README.md) — NC Digit Count
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
