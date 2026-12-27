@@ -493,6 +493,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Split Name Email**](nc-split-name-email/) | Separa "Nome <email>" em nome e e-mail | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-name-email/) |
 | [**NC Checklist From Lines**](nc-checklist-from-lines/) | Transforma linhas em checklist Markdown | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-checklist-from-lines/) |
 | [**NC Attainment**](nc-attainment/) | Calcula o percentual da meta atingido | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-attainment/) |
+| [**NC Over Under**](nc-over-under/) | Mostra a diferença entre realizado e meta, em valor e percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-over-under/) |
 
 ---
 
@@ -1209,6 +1210,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-split-name-email](nc-split-name-email/README.md) — NC Split Name Email
 - [📁 nc-checklist-from-lines](nc-checklist-from-lines/README.md) — NC Checklist From Lines
 - [📁 nc-attainment](nc-attainment/README.md) — NC Attainment
+- [📁 nc-over-under](nc-over-under/README.md) — NC Over Under
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
