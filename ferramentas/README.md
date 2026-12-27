@@ -643,6 +643,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Pacing Ratio**](nc-pacing-ratio/) | Compara gasto real e esperado no dia N do período (gasto orçamento) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-pacing-ratio/) |
 | [**NC Impressions From Budget**](nc-impressions-from-budget/) | Estima impressões a partir de orçamento e CPM | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-impressions-from-budget/) |
 | [**NC Clicks From Impr**](nc-clicks-from-impr/) | Estima cliques a partir de impressões e CTR (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-clicks-from-impr/) |
+| [**NC Conv From Clicks**](nc-conv-from-clicks/) | Estima conversões a partir de cliques e CVR (%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-conv-from-clicks/) |
 
 ---
 
@@ -1569,6 +1570,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-pacing-ratio](nc-pacing-ratio/README.md) — NC Pacing Ratio
 - [📁 nc-impressions-from-budget](nc-impressions-from-budget/README.md) — NC Impressions From Budget
 - [📁 nc-clicks-from-impr](nc-clicks-from-impr/README.md) — NC Clicks From Impr
+- [📁 nc-conv-from-clicks](nc-conv-from-clicks/README.md) — NC Conv From Clicks
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
