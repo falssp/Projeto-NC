@@ -561,6 +561,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Count Numbers**](nc-count-numbers/) | Conta quantos números há em cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-count-numbers/) |
 | [**NC Round Thousands**](nc-round-thousands/) | Arredonda valores para o milhar mais próximo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-thousands/) |
 | [**NC BRL Format**](nc-brl-format/) | Formata números como moeda brasileira (R$) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-brl-format/) |
+| [**NC Percent Format**](nc-percent-format/) | Formata decimais como percentual (0,25 vira 25%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-format/) |
 
 ---
 
@@ -1345,6 +1346,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-count-numbers](nc-count-numbers/README.md) — NC Count Numbers
 - [📁 nc-round-thousands](nc-round-thousands/README.md) — NC Round Thousands
 - [📁 nc-brl-format](nc-brl-format/README.md) — NC BRL Format
+- [📁 nc-percent-format](nc-percent-format/README.md) — NC Percent Format
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
