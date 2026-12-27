@@ -861,6 +861,14 @@ Ferramentas de consulta e aprendizado.
 | [**Dados Dividir Coluna**](dados-dividir-coluna/) | Divida uma coluna por um separador (ex.: o nome de campanha por _) em várias colunas e copie o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-dividir-coluna/) |
 | [**Dados Resumo das Colunas**](dados-resumo-colunas/) | Perfil rápido de uma tabela: tipo de cada coluna, vazios, valores distintos, mínimo, máximo e os valores mais frequentes. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-resumo-colunas/) |
 | [**Dados Transpor Tabela**](dados-transpor/) | Troque linhas por colunas de uma tabela colada e exporte o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-transpor/) |
+| [**AdOps Verificador de Macros em Tags**](adops-macros-tag/) | Cole tags ou URLs de clique (uma por linha) e veja as macros encontradas, colchetes desbalanceados, http e espaços. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-macros-tag/) |
+| [**AdOps Sobreposição e Buracos de Flights**](adops-flights-sobreposicao/) | Encontre flights que se sobrepõem e buracos de dias sem veiculação dentro de um mesmo grupo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-flights-sobreposicao/) |
+| [**AdOps Tamanhos de Criativo**](adops-tamanhos/) | Classifique tamanhos (LxA) como padrão IAB ou não, com orientação, proporção e área. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-tamanhos/) |
+| [**AdOps Peso de Criativos**](adops-peso-criativo/) | Compare o peso de cada arquivo com o limite do seu tipo e veja quem estoura. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-peso-criativo/) |
+| [**AdOps Validador de Nomes em Lote**](adops-validador-nomes/) | Valide uma lista de nomes (campanhas, placements, criativos) contra regras de separador, segmentos, tamanho, caixa e caracteres. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-validador-nomes/) |
+| [**AdOps Validador de URLs em Lote**](adops-validador-urls/) | Cole URLs de destino e veja protocolo, domínio, parâmetros UTM faltando, parâmetros repetidos, espaços e tamanho. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-validador-urls/) |
+| [**AdOps Verba Mensal por Flight**](adops-verba-mensal/) | Distribua a verba de cada flight pelos meses, proporcional aos dias, e some o total mensal (útil para forecast e faturamento). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-verba-mensal/) |
+| [**AdOps Durações de Vídeo**](adops-duracao-video/) | Classifique durações de criativos de vídeo como padrão (6, 10, 15, 20, 30, 45, 60 s) e veja o mais próximo e o custo relativo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-duracao-video/) |
 
 <!-- links:start -->
 ---
@@ -869,6 +877,14 @@ Ferramentas de consulta e aprendizado.
 ### Subpastas
 
 - [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
+- [📁 adops-duracao-video](adops-duracao-video/README.md) — AdOps Durações de Vídeo
+- [📁 adops-flights-sobreposicao](adops-flights-sobreposicao/README.md) — AdOps Sobreposição e Buracos de Flights
+- [📁 adops-macros-tag](adops-macros-tag/README.md) — AdOps Verificador de Macros em Tags
+- [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
+- [📁 adops-tamanhos](adops-tamanhos/README.md) — AdOps Tamanhos de Criativo
+- [📁 adops-validador-nomes](adops-validador-nomes/README.md) — AdOps Validador de Nomes em Lote
+- [📁 adops-validador-urls](adops-validador-urls/README.md) — AdOps Validador de URLs em Lote
+- [📁 adops-verba-mensal](adops-verba-mensal/README.md) — AdOps Verba Mensal por Flight
 - [📁 adp-builder](adp-builder/README.md) — ADP Builder
 - [📁 adops-mensuracao](adops-mensuracao/README.md) — AdOps Mensuração
 - [📁 adserver-map](adserver-map/README.md) — Mapa de Ad Servers
