@@ -504,6 +504,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Sqrt Values**](nc-sqrt-values/) | Calcula raiz quadrada de cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sqrt-values/) |
 | [**NC Sci Format**](nc-sci-format/) | Converte números para notação científica | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sci-format/) |
 | [**NC Prime Check**](nc-prime-check/) | Diz se cada inteiro é primo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-prime-check/) |
+| [**NC Weekend Flag**](nc-weekend-flag/) | Marca cada data como dia útil ou fim de semana | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-weekend-flag/) |
 
 ---
 
@@ -1231,6 +1232,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-sqrt-values](nc-sqrt-values/README.md) — NC Sqrt Values
 - [📁 nc-sci-format](nc-sci-format/README.md) — NC Sci Format
 - [📁 nc-prime-check](nc-prime-check/README.md) — NC Prime Check
+- [📁 nc-weekend-flag](nc-weekend-flag/README.md) — NC Weekend Flag
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
