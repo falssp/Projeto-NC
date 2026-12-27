@@ -593,6 +593,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Fibonacci**](nc-fibonacci/) | Mostra o N-ésimo número de Fibonacci | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fibonacci/) |
 | [**NC Binary**](nc-binary/) | Converte inteiros para binário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-binary/) |
 | [**NC Hex**](nc-hex/) | Converte inteiros para hexadecimal | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-hex/) |
+| [**NC Percent Of 100**](nc-percent-of-100/) | Mostra quanto falta para 100 em cada percentual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-of-100/) |
 
 ---
 
@@ -1409,6 +1410,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-fibonacci](nc-fibonacci/README.md) — NC Fibonacci
 - [📁 nc-binary](nc-binary/README.md) — NC Binary
 - [📁 nc-hex](nc-hex/README.md) — NC Hex
+- [📁 nc-percent-of-100](nc-percent-of-100/README.md) — NC Percent Of 100
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
