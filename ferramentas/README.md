@@ -501,6 +501,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Round Even**](nc-round-even/) | Arredonda no estilo contábil (metade vai para o par) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-round-even/) |
 | [**NC Power Values**](nc-power-values/) | Eleva cada valor a uma potência | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-power-values/) |
 | [**NC Log Values**](nc-log-values/) | Calcula logaritmo natural, base 10 ou base 2 | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-log-values/) |
+| [**NC Sqrt Values**](nc-sqrt-values/) | Calcula raiz quadrada de cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-sqrt-values/) |
 
 ---
 
@@ -1225,6 +1226,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-round-even](nc-round-even/README.md) — NC Round Even
 - [📁 nc-power-values](nc-power-values/README.md) — NC Power Values
 - [📁 nc-log-values](nc-log-values/README.md) — NC Log Values
+- [📁 nc-sqrt-values](nc-sqrt-values/README.md) — NC Sqrt Values
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
