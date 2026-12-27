@@ -564,6 +564,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Percent Format**](nc-percent-format/) | Formata decimais como percentual (0,25 vira 25%) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-percent-format/) |
 | [**NC Days Left Month**](nc-days-left-month/) | Mostra quantos dias faltam até o fim do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-left-month/) |
 | [**NC Days Left Year**](nc-days-left-year/) | Mostra quantos dias faltam até 31/12 de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-left-year/) |
+| [**NC Month Name**](nc-month-name/) | Mostra o nome do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-name/) |
 
 ---
 
@@ -1351,6 +1352,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-percent-format](nc-percent-format/README.md) — NC Percent Format
 - [📁 nc-days-left-month](nc-days-left-month/README.md) — NC Days Left Month
 - [📁 nc-days-left-year](nc-days-left-year/README.md) — NC Days Left Year
+- [📁 nc-month-name](nc-month-name/README.md) — NC Month Name
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
