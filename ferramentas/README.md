@@ -893,6 +893,18 @@ Ferramentas de consulta e aprendizado.
 | [**TI Matriz de Riscos (Inerente e Residual)**](ti-matriz-risco/) | Calcule o risco inerente (probabilidade × impacto) e o residual após controles, com classificação e priorização. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-matriz-risco/) |
 | [**TI Custo de Incidentes**](ti-custo-incidente/) | Estime o custo de cada incidente (produtividade perdida, equipe de resposta e receita afetada) para justificar prevenção. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-custo-incidente/) |
 | [**TI Progresso de OKRs**](ti-okr-progresso/) | Calcule o progresso de cada resultado-chave (KR) entre o ponto de partida e a meta, e a média por objetivo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/ti-okr-progresso/) |
+| [**AdOps UTMs em Colunas**](adops-utm-lote/) | Quebre uma lista de URLs em colunas: domínio, caminho, cada UTM e os demais parâmetros, pronta para copiar para planilha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-utm-lote/) |
+| [**AdOps Nomes contra Dicionário**](adops-dicionario-check/) | Valide nomes segmentados contra um dicionário de valores permitidos por posição (ex.: canal na posição 3, formato na 4). | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-dicionario-check/) |
+| [**AdOps Conferência de VAST**](adops-vast-check/) | Cole o XML de uma tag VAST e veja versão, duração, arquivos de mídia, trackers, clique e alertas comuns. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-vast-check/) |
+| [**P2C Intervalo de Confiança de CPA**](p2c-cpa-intervalo/) | Estime a faixa provável do CPA de cada campanha a partir de custo e conversões, e veja se a diferença entre elas é relevante. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-cpa-intervalo/) |
+| [**P2C Efeito Mínimo Detectável e Poder**](p2c-mde-poder/) | Com a amostra que você tem, descubra o menor lift detectável e o poder estatístico para lifts de 5% a 50%. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-mde-poder/) |
+| [**Dados Comparar Duas Tabelas (Diff)**](dados-comparar-tabelas/) | Compare duas versões de uma tabela pela chave: linhas novas, removidas e células alteradas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-comparar-tabelas/) |
+| [**Dados Ordenar e Filtrar**](dados-ordenar-filtrar/) | Filtre linhas por uma condição em uma coluna e ordene o resultado por outra, sem abrir planilha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-ordenar-filtrar/) |
+| [**Dados Tabela Cruzada (Pivot)**](dados-pivot/) | Cruze duas colunas (linhas × colunas) e some, conte ou tire a média de uma terceira, com totais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-pivot/) |
+| [**AdOps Testador de Regex em Lote**](adops-regex-teste/) | Teste uma expressão regular contra uma lista de textos e veja quem casa por inteiro, parcialmente ou não, com os grupos capturados. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-regex-teste/) |
+| [**Dados Amostra Aleatória**](dados-amostra/) | Sorteie N linhas de uma lista ou tabela de forma reproduzível (com semente), mantendo ou não a ordem original. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-amostra/) |
+| [**Dados Concatenar Colunas**](dados-concatenar/) | Monte uma nova coluna juntando outras com um modelo (ex.: {1}_{2}_{3}), linha a linha, e copie o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-concatenar/) |
+| [**Dados Contar Valores**](dados-contar-valores/) | Conte quantas vezes cada valor aparece em uma coluna, com percentual e acumulado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-contar-valores/) |
 
 <!-- links:start -->
 ---
@@ -904,6 +916,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-bruto-liquido](adops-bruto-liquido/README.md) — AdOps Bruto, Líquido, Fee e Impostos
 - [📁 adops-conciliacao-faturamento](adops-conciliacao-faturamento/README.md) — AdOps Conciliação de Faturamento
 - [📁 adops-cpm-efetivo-pacote](adops-cpm-efetivo-pacote/README.md) — AdOps CPM Efetivo de Pacote
+- [📁 adops-dicionario-check](adops-dicionario-check/README.md) — AdOps Nomes contra Dicionário
 - [📁 adops-duracao-video](adops-duracao-video/README.md) — AdOps Durações de Vídeo
 - [📁 adops-entrega-diaria](adops-entrega-diaria/README.md) — AdOps Entrega Diária vs Plano
 - [📁 adops-fill-rate](adops-fill-rate/README.md) — AdOps Fill Rate e eCPM de Inventário
@@ -913,9 +926,12 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-make-good](adops-make-good/README.md) — AdOps Make-good e Prorrogação
 - [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
 - [📁 adops-prazo-criativos](adops-prazo-criativos/README.md) — AdOps Prazo de Entrega de Criativos
+- [📁 adops-regex-teste](adops-regex-teste/README.md) — AdOps Testador de Regex em Lote
 - [📁 adops-tamanhos](adops-tamanhos/README.md) — AdOps Tamanhos de Criativo
+- [📁 adops-utm-lote](adops-utm-lote/README.md) — AdOps UTMs em Colunas
 - [📁 adops-validador-nomes](adops-validador-nomes/README.md) — AdOps Validador de Nomes em Lote
 - [📁 adops-validador-urls](adops-validador-urls/README.md) — AdOps Validador de URLs em Lote
+- [📁 adops-vast-check](adops-vast-check/README.md) — AdOps Conferência de VAST
 - [📁 adops-verba-mensal](adops-verba-mensal/README.md) — AdOps Verba Mensal por Flight
 - [📁 adp-builder](adp-builder/README.md) — ADP Builder
 - [📁 adops-mensuracao](adops-mensuracao/README.md) — AdOps Mensuração
@@ -1047,15 +1063,21 @@ Ferramentas de consulta e aprendizado.
 - [📁 creative-taxonomy](creative-taxonomy/README.md) — Creative Taxonomy
 - [📁 cruzador-ids](cruzador-ids/README.md) — 🔗 Cruzador de IDs — ADP × RM
 - [📁 dados-agrupar](dados-agrupar/README.md) — Dados Agrupar e Somar
+- [📁 dados-amostra](dados-amostra/README.md) — Dados Amostra Aleatória
 - [📁 dados-calendario](dados-calendario/README.md) — Dados Gerador de Calendário
 - [📁 dados-combinacoes](dados-combinacoes/README.md) — Dados Gerar Combinações
 - [📁 dados-comparar-cabecalhos](dados-comparar-cabecalhos/README.md) — Dados Comparar Cabeçalhos
 - [📁 dados-comparar-listas](dados-comparar-listas/README.md) — Dados Comparar Listas
+- [📁 dados-comparar-tabelas](dados-comparar-tabelas/README.md) — Dados Comparar Duas Tabelas (Diff)
+- [📁 dados-concatenar](dados-concatenar/README.md) — Dados Concatenar Colunas
+- [📁 dados-contar-valores](dados-contar-valores/README.md) — Dados Contar Valores
 - [📁 dados-dividir-coluna](dados-dividir-coluna/README.md) — Dados Dividir Coluna
 - [📁 dados-duplicados](dados-duplicados/README.md) — Dados Achar Duplicados
 - [📁 dados-formatar-numeros](dados-formatar-numeros/README.md) — Dados Formatar Números
 - [📁 dados-limpar-texto](dados-limpar-texto/README.md) — Dados Limpar Texto em Lote
 - [📁 dados-normalizar-datas](dados-normalizar-datas/README.md) — Dados Normalizar Datas
+- [📁 dados-ordenar-filtrar](dados-ordenar-filtrar/README.md) — Dados Ordenar e Filtrar
+- [📁 dados-pivot](dados-pivot/README.md) — Dados Tabela Cruzada (Pivot)
 - [📁 dados-procv](dados-procv/README.md) — Dados PROCV entre Duas Tabelas
 - [📁 dados-resumo-colunas](dados-resumo-colunas/README.md) — Dados Resumo das Colunas
 - [📁 dados-transpor](dados-transpor/README.md) — Dados Transpor Tabela
@@ -1813,6 +1835,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 p2c-budget-mix](p2c-budget-mix/README.md) — P2C Mix de Verba (Retornos Decrescentes)
 - [📁 p2c-coorte](p2c-coorte/README.md) — P2C Coortes de Retenção
 - [📁 p2c-correlacao](p2c-correlacao/README.md) — P2C Correlação e Regressão
+- [📁 p2c-cpa-intervalo](p2c-cpa-intervalo/README.md) — P2C Intervalo de Confiança de CPA
 - [📁 p2c-curva-alcance](p2c-curva-alcance/README.md) — P2C Curva de Alcance por Investimento
 - [📁 p2c-discrepancia](p2c-discrepancia/README.md) — P2C Discrepância entre Sistemas
 - [📁 p2c-distribuicao-verba](p2c-distribuicao-verba/README.md) — P2C Distribuição Diária de Verba
@@ -1824,6 +1847,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 p2c-lift-incremental](p2c-lift-incremental/README.md) — P2C Lift Incremental
 - [📁 p2c-ltv-cac](p2c-ltv-cac/README.md) — P2C LTV e CAC
 - [📁 p2c-markov](p2c-markov/README.md) — P2C Atribuição Markov
+- [📁 p2c-mde-poder](p2c-mde-poder/README.md) — P2C Efeito Mínimo Detectável e Poder
 - [📁 p2c-meta-conversoes](p2c-meta-conversoes/README.md) — P2C Funil Reverso de Metas
 - [📁 p2c-modelos](p2c-modelos/README.md) — P2C Modelos de Atribuição
 - [📁 p2c-multi-comparacao](p2c-multi-comparacao/README.md) — P2C Teste A/B com Múltiplas Variantes
