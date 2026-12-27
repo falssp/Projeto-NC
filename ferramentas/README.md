@@ -522,6 +522,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Text Between**](nc-text-between/) | Extrai o texto entre dois marcadores | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-text-between/) |
 | [**NC Replace Pairs**](nc-replace-pairs/) | Troca vários textos de uma vez (busca=>troca) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-replace-pairs/) |
 | [**NC Wrap Tag**](nc-wrap-tag/) | Envolve cada linha em uma tag HTML | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-wrap-tag/) |
+| [**NC Case Convert**](nc-case-convert/) | Converte entre snake, kebab, camel, constante e título | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-case-convert/) |
 
 ---
 
@@ -1267,6 +1268,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-text-between](nc-text-between/README.md) — NC Text Between
 - [📁 nc-replace-pairs](nc-replace-pairs/README.md) — NC Replace Pairs
 - [📁 nc-wrap-tag](nc-wrap-tag/README.md) — NC Wrap Tag
+- [📁 nc-case-convert](nc-case-convert/README.md) — NC Case Convert
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
