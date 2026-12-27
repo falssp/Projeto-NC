@@ -614,6 +614,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC ISO Date**](nc-iso-date/) | Converte datas para AAAA-MM-DD | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-iso-date/) |
 | [**NC Upper First Letter**](nc-upper-first-letter/) | Coloca a primeira letra de cada linha em maiúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-first-letter/) |
 | [**NC Strip Accents Lower**](nc-strip-accents-lower/) | Remove acentos e coloca em minúsculas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-strip-accents-lower/) |
+| [**NC Trim All**](nc-trim-all/) | Apara as pontas e junta espaços repetidos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-trim-all/) |
 
 ---
 
@@ -1451,6 +1452,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-iso-date](nc-iso-date/README.md) — NC ISO Date
 - [📁 nc-upper-first-letter](nc-upper-first-letter/README.md) — NC Upper First Letter
 - [📁 nc-strip-accents-lower](nc-strip-accents-lower/README.md) — NC Strip Accents Lower
+- [📁 nc-trim-all](nc-trim-all/README.md) — NC Trim All
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
