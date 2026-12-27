@@ -586,6 +586,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Double**](nc-double/) | Dobra cada valor | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-double/) |
 | [**NC Half**](nc-half/) | Divide cada valor por dois | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-half/) |
 | [**NC Square**](nc-square/) | Eleva cada valor ao quadrado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-square/) |
+| [**NC Cube**](nc-cube/) | Eleva cada valor ao cubo | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-cube/) |
 
 ---
 
@@ -1395,6 +1396,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-double](nc-double/README.md) — NC Double
 - [📁 nc-half](nc-half/README.md) — NC Half
 - [📁 nc-square](nc-square/README.md) — NC Square
+- [📁 nc-cube](nc-cube/README.md) — NC Cube
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
