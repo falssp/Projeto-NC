@@ -626,6 +626,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Double Space Check**](nc-double-space-check/) | Aponta linhas com espaços duplos ou nas pontas | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-double-space-check/) |
 | [**NC Too Long Flag**](nc-too-long-flag/) | Marca linhas acima de um limite de caracteres | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-too-long-flag/) |
 | [**NC Bracket Wrap**](nc-bracket-wrap/) | Coloca cada linha entre colchetes | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bracket-wrap/) |
+| [**NC Paren Wrap**](nc-paren-wrap/) | Coloca cada linha entre parênteses | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-paren-wrap/) |
 
 ---
 
@@ -1475,6 +1476,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-double-space-check](nc-double-space-check/README.md) — NC Double Space Check
 - [📁 nc-too-long-flag](nc-too-long-flag/README.md) — NC Too Long Flag
 - [📁 nc-bracket-wrap](nc-bracket-wrap/README.md) — NC Bracket Wrap
+- [📁 nc-paren-wrap](nc-paren-wrap/README.md) — NC Paren Wrap
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
