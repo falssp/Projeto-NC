@@ -656,6 +656,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Bounce Rate**](nc-bounce-rate/) | Calcula a taxa de rejeição (rejeições ÷ sessões) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-bounce-rate/) |
 | [**NC ARPU**](nc-arpu/) | Calcula a receita média por usuário | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-arpu/) |
 | [**NC Churn Rate**](nc-churn-rate/) | Calcula o churn (perdidos ÷ base inicial) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-churn-rate/) |
+| [**NC LTV Simple**](nc-ltv-simple/) | Estima o LTV simples (ticket médio × compras) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-ltv-simple/) |
 
 ---
 
@@ -1595,6 +1596,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-bounce-rate](nc-bounce-rate/README.md) — NC Bounce Rate
 - [📁 nc-arpu](nc-arpu/README.md) — NC ARPU
 - [📁 nc-churn-rate](nc-churn-rate/README.md) — NC Churn Rate
+- [📁 nc-ltv-simple](nc-ltv-simple/README.md) — NC LTV Simple
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
