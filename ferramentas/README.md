@@ -547,6 +547,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Lowercase First**](nc-lowercase-first/) | Coloca a primeira letra de cada linha em minúscula | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-lowercase-first/) |
 | [**NC Upper Words**](nc-upper-words/) | Coloca siglas em maiúsculas dentro dos textos | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-upper-words/) |
 | [**NC URL Host**](nc-url-host/) | Extrai o domínio (host) de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-host/) |
+| [**NC URL Path**](nc-url-path/) | Extrai o caminho de cada URL | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-url-path/) |
 
 ---
 
@@ -1317,6 +1318,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-lowercase-first](nc-lowercase-first/README.md) — NC Lowercase First
 - [📁 nc-upper-words](nc-upper-words/README.md) — NC Upper Words
 - [📁 nc-url-host](nc-url-host/README.md) — NC URL Host
+- [📁 nc-url-path](nc-url-path/README.md) — NC URL Path
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
