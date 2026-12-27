@@ -602,6 +602,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Daily From Monthly**](nc-daily-from-monthly/) | Divide o valor mensal pelos dias do mês | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-daily-from-monthly/) |
 | [**NC Annualize**](nc-annualize/) | Converte valor mensal em anual | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-annualize/) |
 | [**NC Monthly From Annual**](nc-monthly-from-annual/) | Converte valor anual em mensal | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-monthly-from-annual/) |
+| [**NC Days To Christmas**](nc-days-to-christmas/) | Conta dias até o Natal (25/12) a partir de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-to-christmas/) |
 
 ---
 
@@ -1427,6 +1428,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-daily-from-monthly](nc-daily-from-monthly/README.md) — NC Daily From Monthly
 - [📁 nc-annualize](nc-annualize/README.md) — NC Annualize
 - [📁 nc-monthly-from-annual](nc-monthly-from-annual/README.md) — NC Monthly From Annual
+- [📁 nc-days-to-christmas](nc-days-to-christmas/README.md) — NC Days To Christmas
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
