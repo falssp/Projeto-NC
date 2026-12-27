@@ -686,6 +686,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Size Ratio**](nc-size-ratio/) | Calcula a proporção (aspect ratio) de cada tamanho LxA | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-size-ratio/) |
 | [**NC Size Orientation**](nc-size-orientation/) | Diz se o tamanho é horizontal, vertical ou quadrado | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-size-orientation/) |
 | [**NC Fix Encoding**](nc-fix-encoding/) | Corrige caracteres quebrados comuns (Ã£, Ã©, Ã§...) | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-fix-encoding/) |
+| [**NC Split First Last**](nc-split-first-last/) | Separa primeiro nome e sobrenome de cada linha | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-split-first-last/) |
 
 ---
 
@@ -1655,6 +1656,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-size-ratio](nc-size-ratio/README.md) — NC Size Ratio
 - [📁 nc-size-orientation](nc-size-orientation/README.md) — NC Size Orientation
 - [📁 nc-fix-encoding](nc-fix-encoding/README.md) — NC Fix Encoding
+- [📁 nc-split-first-last](nc-split-first-last/README.md) — NC Split First Last
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
