@@ -566,6 +566,7 @@ Suite de ferramentas offline para criação, validação, análise e migração 
 | [**NC Days Left Year**](nc-days-left-year/) | Mostra quantos dias faltam até 31/12 de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-days-left-year/) |
 | [**NC Month Name**](nc-month-name/) | Mostra o nome do mês de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-month-name/) |
 | [**NC Quarter Of Date**](nc-quarter-of-date/) | Mostra o trimestre (T1 a T4) de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-quarter-of-date/) |
+| [**NC Semester Of Date**](nc-semester-of-date/) | Mostra o semestre (S1 ou S2) de cada data | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nc-semester-of-date/) |
 
 ---
 
@@ -1355,6 +1356,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 nc-days-left-year](nc-days-left-year/README.md) — NC Days Left Year
 - [📁 nc-month-name](nc-month-name/README.md) — NC Month Name
 - [📁 nc-quarter-of-date](nc-quarter-of-date/README.md) — NC Quarter Of Date
+- [📁 nc-semester-of-date](nc-semester-of-date/README.md) — NC Semester Of Date
 - [📁 nist-csf](nist-csf/README.md) — NIST CSF 2.0 — Referência
 - [📁 okr-ref](okr-ref/README.md) — OKR para AdOps — Referência
 - [📁 pacing-simulator](pacing-simulator/README.md) — Simulador de Pacing
