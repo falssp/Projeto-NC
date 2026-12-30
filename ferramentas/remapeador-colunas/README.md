@@ -16,6 +16,7 @@ Leia uma exportação (BMS, BCS, bulk de qualquer plataforma) e devolva um CSV n
 - Faz tudo sozinho e deixa você mexer: renomear, reordenar, remover e adicionar colunas, escolher a coluna de origem, fixar valores e transformar (datas, decimal vírgula/ponto, maiúsculas, sem acento)
 - "Padronizar" detecta colunas de data e número e converte tudo de uma vez
 - Resultado editável célula a célula antes de exportar
+- **Biblioteca de modelos:** 114 modelos embutidos da família `bulk-*` (versões simplificadas, confira com o oficial) e "Meus modelos" salvos no navegador, com exportar/importar em JSON para compartilhar com a equipe
 - Avisos: linhas com número de colunas diferente (colunas extras viram coluna_N, nada é descartado), colunas sem origem e colunas não usadas
 - Exporta CSV (; , ou tab), com ou sem BOM, e copia TSV; salva perfis de mapeamento no navegador
 - Offline: nada é enviado a servidor

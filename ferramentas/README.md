@@ -905,6 +905,7 @@ Ferramentas de consulta e aprendizado.
 | [**Dados Amostra Aleatória**](dados-amostra/) | Sorteie N linhas de uma lista ou tabela de forma reproduzível (com semente), mantendo ou não a ordem original. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-amostra/) |
 | [**Dados Concatenar Colunas**](dados-concatenar/) | Monte uma nova coluna juntando outras com um modelo (ex.: {1}_{2}_{3}), linha a linha, e copie o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-concatenar/) |
 | [**Dados Contar Valores**](dados-contar-valores/) | Conte quantas vezes cada valor aparece em uma coluna, com percentual e acumulado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-contar-valores/) |
+| [**AdOps Conciliação em 3 Vias**](adops-conciliacao-3vias/) | Cruze ad server, DSP e nota faturada: discrepância entre os sistemas, valor devido por cada fonte e o que foi cobrado a mais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-conciliacao-3vias/) |
 
 <!-- links:start -->
 ---
@@ -914,6 +915,7 @@ Ferramentas de consulta e aprendizado.
 
 - [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
 - [📁 adops-bruto-liquido](adops-bruto-liquido/README.md) — AdOps Bruto, Líquido, Fee e Impostos
+- [📁 adops-conciliacao-3vias](adops-conciliacao-3vias/README.md) — AdOps Conciliação em 3 Vias
 - [📁 adops-conciliacao-faturamento](adops-conciliacao-faturamento/README.md) — AdOps Conciliação de Faturamento
 - [📁 adops-cpm-efetivo-pacote](adops-cpm-efetivo-pacote/README.md) — AdOps CPM Efetivo de Pacote
 - [📁 adops-dicionario-check](adops-dicionario-check/README.md) — AdOps Nomes contra Dicionário
