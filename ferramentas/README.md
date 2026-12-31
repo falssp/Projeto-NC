@@ -920,6 +920,15 @@ Ferramentas de consulta e aprendizado.
 | [**FO Destaques por Dia**](fo-destaques-dias/) | A partir de uma série diária, ache os melhores e piores dias, a média, a tendência da última semana e o dia da semana que mais rende. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-destaques-dias/) |
 | [**AdOps Posição: Topo × Lateral × Rodapé**](adops-posicoes/) | Compare o desempenho por posição do anúncio na página (topo, lateral, rodapé ou outras) e veja onde a verba rende mais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-posicoes/) |
 | [**AdOps Fila de Tarefas e Prazos**](adops-fila-tarefas/) | Ordene as tarefas da operação por prazo e prioridade e veja a data prevista de cada uma, dado o tempo disponível por dia. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-fila-tarefas/) |
+| [**FO Participação: Verba × Resultado por Canal**](fo-participacao-canal/) | Compare a fatia da verba com a fatia do resultado de cada canal e ache quem entrega mais (ou menos) do que custa. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-participacao-canal/) |
+| [**FO Funil de Conversão**](fo-funil/) | Informe as etapas do funil e veja a taxa entre etapas, a taxa acumulada e onde está a maior perda. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-funil/) |
+| [**FO Contribuição para o Crescimento**](fo-contribuicao-crescimento/) | Compare dois períodos por canal e veja quanto cada um contribuiu para a alta ou queda do total. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-contribuicao-crescimento/) |
+| [**FO Previsão de Fechamento do Mês**](fo-previsao-fechamento/) | Com o que já foi entregue até hoje, projete o fechamento do período e veja o ritmo necessário para bater a meta. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-previsao-fechamento/) |
+| [**AdOps Cobertura de Criativos por Placement**](adops-cobertura-criativos/) | Confira se cada placement tem o número mínimo de criativos ativos e quais tamanhos estão faltando. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-cobertura-criativos/) |
+| [**AdOps Rotação de Criativos por Peso**](adops-rotacao-peso/) | Converta os pesos de rotação em percentuais e em impressões esperadas por criativo, e compare com a entrega real. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-rotacao-peso/) |
+| [**AdOps Frequência e Efeito do Cap**](adops-frequency-cap/) | A partir da distribuição de frequência, calcule a frequência média e quantas impressões estão acima de um cap escolhido. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-frequency-cap/) |
+| [**AdOps Janelas de Veiculação**](adops-janela-veiculacao/) | Para cada campanha, veja duração, dias úteis e fins de semana, quantos dias faltam e quais encerram em breve. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-janela-veiculacao/) |
+| [**AdOps CPM Acima do Teto**](adops-cpm-teto/) | Compare o CPM real de cada linha com o teto combinado e calcule quanto foi gasto acima do teto. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-cpm-teto/) |
 
 <!-- links:start -->
 ---
@@ -929,22 +938,27 @@ Ferramentas de consulta e aprendizado.
 
 - [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
 - [📁 adops-bruto-liquido](adops-bruto-liquido/README.md) — AdOps Bruto, Líquido, Fee e Impostos
+- [📁 adops-cobertura-criativos](adops-cobertura-criativos/README.md) — AdOps Cobertura de Criativos por Placement
 - [📁 adops-conciliacao-3vias](adops-conciliacao-3vias/README.md) — AdOps Conciliação em 3 Vias
 - [📁 adops-conciliacao-faturamento](adops-conciliacao-faturamento/README.md) — AdOps Conciliação de Faturamento
 - [📁 adops-cpm-efetivo-pacote](adops-cpm-efetivo-pacote/README.md) — AdOps CPM Efetivo de Pacote
+- [📁 adops-cpm-teto](adops-cpm-teto/README.md) — AdOps CPM Acima do Teto
 - [📁 adops-dicionario-check](adops-dicionario-check/README.md) — AdOps Nomes contra Dicionário
 - [📁 adops-duracao-video](adops-duracao-video/README.md) — AdOps Durações de Vídeo
 - [📁 adops-entrega-diaria](adops-entrega-diaria/README.md) — AdOps Entrega Diária vs Plano
 - [📁 adops-fila-tarefas](adops-fila-tarefas/README.md) — AdOps Fila de Tarefas e Prazos
 - [📁 adops-fill-rate](adops-fill-rate/README.md) — AdOps Fill Rate e eCPM de Inventário
 - [📁 adops-flights-sobreposicao](adops-flights-sobreposicao/README.md) — AdOps Sobreposição e Buracos de Flights
+- [📁 adops-frequency-cap](adops-frequency-cap/README.md) — AdOps Frequência e Efeito do Cap
 - [📁 adops-ivt-credito](adops-ivt-credito/README.md) — AdOps IVT e Crédito Devido
+- [📁 adops-janela-veiculacao](adops-janela-veiculacao/README.md) — AdOps Janelas de Veiculação
 - [📁 adops-macros-tag](adops-macros-tag/README.md) — AdOps Verificador de Macros em Tags
 - [📁 adops-make-good](adops-make-good/README.md) — AdOps Make-good e Prorrogação
 - [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
 - [📁 adops-posicoes](adops-posicoes/README.md) — AdOps Posição: Topo × Lateral × Rodapé
 - [📁 adops-prazo-criativos](adops-prazo-criativos/README.md) — AdOps Prazo de Entrega de Criativos
 - [📁 adops-regex-teste](adops-regex-teste/README.md) — AdOps Testador de Regex em Lote
+- [📁 adops-rotacao-peso](adops-rotacao-peso/README.md) — AdOps Rotação de Criativos por Peso
 - [📁 adops-tamanhos](adops-tamanhos/README.md) — AdOps Tamanhos de Criativo
 - [📁 adops-utm-lote](adops-utm-lote/README.md) — AdOps UTMs em Colunas
 - [📁 adops-validador-nomes](adops-validador-nomes/README.md) — AdOps Validador de Nomes em Lote
@@ -995,8 +1009,12 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-google-dv360](bulk-google-dv360/README.md) — Bulk DV360 (estilo SDF simplificado)
 - [📁 bulk-google-gam](bulk-google-gam/README.md) — Bulk Google Ad Manager
 - [📁 bulk-gtm-plan](bulk-gtm-plan/README.md) — Bulk GTM Plano de Tags
+- [📁 fo-contribuicao-crescimento](fo-contribuicao-crescimento/README.md) — FO Contribuição para o Crescimento
 - [📁 fo-destaques-dias](fo-destaques-dias/README.md) — FO Destaques por Dia
+- [📁 fo-funil](fo-funil/README.md) — FO Funil de Conversão
 - [📁 fo-lado-a-lado](fo-lado-a-lado/README.md) — FO Comparação Lado a Lado
+- [📁 fo-participacao-canal](fo-participacao-canal/README.md) — FO Participação: Verba × Resultado por Canal
+- [📁 fo-previsao-fechamento](fo-previsao-fechamento/README.md) — FO Previsão de Fechamento do Mês
 - [📁 fo-top-bottom](fo-top-bottom/README.md) — FO Top e Bottom Performers
 - [📁 hub-dados](hub-dados/README.md) — Hub Dados — Excel sem Excel
 - [📁 hub-adops](hub-adops/README.md) — Hub AdOps — operação de campanhas
