@@ -811,6 +811,7 @@ Ferramentas de consulta e aprendizado.
 | [**Hub TI — ITIL, acessos e segurança**](hub-ti/) | Gestão de serviços, acessos, riscos e conformidade. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-ti/) |
 | [**Hub Front Office — relatórios**](hub-fo/) | Resumos e comparativos prontos para enviar ao cliente. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-fo/) |
 | [**Hub NC — nomenclatura por linha**](hub-nc/) | Mais de 600 transformações de nomenclatura: uma por linha, copiar ou exportar CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-nc/) |
+| [**Estúdio NC**](estudio-nc/) | Monte o dicionário da nomenclatura (posições e valores), gere nomes em lote e valide nomes existentes. Importa e exporta JSON. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/estudio-nc/) |
 | [**Hub de Bulk Sheets**](bulk-hub/) | Catálogo com busca de todas as ferramentas bulk | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-hub/) |
 | [**P2C Modelos de Atribuição**](p2c-modelos/) | Compare primeiro toque, último toque, linear, decaimento temporal e posição (em U) a partir dos caminhos de conversão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-modelos/) |
 | [**P2C Conversões Assistidas**](p2c-assistidas/) | Veja, por canal, conversões de último clique, primeiro toque e assistidas, e a razão assistida ÷ último toque. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-assistidas/) |
@@ -991,6 +992,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 hub-ti](hub-ti/README.md) — Hub TI — ITIL, acessos e segurança
 - [📁 hub-fo](hub-fo/README.md) — Hub Front Office — relatórios
 - [📁 hub-nc](hub-nc/README.md) — Hub NC — nomenclatura por linha
+- [📁 estudio-nc](estudio-nc/README.md) — Estúdio NC
 - [📁 bulk-hub](bulk-hub/README.md) — Hub de Bulk Sheets
 - [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
 - [📁 bulk-kwai-ads](bulk-kwai-ads/README.md) — Bulk Kwai Ads
