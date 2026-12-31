@@ -4,7 +4,7 @@
 
 # Hub Front Office — relatórios
 
-Resumos e comparativos prontos para enviar ao cliente. Catálogo com busca (3 ferramentas no momento).
+Resumos e comparativos prontos para enviar ao cliente. Catálogo com busca (6 ferramentas no momento).
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/hub-fo/
 

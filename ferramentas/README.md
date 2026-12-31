@@ -915,6 +915,11 @@ Ferramentas de consulta e aprendizado.
 | [**Dados Concatenar Colunas**](dados-concatenar/) | Monte uma nova coluna juntando outras com um modelo (ex.: {1}_{2}_{3}), linha a linha, e copie o resultado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-concatenar/) |
 | [**Dados Contar Valores**](dados-contar-valores/) | Conte quantas vezes cada valor aparece em uma coluna, com percentual e acumulado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/dados-contar-valores/) |
 | [**AdOps Conciliação em 3 Vias**](adops-conciliacao-3vias/) | Cruze ad server, DSP e nota faturada: discrepância entre os sistemas, valor devido por cada fonte e o que foi cobrado a mais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-conciliacao-3vias/) |
+| [**FO Top e Bottom Performers**](fo-top-bottom/) | Liste os melhores (top) e os piores (bottom) itens — campanhas, criativos, placements — por uma métrica, com a participação de cada um no total. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-top-bottom/) |
+| [**FO Comparação Lado a Lado**](fo-lado-a-lado/) | Compare duas campanhas, canais ou fornecedores lado a lado: valor de cada um, diferença, índice B÷A e quem vence em cada métrica. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-lado-a-lado/) |
+| [**FO Destaques por Dia**](fo-destaques-dias/) | A partir de uma série diária, ache os melhores e piores dias, a média, a tendência da última semana e o dia da semana que mais rende. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-destaques-dias/) |
+| [**AdOps Posição: Topo × Lateral × Rodapé**](adops-posicoes/) | Compare o desempenho por posição do anúncio na página (topo, lateral, rodapé ou outras) e veja onde a verba rende mais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-posicoes/) |
+| [**AdOps Fila de Tarefas e Prazos**](adops-fila-tarefas/) | Ordene as tarefas da operação por prazo e prioridade e veja a data prevista de cada uma, dado o tempo disponível por dia. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-fila-tarefas/) |
 
 <!-- links:start -->
 ---
@@ -930,12 +935,14 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-dicionario-check](adops-dicionario-check/README.md) — AdOps Nomes contra Dicionário
 - [📁 adops-duracao-video](adops-duracao-video/README.md) — AdOps Durações de Vídeo
 - [📁 adops-entrega-diaria](adops-entrega-diaria/README.md) — AdOps Entrega Diária vs Plano
+- [📁 adops-fila-tarefas](adops-fila-tarefas/README.md) — AdOps Fila de Tarefas e Prazos
 - [📁 adops-fill-rate](adops-fill-rate/README.md) — AdOps Fill Rate e eCPM de Inventário
 - [📁 adops-flights-sobreposicao](adops-flights-sobreposicao/README.md) — AdOps Sobreposição e Buracos de Flights
 - [📁 adops-ivt-credito](adops-ivt-credito/README.md) — AdOps IVT e Crédito Devido
 - [📁 adops-macros-tag](adops-macros-tag/README.md) — AdOps Verificador de Macros em Tags
 - [📁 adops-make-good](adops-make-good/README.md) — AdOps Make-good e Prorrogação
 - [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
+- [📁 adops-posicoes](adops-posicoes/README.md) — AdOps Posição: Topo × Lateral × Rodapé
 - [📁 adops-prazo-criativos](adops-prazo-criativos/README.md) — AdOps Prazo de Entrega de Criativos
 - [📁 adops-regex-teste](adops-regex-teste/README.md) — AdOps Testador de Regex em Lote
 - [📁 adops-tamanhos](adops-tamanhos/README.md) — AdOps Tamanhos de Criativo
@@ -988,6 +995,9 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-google-dv360](bulk-google-dv360/README.md) — Bulk DV360 (estilo SDF simplificado)
 - [📁 bulk-google-gam](bulk-google-gam/README.md) — Bulk Google Ad Manager
 - [📁 bulk-gtm-plan](bulk-gtm-plan/README.md) — Bulk GTM Plano de Tags
+- [📁 fo-destaques-dias](fo-destaques-dias/README.md) — FO Destaques por Dia
+- [📁 fo-lado-a-lado](fo-lado-a-lado/README.md) — FO Comparação Lado a Lado
+- [📁 fo-top-bottom](fo-top-bottom/README.md) — FO Top e Bottom Performers
 - [📁 hub-dados](hub-dados/README.md) — Hub Dados — Excel sem Excel
 - [📁 hub-adops](hub-adops/README.md) — Hub AdOps — operação de campanhas
 - [📁 hub-p2c](hub-p2c/README.md) — Hub P2C — análise e performance
