@@ -8,7 +8,7 @@ Gere uma escala de plantão em rodízio entre as pessoas, por dia, com a contage
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/adops-escala-plantao/
 
-> Rodízio simples na ordem informada, começando pela primeira pessoa no primeiro dia. Fins de semana entram só se marcados. Não considera férias nem trocas: ajuste manualmente depois.
+> Para trocar os nomes, edite o campo Pessoas (separe por vírgula; a ordem do campo é a ordem do rodízio) e a escala se atualiza na hora. Rodízio simples na ordem informada, começando pela primeira pessoa no primeiro dia. Fins de semana entram só se marcados. Não considera férias nem trocas: ajuste manualmente depois.
 
 ## Funcionalidades
 - Preencha os parâmetros; o resultado atualiza sozinho.
