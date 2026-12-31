@@ -812,6 +812,8 @@ Ferramentas de consulta e aprendizado.
 | [**Hub Front Office — relatórios**](hub-fo/) | Resumos e comparativos prontos para enviar ao cliente. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-fo/) |
 | [**Hub NC — nomenclatura por linha**](hub-nc/) | Mais de 600 transformações de nomenclatura: uma por linha, copiar ou exportar CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-nc/) |
 | [**Estúdio NC**](estudio-nc/) | Monte o dicionário da nomenclatura (posições e valores), gere nomes em lote e valide nomes existentes. Importa e exporta JSON. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/estudio-nc/) |
+| [**Validador de Planilha NC**](validador-planilha/) | Cole a coluna de nomes do Sheets e o dicionário do Estúdio NC: devolve OK/ERRO e o detalhe para colar de volta. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/validador-planilha/) |
+| [**Nomes Parecidos**](nomes-parecidos/) | Acha nomes duplicados disfarçados: iguais ignorando caixa, acento e separador, ou com poucas letras de diferença. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/nomes-parecidos/) |
 | [**Hub de Bulk Sheets**](bulk-hub/) | Catálogo com busca de todas as ferramentas bulk | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-hub/) |
 | [**P2C Modelos de Atribuição**](p2c-modelos/) | Compare primeiro toque, último toque, linear, decaimento temporal e posição (em U) a partir dos caminhos de conversão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-modelos/) |
 | [**P2C Conversões Assistidas**](p2c-assistidas/) | Veja, por canal, conversões de último clique, primeiro toque e assistidas, e a razão assistida ÷ último toque. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-assistidas/) |
@@ -993,6 +995,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 hub-fo](hub-fo/README.md) — Hub Front Office — relatórios
 - [📁 hub-nc](hub-nc/README.md) — Hub NC — nomenclatura por linha
 - [📁 estudio-nc](estudio-nc/README.md) — Estúdio NC
+- [📁 validador-planilha](validador-planilha/README.md) — Validador de Planilha NC
+- [📁 nomes-parecidos](nomes-parecidos/README.md) — Nomes Parecidos
 - [📁 bulk-hub](bulk-hub/README.md) — Hub de Bulk Sheets
 - [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
 - [📁 bulk-kwai-ads](bulk-kwai-ads/README.md) — Bulk Kwai Ads
