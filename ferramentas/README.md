@@ -936,6 +936,12 @@ Ferramentas de consulta e aprendizado.
 | [**AdOps Aging de Pendências**](adops-aging-pendencias/) | Classifique pendências por idade (0–2, 3–7, 8–14, 15+ dias) e veja as mais antigas e quanto cada faixa pesa. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-aging-pendencias/) |
 | [**AdOps Escala de Plantão**](adops-escala-plantao/) | Gere uma escala de plantão em rodízio entre as pessoas, por dia, com a contagem de plantões de cada uma. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-escala-plantao/) |
 | [**AdOps Cobertura de Equipe (Férias e Folgas)**](adops-cobertura-equipe/) | A partir das ausências de cada pessoa, veja quantas pessoas estão disponíveis em cada dia e quais dias ficam abaixo do mínimo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-cobertura-equipe/) |
+| [**FO Verba Necessária para a Meta**](fo-verba-necessaria/) | Informe a meta de resultado e o custo por resultado atual e veja a verba necessária, com cenários de eficiência melhor ou pior. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-verba-necessaria/) |
+| [**AdOps Prioridade de Otimização**](adops-prioridade-otimizacao/) | Compare o CPA de cada linha com a meta e ordene por desperdício estimado: onde ajustar primeiro rende mais. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-prioridade-otimizacao/) |
+| [**AdOps Horas Trabalhadas na Semana**](adops-horas-semana/) | Some as horas lançadas por pessoa e por dia da semana e aponte quem passou da carga semanal. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-horas-semana/) |
+| [**AdOps Conversão de Moedas**](adops-conversao-moeda/) | Converta uma lista de valores em várias moedas para reais usando as cotações que você informar, com total por moeda. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-conversao-moeda/) |
+| [**FO Mapa de Calor: Dia × Horário**](fo-mapa-calor-horario/) | A partir de resultados por dia da semana e hora, monte a matriz dia × faixa de horas e destaque os melhores horários. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-mapa-calor-horario/) |
+| [**AdOps Tempo de Aprovação**](adops-tempo-aprovacao/) | Meça quanto tempo cada criativo ou item leva da entrega à aprovação, a mediana, o percentil 90 e o que estourou o prazo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-tempo-aprovacao/) |
 
 <!-- links:start -->
 ---
@@ -952,6 +958,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-cobertura-equipe](adops-cobertura-equipe/README.md) — AdOps Cobertura de Equipe (Férias e Folgas)
 - [📁 adops-conciliacao-3vias](adops-conciliacao-3vias/README.md) — AdOps Conciliação em 3 Vias
 - [📁 adops-conciliacao-faturamento](adops-conciliacao-faturamento/README.md) — AdOps Conciliação de Faturamento
+- [📁 adops-conversao-moeda](adops-conversao-moeda/README.md) — AdOps Conversão de Moedas
 - [📁 adops-cpm-efetivo-pacote](adops-cpm-efetivo-pacote/README.md) — AdOps CPM Efetivo de Pacote
 - [📁 adops-cpm-teto](adops-cpm-teto/README.md) — AdOps CPM Acima do Teto
 - [📁 adops-dicionario-check](adops-dicionario-check/README.md) — AdOps Nomes contra Dicionário
@@ -962,6 +969,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-fill-rate](adops-fill-rate/README.md) — AdOps Fill Rate e eCPM de Inventário
 - [📁 adops-flights-sobreposicao](adops-flights-sobreposicao/README.md) — AdOps Sobreposição e Buracos de Flights
 - [📁 adops-frequency-cap](adops-frequency-cap/README.md) — AdOps Frequência e Efeito do Cap
+- [📁 adops-horas-semana](adops-horas-semana/README.md) — AdOps Horas Trabalhadas na Semana
 - [📁 adops-ivt-credito](adops-ivt-credito/README.md) — AdOps IVT e Crédito Devido
 - [📁 adops-janela-veiculacao](adops-janela-veiculacao/README.md) — AdOps Janelas de Veiculação
 - [📁 adops-macros-tag](adops-macros-tag/README.md) — AdOps Verificador de Macros em Tags
@@ -969,9 +977,11 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
 - [📁 adops-posicoes](adops-posicoes/README.md) — AdOps Posição: Topo × Lateral × Rodapé
 - [📁 adops-prazo-criativos](adops-prazo-criativos/README.md) — AdOps Prazo de Entrega de Criativos
+- [📁 adops-prioridade-otimizacao](adops-prioridade-otimizacao/README.md) — AdOps Prioridade de Otimização
 - [📁 adops-regex-teste](adops-regex-teste/README.md) — AdOps Testador de Regex em Lote
 - [📁 adops-rotacao-peso](adops-rotacao-peso/README.md) — AdOps Rotação de Criativos por Peso
 - [📁 adops-tamanhos](adops-tamanhos/README.md) — AdOps Tamanhos de Criativo
+- [📁 adops-tempo-aprovacao](adops-tempo-aprovacao/README.md) — AdOps Tempo de Aprovação
 - [📁 adops-utm-lote](adops-utm-lote/README.md) — AdOps UTMs em Colunas
 - [📁 adops-validador-nomes](adops-validador-nomes/README.md) — AdOps Validador de Nomes em Lote
 - [📁 adops-validador-urls](adops-validador-urls/README.md) — AdOps Validador de URLs em Lote
@@ -1025,11 +1035,13 @@ Ferramentas de consulta e aprendizado.
 - [📁 fo-destaques-dias](fo-destaques-dias/README.md) — FO Destaques por Dia
 - [📁 fo-funil](fo-funil/README.md) — FO Funil de Conversão
 - [📁 fo-lado-a-lado](fo-lado-a-lado/README.md) — FO Comparação Lado a Lado
+- [📁 fo-mapa-calor-horario](fo-mapa-calor-horario/README.md) — FO Mapa de Calor: Dia × Horário
 - [📁 fo-participacao-canal](fo-participacao-canal/README.md) — FO Participação: Verba × Resultado por Canal
 - [📁 fo-previsao-fechamento](fo-previsao-fechamento/README.md) — FO Previsão de Fechamento do Mês
 - [📁 fo-retencao-coortes](fo-retencao-coortes/README.md) — FO Retenção por Coorte
 - [📁 fo-texto-insights](fo-texto-insights/README.md) — FO Texto de Insights
 - [📁 fo-top-bottom](fo-top-bottom/README.md) — FO Top e Bottom Performers
+- [📁 fo-verba-necessaria](fo-verba-necessaria/README.md) — FO Verba Necessária para a Meta
 - [📁 hub-dados](hub-dados/README.md) — Hub Dados — Excel sem Excel
 - [📁 hub-adops](hub-adops/README.md) — Hub AdOps — operação de campanhas
 - [📁 hub-p2c](hub-p2c/README.md) — Hub P2C — análise e performance
