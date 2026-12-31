@@ -942,6 +942,8 @@ Ferramentas de consulta e aprendizado.
 | [**AdOps Conversão de Moedas**](adops-conversao-moeda/) | Converta uma lista de valores em várias moedas para reais usando as cotações que você informar, com total por moeda. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-conversao-moeda/) |
 | [**FO Mapa de Calor: Dia × Horário**](fo-mapa-calor-horario/) | A partir de resultados por dia da semana e hora, monte a matriz dia × faixa de horas e destaque os melhores horários. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-mapa-calor-horario/) |
 | [**AdOps Tempo de Aprovação**](adops-tempo-aprovacao/) | Meça quanto tempo cada criativo ou item leva da entrega à aprovação, a mediana, o percentil 90 e o que estourou o prazo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-tempo-aprovacao/) |
+| [**FO Mensagem Rápida de Resultados**](fo-mensagem-rapida/) | Transforme uma lista de métricas em uma mensagem curta e organizada para enviar por WhatsApp, Slack ou e-mail. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-mensagem-rapida/) |
+| [**AdOps Prazo em Dias Úteis**](adops-prazo-dias-uteis/) | Some ou subtraia dias úteis de uma data (pulando fins de semana e os feriados que você listar) ou conte os dias úteis entre duas datas. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-prazo-dias-uteis/) |
 
 <!-- links:start -->
 ---
@@ -977,6 +979,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-peso-criativo](adops-peso-criativo/README.md) — AdOps Peso de Criativos
 - [📁 adops-posicoes](adops-posicoes/README.md) — AdOps Posição: Topo × Lateral × Rodapé
 - [📁 adops-prazo-criativos](adops-prazo-criativos/README.md) — AdOps Prazo de Entrega de Criativos
+- [📁 adops-prazo-dias-uteis](adops-prazo-dias-uteis/README.md) — AdOps Prazo em Dias Úteis
 - [📁 adops-prioridade-otimizacao](adops-prioridade-otimizacao/README.md) — AdOps Prioridade de Otimização
 - [📁 adops-regex-teste](adops-regex-teste/README.md) — AdOps Testador de Regex em Lote
 - [📁 adops-rotacao-peso](adops-rotacao-peso/README.md) — AdOps Rotação de Criativos por Peso
@@ -1036,6 +1039,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 fo-funil](fo-funil/README.md) — FO Funil de Conversão
 - [📁 fo-lado-a-lado](fo-lado-a-lado/README.md) — FO Comparação Lado a Lado
 - [📁 fo-mapa-calor-horario](fo-mapa-calor-horario/README.md) — FO Mapa de Calor: Dia × Horário
+- [📁 fo-mensagem-rapida](fo-mensagem-rapida/README.md) — FO Mensagem Rápida de Resultados
 - [📁 fo-participacao-canal](fo-participacao-canal/README.md) — FO Participação: Verba × Resultado por Canal
 - [📁 fo-previsao-fechamento](fo-previsao-fechamento/README.md) — FO Previsão de Fechamento do Mês
 - [📁 fo-retencao-coortes](fo-retencao-coortes/README.md) — FO Retenção por Coorte
