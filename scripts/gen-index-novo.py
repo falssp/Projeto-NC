@@ -43,6 +43,9 @@ input[type=search]{flex:2 1 260px;min-width:0;padding:10px 14px;border:1px solid
 button,.chip{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
 .chip.on{background:var(--ac);border-color:var(--ac);color:#fff}[data-theme="dark"] .chip.on{color:#0b1020}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}.chips .chip{white-space:nowrap;flex:none}
+@media(min-width:900px){.lay{display:grid;grid-template-columns:240px 1fr}aside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;padding:16px 8px 16px clamp(12px,2vw,28px);border-right:1px solid var(--bd)}aside .fl{display:flex;flex-direction:column}aside .chip{border-radius:8px;text-align:left;border-color:transparent;background:transparent}aside .chip.on{background:var(--ac)}}
+@media(max-width:899px){aside{padding:8px clamp(12px,2vw,28px) 0}aside .fl{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}aside .chip{white-space:nowrap;flex:none}}
+aside h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg2);margin:12px 0 6px}.fl{display:flex;gap:4px}
 main{padding:16px clamp(12px,2vw,28px) 60px}#cnt{color:var(--fg2);font-size:13px;margin:0 0 12px}
 h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin:22px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
@@ -55,19 +58,22 @@ h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);
 <header><div class="row"><a class="back" href="__BACK__">← voltar</a><h1>__TITLE__<small id="n"></small></h1>
 <input type="search" id="q" placeholder="Buscar por nome, descrição ou tag…" autocomplete="off">
 <button id="theme-btn" onclick="toggleTheme()" title="Alternar tema">◑</button></div>
-<div class="chips" id="chips"></div></header>
-<main><p id="cnt"></p><div id="out"></div></main>
+</header>
+<div class="lay"><aside id="side"></aside><main><p id="cnt"></p><div id="out"></div></main></div>
 <script>
-const D=__DATA__;let sec='';
+const D=__DATA__;let sec='',typ='';
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
 function toggleTheme(){const d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('nc-theme',n)}catch(e){}}
 try{const t=localStorage.getItem('nc-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')}catch(e){}
 const S=[...new Set(D.map(x=>x.s))];
-function chips(){$('chips').innerHTML=['Todos',...S].map(s=>'<button class="chip'+((s==='Todos'?'':s)===sec?' on':'')+'" data-s="'+E(s==='Todos'?'':s)+'">'+E(s)+(s==='Todos'?'':' ('+D.filter(x=>x.s===s).length+')')+'</button>').join('');
- document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{sec=b.dataset.s;chips();render()})}
+const TY=Object.entries(D.reduce((a,x)=>{if(x.k)a[x.k]=(a[x.k]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]).slice(0,12);
+function chips(){const cb=(v,l,n,on,k)=>'<button class="chip'+(on?' on':'')+'" data-k="'+k+'" data-v="'+E(v)+'">'+E(l)+(n?' ('+n+')':'')+'</button>';
+ let h='<h3>Seção</h3><div class="fl">'+cb('','Todas','',!sec,'s')+S.map(s=>cb(s,s,D.filter(x=>x.s===s).length,sec===s,'s')).join('')+'</div>';
+ if(TY.length>1)h+='<h3>Tipo</h3><div class="fl">'+cb('','Todos','',!typ,'t')+TY.map(t=>cb(t[0],t[0],t[1],typ===t[0],'t')).join('')+'</div>';
+ $('side').innerHTML=h;document.querySelectorAll('#side .chip').forEach(b=>b.onclick=()=>{if(b.dataset.k==='s')sec=b.dataset.v;else typ=b.dataset.v;chips();render()})}
 function render(){const q=N($('q').value.trim()),ws=q.split(/\\s+/).filter(Boolean);
- const L=D.filter(x=>(!sec||x.s===sec)&&ws.every(w=>N(x.t+' '+x.d+' '+x.k+' '+x.g.join(' ')+' '+x.s).includes(w)));
+ const L=D.filter(x=>(!sec||x.s===sec)&&(!typ||x.k===typ)&&ws.every(w=>N(x.t+' '+x.d+' '+x.k+' '+x.g.join(' ')+' '+x.s).includes(w)));
  $('cnt').textContent=L.length+' de '+D.length;$('n').textContent=D.length+' itens';
  let h='',cur=null;for(const x of L){if(x.s!==cur){if(cur!==null)h+='</div>';cur=x.s;h+='<h2>'+E(cur)+'</h2><div class="grid">'}
  h+='<div class="c"><div class="h"><div class="ic">'+E(x.i)+'</div><div><div class="t">'+E(x.t)+'</div><div class="k">'+E(x.k)+'</div></div></div>'+(x.d?'<p class="d">'+E(x.d)+'</p>':'')+(x.g.length?'<div class="tg">'+E(x.g.join(' · '))+'</div>':'')+'<div class="b">'+x.l.map(l=>'<a href="'+E(l[1])+'">'+E(l[0]||'Abrir')+'</a>').join('')+'</div></div>'}
