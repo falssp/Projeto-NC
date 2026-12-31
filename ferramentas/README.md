@@ -805,6 +805,12 @@ Ferramentas de consulta e aprendizado.
 | [**Bulk Plano de Audiências**](bulk-audience-plan/) | Planeje audiências por plataforma (first-party, lookalike, interesse, retargeting) com tamanho, janela e validação. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-audience-plan/) |
 | [**Bulk Plano de Conversões**](bulk-floodlight-plan/) | Planeje atividades Floodlight e eventos de conversão (pixels) com contagem, janelas e referências por campanha. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-floodlight-plan/) |
 | [**Bulk Dicionário de Valores NC**](bulk-nc-dictionary/) | Monte o dicionário de valores permitidos por campo da nomenclatura (NC), valide o padrão dos códigos e exporte em CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-nc-dictionary/) |
+| [**Hub Dados — Excel sem Excel**](hub-dados/) | Limpar, cruzar, agrupar e comparar tabelas no navegador. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-dados/) |
+| [**Hub AdOps — operação de campanhas**](hub-adops/) | Conciliação, flights, macros, validadores e calculadoras do dia a dia. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-adops/) |
+| [**Hub P2C — análise e performance**](hub-p2c/) | Pacing, budget, testes, atribuição e estatística aplicada à mídia. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-p2c/) |
+| [**Hub TI — ITIL, acessos e segurança**](hub-ti/) | Gestão de serviços, acessos, riscos e conformidade. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-ti/) |
+| [**Hub Front Office — relatórios**](hub-fo/) | Resumos e comparativos prontos para enviar ao cliente. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-fo/) |
+| [**Hub NC — nomenclatura por linha**](hub-nc/) | Mais de 600 transformações de nomenclatura: uma por linha, copiar ou exportar CSV. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/hub-nc/) |
 | [**Hub de Bulk Sheets**](bulk-hub/) | Catálogo com busca de todas as ferramentas bulk | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/bulk-hub/) |
 | [**P2C Modelos de Atribuição**](p2c-modelos/) | Compare primeiro toque, último toque, linear, decaimento temporal e posição (em U) a partir dos caminhos de conversão. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-modelos/) |
 | [**P2C Conversões Assistidas**](p2c-assistidas/) | Veja, por canal, conversões de último clique, primeiro toque e assistidas, e a razão assistida ÷ último toque. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/p2c-assistidas/) |
@@ -979,6 +985,12 @@ Ferramentas de consulta e aprendizado.
 - [📁 bulk-google-dv360](bulk-google-dv360/README.md) — Bulk DV360 (estilo SDF simplificado)
 - [📁 bulk-google-gam](bulk-google-gam/README.md) — Bulk Google Ad Manager
 - [📁 bulk-gtm-plan](bulk-gtm-plan/README.md) — Bulk GTM Plano de Tags
+- [📁 hub-dados](hub-dados/README.md) — Hub Dados — Excel sem Excel
+- [📁 hub-adops](hub-adops/README.md) — Hub AdOps — operação de campanhas
+- [📁 hub-p2c](hub-p2c/README.md) — Hub P2C — análise e performance
+- [📁 hub-ti](hub-ti/README.md) — Hub TI — ITIL, acessos e segurança
+- [📁 hub-fo](hub-fo/README.md) — Hub Front Office — relatórios
+- [📁 hub-nc](hub-nc/README.md) — Hub NC — nomenclatura por linha
 - [📁 bulk-hub](bulk-hub/README.md) — Hub de Bulk Sheets
 - [📁 bulk-innovid](bulk-innovid/README.md) — Bulk Innovid
 - [📁 bulk-kwai-ads](bulk-kwai-ads/README.md) — Bulk Kwai Ads
