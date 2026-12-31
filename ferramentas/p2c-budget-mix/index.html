@@ -70,7 +70,7 @@ function exportCSV(){if(!LAST){toast('Nada para exportar');return;}dl('p2c-budge
 function copyTSV(){if(!LAST){toast('Nada para copiar');return;}const t=allRows().map(r=>r.join('\t')).join('\n');const ok=()=>toast('TSV copiado');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{fb(t);ok();});else{fb(t);ok();}}
 function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
 let rt=null;$('inp').addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(run,250);});
-renderParams();if(NOINP){$('inp').style.display='none';run();}
+renderParams();if(NOINP){$('inp').style.display='none';}
 
 const pct=(a,b)=>b?BR(a/b*100,1)+'%':'0,0%';
 const hasVal=rows=>rows.some(r=>r.val>0);
@@ -85,6 +85,8 @@ const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2
 function compute(rows){const v=rows.map(r=>[r[0],num(r[1]),num(r[2])]).filter(r=>r[0]&&r[1]>0&&r[2]>0);if(v.length<2)throw new Error('use: canal ; custo ; receita (mín. 2 canais)');const b=Math.min(.95,Math.max(.1,param('b'))),cur=v.reduce((a,x)=>a+x[1],0),T=param('tot')>0?param('tot'):cur;const a=v.map(x=>x[2]/Math.pow(x[1],b)),k=1/(1-b),w=a.map(x=>Math.pow(x,k));const cs=v.map(x=>x[1]*T/cur),cap=Math.max(0,param('cap'))/100,lo=cs.map(c=>cap>0?c*(1-cap):0),hi=cs.map(c=>cap>0?c*(1+cap):Infinity);const f=m=>v.reduce((t,_,i)=>t+Math.min(hi[i],Math.max(lo[i],w[i]*m)),0);let ml=0,mh=1e-9;while(f(mh)<T&&mh<1e300)mh*=2;for(let it=0;it<200;it++){const mm=(ml+mh)/2;if(f(mm)<T)ml=mm;else mh=mm;}const mu=(ml+mh)/2;const x2=v.map((_,i)=>Math.min(hi[i],Math.max(lo[i],w[i]*mu)));const rev0=v.reduce((s,x)=>s+x[2],0),rev1=x2.reduce((s,xx,i)=>s+a[i]*Math.pow(xx,b),0),revCur=a.reduce((s,ai,i)=>s+ai*Math.pow(v[i][1]*T/cur,b),0);
 return {kpis:[['Verba total',BR(T,2)],['Receita atual (modelo)',BR(revCur,2)],['Receita com alocação ótima',BR(rev1,2)],['Ganho estimado',BR(rev1-revCur,2)+' ('+BR((rev1/revCur-1)*100,1)+'%)']],tables:[{title:'Alocação atual × sugerida',head:['Canal','Custo atual','Custo sugerido','Δ','Δ %','ROAS atual','ROAS marginal sugerido'],num:[1,2,3,4,5,6],rows:v.map((x,i)=>[x[0],BR(x[1]*T/cur,2),BR(x2[i],2),BR(x2[i]-x[1]*T/cur,2),BR((x2[i]/(x[1]*T/cur)-1)*100,1)+'%',BR(x[2]/x[1],2)+'x',BR(a[i]*b*Math.pow(x2[i],b-1),2)+'x']).sort((p,q)=>PN(q[2])-PN(p[2]))}]};}
 
+
+if(NOINP)run();
 </script>
 <!-- nc-manual:start -->
 <style>
