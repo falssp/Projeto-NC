@@ -929,6 +929,13 @@ Ferramentas de consulta e aprendizado.
 | [**AdOps Frequência e Efeito do Cap**](adops-frequency-cap/) | A partir da distribuição de frequência, calcule a frequência média e quantas impressões estão acima de um cap escolhido. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-frequency-cap/) |
 | [**AdOps Janelas de Veiculação**](adops-janela-veiculacao/) | Para cada campanha, veja duração, dias úteis e fins de semana, quantos dias faltam e quais encerram em breve. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-janela-veiculacao/) |
 | [**AdOps CPM Acima do Teto**](adops-cpm-teto/) | Compare o CPM real de cada linha com o teto combinado e calcule quanto foi gasto acima do teto. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-cpm-teto/) |
+| [**FO Texto de Insights**](fo-texto-insights/) | Informe as métricas de dois períodos e receba destaques e pontos de atenção em frases prontas para o relatório ao cliente. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-texto-insights/) |
+| [**FO Retenção por Coorte**](fo-retencao-coortes/) | A partir do tamanho de cada coorte e de quantos voltaram em cada marco, calcule as taxas de retenção e compare coortes. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/fo-retencao-coortes/) |
+| [**AdOps Checklist de QA com Progresso**](adops-checklist-qa/) | Cole os itens do QA com o status de cada um e veja o progresso, o que bloqueia o lançamento e o que falta conferir. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-checklist-qa/) |
+| [**AdOps Carga de Trabalho por Pessoa**](adops-carga-pessoa/) | Some as horas das tarefas por responsável e compare com a capacidade do período para ver quem está sobrecarregado. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-carga-pessoa/) |
+| [**AdOps Aging de Pendências**](adops-aging-pendencias/) | Classifique pendências por idade (0–2, 3–7, 8–14, 15+ dias) e veja as mais antigas e quanto cada faixa pesa. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-aging-pendencias/) |
+| [**AdOps Escala de Plantão**](adops-escala-plantao/) | Gere uma escala de plantão em rodízio entre as pessoas, por dia, com a contagem de plantões de cada uma. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-escala-plantao/) |
+| [**AdOps Cobertura de Equipe (Férias e Folgas)**](adops-cobertura-equipe/) | A partir das ausências de cada pessoa, veja quantas pessoas estão disponíveis em cada dia e quais dias ficam abaixo do mínimo. | [🔗 Abrir](https://falssp.github.io/Projeto-NC/ferramentas/adops-cobertura-equipe/) |
 
 <!-- links:start -->
 ---
@@ -937,8 +944,12 @@ Ferramentas de consulta e aprendizado.
 ### Subpastas
 
 - [📁 ad-name-sync](ad-name-sync/README.md) — Ad Name Sync · NC Tools
+- [📁 adops-aging-pendencias](adops-aging-pendencias/README.md) — AdOps Aging de Pendências
 - [📁 adops-bruto-liquido](adops-bruto-liquido/README.md) — AdOps Bruto, Líquido, Fee e Impostos
+- [📁 adops-carga-pessoa](adops-carga-pessoa/README.md) — AdOps Carga de Trabalho por Pessoa
+- [📁 adops-checklist-qa](adops-checklist-qa/README.md) — AdOps Checklist de QA com Progresso
 - [📁 adops-cobertura-criativos](adops-cobertura-criativos/README.md) — AdOps Cobertura de Criativos por Placement
+- [📁 adops-cobertura-equipe](adops-cobertura-equipe/README.md) — AdOps Cobertura de Equipe (Férias e Folgas)
 - [📁 adops-conciliacao-3vias](adops-conciliacao-3vias/README.md) — AdOps Conciliação em 3 Vias
 - [📁 adops-conciliacao-faturamento](adops-conciliacao-faturamento/README.md) — AdOps Conciliação de Faturamento
 - [📁 adops-cpm-efetivo-pacote](adops-cpm-efetivo-pacote/README.md) — AdOps CPM Efetivo de Pacote
@@ -946,6 +957,7 @@ Ferramentas de consulta e aprendizado.
 - [📁 adops-dicionario-check](adops-dicionario-check/README.md) — AdOps Nomes contra Dicionário
 - [📁 adops-duracao-video](adops-duracao-video/README.md) — AdOps Durações de Vídeo
 - [📁 adops-entrega-diaria](adops-entrega-diaria/README.md) — AdOps Entrega Diária vs Plano
+- [📁 adops-escala-plantao](adops-escala-plantao/README.md) — AdOps Escala de Plantão
 - [📁 adops-fila-tarefas](adops-fila-tarefas/README.md) — AdOps Fila de Tarefas e Prazos
 - [📁 adops-fill-rate](adops-fill-rate/README.md) — AdOps Fill Rate e eCPM de Inventário
 - [📁 adops-flights-sobreposicao](adops-flights-sobreposicao/README.md) — AdOps Sobreposição e Buracos de Flights
@@ -1015,6 +1027,8 @@ Ferramentas de consulta e aprendizado.
 - [📁 fo-lado-a-lado](fo-lado-a-lado/README.md) — FO Comparação Lado a Lado
 - [📁 fo-participacao-canal](fo-participacao-canal/README.md) — FO Participação: Verba × Resultado por Canal
 - [📁 fo-previsao-fechamento](fo-previsao-fechamento/README.md) — FO Previsão de Fechamento do Mês
+- [📁 fo-retencao-coortes](fo-retencao-coortes/README.md) — FO Retenção por Coorte
+- [📁 fo-texto-insights](fo-texto-insights/README.md) — FO Texto de Insights
 - [📁 fo-top-bottom](fo-top-bottom/README.md) — FO Top e Bottom Performers
 - [📁 hub-dados](hub-dados/README.md) — Hub Dados — Excel sem Excel
 - [📁 hub-adops](hub-adops/README.md) — Hub AdOps — operação de campanhas

@@ -4,7 +4,7 @@
 
 # Hub AdOps — operação de campanhas
 
-Conciliação, flights, macros, validadores e calculadoras do dia a dia. Catálogo com busca (61 ferramentas no momento).
+Conciliação, flights, macros, validadores e calculadoras do dia a dia. Catálogo com busca (66 ferramentas no momento).
 
 **URL:** https://falssp.github.io/Projeto-NC/ferramentas/hub-adops/
 
