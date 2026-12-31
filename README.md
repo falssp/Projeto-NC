@@ -19,7 +19,7 @@ As ferramentas abaixo ficam em `/ferramentas/` e cobrem o fluxo completo de AdOp
 | 📐 Calculadora de Alcance & Budget | Informe budget, alcance ou impressões (dois quaisquer) e calcula o terceiro. Simula cenários e compara CPM efetivo vs. benchmark. | `/ferramentas/alcance-budget/` |
 | 📖 Glossário AdTech & Mídia | 60+ termos com definições, fórmulas e exemplos. Filtros por categoria (KPI, Programática, Vídeo, Plataforma, Privacy, Estratégia). | `/ferramentas/glossario-nc/` |
 
-Todas as ferramentas têm botão **❓ Como usar** com guia inline de uso.
+Todas as ferramentas têm botão **📖 Manual** no cabeçalho, com passo a passo de uso (gerado por `scripts/add-manual.py`).
 
 ---
 
@@ -32,6 +32,14 @@ O portal `/ferramentas/` também lista ferramentas para outros fluxos:
 - **ADP & Planilhas** — Ad Name Sync, Comparador ADP, Contador ADP, Extractor de Fórmulas, Merge RM→ADP
 - **Influencers** — Extrator de Influs, Extrator de Links, Influencer Name, Branded Buzz Taxonomy
 - **AdOps Guide** — UTM Builder, Spec Finder, Calculadora de Mídia, Posicionamentos NC, Validador de Floodlight, Gerador de VAST Tag, Comparador de Tag, Checklist de QA, Decodificador TCF, Comparador de Plataformas, e mais
+
+---
+
+## Catálogos por pacote
+
+Mais de 1.000 ferramentas, agrupadas em hubs com busca: [NC](https://falssp.github.io/Projeto-NC/ferramentas/hub-nc/) · [AdOps](https://falssp.github.io/Projeto-NC/ferramentas/hub-adops/) · [P2C](https://falssp.github.io/Projeto-NC/ferramentas/hub-p2c/) · [TI](https://falssp.github.io/Projeto-NC/ferramentas/hub-ti/) · [Dados](https://falssp.github.io/Projeto-NC/ferramentas/hub-dados/) · [Front Office](https://falssp.github.io/Projeto-NC/ferramentas/hub-fo/) · [Bulk](https://falssp.github.io/Projeto-NC/ferramentas/bulk-hub/).
+
+Scripts de manutenção (em `scripts/`): `check-repo.py` (rodar antes de todo push), `add-manual.py`, `gen-hubs.py`, `gen-index-novo.py`.
 
 ---
 
@@ -100,7 +108,7 @@ Projeto-NC/
 **Padrão das ferramentas AdOps Guide:**
 - Arquivo único `index.html` autocontido
 - `max-width: 1400px` no layout
-- Botão `❓ Como usar` no header com modal de ajuda
+- Botão `📖 Manual` no header (rode `python3 scripts/add-manual.py <pasta>` depois de criar a ferramenta)
 - Paleta navy (`--navy`, `--accent`, `--bg`, etc.)
 - Favicon NC inline (data URI SVG)
 
