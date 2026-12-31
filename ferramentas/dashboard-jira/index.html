@@ -1530,6 +1530,19 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 
+// ── DIAGNÓSTICO DE FALHA NA CARGA ────────────────────────────
+function falhaCarga(motivo){
+  var lista=['<b>Implantação do Web App</b>: no Apps Script, Implantar → Gerenciar implantações → acesso "Qualquer pessoa". Se criou uma implantação nova, o link muda: atualize WEBAPP_URL no index.html (ou edite a implantação existente e escolha "Nova versão").',
+   '<b>Sync concluído</b>: na planilha, a aba PAINEL precisa ter dados (menu Dashboard UL → Sincronizar). Sem PAINEL o painel fica vazio.',
+   '<b>Credenciais e token do Jira</b>: token vencido para o sync, e o painel mostra só o último dado.',
+   '<b>Navegador</b>: bloqueadores de anúncio/privacidade podem bloquear script.google.com; teste em janela anônima.'];
+  var u=(typeof WEBAPP_URL==='string'?WEBAPP_URL:'');
+  document.getElementById('mainContent').innerHTML='<div class="state-msg"><div class="icon">⚠️</div><h3>Não foi possível carregar os dados</h3><p style="margin-top:8px;">'+motivo+'</p>'+
+   '<ol style="text-align:left;max-width:640px;margin:14px auto 0;font-size:12px;line-height:1.6;color:#6b7280;">'+lista.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'+
+   '<p style="margin-top:12px;font-size:11px;color:#6b7280;">Teste direto: abra <a href="'+u+'?fmt=json" target="_blank" rel="noopener">este link</a> — deve mostrar um JSON. Se pedir login ou mostrar erro, o problema é a implantação.</p></div>';
+  var sl=document.getElementById('syncLabel'),sd=document.getElementById('syncDot');if(sl)sl.textContent='Sem conexão';if(sd)sd.classList.remove('syncing');
+}
+
 // ── INICIALIZAÇÃO — carrega dados via JSONP (GitHub Pages) ───
 window.addEventListener('DOMContentLoaded', function(){
   var syncDot = document.getElementById('syncDot');
@@ -1552,18 +1565,20 @@ window.addEventListener('DOMContentLoaded', function(){
   var script = document.createElement('script');
 
   var timer = setTimeout(function() {
-    document.getElementById('mainContent').innerHTML =
-      '<div class="state-msg"><div class="icon">⚠️</div><h3>Não foi possível carregar os dados</h3>' +
-      '<p style="margin-top:8px;">O servidor demorou mais que o esperado.</p>' +
-      '<p style="margin-top:6px;font-size:12px;color:#6b7280;">Tente recarregar a página em alguns instantes.</p></div>';
-    if (syncLabel) syncLabel.textContent = 'Sem conexão';
-    if (syncDot) syncDot.classList.remove('syncing');
+    falhaCarga('O servidor não respondeu em 30 segundos.');
     delete window[cbName];
     if (script.parentNode) document.body.removeChild(script);
   }, 30000);
+  var recebido = false;
+  window.addEventListener('error', function(ev){
+    if (!recebido && ev && ev.filename && ev.filename.indexOf('script.google') >= 0 || (!recebido && ev && /Unexpected token|Unexpected end|SyntaxError/.test(ev.message||'') && !ev.filename)) {
+      clearTimeout(timer); falhaCarga('O servidor respondeu algo que não são dados (provavelmente página de login ou erro: a implantação não está como "Qualquer pessoa").');
+    }
+  });
 
   window[cbName] = function(d) {
     clearTimeout(timer);
+    recebido = true;
     delete window[cbName];
     if (script.parentNode) document.body.removeChild(script);
     dados      = d.dados      || {rows:[]};
@@ -1575,11 +1590,7 @@ window.addEventListener('DOMContentLoaded', function(){
   script.onerror = function() {
     clearTimeout(timer);
     delete window[cbName];
-    document.getElementById('mainContent').innerHTML =
-      '<div class="state-msg"><div class="icon">⚠️</div><h3>Não foi possível conectar ao servidor</h3>' +
-      '<p style="margin-top:8px;">Verifique sua conexão e tente novamente.</p></div>';
-    if (syncLabel) syncLabel.textContent = 'Sem conexão';
-    if (syncDot) syncDot.classList.remove('syncing');
+    falhaCarga('Não foi possível conectar ao servidor do Apps Script.');
   };
 
   script.src = fetchUrl + '&callback=' + cbName;
