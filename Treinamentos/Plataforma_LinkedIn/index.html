@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">LinkedIn Ads</div><p>Curso completo: do que é o Campaign Manager à solução de problemas</p></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>1 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>O que é, como a conta é organizada e os níveis.</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>2 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">O que é</div><div class="slide-title">LinkedIn <span>Ads</span></div><div class="grid n3"><div class="card teal"><h3>Ferramenta</h3><p>Campaign Manager.</p></div><div class="card violet"><h3>Diferencial</h3><p>Segmentação por atributos profissionais.</p></div><div class="card yellow"><h3>Compra</h3><p>Leilão que considera engajamento: nem sempre vence o maior lance.</p></div></div><div class="fonte">Fonte: <a href="https://business.linkedin.com/advertise/ads/how-to-advertise-on-linkedin" target="_blank">LinkedIn — How to advertise</a> · <a href="https://business.linkedin.com/marketing-solutions/cx/20/06/how-to-advertise-on-linkedin-bofu-d" target="_blank">LinkedIn — Leilão</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>3 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Hierarquia</div><div class="slide-title">Como a conta <span>se organiza</span></div><table><tr><th>Nível</th><th>Define</th></tr><tr><td>Conta de anúncios</td><td>Configurações herdadas</td></tr><tr><td>Campanha</td><td>Estratégia; agrupa ad sets</td></tr><tr><td>Ad set</td><td>Objetivo, público, formato, lance, verba e calendário</td></tr><tr><td>Anúncio</td><td>A peça que o público vê</td></tr></table><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/linkedin/answer/a420420" target="_blank">LinkedIn — Como funciona a ferramenta de anúncios</a> · <a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">LinkedIn — Configurações do ad set</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>4 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Business Manager</div><div class="slide-title">Várias <span>contas</span></div><div class="grid"><div class="card teal"><h3>Para quê</h3><p>Gerenciar permissões, cobrança e relatórios em escala.</p></div><div class="card violet"><h3>Cuidado</h3><p>Dar o menor acesso necessário (sugestão interna).</p></div></div><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/linkedin/answer/a420420" target="_blank">LinkedIn — Como funciona a ferramenta de anúncios</a> · Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>5 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Objetivo, público e verba</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>As decisões do ad set.</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>6 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Objetivos</div><div class="slide-title">O que cada um <span>busca</span></div><table><tr><th>Grupo</th><th>Objetivos</th></tr><tr><td>Awareness</td><td>Reconhecimento de marca</td></tr><tr><td>Consideração</td><td>Visitas ao site, engajamento, views de vídeo</td></tr><tr><td>Conversão</td><td>Leads, conversões no site, candidatos a vaga</td></tr></table><div class="fonte">Fonte: <a href="https://business.linkedin.com/content/dam/me/business/en-us/marketing-solutions/resources/pdfs/linkedin-oba-ebook-v01.pdf" target="_blank">LinkedIn — Guia de objetivos (e-book)</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>7 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Regra</div><div class="slide-title">O objetivo define o <span>resto</span></div><div class="grid n3"><div class="card teal"><h3>Formatos</h3><p>Cada objetivo libera formatos.</p></div><div class="card violet"><h3>Otimização</h3><p>Define a meta de entrega.</p></div><div class="card yellow"><h3>Lance</h3><p>Define as estratégias disponíveis.</p></div></div><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">LinkedIn — Configurações do ad set</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>8 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Público</div><div class="slide-title">Atributos <span>profissionais</span></div><div class="grid n3"><div class="card teal"><h3>Mais de 20 categorias</h3><p>Incluem cargo, setor, empresa, porte e competências.</p></div><div class="card violet"><h3>Estimativa</h3><p>O tamanho do público aparece na tela.</p></div><div class="card yellow"><h3>Cuidado</h3><p>Não empilhar filtros até zerar o alcance.</p></div></div><div class="fonte">Fonte: <a href="https://business.linkedin.com/advertise/ads/how-to-advertise-on-linkedin" target="_blank">LinkedIn — How to advertise</a> · Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>9 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Verba</div><div class="slide-title">Orçamento e <span>lance</span></div><div class="grid n3"><div class="card teal"><h3>Mínimo</h3><p>A página oficial cita mínimo diário a partir de 10 dólares.</p></div><div class="card violet"><h3>Lance</h3><p>Automático ou manual, conforme objetivo.</p></div><div class="card yellow"><h3>CPL alto</h3><p>Comparar pelo valor do lead, não só pelo clique (prática sugerida).</p></div></div><div class="fonte">Fonte: <a href="https://business.linkedin.com/advertise.html" target="_blank">LinkedIn — Advertising (orçamento mínimo)</a> · <a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">LinkedIn — Configurações do ad set</a> · Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>10 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Formatos e criação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Onde e como a mensagem aparece.</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>11 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Formatos</div><div class="slide-title">Principais <span>formatos</span></div><table><tr><th>Formato</th><th>Uso</th></tr><tr><td>Imagem única</td><td>Mensagem direta no feed</td></tr><tr><td>Carrossel</td><td>Sequência</td></tr><tr><td>Vídeo</td><td>Explicação</td></tr><tr><td>Documento</td><td>Material rico</td></tr><tr><td>Mensagem</td><td>Contato direto</td></tr><tr><td>Thought leader</td><td>Post de pessoa impulsionado</td></tr><tr><td>Flexível</td><td>Mistura formatos no mesmo ad set</td></tr></table><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">LinkedIn — Configurações do ad set</a> · <a href="https://business.linkedin.com/advertise/ads/how-to-advertise-on-linkedin" target="_blank">LinkedIn — How to advertise</a> · Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>12 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Criativo</div><div class="slide-title">Boas <span>práticas</span></div><ul class="ck"><li>Falar com o cargo, não com todo mundo</li><li>Benefício na primeira linha</li><li>Peça legível no celular</li><li>Testar mais de uma variação</li><li>Formulário curto quando for lead</li></ul><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>13 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Mensuração</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Insight Tag, conversões e terceiros.</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>14 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Terceiros</div><div class="slide-title">O que é <span>aceito</span></div><div class="grid"><div class="card teal"><h3>Aceito</h3><p>Tags de impressão, clique e vídeo.</p></div><div class="card violet"><h3>Não aceito</h3><p>Tags de monitoramento ou bloqueio em impressão e clique.</p></div><div class="card yellow"><h3>Exceções</h3><p>Não há third-party tracking em thought leader ads nem em conjuntos Accelerate.</p></div><div class="card red"><h3>Ordem</h3><p>Salvar o anúncio antes de adicionar as tags.</p></div></div><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a420844" target="_blank">LinkedIn — Third-party tracking</a> · <a href="https://www.linkedin.com/help/lms/answer/86288" target="_blank">LinkedIn — Tipos de tag aceitos</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>15 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Conversões</div><div class="slide-title"><span>Insight Tag</span></div><div class="grid n3"><div class="card teal"><h3>Cookies</h3><p>Ativar cookies primários melhora a medição e os públicos de site.</p></div><div class="card violet"><h3>Janela</h3><p>Há atribuição de até 30 dias após a impressão.</p></div><div class="card yellow"><h3>Conversions API</h3><p>Combinar com a Insight Tag dá um quadro mais completo.</p></div></div><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a489169" target="_blank">LinkedIn — Insight Tag</a> · <a href="https://www.linkedin.com/help/lms/answer/a420533" target="_blank">LinkedIn — Relatório de conversões</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>16 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Divergências</div><div class="slide-title">Por que <span>não bate</span></div><div class="grid"><div class="card teal"><h3>Cobertura</h3><p>A Insight Tag pode não estar em todas as páginas onde há outra tag.</p></div><div class="card violet"><h3>Desduplicação</h3><p>Cada plataforma tem a sua regra de conversão duplicada.</p></div></div><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a420207" target="_blank">LinkedIn — Discrepâncias de conversão</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>17 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Parâmetros</div><div class="slide-title">UTMs no <span>ad set</span></div><div class="grid n3"><div class="card teal"><h3>Onde</h3><p>O ad set tem campo de parâmetros de URL.</p></div><div class="card violet"><h3>Para quê</h3><p>Identificar a origem do clique no analytics.</p></div><div class="card yellow"><h3>Padrão</h3><p>Seguir a taxonomia da operação.</p></div></div><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">LinkedIn — Configurações do ad set</a> · Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>18 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Planejar, configurar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>19 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Planejamento</div><div class="slide-title">Do briefing ao <span>setup</span></div><table><tr><th>Pergunta</th><th>Por que importa</th></tr><tr><td>Qual o objetivo de negócio?</td><td>Define objetivo e métrica principal</td></tr><tr><td>Quem é o público?</td><td>Define segmentação</td></tr><tr><td>Qual verba e período?</td><td>Define ritmo e viabilidade</td></tr><tr><td>Quais peças existem?</td><td>Define formatos possíveis</td></tr><tr><td>Onde o resultado é medido?</td><td>Define tags, eventos e UTMs</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>20 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Nomenclatura</div><div class="slide-title">Nomes que <span>se leem</span></div><div class="grid"><div class="card teal"><h3>Campanha</h3><p>Marca genérica, objetivo, mês/ano.</p></div><div class="card violet"><h3>Grupo ou conjunto</h3><p>Público, posicionamento, praça.</p></div><div class="card yellow"><h3>Anúncio</h3><p>Formato, mensagem, versão.</p></div><div class="card red"><h3>Regra</h3><p>Mesmo separador e mesma ordem em tudo (sugestão interna).</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>21 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>publicar</span></div><ul class="ck"><li>Objetivo e evento de otimização corretos</li><li>Datas, fuso e verba conferidos</li><li>Público e exclusões revisados</li><li>Peças no formato de cada posicionamento</li><li>URL final abre e mantém os parâmetros</li><li>Eventos testados</li><li>Segunda pessoa revisou</li></ul><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>22 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">O que olhar e <span>quando</span></div><table><tr><th>Quando</th><th>O que olhar</th></tr><tr><td>Primeiras horas</td><td>Aprovação das peças e início de entrega</td></tr><tr><td>Dia 1</td><td>Gasto, cliques e eventos chegando</td></tr><tr><td>Diário</td><td>Ritmo da verba e alertas</td></tr><tr><td>Semanal</td><td>Público, peça, posicionamento e custo</td></tr><tr><td>Fim</td><td>Relatório, aprendizados e desligamento</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>23 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar primeiro</th></tr><tr><td>Não entrega</td><td>Aprovação, datas, verba, público pequeno, lance</td></tr><tr><td>Gasta rápido demais</td><td>Tipo de verba, ritmo e público</td></tr><tr><td>CTR baixo</td><td>Peça, mensagem e público</td></tr><tr><td>Clique sem sessão</td><td>URL, redirect e tag</td></tr><tr><td>Sem conversão</td><td>Evento, janela e página</td></tr><tr><td>Números diferentes</td><td>Período, fuso, janela e metodologia</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>24 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Montando a <span>campanha</span></div><ul class="ck"><li>Criar ou escolher a campanha</li><li>Criar ad set e escolher objetivo</li><li>Montar o público</li><li>Escolher formato</li><li>Definir lance, verba e calendário</li><li>Configurar conversões e UTMs e criar anúncios</li><li>Adicionar tags de terceiros</li><li>Revisar e ativar</li></ul><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/linkedin/answer/a420420" target="_blank">LinkedIn — Como funciona a ferramenta de anúncios</a> · <a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">LinkedIn — Configurações do ad set</a> · <a href="https://www.linkedin.com/help/lms/answer/a420844" target="_blank">LinkedIn — Third-party tracking</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>25 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Entrega e <span>custo</span></div><table><tr><th>Métrica</th><th>Conta</th><th>Para que serve</th></tr><tr><td>Impressões</td><td>Anúncios exibidos</td><td>Volume</td></tr><tr><td>Alcance</td><td>Pessoas únicas</td><td>Cobertura</td></tr><tr><td>Frequência</td><td>Impressões ÷ alcance</td><td>Saturação</td></tr><tr><td>CPM</td><td>Custo ÷ impressões × 1000</td><td>Preço da mídia</td></tr><tr><td>CPC</td><td>Custo ÷ cliques</td><td>Preço do clique</td></tr><tr><td>CTR</td><td>Cliques ÷ impressões</td><td>Interesse pela peça</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>26 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Resultado e <span>vídeo</span></div><table><tr><th>Métrica</th><th>Conta</th><th>Para que serve</th></tr><tr><td>Conversões</td><td>Ações atribuídas</td><td>Resultado</td></tr><tr><td>CPA</td><td>Custo ÷ conversões</td><td>Eficiência</td></tr><tr><td>CVR</td><td>Conversões ÷ cliques</td><td>Qualidade da página e da oferta</td></tr><tr><td>ROAS</td><td>Receita ÷ custo</td><td>Retorno de mídia</td></tr><tr><td>VTR</td><td>Views completas ÷ impressões</td><td>Retenção</td></tr><tr><td>CPV</td><td>Custo ÷ views</td><td>Preço da view</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>27 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Exercício</div><div class="slide-title">Faça as <span>contas</span></div><div class="grid n3"><div class="card teal"><h3>Dados fictícios</h3><p>Custo 5.000; impressões 1.000.000; cliques 8.000; conversões 200; receita 20.000.</p></div><div class="card violet"><h3>Pergunta</h3><p>Qual CPM, CTR, CPC, CPA e ROAS?</p></div><div class="card yellow"><h3>Resposta</h3><p>CPM 5,00; CTR 0,8%; CPC 0,625; CPA 25; ROAS 4.</p></div></div><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>28 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Checklist</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>Formato aceita third-party tracking</li><li>Tags são de impressão, clique ou vídeo</li><li>Insight Tag em todas as páginas do funil</li><li>Janela de atribuição registrada</li></ul><div class="fonte">Fonte: <a href="https://www.linkedin.com/help/lms/answer/a420844" target="_blank">LinkedIn — Third-party tracking</a> · <a href="https://www.linkedin.com/help/lms/answer/a489169" target="_blank">LinkedIn — Insight Tag</a></div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>29 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos da <span>ferramenta</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Ad set</td><td>Nível de objetivo, público e verba</td></tr><tr><td>Insight Tag</td><td>Código de medição no site</td></tr><tr><td>Conversions API</td><td>Eventos pelo servidor</td></tr><tr><td>CPL</td><td>Custo por lead</td></tr><tr><td>Flexível</td><td>Vários formatos no ad set</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>30 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Onde se escolhe o objetivo?</td><td>No ad set</td></tr><tr><td>Aceita tag de bloqueio?</td><td>Não em impressão e clique</td></tr><tr><td>Janela pós-impressão possível?</td><td>Até 30 dias</td></tr><tr><td>O leilão olha só o lance?</td><td>Não, considera engajamento</td></tr></table><div class="fonte">Fonte: Conceito geral de mídia digital / prática interna sugerida</div></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>31 / 32</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>LinkedIn — How to advertise<br><a href="https://business.linkedin.com/advertise/ads/how-to-advertise-on-linkedin" target="_blank">https://business.linkedin.com/advertise/ads/how-to-advertise-on-linkedin</a></li><li>LinkedIn — Leilão<br><a href="https://business.linkedin.com/marketing-solutions/cx/20/06/how-to-advertise-on-linkedin-bofu-d" target="_blank">https://business.linkedin.com/marketing-solutions/cx/20/06/how-to-advertise-on-linkedin-bofu-d</a></li><li>LinkedIn — Como funciona a ferramenta de anúncios<br><a href="https://www.linkedin.com/help/linkedin/answer/a420420" target="_blank">https://www.linkedin.com/help/linkedin/answer/a420420</a></li><li>LinkedIn — Configurações do ad set<br><a href="https://www.linkedin.com/help/lms/answer/a423332" target="_blank">https://www.linkedin.com/help/lms/answer/a423332</a></li><li>LinkedIn — Guia de objetivos (e-book)<br><a href="https://business.linkedin.com/content/dam/me/business/en-us/marketing-solutions/resources/pdfs/linkedin-oba-ebook-v01.pdf" target="_blank">https://business.linkedin.com/content/dam/me/business/en-us/marketing-solutions/resources/pdfs/linkedin-o</a></li><li>LinkedIn — Advertising (orçamento mínimo)<br><a href="https://business.linkedin.com/advertise.html" target="_blank">https://business.linkedin.com/advertise.html</a></li><li>LinkedIn — Third-party tracking<br><a href="https://www.linkedin.com/help/lms/answer/a420844" target="_blank">https://www.linkedin.com/help/lms/answer/a420844</a></li><li>LinkedIn — Tipos de tag aceitos<br><a href="https://www.linkedin.com/help/lms/answer/86288" target="_blank">https://www.linkedin.com/help/lms/answer/86288</a></li><li>LinkedIn — Insight Tag<br><a href="https://www.linkedin.com/help/lms/answer/a489169" target="_blank">https://www.linkedin.com/help/lms/answer/a489169</a></li><li>LinkedIn — Relatório de conversões<br><a href="https://www.linkedin.com/help/lms/answer/a420533" target="_blank">https://www.linkedin.com/help/lms/answer/a420533</a></li><li>LinkedIn — Discrepâncias de conversão<br><a href="https://www.linkedin.com/help/lms/answer/a420207" target="_blank">https://www.linkedin.com/help/lms/answer/a420207</a></li></ul></div><div class="slide-footer"><span>LinkedIn Ads · material interno</span><span>32 / 32</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">LinkedIn Ads</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 32</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 32;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>

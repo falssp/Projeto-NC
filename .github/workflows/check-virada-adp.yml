@@ -1,0 +1,37 @@
+name: Checa virada do ADP para Google Sheets
+
+# Roda em 02/01 às 09h (Brasília) e confere as páginas publicadas.
+# Se algo falhar, o GitHub envia o e-mail de "workflow falhou" para a conta que mantém este agendamento.
+on:
+  schedule:
+    - cron: '0 12 2 1 *'
+  workflow_dispatch:
+    inputs:
+      forcar_modo_sheets:
+        description: 'Testar antes da data (força o modo de janeiro)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  checa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Confere download e manual publicados
+        env:
+          FORCAR: ${{ inputs.forcar_modo_sheets }}
+        run: |
+          if [ "$FORCAR" = "true" ]; then
+            python3 scripts/check-virada-adp.py --modo sheets
+          else
+            python3 scripts/check-virada-adp.py
+          fi

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taboola (Realize)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0D0D14;
+  --bg2:      #12121C;
+  --bg3:      #1A1A28;
+  --surface:  #1E1E2E;
+  --border:   #2A2A3E;
+  --teal:     #4FE0C8;
+  --blue:     #3FB6FF;
+  --purple:   #6C7BFF;
+  --violet:   #A35CFF;
+  --lilac:    #E08BFF;
+  --yellow:   #EBFF24;
+  --white:    #F7F7F4;
+  --muted:    #CFCBE0;
+  --dim:      #7A7898;
+  --amber:    #FFAB40;
+  --red:      #FF5C6A;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --nav-h: 52px;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#deck {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+#scaler {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+}
+
+/* ─── NAV BAR ────────────────────────────────────────────── */
+#navbar {
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.nav-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--bg);
+  background: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--border); }
+#counter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); min-width: 48px; white-space: nowrap;
+}
+#progress-track {
+  flex: 1; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+#dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); transition: background .2s, transform .2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--teal); transform: scale(1.5); }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: var(--border); color: var(--white); }
+.nav-btn svg { width: 14px; height: 14px; pointer-events: none; }
+#fsBtn { margin-left: 4px; }
+
+/* ─── SLIDE ──────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(32px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.slide.prevslide {
+  opacity: 0; transform: translateX(-32px);
+}
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── HTML SLIDE COMPONENTS ──────────────────────────────── */
+.slide-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 64px 0;
+}
+.slide-eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.slide-title span { color: var(--teal); }
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  font-size: 10px; font-weight: 500;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.cols-2 {
+  display: flex; gap: 24px; flex: 1;
+  padding-bottom: 48px;
+}
+.cols-2 > div { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.card {
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+}
+.card.teal  { background: rgba(79,224,200,.12); border: 1px solid rgba(79,224,200,.25); }
+.card.red   { background: rgba(255,92,106,.12); border: 1px solid rgba(255,92,106,.25); }
+.card.violet{ background: rgba(163,92,255,.12); border: 1px solid rgba(163,92,255,.25); }
+.card.yellow{ background: rgba(235,255,36,.12); border: 1px solid rgba(235,255,36,.3); }
+
+.card h3 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.72);
+  margin-top: 8px;
+}
+.card .icon-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.card .icon-row span { font-size: 22px; }
+
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.callout.highlight {
+  background: rgba(79,224,200,.08);
+  border-left: 3px solid var(--teal);
+}
+.callout.warning {
+  background: rgba(255,171,64,.08);
+  border-left: 3px solid var(--amber);
+}
+.callout p {
+  font-size: 14px; line-height: 1.55;
+  color: rgba(247,247,244,.85);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.grid.n3{grid-template-columns:repeat(3,1fr)}
+.grid .card{padding:26px 28px}.grid .card h3{font-size:20px}.grid .card p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;color:var(--teal);font-family:var(--font-head);padding:12px 16px;border-bottom:2px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--white);font-weight:600}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ck li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:17px}
+ul.ck li::before{content:"☐";color:var(--teal);margin-right:12px}
+.fonte{position:absolute;left:64px;right:64px;bottom:46px;font-size:11px;color:var(--dim)}
+.fonte a{color:var(--dim)}
+.cover{justify-content:center;padding-bottom:40px}.cover .slide-title{font-size:54px}.cover p{font-size:20px;color:var(--muted);max-width:900px}
+.src li{margin:0 0 9px 18px;font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="viewport">
+    <div id="scaler">
+<div class="slide active"><div class="slide-content cover"><div class="slide-eyebrow">Treinamento AdOps · Dez/2026</div><div class="slide-title">Taboola (Realize)</div><p>Curso completo: do que é a ferramenta à operação e solução de problemas</p></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>1 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 1</div><div class="slide-title">Fundamentos</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>De native a performance.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>2 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">O que é</div><div class="slide-title">Taboola <span>Realize</span></div><div class="grid n3"><div class="card teal"><h3>O que é</h3><p>Plataforma de anúncios atual da Taboola.</p></div><div class="card violet"><h3>Mudança</h3><p>Foco além do native, em performance.</p></div><div class="card yellow"><h3>Onde</h3><p>Sites da rede de publishers.</p></div></div><div class="fonte">Fonte: <a href="https://www.taboola.com/help/en/articles/10466735-intro-to-realize-ads-platform" target="_blank">Taboola — Introdução ao Realize</a> · <a href="https://help-center.taboola.com/en/articles/10740703-taboola-ads-to-realize-what-s-new" target="_blank">Taboola — Novidades do Realize</a></div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>3 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Formatos</div><div class="slide-title">Além do <span>nativo</span></div><table><tr><th>Formato</th><th>Nota</th></tr><tr><td>Nativo e carrossel</td><td>Padrão</td></tr><tr><td>Display</td><td>Disponível</td></tr><tr><td>Vertical</td><td>Em beta</td></tr></table><div class="fonte">Fonte: <a href="https://help-center.taboola.com/en/articles/10740703-taboola-ads-to-realize-what-s-new" target="_blank">Taboola — Novidades do Realize</a></div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>4 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Native</div><div class="slide-title">Parece <span>conteúdo</span></div><div class="grid"><div class="card teal"><h3>Força</h3><p>Se integra à leitura.</p></div><div class="card violet"><h3>Dever</h3><p>Deixar claro que é publicidade.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>5 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 2</div><div class="slide-title">Campanha</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Como configurar.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>6 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Estrutura</div><div class="slide-title">Campanha e <span>anúncios</span></div><div class="grid"><div class="card teal"><h3>Campanha</h3><p>Um ou mais anúncios com o mesmo público e CPC.</p></div><div class="card violet"><h3>Objetivo</h3><p>Combinado aos dados do pixel para entregar.</p></div></div><div class="fonte">Fonte: <a href="https://www.taboola.com/help/en/articles/10473049-setting-up-a-new-campaign" target="_blank">Taboola — Configurar campanha</a></div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>7 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Lance e verba</div><div class="slide-title">Leilão a cada <span>espaço</span></div><div class="grid"><div class="card teal"><h3>Princípio</h3><p>Lance e verba precisam gerar cliques suficientes para ler.</p></div><div class="card violet"><h3>Segmentação fina</h3><p>Só depois de rodar um tempo.</p></div></div><div class="fonte">Fonte: <a href="https://www.taboola.com/help/en/articles/10473049-setting-up-a-new-campaign" target="_blank">Taboola — Configurar campanha</a></div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>8 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Segmentação</div><div class="slide-title">Opções <span>comuns</span></div><table><tr><th>Tipo</th><th>Nota</th></tr><tr><td>Local e device</td><td>Básico</td></tr><tr><td>Sistema, navegador, conexão</td><td>Para otimizar depois</td></tr><tr><td>Públicos próprios</td><td>Retargeting</td></tr><tr><td>Brand safety</td><td>Configurar</td></tr></table><div class="fonte">Fonte: <a href="https://www.taboola.com/help/en/articles/10473049-setting-up-a-new-campaign" target="_blank">Taboola — Configurar campanha</a> · Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>9 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 3</div><div class="slide-title">Criação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Título e imagem.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>10 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Peça</div><div class="slide-title">Boas <span>práticas</span></div><ul class="ck"><li>Vários títulos e imagens</li><li>Título honesto</li><li>Imagem clara sem excesso de texto</li><li>Página coerente com a promessa</li><li>Renovar peças</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>11 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Sites</div><div class="slide-title">Controlar onde <span>aparece</span></div><table><tr><th>Ação</th><th>Quando</th></tr><tr><td>Bloquear</td><td>Desempenho ruim ou inadequado</td></tr><tr><td>Ajustar lance</td><td>Sites com bom resultado</td></tr><tr><td>Revisar</td><td>Toda semana</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>12 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 4</div><div class="slide-title">Mensuração</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Pixel e conversões.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>13 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Pixel</div><div class="slide-title">Taboola <span>Pixel</span></div><div class="grid n3"><div class="card teal"><h3>O que é</h3><p>JavaScript no site que registra visitas e ações.</p></div><div class="card violet"><h3>Onde</h3><p>Em todas as páginas, inclusive a de obrigado.</p></div><div class="card yellow"><h3>Efeito</h3><p>Habilita lances automáticos como maximizar conversões.</p></div></div><div class="fonte">Fonte: <a href="https://www.taboola.com/help/en/articles/10466735-intro-to-realize-ads-platform" target="_blank">Taboola — Introdução ao Realize</a> · <a href="https://www.taboola.com/help/en/articles/10473049-setting-up-a-new-campaign" target="_blank">Taboola — Configurar campanha</a></div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>14 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Parâmetros</div><div class="slide-title">UTMs e <span>ad server</span></div><div class="grid n3"><div class="card teal"><h3>UTM</h3><p>Padronizar origem, mídia e campanha.</p></div><div class="card violet"><h3>Ad server</h3><p>Confirmar quais tags de terceiro são aceitas.</p></div><div class="card yellow"><h3>Teste</h3><p>Clicar e conferir a URL final.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>15 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Métricas</div><div class="slide-title">Contas <span>essenciais</span></div><table><tr><th>Métrica</th><th>Conta</th></tr><tr><td>CPM</td><td>Custo ÷ impressões × 1000</td></tr><tr><td>CTR</td><td>Cliques ÷ impressões</td></tr><tr><td>CPC</td><td>Custo ÷ cliques</td></tr><tr><td>CPA</td><td>Custo ÷ conversões</td></tr><tr><td>ROAS</td><td>Receita ÷ custo</td></tr><tr><td>Taxa de engajamento</td><td>Sessões engajadas ÷ sessões</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>16 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Rotina</div><div class="slide-title">Quando olhar o <span>quê</span></div><table><tr><th>Momento</th><th>Foco</th></tr><tr><td>Primeiras horas</td><td>Aprovação e início</td></tr><tr><td>Dia 1</td><td>Entrega e eventos</td></tr><tr><td>Semanal</td><td>Resultado, público e peças</td></tr><tr><td>Fim</td><td>Relatório e aprendizados</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>17 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Módulo 5</div><div class="slide-title">Operação</div><div class="grid"><div class="card teal"><h3>O que vamos ver</h3><p>Montar, conferir, acompanhar e resolver.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>18 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Passo a passo</div><div class="slide-title">Como <span>montar</span></div><ul class="ck"><li>Instalar o Taboola Pixel</li><li>Definir a conversão</li><li>Criar campanha e verba</li><li>Definir local, device e CPC</li><li>Subir vários títulos e imagens</li><li>Configurar brand safety e bloqueios</li><li>Publicar e cortar sites ruins</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>19 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">QA</div><div class="slide-title">Antes de <span>ativar</span></div><ul class="ck"><li>Pixel e conversão testados</li><li>Título honesto</li><li>Página coerente</li><li>UTMs na URL</li><li>Segmentação não restrita demais</li><li>Verba suficiente para aprender</li></ul><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>20 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Problemas</div><div class="slide-title">Diagnóstico <span>rápido</span></div><table><tr><th>Sintoma</th><th>Verificar</th></tr><tr><td>Não entrega</td><td>Aprovação, pagamento, lance, público</td></tr><tr><td>CTR baixo</td><td>Peça e público</td></tr><tr><td>Sem conversão</td><td>Tag e evento</td></tr><tr><td>Número diferente</td><td>Janela, fuso e metodologia</td></tr><tr><td>Muito clique, pouca visita útil</td><td>Sites e página</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>21 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 1</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>CTR alto e rejeição alta.</p></div><div class="card violet"><h3>Pergunta</h3><p>Causa provável?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Título promete o que a página não entrega.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>22 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Caso 2</div><div class="slide-title">Estudo de <span>caso</span></div><div class="grid n3"><div class="card teal"><h3>Situação (fictícia)</h3><p>Campanha nova com muitos filtros não entrega.</p></div><div class="card violet"><h3>Pergunta</h3><p>O que fazer?</p></div><div class="card yellow"><h3>Resposta sugerida</h3><p>Abrir a segmentação.</p></div></div><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>23 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Glossário</div><div class="slide-title">Termos do <span>curso</span></div><table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Realize</td><td>Plataforma da Taboola</td></tr><tr><td>Native</td><td>Anúncio integrado ao conteúdo</td></tr><tr><td>CPC</td><td>Custo por clique</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>24 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Avaliação</div><div class="slide-title">Perguntas e <span>gabarito</span></div><table><tr><th>Pergunta</th><th>Resposta</th></tr><tr><td>Nome da plataforma atual?</td><td>Realize</td></tr><tr><td>Precisa de pixel?</td><td>Sim</td></tr><tr><td>Filtrar muito no começo?</td><td>Não</td></tr></table><div class="fonte">Fonte: Conceito geral / prática interna sugerida</div></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>25 / 26</span></div></div>
+<div class="slide"><div class="slide-content "><div class="slide-eyebrow">Referências · consultadas em 24/12/2026</div><div class="slide-title">Fontes</div><ul class="src"><li>Taboola — Introdução ao Realize<br><a href="https://www.taboola.com/help/en/articles/10466735-intro-to-realize-ads-platform" target="_blank">https://www.taboola.com/help/en/articles/10466735-intro-to-realize-ads-platform</a></li><li>Taboola — Novidades do Realize<br><a href="https://help-center.taboola.com/en/articles/10740703-taboola-ads-to-realize-what-s-new" target="_blank">https://help-center.taboola.com/en/articles/10740703-taboola-ads-to-realize-what-s-new</a></li><li>Taboola — Configurar campanha<br><a href="https://www.taboola.com/help/en/articles/10473049-setting-up-a-new-campaign" target="_blank">https://www.taboola.com/help/en/articles/10473049-setting-up-a-new-campaign</a></li></ul></div><div class="slide-footer"><span>Taboola (Realize) · material interno</span><span>26 / 26</span></div></div>
+    </div>
+  </div>
+  <nav id="navbar">
+    <span class="nav-brand">Taboola (Realize)</span>
+    <span class="nav-badge">v1</span>
+    <div class="nav-sep"></div>
+    <span id="counter">1 / 26</span>
+    <div id="progress-track"><div id="progress-fill" style="width:12.5%"></div></div>
+    <div id="dots"></div>
+    <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,2 4,7 9,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" title="Próximo (→)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5,2 10,7 5,12"/>
+      </svg>
+    </button>
+    <button class="nav-btn" id="fsBtn" title="Tela cheia (F)">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="1,5 1,1 5,1"/><polyline points="9,1 13,1 13,5"/>
+        <polyline points="13,9 13,13 9,13"/><polyline points="5,13 1,13 1,9"/>
+      </svg>
+    </button>
+  </nav>
+</div><!-- /deck -->
+
+<script>
+(function(){
+  const TOTAL = 26;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill    = document.getElementById('progress-fill');
+  const dotsEl  = document.getElementById('dots');
+  const scaler  = document.getElementById('scaler');
+  const viewport= document.getElementById('viewport');
+  let cur = 0;
+
+  /* ── dots ── */
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  /* ── lazy load (só para slides com img) ── */
+  function loadSlide(idx) {
+    const img = slides[idx].querySelector('img');
+    if(img && img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    if(idx+1 < TOTAL) {
+      const nxt = slides[idx+1].querySelector('img');
+      if(nxt && nxt.dataset.src) {
+        const pre = new Image(); pre.src = nxt.dataset.src;
+      }
+    }
+  }
+
+  /* ── scale ── */
+  function resize() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scale = Math.min(vw/1280, vh/720);
+    scaler.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── navigate ── */
+  function go(idx) {
+    if(idx < 0 || idx >= TOTAL || idx === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prevslide');
+    setTimeout(() => {
+      const old = slides[cur < idx ? cur : idx+1];
+      if(old) old.classList.remove('prevslide');
+    }, 350);
+    cur = idx;
+    slides[cur].classList.remove('prevslide');
+    slides[cur].classList.add('active');
+    loadSlide(cur);
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    fill.style.width = `${((cur+1)/TOTAL*100).toFixed(2)}%`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===cur));
+  }
+
+  loadSlide(0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur+1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(TOTAL-1);
+    if(e.key==='f'||e.key==='F') toggleFS();
+  });
+
+  let tx=0;
+  viewport.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>40) dx<0 ? go(cur+1) : go(cur-1);
+  }, {passive:true});
+
+  viewport.addEventListener('click', () => go(cur+1));
+
+  function toggleFS() {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+})();
+</script>
+</body>
+</html>

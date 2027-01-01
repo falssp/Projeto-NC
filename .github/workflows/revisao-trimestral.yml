@@ -1,0 +1,47 @@
+name: Revisão trimestral (Issue com checklist)
+
+# Abre uma Issue atribuída a falssp no dia 1 de jan/abr/jul/out às 09h (Brasília).
+# O GitHub envia o e-mail de "atribuída a você" (sem Claude).
+on:
+  schedule:
+    - cron: '0 12 1 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  abre-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cria a Issue da revisão
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATA=$(date -u +%Y-%m-%d)
+          BODY=$(cat <<'TXT'
+          Revisão trimestral do Projeto-NC. Marque conforme for conferindo.
+
+          **Automações**
+          - [ ] Aba Actions: os workflows (Sync Audit, Check repo, Check virada ADP, Update latest) estão verdes?
+          - [ ] Há Issues `sync-audit` abertas? Resolver ou fechar.
+          - [ ] `scripts/links-conhecidos.txt`: algum link da lista já pode ser corrigido?
+
+          **Dados e ferramentas**
+          - [ ] F2: abrir corp e pessoal; plataformas novas na planilha entraram em `config/platforms.json`?
+          - [ ] F5 (Flashtalking): abrir e validar um arquivo de teste.
+          - [ ] Biblioteca de Formatos: revisão mensal em dia?
+          - [ ] Specs Innovid: links das planilhas ainda abrem?
+
+          **ADP**
+          - [ ] Página de download aponta para o ADP certo (Sheets) e o Excel antigo segue como legado?
+          - [ ] Compartilhamento do modelo: acesso geral em Leitor e lista de editores atualizada (`STORMX_EDITORS`)?
+          - [ ] Manual do ADP reflete o fluxo atual?
+
+          **Geral**
+          - [ ] Alguma pasta nova sem README ou fora do padrão?
+          - [ ] Algo que o time pediu e ainda não entrou?
+          TXT
+          )
+          BODY=$(printf '%s' "$BODY" | sed 's/^          //')
+          gh issue create --repo "${{ github.repository }}" --title "Revisão trimestral ($DATA)" --body "$BODY" --assignee falssp

@@ -1,0 +1,40 @@
+name: Biblioteca de Formatos — verificação
+
+on:
+  schedule:
+    - cron: "17 0 1 * *"   # dia 1 de cada mês, 21h17 em Brasília
+  push:
+    paths:
+      - "ferramentas/biblioteca-formatos/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validar estrutura
+        run: node ferramentas/biblioteca-formatos/scripts/check.js | tee relatorio.md
+      - name: Verificar links e abrir revisão mensal
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node ferramentas/biblioteca-formatos/scripts/check.js --links > relatorio.md || true
+          {
+            cat relatorio.md
+            echo
+            echo "## Checklist da revisão mensal"
+            echo "- [ ] Brasil: conferir specs, pesos e novos formatos (Meta, Google/YouTube, TikTok, Kwai, Globo, UOL, Mercado Livre, Amazon, Spotify, DOOH)"
+            echo "- [ ] Streaming e IA: conferir países e planos com anúncios (Netflix, Prime Video, Disney+, HBO Max, ChatGPT, Google AI Mode)"
+            echo "- [ ] Complementar plataformas novas (nunca substituir) e subir a versão no rodapé"
+            echo "- [ ] Corrigir os links acima e os erros de estrutura, se houver"
+          } > corpo.md
+          gh issue create --title "Revisão mensal da Biblioteca de Formatos — $(date +%m/%Y)" --body-file corpo.md

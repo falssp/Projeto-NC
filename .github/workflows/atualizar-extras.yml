@@ -1,0 +1,24 @@
+name: Atualizar dados extras (IBGE)
+
+on:
+  schedule:
+    - cron: '0 11 2 * *'   # dia 2 de cada mês, 11h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar população, área, PIB e divisões no IBGE
+        working-directory: ferramentas/location
+        run: python3 atualizar_extras.py
+      - name: Commit na main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ferramentas/location/cidades-extra.json
+          git diff --staged --quiet && echo "Sem alterações." || (git commit -m "auto: dados extras IBGE [skip ci]" && git pull --rebase -q origin main && git push)

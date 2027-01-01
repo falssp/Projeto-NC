@@ -1,0 +1,179 @@
+<meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC Tokenizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root{
+    --bg:#ffffff;--bg2:#f8fafc;--bg3:#f1f5f9;
+    --border:#e2e8f0;--border2:#cbd5e1;
+    --fg:#0f172a;--fg2:#475569;--fg3:#94a3b8;
+    --accent:#0369a1;--accent-bg:#eff6ff;--accent-border:#bfdbfe;
+    --radius:10px;
+    --p1:#3b82f6;--p2:#8b5cf6;--p3:#ec4899;--p4:#f59e0b;--p5:#10b981;
+    --p6:#ef4444;--p7:#06b6d4;--p8:#84cc16;
+  }
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#38bdf8;--accent-bg:#0c2340;--accent-border:#0369a1;
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:#334155;--border2:#475569;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#38bdf8;--accent-bg:#0c2340;--accent-border:#0369a1;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+  .header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .header-left{display:flex;align-items:center;gap:10px}
+  .logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+  .title{font-size:16px;font-weight:700}
+  .subtitle{font-size:12px;color:var(--fg2)}
+  .btn-theme{background:none;border:1px solid var(--border2);border-radius:6px;color:var(--fg2);cursor:pointer;font-size:14px;padding:4px 8px}
+  .workspace{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 73px)}
+  @media(max-width:800px){.workspace{grid-template-columns:1fr}}
+  .left{padding:20px 24px;border-right:1px solid var(--border)}
+  .right{padding:20px 24px;overflow-x:auto}
+  .sec{font-size:11px;font-weight:700;color:var(--fg3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;margin-top:16px}
+  .sec:first-child{margin-top:0}
+  label{font-size:12px;color:var(--fg2);font-weight:500;display:block;margin-bottom:4px}
+  input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:12px;padding:6px 10px;outline:none;font-family:'JetBrains Mono',monospace}
+  input[type=text]:focus{border-color:var(--accent)}
+  textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;resize:vertical;outline:none;line-height:1.6}
+  textarea:focus{border-color:var(--accent)}
+  textarea::placeholder{color:var(--fg3)}
+  .btn{border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{opacity:.88}
+  .btn-secondary{background:var(--bg3);border:1px solid var(--border2);color:var(--fg2)}
+  .btn-sm{font-size:11px;padding:4px 10px;font-weight:500}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .kpi-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;flex:1;min-width:70px}
+  .kpi-val{font-size:18px;font-weight:700;line-height:1;color:var(--accent)}
+  .kpi-lbl{font-size:10px;color:var(--fg2);margin-top:2px}
+  /* token chips */
+  .nc-tokens{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
+  .token{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;color:#fff;cursor:default}
+  .token-sep{font-size:10px;color:var(--fg3);font-family:'JetBrains Mono',monospace}
+  /* freq table */
+  .freq-section{margin-top:20px}
+  .freq-title{font-size:12px;font-weight:600;color:var(--fg2);margin-bottom:8px}
+  .freq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+  .freq-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+  .freq-pos{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .freq-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .freq-bar-wrap{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+  .freq-bar{height:100%;border-radius:2px;transition:.3s}
+  .freq-val{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--fg2);min-width:28px;text-align:right}
+  .freq-term{font-family:'JetBrains Mono',monospace;font-size:10px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #toast{position:fixed;bottom:20px;right:20px;background:var(--fg);color:var(--bg);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:999}
+  #toast.show{opacity:1}
+</style>
+<div class="header">
+  <div class="header-left">
+    <div class="logo">🔬</div>
+    <div>
+      <div class="title">NC Tokenizer</div>
+      <div class="subtitle">Visualiza NCs como tokens coloridos por posição + frequência de valores</div>
+    </div>
+  </div>
+  <button class="btn-theme" id="theme-btn" onclick="toggleTheme()" title="Alternar tema">◑</button>
+</div>
+<div class="workspace">
+  <div class="left">
+    <div class="sec">Configuração</div>
+    <div style="margin-bottom:10px">
+      <label>Separador</label>
+      <input id="cfgSep" type="text" value="_" maxlength="3" style="width:70px">
+    </div>
+    <div class="sec">NCs</div>
+    <label>Cole NCs (uma por linha)</label>
+    <textarea id="ncInput" rows="14" placeholder="camp_perf_app_venda_q1&#10;camp_brand_web_leads_q2&#10;camp_perf_app_leads_q1"></textarea>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="analyze()">🔬 Tokenizar</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportCSV()">↓ CSV</button>
+    </div>
+  </div>
+  <div class="right">
+    <div id="kpiRow" class="kpi-row" style="display:none"></div>
+    <div id="tokenView"></div>
+    <div id="freqView"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const COLORS=['#3b82f6','#8b5cf6','#ec4899','#f59e0b','#10b981','#ef4444','#06b6d4','#84cc16','#f97316','#14b8a6'];
+let parsed=[];
+function analyze(){
+  const raw=document.getElementById('ncInput').value.trim();
+  if(!raw){showToast('Cole NCs!');return;}
+  const sep=document.getElementById('cfgSep').value||'_';
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  parsed=lines.map(nc=>({nc,tokens:nc.split(sep)}));
+  const maxPos=Math.max(...parsed.map(p=>p.tokens.length));
+  document.getElementById('kpiRow').style.display='flex';
+  document.getElementById('kpiRow').innerHTML=`<div class="kpi"><div class="kpi-val">${parsed.length}</div><div class="kpi-lbl">NCs</div></div><div class="kpi"><div class="kpi-val">${maxPos}</div><div class="kpi-lbl">Posições máx.</div></div>`;
+  renderTokens(sep);
+  renderFreq(maxPos);
+}
+function renderTokens(sep){
+  const container=document.getElementById('tokenView');
+  container.innerHTML=parsed.map(p=>`<div class="nc-tokens">${p.tokens.map((t,i)=>`<span class="token" style="background:${COLORS[i%COLORS.length]}">${esc(t)}</span>${i<p.tokens.length-1?`<span class="token-sep">${esc(sep)}</span>`:''}`).join('')}</div>`).join('');
+}
+function renderFreq(maxPos){
+  const container=document.getElementById('freqView');
+  container.innerHTML='<div class="freq-section"><div class="freq-title">Frequência por posição</div><div class="freq-grid" id="freqGrid"></div></div>';
+  const grid=document.getElementById('freqGrid');
+  for(let i=0;i<maxPos;i++){
+    const freq={};parsed.forEach(p=>{if(p.tokens[i]!==undefined){const k=p.tokens[i];freq[k]=(freq[k]||0)+1;}});
+    const sorted=Object.entries(freq).sort((a,b)=>b[1]-a[1]);
+    const max=sorted[0]?sorted[0][1]:1;
+    const color=COLORS[i%COLORS.length];
+    const rows=sorted.slice(0,10).map(([t,c])=>`<div class="freq-row"><span class="freq-term" title="${esc(t)}">${esc(t)}</span><div class="freq-bar-wrap"><div class="freq-bar" style="width:${Math.round(c/max*100)}%;background:${color}"></div></div><span class="freq-val">${c}</span></div>`).join('');
+    grid.innerHTML+=`<div class="freq-card"><div class="freq-pos" style="color:${color}">P${i+1} · ${sorted.length} val.</div>${rows}</div>`;
+  }
+}
+function exportCSV(){
+  if(!parsed.length){showToast('Analise primeiro!');return;}
+  const maxPos=Math.max(...parsed.map(p=>p.tokens.length));
+  const header=['nc',...Array.from({length:maxPos},(_,i)=>`P${i+1}`)];
+  const rows=[header];
+  parsed.forEach(p=>{const row=[p.nc,...Array.from({length:maxPos},(_,i)=>p.tokens[i]||'')];rows.push(row);});
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='nc-tokenizer.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exportado!');
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function toggleTheme(){const r=document.documentElement,a=r.getAttribute('data-theme'),dark=a==='dark'||(!a&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches),n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nc-theme',n);}catch(e){}}
+try{const t=localStorage.getItem('nc-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+
+<!-- nc-manual:start -->
+<style>
+.ncm-btn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#4f46e5;color:#fff;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.ncm-btn.in{position:static;box-shadow:none;margin-right:8px;padding:8px 12px;vertical-align:middle;white-space:nowrap}.ncm-bar{display:flex;justify-content:flex-end;padding:6px 10px;background:transparent}.ncm-moved{position:static!important;inset:auto!important;transform:none!important;box-shadow:none!important;background:none!important;border:0!important;border-radius:0!important;font:inherit!important;color:inherit!important;padding:0 14px!important;margin:0!important;cursor:pointer;white-space:nowrap;flex:none;width:auto!important;height:auto!important}.ncm-moved[data-ncm]{border-left:1px solid rgba(128,128,128,.4)!important;padding-left:16px!important}.ncm-btn:hover{filter:brightness(1.1)}.ncm-btn:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.ncm{--m-bg:#fff;--m-fg:#0f172a;--m-fg2:#475569;--m-bd:#e2e8f0;--m-bg2:#f1f5f9;--m-ac:#4f46e5}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .ncm{--m-bg:#0f172a;--m-fg:#f1f5f9;--m-fg2:#94a3b8;--m-bd:#334155;--m-bg2:#1e293b;--m-ac:#a5b4fc}}
+html[data-theme="dark"] .ncm{--m-bg:#0f172a;--m-fg:#f1f5f9;--m-fg2:#94a3b8;--m-bd:#334155;--m-bg2:#1e293b;--m-ac:#a5b4fc}
+.ncm-bk{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.45);display:none}
+.ncm-bk.on{display:block}
+.ncm-pn{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:2147483002;background:var(--m-bg);color:var(--m-fg);border-left:1px solid var(--m-bd);box-shadow:-8px 0 28px rgba(0,0,0,.3);overflow:auto;padding:18px 20px 28px;font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:none}
+.ncm-pn.on{display:block}
+.ncm-pn h2{font-size:17px;margin:0 0 2px}.ncm-pn h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--m-ac);margin:18px 0 6px}
+.ncm-pn p{margin:0 0 8px;color:var(--m-fg2)}.ncm-pn ol,.ncm-pn ul{margin:0 0 8px;padding-left:20px}.ncm-pn li{margin:3px 0}
+.ncm-pn code{background:var(--m-bg2);border:1px solid var(--m-bd);border-radius:5px;padding:0 5px;font-size:12px}
+.ncm-x{float:right;background:var(--m-bg2);color:var(--m-fg);border:1px solid var(--m-bd);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit}
+.ncm-ft{margin-top:18px;padding-top:10px;border-top:1px solid var(--m-bd);font-size:12px;color:var(--m-fg2)}
+@media print{.ncm-btn,.ncm-bk,.ncm-pn{display:none!important}}
+</style>
+<div class="ncm"><button type="button" class="ncm-btn" id="ncm-open" aria-haspopup="dialog" aria-expanded="false" title="Como usar esta ferramenta">📖 Manual</button><div class="ncm-bk" id="ncm-bk"></div><aside class="ncm-pn" id="ncm-pn" role="dialog" aria-label="Manual de uso"><button type="button" class="ncm-x">Fechar ✕</button><h2>📖 Manual: NC Tokenizer</h2><p>Visualiza NCs como tokens coloridos por posição + tabela de frequência de valores.</p><h3>Passo a passo</h3><ol><li>Cole os valores na caixa da esquerda, <b>um por linha</b>. Exemplo de formato: <code>camp_perf_app_venda_q1</code>.</li><li>Se houver campos de ajuste (Separador, Cole NCs (uma por linha)), preencha antes de aplicar.</li><li>Clique em <b>Tokenizar</b>.</li><li>Confira o resultado linha a linha e os totais na tela.</li><li>Use <b>CSV</b> para levar o resultado ao Sheets ou ao seu arquivo.</li></ol><h3>O que a ferramenta oferece</h3><ul><li>Separador configurável</li><li>Chips coloridos por posição (P1–Pn) com cor consistente</li><li>Tabela de frequência de valores por posição (top 10 por posição)</li><li>Barra de frequência relativa por termo</li><li>Exportação CSV: nc, P1, P2, ... Pn (colunas por posição)</li></ul><h3>Dicas gerais</h3><ul><li>O botão <b>🌓</b> troca entre tema claro e escuro (a escolha fica salva neste navegador).</li><li>Tudo roda no seu navegador: os dados não são enviados a nenhum servidor.</li><li>Cole direto do Google Sheets ou Excel quando a ferramenta aceitar colunas.</li></ul><div class="ncm-ft">Pasta: <code>ferramentas/nc-tokenizer/</code> · tecle <b>Esc</b> para fechar.</div></aside></div>
+<script>(function(){var b=document.getElementById('ncm-open'),k=document.getElementById('ncm-bk'),p=document.getElementById('ncm-pn');if(!b||!k||!p)return;var tb=null,cands=document.querySelectorAll('button,a,div,span,li');var seen=[];for(var i=0;i<cands.length;i++){var cd=cands[i];if(cd===b||cd.closest('.ncm'))continue;if(/(^|[-_ ])tab(s|-btn|-button|-item)?([-_ ]|$)/i.test(cd.getAttribute('class')||'')&&cd.parentNode&&cd.children.length<4){var P=cd.parentNode;if(seen.indexOf(P)<0){seen.push(P);P._n=0;}P._n++;}}for(i=0;i<seen.length;i++){if(seen[i]._n>=2&&!tb)tb=seen[i];}
+if(tb){var kids=[].filter.call(tb.children,function(k){return /tab/i.test(k.getAttribute('class')||'');});var ref=null;for(i=kids.length-1;i>=0;i--){if(!/active|selected|on|current/i.test(kids[i].className)){ref=kids[i];break;}}ref=ref||kids[kids.length-1];b.className=(ref?ref.className:'')+' ncm-tab';b.removeAttribute('style');b.setAttribute('style','margin-left:auto;border-left:1px solid rgba(128,128,128,.4);border-radius:0;padding-left:16px;white-space:nowrap;flex:none');tb.appendChild(b);var sep='border-left:1px solid rgba(128,128,128,.4)';var hb=null,th=document.getElementById('theme-btn');var all=document.querySelectorAll('button,a');for(i=0;i<all.length;i++){var y=all[i];if(y===b||y.closest('.ncm-pn')||y.closest('.ncm-bar'))continue;var tx=(y.textContent||'').trim();if(!hb&&/^\W*como usar\W*$/i.test(tx)&&tb.contains(y)===false){hb=y;}if(!th&&/^\W*(dark|light|tema|escuro|claro)\W*$/i.test(tx)&&/theme/i.test((y.getAttribute('onclick')||'')+y.id+y.className)){th=y;}}
+var cs=ref?getComputedStyle(ref):null;var fit=function(e){if(!cs)return;['fontSize','fontFamily','fontWeight','lineHeight','letterSpacing','color'].forEach(function(k){var v=cs[k];if(v)e.style.setProperty(k.replace(/[A-Z]/g,function(m){return '-'+m.toLowerCase()}),v,'important');});e.style.setProperty('padding','0 14px','important');};fit(b);var mv=function(e,sp){if(!e)return;e.classList.add('ncm-moved');e.setAttribute('style',(sp?sep+';':'')+(sp?'margin-left:auto;':''));tb.appendChild(e);fit(e);};if(hb){mv(hb,false);b.setAttribute('style',b.getAttribute('style')+';margin-right:0');}if(th){th.setAttribute('data-ncm','1');mv(th,false);th.style.cssText=sep+';';fit(th);th.style.setProperty('padding-left','16px','important');}}
+else{var t=document.getElementById('theme-btn');if(!t){var bs=document.querySelectorAll('button,a');for(i=0;i<bs.length;i++){var x=bs[i];if(x===b)continue;if(/theme|dark|tema/i.test((x.id||'')+' '+(x.className&&x.className.baseVal===undefined?x.className:'')+' '+(x.textContent||'')+' '+(x.getAttribute('onclick')||''))&&!x.closest('.ncm-pn')){t=x;break;}}}if(t&&t.parentNode&&t.parentNode!==document.body){t.parentNode.insertBefore(b,t);b.classList.add('in');}else{var w=document.createElement('div');w.className='ncm-bar';w.appendChild(b);b.classList.add('in');document.body.insertBefore(w,document.body.firstChild);}}function o(){k.classList.add('on');p.classList.add('on');b.setAttribute('aria-expanded','true');var x=p.querySelector('.ncm-x');if(x)x.focus();}function c(){k.classList.remove('on');p.classList.remove('on');b.setAttribute('aria-expanded','false');b.focus();}b.addEventListener('click',o);k.addEventListener('click',c);p.querySelector('.ncm-x').addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('on'))c();});})();</script>
+<!-- nc-manual:end -->
